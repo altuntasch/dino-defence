@@ -1,0 +1,17 @@
+dino_stego.png
+size:1024,318
+filter:Linear,Linear
+shadow
+bounds:408,210,388,64
+plates
+bounds:132,0,296,188
+tail
+bounds:0,0,130,208
+leg_back
+bounds:0,210,260,108
+body
+bounds:430,0,308,188
+leg_front
+bounds:740,0,208,132
+head
+bounds:262,210,144,96

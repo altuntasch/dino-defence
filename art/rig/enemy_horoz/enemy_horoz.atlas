@@ -1,0 +1,15 @@
+enemy_horoz.png
+size:1024,304
+filter:Linear,Linear
+shadow
+bounds:0,240,388,64
+legs
+bounds:646,0,132,100
+tail
+bounds:474,0,170,206
+body
+bounds:0,0,226,238
+arm
+bounds:780,0,108,84
+head
+bounds:228,0,244,216

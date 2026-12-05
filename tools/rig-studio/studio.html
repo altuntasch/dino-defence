@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dino Defence Rig Stüdyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atölye aracı — sakin, sıcak, animatörün dikkatini karaktere bırakan
+   IDEA: kehribar ışıklı bir paleontoloji çalışma masası; karakter ışık masasında, zaman çizelgesi alt rafta
+   PICTURE: canlı oynayan karakter + kemik iskeleti, ekranın en büyük alanı
+   COLOUR+TYPE: koyu toprak zemin, kehribar vurgu #f0a04a, kemik beyazı; Baloo 2 başlık, Nunito gövde
+   LAYOUT: sol karakter rafı · orta sahne · sağ özellikler · alt zaman çizelgesi; 900px altında üst üste */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe0,#1d1612);--panel:light-dark(#fffaf0,#2a211b);--stage:light-dark(#efe4cc,#14100d);
+--ink:light-dark(#2a1a12,#f3e8d6);--mute:light-dark(#7a6a55,#a8977f);--line:light-dark(#d9c9a8,#45372c);--acc:#f0a04a;--acc2:#e06c3c;--sel:light-dark(#ffe3bf,#4a3420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.05}
+h1{font-size:26px}h2{font-size:15px;color:var(--mute);margin:14px 0 6px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr) 250px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:10px;height:100vh}
+.app>nav,.app>aside{overflow:auto}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header h1{margin-right:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+#chars{overflow:auto}
+#chars button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:2px 0}
+#chars img{width:34px;height:34px;object-fit:contain}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hint{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px}
+input{font-size:16px;width:100%}
+button{cursor:pointer}button:hover,.btn:hover{border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#2a1a12;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:inline-flex;gap:4px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{font-size:13px;color:var(--mute);display:block}
+#bones button{min-height:32px;padding:2px 8px;margin:2px;font-size:13px}
+#bones button.on{font-weight:700}
+.tl{grid-column:1/-1}
+#tlc{display:block;width:100%;touch-action:none;cursor:pointer}
+#status{font-size:13px;color:var(--mute)}
+details{font-size:13.5px;color:var(--mute)}details b{color:var(--ink)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}
+ #chars{max-height:none;display:flex;overflow-x:auto;gap:4px}#chars h2{display:none}#chars button{width:auto;flex:none}
+ .stage{min-height:52vh;order:-1}header{order:-2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🦖 Dino Defence · Rig Stüdyosu</h1>
+    <span class="seg" role="group" aria-label="Düzenleme modu">
+      <button id="m-rotate" class="on" title="Döndür (R)">Döndür</button>
+      <button id="m-move" title="Taşı (G)">Taşı</button>
+      <button id="m-pivot" title="Pivot / kurulum pozu (P)">Pivot</button>
+    </span>
+    <button id="undo" title="Geri al (Ctrl+Z)">↶ Geri</button>
+    <button id="redo" title="Yinele (Ctrl+Y)">↷ İleri</button>
+    <button id="copy">JSON'u kopyala</button>
+    <button id="dl">İndir</button>
+    <label class="btn" for="open" tabindex="0">Dosya aç</label><input id="open" type="file" accept=".json" hidden>
+    <button id="reset" title="Otomatik üretilen hale dön">Sıfırla</button>
+  </header>
+
+  <nav id="chars" class="panel" aria-label="Karakterler"></nav>
+
+  <div class="stage" id="stage"><canvas id="cv"></canvas><div class="hint" id="hint"></div></div>
+
+  <aside class="panel">
+    <h2 style="margin-top:0">Kemikler</h2>
+    <div id="bones"></div>
+    <h2>Seçili kemik · bu karede</h2>
+    <div class="grid2">
+      <div><label for="f-rot">Dönüş °</label><input id="f-rot" type="number" step="1"></div>
+      <div><label for="f-sx">Ölçek X</label><input id="f-sx" type="number" step="0.05"></div>
+      <div><label for="f-x">X</label><input id="f-x" type="number" step="1"></div>
+      <div><label for="f-sy">Ölçek Y</label><input id="f-sy" type="number" step="0.05"></div>
+      <div><label for="f-y">Y</label><input id="f-y" type="number" step="1"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="addkey" title="K">◆ Anahtar kare</button>
+      <button id="delkey" title="Delete">Kareyi sil</button>
+    </div>
+    <h2>Olaylar</h2>
+    <div class="row"><button id="addev">⚡ hit olayı ekle</button><button id="delev">Olayı sil</button></div>
+    <details style="margin-top:12px"><summary>Nasıl kullanılır?</summary>
+      <p><b>Kemik seç:</b> sahnede noktaya ya da listedeki ada dokun. <b>Döndür/Taşı:</b> sürükle; o karede anahtar kare oluşur.
+      <b>Pivot:</b> kemiğin dönme noktasını kurulum pozunda taşır, görüntü yerinde kalır.
+      <b>Zaman:</b> alttaki çizelgeye dokun. <b>hit</b> olayı, oyunda hasarın uygulandığı andır.</p>
+      <p><kbd>R</kbd><kbd>G</kbd><kbd>P</kbd> mod · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd><kbd>→</kbd> kare · <kbd>K</kbd> anahtar · <kbd>Del</kbd> sil · <kbd>Ctrl+Z</kbd></p>
+      <p>Değişiklikler bu tarayıcıda otomatik saklanır. Oyuna almak için <b>İndir</b> ya da <b>JSON'u kopyala</b> → <code>art/rig/&lt;karakter&gt;/&lt;karakter&gt;.json</code>.</p>
+    </details>
+  </aside>
+
+  <section class="panel tl" aria-label="Zaman çizelgesi">
+    <div class="row" style="margin-bottom:8px">
+      <button id="play" title="Boşluk">▶ Oynat</button>
+      <select id="anim" aria-label="Animasyon"></select>
+      <input id="newname" placeholder="yeni animasyon adı" style="width:170px">
+      <button id="newanim">+ Ekle</button>
+      <label style="display:inline">Süre (sn) <input id="dur" type="number" step="0.05" min="0.1" style="width:90px"></label>
+      <select id="speed" aria-label="Hız"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+      <label style="display:inline"><input id="loop" type="checkbox" checked style="width:auto;min-height:0"> Döngü</label>
+      <label style="display:inline"><input id="onion" type="checkbox" style="width:auto;min-height:0"> Soğan kabuğu</label>
+      <label style="display:inline"><input id="showb" type="checkbox" checked style="width:auto;min-height:0"> İskelet</label>
+      <span id="status"></span>
+    </div>
+    <canvas id="tlc" height="200"></canvas>
+  </section>
+</div>
+<script>/*__DINORIG__*/</script>
+<script>
+{
+/*__DATA__*/
+const $ = (id) => document.getElementById(id);
+const FPS = 30, snap = (t) => Math.round(t * FPS) / FPS;
+const st = { name: null, doc: null, data: null, rig: null, img: null, regions: null, anim: null, t: 0, playing: false,
+  sel: 'body', mode: 'rotate', undo: [], redo: [], drag: null, view: { ox: 0, oy: 0, s: 1 } };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const say = (m) => { $('status').textContent = m; };
+
+// ---------- karakter rafı
+const groups = { dino: 'Dinolar', enemy: 'Düşmanlar', prop: 'Diğer' };
+$('chars').innerHTML = Object.entries(groups).map(([g, t]) => `<h2>${t}</h2>` + Object.keys(CHARS).filter((n) => n.startsWith(g))
+  .map((n) => `<button data-c="${esc(n)}"><img alt="" src="${CHARS[n].thumb}">${esc(n.replace(/^\w+?_/, ''))}</button>`).join('')).join('');
+$('chars').addEventListener('click', (e) => { const b = e.target.closest('button[data-c]'); if (b) load(b.dataset.c); });
+
+function load(name) {
+  st.name = name; const c = CHARS[name];
+  const saved = store.get('dinorig:' + name);
+  st.doc = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(c.json));
+  st.undo = []; st.redo = [];
+  st.regions = DinoRig.parseAtlas(c.atlas).regions;
+  st.img = new Image(); st.img.onload = () => { rebuild(); fit(); };
+  st.img.src = c.png;
+  st.anim = Object.keys(st.doc.animations || {})[0] || null; st.t = 0;
+  st.sel = st.doc.bones.some((b) => b.name === 'body') ? 'body' : st.doc.bones[1]?.name;
+  document.querySelectorAll('#chars button').forEach((b) => b.classList.toggle('on', b.dataset.c === name));
+  say(saved ? 'Tarayıcıda kayıtlı sürüm açıldı' : 'Otomatik üretilen sürüm');
+}
+
+function rebuild() {
+  st.data = DinoRig.parse(st.doc);
+  st.rig = new DinoRig.Rig(st.data);
+  if (st.anim && st.data.animations[st.anim]) { st.rig.play(st.anim, true); st.rig.seek(st.t); }
+  renderSide(); drawAll();
+}
+const animDur = () => (st.anim && st.data.animations[st.anim] ? Math.max(st.data.animations[st.anim].duration, 0.1) : 1);
+
+function commit(msg) {
+  st.redo = []; rebuild();
+  say(store.set('dinorig:' + st.name, JSON.stringify(st.doc)) ? `${msg} · kaydedildi` : `${msg} · (tarayıcı kaydı yok)`);
+}
+function pushUndo() { st.undo.push(JSON.stringify(st.doc)); if (st.undo.length > 100) st.undo.shift(); }
+function undo() { if (!st.undo.length) return; st.redo.push(JSON.stringify(st.doc)); st.doc = JSON.parse(st.undo.pop()); rebuild(); store.set('dinorig:' + st.name, JSON.stringify(st.doc)); say('Geri alındı'); }
+function redo() { if (!st.redo.length) return; st.undo.push(JSON.stringify(st.doc)); st.doc = JSON.parse(st.redo.pop()); rebuild(); store.set('dinorig:' + st.name, JSON.stringify(st.doc)); say('Yinelendi'); }
+
+// ---------- anahtar kareler (Spine JSON biçiminde)
+const DEF = { rotate: { value: 0 }, translate: { x: 0, y: 0 }, scale: { x: 1, y: 1 } };
+function track(bone, type, create) {
+  const a = st.doc.animations[st.anim]; if (!a) return null;
+  if (!a.bones) a.bones = {};
+  if (!a.bones[bone]) { if (!create) return null; a.bones[bone] = {}; }
+  if (!a.bones[bone][type]) { if (!create) return null; a.bones[bone][type] = []; }
+  return a.bones[bone][type];
+}
+function valueAt(bone, type, t) {
+  const keys = track(bone, type, false);
+  if (!keys || !keys.length) return { ...DEF[type] };
+  const ks = keys.map((k) => ({ time: k.time || 0, value: k.value ?? 0, x: k.x ?? DEF[type].x ?? 0, y: k.y ?? DEF[type].y ?? 0, curve: k.curve })).sort((p, q) => p.time - q.time);
+  return type === 'rotate' ? { value: DinoRig.sample(ks, t, 'value') } : { x: DinoRig.sample(ks, t, 'x'), y: DinoRig.sample(ks, t, 'y') };
+}
+function setKey(bone, type, t, vals) {
+  if (!st.anim) return;
+  const fresh = !track(bone, type, false) || !track(bone, type, false).length;
+  const keys = track(bone, type, true);
+  if (fresh && t > 0.001) keys.push({ time: 0, ...DEF[type] });
+  const round = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v * 100) / 100]));
+  const k = keys.find((q) => Math.abs((q.time || 0) - t) < 0.001);
+  if (k) Object.assign(k, round(vals)); else keys.push({ time: t, ...round(vals) });
+  keys.sort((p, q) => (p.time || 0) - (q.time || 0));
+}
+function delKeys(bone, t) {
+  const a = st.doc.animations[st.anim]; if (!a || !a.bones || !a.bones[bone]) return 0;
+  let n = 0;
+  for (const type of Object.keys(a.bones[bone])) {
+    const before = a.bones[bone][type].length;
+    a.bones[bone][type] = a.bones[bone][type].filter((k) => Math.abs((k.time || 0) - t) >= 0.001);
+    n += before - a.bones[bone][type].length;
+    if (!a.bones[bone][type].length) delete a.bones[bone][type];
+  }
+  return n;
+}
+
+// ---------- sahne
+const cv = $('cv'), ctx = cv.getContext('2d');
+function fit() {
+  const r = $('stage').getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  st.view = { ox: r.width / 2, oy: r.height * 0.86, s: Math.min(r.width, r.height) / 300, dpr };
+  drawAll();
+}
+const ro = new ResizeObserver(fit); ro.observe($('stage'));
+const toScreen = (x, y) => [st.view.ox + x * st.view.s, st.view.oy - y * st.view.s];
+const boneIdx = (n) => st.data.index[n];
+
+function drawStage() {
+  if (!st.rig || !st.img.complete) return;
+  const { dpr, ox, oy, s } = st.view, W = cv.width / dpr, H = cv.height / dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(128,100,70,.25)'; ctx.lineWidth = 1;
+  for (let x = ox % (32 * s); x < W; x += 32 * s) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(128,100,70,.6)'; ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+  if ($('onion').checked && st.anim) {
+    const d = animDur();
+    for (const [dt, a] of [[-2 / FPS * 3, 0.18], [2 / FPS * 3, 0.18]]) {
+      st.rig.seek(((st.t + dt) % d + d) % d); ctx.globalAlpha = a;
+      DinoRig.drawCanvas(ctx, st.rig, st.regions, st.img, ox, oy, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  st.rig.seek(st.t); DinoRig.drawCanvas(ctx, st.rig, st.regions, st.img, ox, oy, s);
+  if (!$('showb').checked) return;
+  st.data.bones.forEach((b, i) => {
+    if (b.p < 0) return;
+    const [x, y] = toScreen(st.rig.world[i][4], st.rig.world[i][5]);
+    if (b.p > 0) { const [px, py] = toScreen(st.rig.world[b.p][4], st.rig.world[b.p][5]);
+      ctx.strokeStyle = 'rgba(42,26,18,.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); }
+    const on = b.name === st.sel;
+    ctx.fillStyle = on ? '#e06c3c' : '#fffaf0'; ctx.strokeStyle = '#2a1a12'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, on ? 9 : 6, 0, 7); ctx.fill(); ctx.stroke();
+    if (on) { ctx.font = '700 13px Nunito,sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(b.name, x + 12, y - 10); ctx.fillStyle = '#2a1a12'; ctx.fillText(b.name, x + 12, y - 10); }
+  });
+  $('hint').textContent = { rotate: 'Döndür: sürükle', move: 'Taşı: sürükle', pivot: 'Pivot: dönme noktasını sürükle (kurulum pozu)' }[st.mode];
+}
+
+function pickBone(px, py) {
+  let best = null, bd = 16;
+  st.data.bones.forEach((b, i) => { if (b.p < 0) return; const [x, y] = toScreen(st.rig.world[i][4], st.rig.world[i][5]);
+    const d = Math.hypot(px - x, py - y); if (d < bd) { bd = d; best = b.name; } });
+  return best;
+}
+const inv = (m, vx, vy) => { const det = m[0] * m[3] - m[1] * m[2]; return [(m[3] * vx - m[2] * vy) / det, (-m[1] * vx + m[0] * vy) / det]; };
+
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const hit = pickBone(px, py); if (hit) st.sel = hit;
+  if (!st.sel || (st.mode !== 'pivot' && !st.anim)) { drawAll(); renderSide(); return; }
+  pause(); cv.setPointerCapture(e.pointerId);
+  const i = boneIdx(st.sel), [bx, by] = toScreen(st.rig.world[i][4], st.rig.world[i][5]);
+  st.drag = { px, py, bx, by, snap: JSON.stringify(st.doc), a0: Math.atan2(-(py - by), px - bx) * 180 / Math.PI,
+    rot: valueAt(st.sel, 'rotate', st.t).value, tr: valueAt(st.sel, 'translate', st.t) };
+  pushUndo(); renderSide(); drawAll();
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!st.drag) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, d = st.drag;
+  st.doc = JSON.parse(d.snap);
+  const dW = [(px - d.px) / st.view.s, -(py - d.py) / st.view.s];
+  if (st.mode === 'rotate') {
+    let da = Math.atan2(-(py - d.by), px - d.bx) * 180 / Math.PI - d.a0; da = ((da + 540) % 360) - 180;
+    setKey(st.sel, 'rotate', st.t, { value: d.rot + da });
+  } else if (st.mode === 'move') {
+    const p = st.data.bones[boneIdx(st.sel)].p, [lx, ly] = inv(st.rig.world[p], dW[0], dW[1]);
+    setKey(st.sel, 'translate', st.t, { x: d.tr.x + lx, y: d.tr.y + ly });
+  } else movePivot(st.sel, dW);
+  st.data = DinoRig.parse(st.doc); st.rig = new DinoRig.Rig(st.data);
+  if (st.anim && st.data.animations[st.anim]) st.rig.play(st.anim, true);
+  drawAll(); renderFields();
+});
+const endDrag = () => { if (!st.drag) return; st.drag = null; commit({ rotate: 'Dönüş', move: 'Konum', pivot: 'Pivot' }[st.mode] + ' güncellendi'); };
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+function movePivot(name, dW) {
+  const setup = new DinoRig.Rig(DinoRig.parse(st.doc)), i = setup.data.index[name], b = setup.data.bones[i];
+  if (b.p < 0) return;
+  const [px, py] = inv(setup.world[b.p], dW[0], dW[1]), [lx, ly] = inv(setup.world[i], dW[0], dW[1]);
+  const jb = st.doc.bones.find((q) => q.name === name);
+  jb.x = Math.round(((jb.x || 0) + px) * 100) / 100; jb.y = Math.round(((jb.y || 0) + py) * 100) / 100;
+  for (const q of st.doc.bones) if (q.parent === name) { q.x = (q.x || 0) - lx; q.y = (q.y || 0) - ly; }
+  const atts = st.doc.skins[0].attachments;
+  for (const s of st.doc.slots) if (s.bone === name && atts[s.name]) for (const a of Object.values(atts[s.name])) { a.x = (a.x || 0) - lx; a.y = (a.y || 0) - ly; }
+}
+
+// ---------- yan panel
+function renderSide() {
+  if (!st.data) return;
+  $('bones').innerHTML = st.data.bones.filter((b) => b.p >= 0).map((b) => `<button data-b="${esc(b.name)}" class="${b.name === st.sel ? 'on' : ''}">${esc(b.name)}</button>`).join('');
+  const names = Object.keys(st.doc.animations || {});
+  $('anim').innerHTML = names.map((n) => `<option ${n === st.anim ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('dur').value = animDur().toFixed(2);
+  renderFields();
+}
+function renderFields() {
+  if (!st.sel || !st.anim) return;
+  const r = valueAt(st.sel, 'rotate', st.t), t = valueAt(st.sel, 'translate', st.t), s = valueAt(st.sel, 'scale', st.t);
+  $('f-rot').value = r.value.toFixed(1); $('f-x').value = t.x.toFixed(1); $('f-y').value = t.y.toFixed(1);
+  $('f-sx').value = s.x.toFixed(2); $('f-sy').value = s.y.toFixed(2);
+}
+$('bones').addEventListener('click', (e) => { const b = e.target.closest('button[data-b]'); if (b) { st.sel = b.dataset.b; renderSide(); drawAll(); } });
+for (const [id, type, field] of [['f-rot', 'rotate', 'value'], ['f-x', 'translate', 'x'], ['f-y', 'translate', 'y'], ['f-sx', 'scale', 'x'], ['f-sy', 'scale', 'y']]) {
+  $(id).addEventListener('change', () => {
+    const v = parseFloat($(id).value); if (!Number.isFinite(v) || !st.anim) return;
+    pushUndo(); setKey(st.sel, type, st.t, { ...valueAt(st.sel, type, st.t), [field]: v }); commit('Değer girildi');
+  });
+}
+function keyAll() { pushUndo(); for (const type of ['rotate', 'translate', 'scale']) setKey(st.sel, type, st.t, valueAt(st.sel, type, st.t)); commit('Anahtar kare eklendi'); }
+function delKey() { pushUndo(); const n = delKeys(st.sel, st.t); n ? commit(`${n} anahtar kare silindi`) : (st.undo.pop(), say('Bu karede anahtar yok')); }
+$('addkey').onclick = keyAll; $('delkey').onclick = delKey;
+$('addev').onclick = () => { if (!st.anim) return; pushUndo(); const a = st.doc.animations[st.anim]; st.doc.events = st.doc.events || {}; st.doc.events.hit = st.doc.events.hit || {};
+  a.events = (a.events || []).filter((e) => Math.abs((e.time || 0) - st.t) >= 0.001); a.events.push({ time: st.t, name: 'hit' }); a.events.sort((p, q) => p.time - q.time); commit('hit olayı eklendi'); };
+$('delev').onclick = () => { const a = st.doc.animations[st.anim]; if (!a || !a.events) return; pushUndo();
+  const n = a.events.length; a.events = a.events.filter((e) => Math.abs((e.time || 0) - st.t) >= 0.001);
+  a.events.length < n ? commit('Olay silindi') : (st.undo.pop(), say('Bu karede olay yok')); };
+
+// ---------- animasyon kontrolleri
+$('anim').onchange = () => { st.anim = $('anim').value; st.t = 0; rebuild(); };
+$('newanim').onclick = () => {
+  const n = $('newname').value.trim().replace(/[^\w-]/g, '_');
+  if (!n) return say('Önce bir ad yaz'); if (st.doc.animations[n]) return say('Bu ad zaten var');
+  pushUndo(); st.doc.animations[n] = { bones: { [st.doc.bones[1].name]: { rotate: [{ time: 0, value: 0 }, { time: 1, value: 0 }] } } };
+  st.anim = n; st.t = 0; $('newname').value = ''; commit(`"${n}" eklendi`);
+};
+$('dur').onchange = () => {
+  const nd = parseFloat($('dur').value), od = animDur(); if (!(nd > 0.05) || !st.anim) return;
+  pushUndo(); const k = nd / od, a = st.doc.animations[st.anim];
+  for (const tr of Object.values(a.bones || {})) for (const keys of Object.values(tr)) keys.forEach((q) => { q.time = Math.round((q.time || 0) * k * 1000) / 1000; });
+  (a.events || []).forEach((e) => { e.time = Math.round((e.time || 0) * k * 1000) / 1000; });
+  st.t = Math.min(st.t * k, nd); commit(`Süre ${nd.toFixed(2)} sn`);
+};
+let last = 0;
+function tick(ts) {
+  if (!st.playing) return;
+  const dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
+  const d = animDur(); st.t += dt * parseFloat($('speed').value);
+  if (st.t >= d) { if ($('loop').checked) st.t %= d; else { st.t = d; pause(); } }
+  drawAll(); renderFields(); if (st.playing) requestAnimationFrame(tick);
+}
+function play() { if (!st.anim) return; st.playing = true; last = 0; $('play').textContent = '❚❚ Durdur'; requestAnimationFrame(tick); }
+function pause() { st.playing = false; st.t = snap(st.t); $('play').textContent = '▶ Oynat'; drawAll(); renderFields(); }
+$('play').onclick = () => (st.playing ? pause() : play());
+for (const id of ['onion', 'showb']) $(id).onchange = drawAll;
+
+// ---------- zaman çizelgesi
+const tl = $('tlc'), tctx = tl.getContext('2d'), LBL = 96, RH = 20, TOP = 22;
+const COL = { rotate: '#f0a04a', translate: '#4a90d9', scale: '#5fae6a' };
+function tlRows() { return st.data ? st.data.bones.filter((b) => b.p >= 0) : []; }
+function drawTimeline() {
+  if (!st.data) return;
+  const rows = tlRows(), dpr = window.devicePixelRatio || 1, W = tl.clientWidth, H = TOP + RH * (rows.length + 1) + 4;
+  tl.style.height = H + 'px'; tl.width = W * dpr; tl.height = H * dpr; tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cs = getComputedStyle(document.body), ink = cs.color, d = animDur(), X = (t) => LBL + (t / d) * (W - LBL - 10);
+  tctx.clearRect(0, 0, W, H); tctx.font = '12px Nunito,sans-serif'; tctx.textBaseline = 'middle';
+  for (let t = 0; t <= d + 1e-6; t += 0.1) {
+    const x = X(t), major = Math.abs(t * 2 - Math.round(t * 2)) < 1e-6;
+    tctx.fillStyle = ink; tctx.globalAlpha = major ? 0.5 : 0.18; tctx.fillRect(x, TOP - (major ? 8 : 4), 1, H);
+    if (major) { tctx.globalAlpha = 0.8; tctx.fillText(t.toFixed(1), x + 3, 8); }
+  }
+  tctx.globalAlpha = 1;
+  const lab = [['olaylar', null], ...rows.map((b) => [b.name, b.name])];
+  lab.forEach(([n, b], r) => {
+    const y = TOP + r * RH;
+    if (b === st.sel) { tctx.fillStyle = 'rgba(240,160,74,.22)'; tctx.fillRect(0, y, W, RH); }
+    tctx.fillStyle = ink; tctx.fillText(n, 6, y + RH / 2);
+  });
+  const a = st.doc.animations[st.anim];
+  if (a) {
+    (a.events || []).forEach((e) => { const x = X(e.time || 0); tctx.fillStyle = '#e04040'; tctx.beginPath(); tctx.moveTo(x, TOP + 3); tctx.lineTo(x + 9, TOP + 7); tctx.lineTo(x, TOP + 11); tctx.fill(); tctx.fillRect(x - 1, TOP + 3, 2, 14); });
+    rows.forEach((b, r) => {
+      const tr = (a.bones || {})[b.name]; if (!tr) return;
+      Object.entries(tr).forEach(([type, keys], j) => keys.forEach((k) => {
+        const x = X(k.time || 0), y = TOP + (r + 1) * RH + RH / 2 + (j - 1) * 3;
+        tctx.fillStyle = COL[type] || ink; tctx.strokeStyle = '#2a1a12'; tctx.lineWidth = 1;
+        tctx.beginPath(); tctx.moveTo(x, y - 5); tctx.lineTo(x + 5, y); tctx.lineTo(x, y + 5); tctx.lineTo(x - 5, y); tctx.closePath(); tctx.fill(); tctx.stroke();
+      }));
+    });
+  }
+  const px = X(st.t); tctx.fillStyle = '#e06c3c'; tctx.fillRect(px - 1, 0, 2, H);
+  tctx.fillText(st.t.toFixed(2) + ' sn', Math.min(px + 4, W - 50), H - 8);
+}
+let tlDrag = false;
+function tlPick(e) {
+  const r = tl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, d = animDur();
+  if (x > LBL) { st.t = Math.max(0, Math.min(d, snap(((x - LBL) / (r.width - LBL - 10)) * d))); }
+  const row = Math.floor((y - TOP) / RH) - 1, rows = tlRows(); if (!tlDrag && row >= 0 && rows[row]) st.sel = rows[row].name;
+  renderSide(); drawAll();
+}
+tl.addEventListener('pointerdown', (e) => { pause(); tl.setPointerCapture(e.pointerId); tlPick(e); tlDrag = true; });
+tl.addEventListener('pointermove', (e) => { if (tlDrag) tlPick(e); });
+tl.addEventListener('pointerup', () => { tlDrag = false; });
+const tro = new ResizeObserver(drawTimeline); tro.observe(tl);
+
+function drawAll() { drawStage(); drawTimeline(); }
+
+// ---------- dışa aktarma
+const out = () => JSON.stringify(st.doc, null, 1);
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(out()); say(`${st.name}.json panoya kopyalandı`); } catch (e) { say('Kopyalama engellendi'); } };
+// İndirme: Claude görüntüleyicisinde downloads yeteneği, yerel dosyada normal indirme
+let dlns = null;
+if (window.claude && typeof window.claude.use === 'function') {
+  $('dl').hidden = true;
+  window.claude.use('downloads').then((d) => { dlns = d; $('dl').hidden = !d; }).catch(() => {});
+}
+$('dl').onclick = async () => {
+  if (dlns) {
+    try { await dlns.save({ filename: `${st.name}.json`, data: out() }); say(`${st.name}.json kaydedildi`); }
+    catch (e) { say(e && e.code === 'declined' ? 'İndirme iptal edildi' : 'İndirme yapılamadı; JSON\'u kopyala kullan'); if (e && /unavailable|host_unavailable|not_granted/.test(e.code)) $('dl').hidden = true; }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out()], { type: 'application/json' }));
+  a.download = `${st.name}.json`; a.click(); say('İndirme başlatıldı');
+};
+$('open').onchange = async () => { const f = $('open').files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!j.bones || !j.slots) throw 0; pushUndo(); st.doc = j; st.anim = Object.keys(j.animations || {})[0] || null; st.t = 0; commit(`${f.name} açıldı`); }
+  catch (e) { say('Geçerli bir rig JSON dosyası değil'); } };
+$('reset').onclick = () => { pushUndo(); st.doc = JSON.parse(JSON.stringify(CHARS[st.name].json)); store.del('dinorig:' + st.name); st.anim = Object.keys(st.doc.animations)[0]; st.t = 0; rebuild(); say('Otomatik sürüme dönüldü (Geri ile alınabilir)'); };
+
+// ---------- modlar + klavye
+const setMode = (m) => { st.mode = m; ['rotate', 'move', 'pivot'].forEach((k) => $('m-' + k).classList.toggle('on', k === m)); drawAll(); };
+$('m-rotate').onclick = () => setMode('rotate'); $('m-move').onclick = () => setMode('move'); $('m-pivot').onclick = () => setMode('pivot');
+$('undo').onclick = undo; $('redo').onclick = redo;
+document.querySelector('label.btn').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('open').click(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input,select,label')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
+  if (k === 'r') setMode('rotate'); else if (k === 'g') setMode('move'); else if (k === 'p') setMode('pivot');
+  else if (k === ' ') { e.preventDefault(); st.playing ? pause() : play(); }
+  else if (k === 'arrowright' || k === 'arrowleft') { pause(); st.t = Math.max(0, Math.min(animDur(), snap(st.t + (k === 'arrowright' ? 1 : -1) / FPS))); renderFields(); drawAll(); }
+  else if (k === 'k') keyAll(); else if (k === 'delete' || k === 'backspace') delKey();
+});
+
+window.__studio = { st, toScreen }; // otomatik testler için
+load(new URLSearchParams(location.search).get('c') || 'dino_trex');
+}
+</script>
+</body>
+</html>

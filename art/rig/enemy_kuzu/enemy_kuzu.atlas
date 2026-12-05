@@ -1,0 +1,11 @@
+enemy_kuzu.png
+size:1024,188
+filter:Linear,Linear
+shadow
+bounds:574,0,300,64
+legs
+bounds:408,0,164,100
+body
+bounds:0,0,236,188
+head
+bounds:238,0,168,148

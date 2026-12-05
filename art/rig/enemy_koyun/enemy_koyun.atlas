@@ -1,0 +1,11 @@
+enemy_koyun.png
+size:1024,314
+filter:Linear,Linear
+shadow
+bounds:0,250,388,64
+legs
+bounds:472,0,172,112
+body
+bounds:0,0,304,248
+head
+bounds:306,0,164,186

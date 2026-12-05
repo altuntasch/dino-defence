@@ -1,0 +1,15 @@
+enemy_tavuk.png
+size:1024,304
+filter:Linear,Linear
+shadow
+bounds:0,240,388,64
+legs
+bounds:518,0,132,100
+tail
+bounds:400,0,116,120
+body
+bounds:0,0,226,238
+arm
+bounds:652,0,104,80
+head
+bounds:228,0,170,172

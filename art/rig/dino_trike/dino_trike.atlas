@@ -1,0 +1,17 @@
+dino_trike.png
+size:1024,366
+filter:Linear,Linear
+shadow
+bounds:352,262,388,64
+tail
+bounds:238,262,112,100
+leg_back
+bounds:0,262,236,104
+body
+bounds:466,0,276,188
+frill
+bounds:0,0,260,260
+leg_front
+bounds:744,0,180,112
+head
+bounds:262,0,202,216

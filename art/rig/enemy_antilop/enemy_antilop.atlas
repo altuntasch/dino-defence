@@ -1,0 +1,17 @@
+enemy_antilop.png
+size:1024,254
+filter:Linear,Linear
+shadow
+bounds:0,190,340,64
+leg_back
+bounds:448,0,168,116
+tail
+bounds:342,190,64,50
+body
+bounds:182,0,264,172
+leg_front
+bounds:724,0,132,88
+neck
+bounds:618,0,104,116
+head
+bounds:0,0,180,188

@@ -1,0 +1,139 @@
+{
+  "dino_brachio": [
+    "tail",
+    "leg_back",
+    "body",
+    "neck",
+    "head",
+    "leg_front",
+    "fx"
+  ],
+  "dino_mosa": [
+    "water_back",
+    "tail",
+    "body",
+    "arm",
+    "head",
+    "jaw",
+    "fx"
+  ],
+  "dino_pachy": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "neck",
+    "arm",
+    "head",
+    "fx"
+  ],
+  "dino_ptera": [
+    "wing_back",
+    "wing_front",
+    "legs",
+    "body",
+    "neck",
+    "head",
+    "fx"
+  ],
+  "dino_raptor": [
+    "tail",
+    "leg_back",
+    "body",
+    "neck",
+    "head",
+    "leg_front",
+    "arm",
+    "fx"
+  ],
+  "dino_stego": [
+    "plates",
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
+  "dino_trex": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "arm",
+    "head",
+    "jaw"
+  ],
+  "dino_trike": [
+    "tail",
+    "leg_back",
+    "body",
+    "frill",
+    "leg_front",
+    "head"
+  ],
+  "enemy_antilop": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "neck",
+    "head"
+  ],
+  "enemy_bizon": [
+    "tail",
+    "leg_back",
+    "body",
+    "mane",
+    "leg_front",
+    "head",
+    "fx"
+  ],
+  "enemy_dana": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
+  "enemy_hindi": [
+    "tail",
+    "legs",
+    "body",
+    "neck",
+    "head"
+  ],
+  "enemy_horoz": [
+    "legs",
+    "tail",
+    "body",
+    "arm",
+    "head"
+  ],
+  "enemy_koyun": [
+    "legs",
+    "body",
+    "head"
+  ],
+  "enemy_kuzu": [
+    "legs",
+    "body",
+    "head"
+  ],
+  "enemy_ordek": [
+    "body",
+    "head",
+    "fx"
+  ],
+  "enemy_tavuk": [
+    "legs",
+    "tail",
+    "body",
+    "arm",
+    "head"
+  ],
+  "prop_yuva": [
+    "nest_back",
+    "eggs",
+    "nest_front"
+  ]
+}

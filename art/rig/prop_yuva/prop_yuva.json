@@ -1,0 +1,119 @@
+{
+ "skeleton": {
+  "spine": "4.2.00",
+  "x": -128,
+  "y": -24,
+  "width": 256,
+  "height": 256,
+  "images": "./images/"
+ },
+ "bones": [
+  {
+   "name": "root"
+  },
+  {
+   "name": "shadow",
+   "parent": "root",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "name": "nest_back",
+   "parent": "root",
+   "x": 0,
+   "y": 41
+  },
+  {
+   "name": "eggs",
+   "parent": "root",
+   "x": 0,
+   "y": 57
+  },
+  {
+   "name": "nest_front",
+   "parent": "root",
+   "x": 0,
+   "y": 15
+  }
+ ],
+ "slots": [
+  {
+   "name": "shadow",
+   "bone": "shadow",
+   "attachment": "shadow"
+  },
+  {
+   "name": "nest_back",
+   "bone": "nest_back",
+   "attachment": "nest_back"
+  },
+  {
+   "name": "eggs",
+   "bone": "eggs",
+   "attachment": "eggs"
+  },
+  {
+   "name": "nest_front",
+   "bone": "nest_front",
+   "attachment": "nest_front"
+  }
+ ],
+ "skins": [
+  {
+   "name": "default",
+   "attachments": {
+    "shadow": {
+     "shadow": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 404,
+      "height": 64
+     }
+    },
+    "nest_back": {
+     "nest_back": {
+      "x": 0,
+      "y": 35,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 388,
+      "height": 140
+     }
+    },
+    "eggs": {
+     "eggs": {
+      "x": 2,
+      "y": 38.5,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 244,
+      "height": 154
+     }
+    },
+    "nest_front": {
+     "nest_front": {
+      "x": 1,
+      "y": 38,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 416,
+      "height": 152
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "hit": {}
+ },
+ "animations": {
+  "idle": {
+   "bones": {}
+  },
+  "hit": {
+   "bones": {}
+  }
+ }
+}

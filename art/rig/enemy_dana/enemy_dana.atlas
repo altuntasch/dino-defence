@@ -1,0 +1,15 @@
+enemy_dana.png
+size:1024,272
+filter:Linear,Linear
+shadow
+bounds:0,208,388,64
+tail
+bounds:836,0,60,124
+leg_back
+bounds:444,0,224,132
+body
+bounds:182,0,260,180
+leg_front
+bounds:670,0,164,132
+head
+bounds:0,0,180,206

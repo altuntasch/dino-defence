@@ -1,0 +1,15 @@
+enemy_hindi.png
+size:1024,314
+filter:Linear,Linear
+shadow
+bounds:0,250,388,64
+tail
+bounds:0,0,418,248
+legs
+bounds:862,0,132,100
+body
+bounds:420,0,236,180
+neck
+bounds:784,0,76,120
+head
+bounds:658,0,124,136

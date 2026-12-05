@@ -1,0 +1,630 @@
+# 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.3)
+
+> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 3 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
+> Kuleler yerine **dinozorlar** yerleştirilir. Dinozorların yuvasına (yumurtalara) saldıran
+> **çiftlik hayvanları** (tavuktan bizona) durdurulur.
+
+---
+
+## 0. İçindekiler
+1. [Oyun Özeti ve Vizyon](#1-oyun-özeti-ve-vizyon)
+   - [1.1 Alınan Kararlar](#11-alınan-kararlar)
+   - [1.2 İş Modeli: Ücretli Oyun](#12-i̇ş-modeli-ücretli-oyun)
+   - [1.3 Mobil Öncelikli Tasarım](#13-mobil-öncelikli-tasarım)
+2. [Çekirdek Oyun Döngüsü](#2-çekirdek-oyun-döngüsü)
+3. [Savunmacılar: 8 Dinozor](#3-savunmacılar-8-dinozor)
+4. [Saldırganlar: Çiftlik İstilası](#4-saldırganlar-çiftlik-i̇stilası)
+5. [Hasar, Hedefleme ve Denge Kuralları](#5-hasar-hedefleme-ve-denge-kuralları)
+6. [Level Tasarımları](#6-level-tasarımları)
+7. [Arayüz (UI/UX) ve Oyuncu Akışı](#7-arayüz-uiux-ve-oyuncu-akışı)
+8. [Görsel Sanat Yönü (Art Direction)](#8-görsel-sanat-yönü-art-direction)
+9. [Animasyon Planı](#9-animasyon-planı)
+10. [Ses ve Müzik](#10-ses-ve-müzik)
+11. [Teknoloji Mimarisi](#11-teknoloji-mimarisi)
+12. [Görsel Üretim Otomasyonu (Asset Pipeline)](#12-görsel-üretim-otomasyonu-asset-pipeline)
+13. [Yol Haritası ve Sprint Planı](#13-yol-haritası-ve-sprint-planı)
+14. [Riskler ve Açık Sorular](#14-riskler-ve-açık-sorular)
+15. [Bu Repodaki Dosyalar](#15-bu-repodaki-dosyalar)
+
+---
+
+## 1. Oyun Özeti ve Vizyon
+
+| Başlık | Değer |
+|---|---|
+| Tür | 2D Tower Defense (slot tabanlı yerleştirme) |
+| Platform | **Mobil öncelikli:** iOS + Android mağaza uygulaması (web derlemesi Capacitor ile paketlenir); tarayıcıda ücretsiz Level 1 demosu |
+| İş modeli | **Ücretli oyun, 4,99 USD**, tek seferlik; tüm leveller ve modlar dahil. Uygulama içi satın alma, perk satışı ve reklam **yok** |
+| Oturum | 3 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~8-10 dk |
+| Hedef kitle | 8+ yaş, casual / mid-core TD oyuncuları |
+| Ton | Komik, sevimli ama "oyunlaşmış" kaos: kızgın kaşlı tavuklar, toslayan pachy'ler |
+| Kamera | Sabit, hafif eğik üstten (¾ top-down) görünüm, **yatay (landscape) 16:9**, telefon çentiği için güvenli alan payı |
+| Benzersiz kanca | Her dinonun kendine has **fiziksel** saldırı mekaniği (kuyruk savurma, ezme, tosla, sudan atlama, dalış) + level başına çevresel olay (trafik ışığı, gelgit, volkan) |
+
+**Hikâye (1 cümle):** Kuluçka mevsimi geldi; ama çiftlik hayvanları "dino yumurtası omleti" efsanesine
+inanıp yuvaya akın ediyor. Ormandan şehre, oradan volkan adasına kadar yumurtaları koru!
+
+**Tasarım ilkeleri**
+1. **2 dakikada tam bir hikâye:** gerilim eğrisi = hazırlık → ısınma → baskı → final dalgası.
+2. **Her dino bir problemi çözer:** her düşmanın bir "sayaç" dinosu vardır (taş-kâğıt-makas).
+3. **Okunabilirlik önce gelir:** düşman tipi silüetten, dino menzili tek bakışta anlaşılır.
+4. **Dokunmatik dostu:** tüm etkileşim tek parmak; slot tabanlı yerleştirme (serbest yerleştirme yok).
+
+### 1.1 Alınan Kararlar
+| Konu | Karar | Sonuç |
+|---|---|---|
+| Oyun adı | **Dino Defence** | Tüm doküman, galeri ve mağaza sayfası bu adla |
+| İş modeli | **4,99 USD ücretli oyun**; tüm leveller ve modlar dahil, perk/IAP satışı yok | Bkz. §1.2 |
+| Hedef deneyim | **Mobil öncelikli** | Bkz. §1.3; masaüstü tarayıcı ikincil |
+| Animasyon aracı | **DinoRig** (kendi, ücretsiz runtime) + tarayıcıda çalışan **Rig Stüdyosu** editörü; Spine lisansı gerekmez | Bkz. §9.1, §12; repoda çalışır durumda |
+
+### 1.2 İş Modeli: Ücretli Oyun
+- **Tek seferlik satın alma** (premium). Oyunun tamamı satın alınınca açılır; **perk, para birimi, enerji ya da reklam satışı yok**.
+  Fosil Puanı ve meta-yükseltmeler (§2.2) **yalnızca oynayarak** kazanılır, satılmaz.
+- **Dağıtım:**
+  1. **App Store + Google Play:** aynı web derlemesi **Capacitor** ile yerel uygulamaya paketlenir. Ücretli uygulama olarak listelenir; ödeme mağazada yapılır, oyun içinde ödeme kodu yok.
+  2. **Web demosu (ücretsiz):** Level 1 tarayıcıda oynanır ve sonunda mağaza bağlantısı gösterilir (pazarlama hunisi). Kurulum gerektirmeyen PWA.
+  3. (Opsiyonel) itch.io / Steam masaüstü sürümü, daha sonra.
+- **Fiyat: 4,99 USD.** Bu fiyata **3 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
+- ⚠️ **İçerik/fiyat dengesi:** 3 level × 2 dk ≈ 10 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
+  - **Zor mod (Kâbus):** düşman canı +%60, 1 yumurta kaybı = yıldız kaybı.
+  - **Meydan okumalar:** level başına 3 kısıt, ör. "sadece etoburlar", "en fazla 5 dino", "yetenek kullanmadan".
+  - **Sonsuz Ada modu:** Level 3 haritasında giderek zorlaşan sonsuz dalgalar ve yerel skor tablosu.
+  - Çıkıştan sonra **ücretsiz** level güncellemeleri (çöl, buzul vb.).
+- **Gizlilik:** reklam/IAP olmadığı için üçüncü parti SDK gerekmez → mağaza gizlilik beyanı sadeleşir, çocuk kitlesi için avantaj. Analitik varsa anonim ve isteğe bağlı.
+
+### 1.3 Mobil Öncelikli Tasarım
+| Alan | Kural |
+|---|---|
+| Yön | Yalnızca **yatay**; dikeyde "telefonu çevir" ekranı |
+| Mantıksal çözünürlük | 1280×720, `Scale.FIT` + güvenli alan (çentik/home bar) payları; 19.5:9 ekranlarda harita kenarı süsleme bandıyla uzar, oynanış alanı değişmez |
+| Dokunma hedefleri | En az **48×48 dp**; slotlar 64 dp; yerleştirme menüsü ekran altında büyük kart dizisi (parmak menzili) |
+| Etkileşim | Dokun = seç/yerleştir · basılı tut = bilgi kartı · iki parmak = yakınlaştır (opsiyonel) · sürükle-bırak yok (yanlış dokunmayı önler) |
+| HUD | Köşelerde, güvenli alan içinde; oyun alanının ortası her zaman açık; metin ≥ 14 pt |
+| Hedef cihaz | iPhone 11 / 2020 orta segment Android ve üstü → **60 fps**; düşük güç modunda 30 fps seçeneği |
+| Bütçe | İlk indirme < 40 MB, doku belleği < 150 MB, draw call < 60, eşzamanlı DinoRig iskeleti ≤ 60 |
+| Kalabalık optimizasyonu | Dinolar ve bosslar canlı DinoRig iskeletidir. Kalabalık sürülerde (20+ tavuk/kuzu) animasyonlar **önceden sprite sheet'e pişirilir** (aynı runtime ile otomatik) |
+| Yaşam döngüsü | Uygulama arka plana geçince otomatik duraklat (`visibilitychange` / Capacitor `App`); ses ilk dokunuşta açılır |
+| Dokunsal geri bildirim | Capacitor Haptics: dino yerleştirme (hafif), Brachio ezmesi ve boss (güçlü); ayarlardan kapatılabilir |
+| Kayıt | Capacitor Preferences (yerel) + web'de `localStorage`; iCloud/Google Play Games bulut kaydı sonraki sürümde |
+| Oturum | 2 dakikalık level otobüs/kuyruk anına uygun; ortada çıkılırsa dalga başından devam |
+
+---
+
+## 2. Çekirdek Oyun Döngüsü
+
+```
+┌─ Hazırlık (10 sn) ─ başlangıç Kehribarı ile dino yerleştir
+│
+├─ Dalga başlar ─ düşmanlar yol boyunca yuvaya ilerler
+│     ├─ Dinolar otomatik saldırır
+│     ├─ Öldürülen düşman → Kehribar (💰) düşer (otomatik toplanır)
+│     ├─ Oyuncu: yeni dino koy / yükselt / sat / yetenek kullan / çevre etkileşimi
+│     └─ Sızan düşman → yuvadan yumurta çalar (❤ azalır)
+│
+└─ 120. sn: Final dalgası temizlenince → Yıldız puanı (1-3 ⭐) → sonraki level
+```
+
+### 2.1 Ekonomi
+| Kaynak | Açıklama |
+|---|---|
+| **Kehribar (💰)** | Tek para birimi. Başlangıç: L1 250, L2 300, L3 350. Düşman ödülleri + dalga bitiş bonusu (+25). |
+| **Erken çağırma bonusu** | Sonraki dalgayı erken çağırırsan kalan saniye × 2 💰. (2 dk'yı dolu tutar, usta oyuncuyu ödüllendirir.) |
+| **Satış** | Harcananın %70'i iade. |
+| **Yumurta (❤)** | 20 yumurta. Düşman tipi kadar yumurta kaybı (tavuk 1 … bizon 10). |
+
+### 2.2 Yıldız Sistemi
+- ⭐⭐⭐ = hiç yumurta kaybı yok · ⭐⭐ = ≥15 yumurta · ⭐ = ≥1 yumurta.
+- Yıldızlar **Fosil Puanı**'na dönüşür → meta-ilerleme ekranında kalıcı küçük bonuslar
+  (ör. "+%10 raptor menzili"). 3 level kısa olduğu için tekrar oynanabilirliği bu sağlar.
+  **Fosil Puanı satın alınamaz**, yalnızca oynayarak kazanılır.
+
+### 2.3 Oyuncu Aktif Yetenekleri (2 adet, cooldown'lu)
+| Yetenek | Etki | Cooldown |
+|---|---|---|
+| **Meteor Yağmuru ☄️** | Seçilen alana 150 hasar | 35 sn |
+| **Anne Dino Kükremesi 📣** | Tüm düşmanlar 2 sn korkar ve 30px geri kaçar | 50 sn |
+
+### 2.4 2 Dakikalık Tempo Eğrisi (her level için şablon)
+```
+Yoğunluk
+  ▲                                         ███ FİNAL + BOSS
+  │                               ████      ███
+  │                    ████       ████      ███
+  │          ███       ████  ▲olay████      ███
+  │   ██     ███       ████       ████      ███
+  └───┴──────┴─────────┴──────────┴─────────┴──────► zaman
+     10s    30s       50s   60s  70s       95s   120s
+   W1 ısınma W2 yeni   W3 baskı  W4 karışık  W5 final
+             düşman tanıtımı     (çevre olayı @60s)
+```
+
+---
+
+## 3. Savunmacılar: 8 Dinozor
+
+> Sayılar `data/dinos.json` içinde; oyun motoru doğrudan bu dosyayı okur (veri-tabanlı tasarım).
+
+| Dino | Rol | 💰 | Hasar | Hız (sn) | Menzil | Hedef | Slot | Açılış |
+|---|---|---|---|---|---|---|---|---|
+| **Velociraptor** | Tırnak fırlatır – hızlı menzilli | 60 | 8 | 0.6 | 140 | kara/hava/deniz | kara | L1 |
+| **T-Rex** | Isırır – ağır yakın dövüş | 120 | 55 | 1.6 | 70 | kara | kara | L1 |
+| **Stegosaurus** | Dikenli kuyruk savurur – 360° alan | 90 | 18 | 1.2 | 75 | kara | kara | L1 |
+| **Pachycephalosaurus** | Kafa atar/toslar – kontrol | 100 | 30 | 2.5 | 110 | kara | kara | L1 |
+| **Triceratops** | Boynuz atar – delici hat | 140 | 40 | 2.0 | 120 | kara | kara | L2 |
+| **Brachiosaurus** | Tepeden ezer – dev alan | 220 | 90 | 3.5 | 160 | kara | büyük 2×2 | L2 |
+| **Pteranodon** | Yukarıdan dalış – hava | 130 | 22 | 1.4 | 220 | kara/deniz | çatı/uçurum | L2 |
+| **Mosasaurus** | Sudan atlayıp ısırır | 160 | 120 | 3.0 | 150 | deniz/kıyı | su | L3 |
+
+### 3.1 Mekanik Detayları
+
+**🦖 T-Rex — "Isırık"**
+- Hedefe doğru eğilip çene kapatır (anticipation 0.25 sn → snap). %25 kritik (×2).
+- ≤40 canlı düşmanı (tavuk, kuzu) **tek lokmada yutar** (komik "yutkunma" animasyonu, 0.5 sn bekleme).
+- Yükseltme: *Kemik Kıran* (kritik ×2.5) → *Kükreme* (8 sn'de bir 90px alanda 1 sn sersemletme).
+
+**🦎 Velociraptor — "Tırnak Atar"**
+- Kollarını savurarak hilal biçimli tırnak mermisi fırlatır (mermi, hafif kavisli yörünge).
+- Hava ve deniz hedeflerini de vurabilen tek ucuz dino → L3'te ördeklere karşı ilk savunma.
+- Yükseltme: *Çift Pençe* → *Kanatma* (DoT).
+
+**🦕 Stegosaurus — "Dikenli Kuyruk Sallar"**
+- Yerinde 360° kuyruk savurma; çember içindeki herkese hasar + 15px geri itme.
+- **Yün Kırpma:** koyunun yün kalkanını tek vuruşta yok eder (görsel: yün parçaları saçılır).
+- Yükseltme: *Geniş Savuruş* → *Diken Halısı* (yolda yavaşlatıcı diken bölgesi).
+
+**🪖 Pachycephalosaurus — "Kafa Atar / Toslar"**
+- Kısa koşu ile hedefe dalar, kubbe kafayla toslar → hedef **yol eğrisi üzerinde** 40px geri gider + 0.6 sn sersem.
+- Sonra kendi slotuna geri yürür (bu sırada saldırmaz → zamanlama oyuncu için okunur).
+- Yükseltme: *Demir Kafa* → *Domino* (3 düşmana zincir).
+
+**🦏 Triceratops — "Boynuz Atar"**
+- Kafa öne doğru hamle; 120px'lik **hat** içindeki tüm düşmanları deler.
+- **Zırh Kırma:** 4 sn boyunca zırh −3 → Dana ve Bizon'un doğal sayacı.
+- Yükseltme: *Kırık Kalkan* → *Hücum* (12 sn'de bir yolu boydan boya koşar).
+
+**🦒 Brachiosaurus — "Tepeden Ezer"**
+- Ön ayağını kaldırıp yere vurur: 80px alan, ekran sarsıntısı, toz bulutu, 2 sn %40 yavaşlatma.
+- Sadece **büyük 2×2 slota** konur (her levelde 1 adet) → stratejik merkez seçimi.
+- Yükseltme: *Ağır Adım* → *Deprem* (20 sn'de bir harita geneli 25 hasar).
+
+**🪽 Pteranodon — "Yukarıdan Saldırır"**
+- Slot etrafında daire çizerek uçar; hedefe dalış yapıp gagalar, tekrar yükselir.
+- Hızlı düşmanlara (antilop, kuzu) öncelik verir. Çatı/uçurum slotu gerektirir.
+- Yükseltme: *Kaldır-At* (küçük düşmanı kapıp yolun başına bırakır — en "eğlenceli" an) → *Sürü*.
+
+**🌊 Mosasaurus — "Denizden Atlayıp Isırır"** (yalnızca Level 3)
+- Su altında gölge olarak bekler; hedef menzile girince **sudan sıçrar**, havada ısırır, sıçratarak dalar.
+- Deniz şeritlerine + 40px'lik kıyı bandına saldırır. ≤60 canlı deniz birimini yutar, salı 2 ısırıkta batırır.
+- Yükseltme: *Derin Dalış* → *Girdap* (deniz şeridini yavaşlatır).
+
+### 3.2 Hedefleme Modları (her dinoda seçilebilir)
+`İlk` (yuvaya en yakın) · `Son` · `En Güçlü` · `En Hızlı` · `Yakın`.
+Varsayılan: T-Rex=En Güçlü, Pteranodon=En Hızlı, diğerleri=İlk.
+
+---
+
+## 4. Saldırganlar: Çiftlik İstilası
+
+> Kolaydan zora sıralı (kullanıcı listesi korunarak). Sayılar `data/enemies.json` içinde.
+
+| # | Düşman | ❤ Can | 👟 Hız | 🛡 Zırh | 💰 | 🥚 | Özel yetenek | Sayaç dino |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Tavuk** | 30 | 70 | 0 | 4 | 1 | *Kanat Çırpma*: ilk vuruşta 40px ileri sıçrar; 10-20'lik sürü | Stego, Brachio |
+| 2 | **Horoz** | 70 | 60 | 0 | 8 | 1 | *Ötüş*: 100px'teki tavuklara +%30 hız | T-Rex (öncelik) |
+| 3 | **Hindi** | 160 | 45 | 1 | 12 | 2 | *Kabarma*: <%50 canda 3 sn %40 hasar azaltma | Pachy (sersemletme) |
+| 4 | **Koyun** | 220 | 40 | 0 | 14 | 2 | *Yün Kalkanı*: ilk 120 hasarı emer | **Stegosaurus** |
+| 5 | **Kuzu** | 90 | 85 | 0 | 6 | 1 | *Sevimlilik*: 60px'teki dinolar −%15 saldırı hızı | Pteranodon, Raptor |
+| 6 | **Dana** | 480 | 35 | 3 | 25 | 3 | *Sağlam*: geri itme bağışıklığı | **Triceratops** |
+| 7 | **Antilop** | 200 | 110 | 1 | 18 | 2 | *Sıçrama*: mermilerden %30 kaçınma, 60px atlama | Brachio (alan), Ptera |
+| 8 | **Bizon** | 2200 | 30→90 | 6 | 120 | 10 | *İzdiham*: 8 sn'de bir 2 sn hız patlaması | Trike + T-Rex |
+| D1 | **Korsan Ördek** 🌊 | 60 | 65 | 0 | 6 | 1 | Deniz şeridinde yüzer | **Mosasaurus**, Raptor |
+| D2 | **Sal** 🌊 | 400 | 30 | 2 | 20 | 0 | Kıyıda 4 koyun/kuzu indirir; batarsa yolcular ıslak yüzer | **Mosasaurus** |
+
+**Bosslar / mini-bosslar**
+| Level | Boss | Mekanik |
+|---|---|---|
+| L1 | **Dev Horoz** (900 ❤) | Ötüşüyle 3 sn'de bir 2 tavuk çağırır. |
+| L2 | **Rodeo Dana** (1800 ❤, zırh 5) | Sırtında kovboy kuzu; %50 canda kuzu atlar ve ayrı koşar. |
+| L3 | **Kaptan Bizon** (6000 ❤) | Feribotla gelir; feribot kıyıya yanaşana kadar dokunulmaz (yalnız Mosasaurus vurabilir), sonra 4 dana indirir ve kendisi iner. |
+
+**Okunabilirlik kuralları:** her düşman sola (yuvaya doğru) bakar; tier arttıkça silüet büyür ve renk
+koyulaşır (beyaz tavuk → koyu kahve bizon). Zırhlı düşmanlarda can barının yanında 🛡 ikonu.
+
+---
+
+## 5. Hasar, Hedefleme ve Denge Kuralları
+
+- **Hasar formülü:** `etkinHasar = max(1, hasar − zırh) × kritik × debuff` (zırh düz azaltma → çok vuruşlu raptor zırha karşı zayıf, kasıtlı).
+- **Katmanlar:** `kara`, `hava` (henüz düşman yok; ileriye dönük), `deniz`, `kiyi` (deniz şeridine 40px komşu kara).
+- **Can ölçekleme:** `can × (1 + 0.15 × (level−1))` + dalga içi `+%5/dalga`.
+- **DPS bütçesi:** her levelin toplam düşman canı ≈ başlangıç 💰 + beklenen gelirle alınabilecek DPS × 120 sn × 0.8 (oyuncuya %20 hata payı).
+- **Denge aracı:** `tools/` altına headless simülatör (aynı oyun mantığı, render yok) → her levelde
+  "rastgele mantıklı oyuncu" botlarıyla 1000 oyun → kazanma oranı hedefi: L1 %95, L2 %75, L3 %55 (3⭐ ~%20).
+
+---
+
+## 6. Level Tasarımları
+
+> Yerleşim şemaları: `art/levels/*.svg` (galeri sayfasında da görülebilir).
+> Lejant: 🟡 kara slotu · 🔵 M su slotu · 🟣 P çatı/uçurum slotu · 🟠 B/★ büyük 2×2 slot.
+
+### 6.1 Level 1 — Balta Girmemiş Orman 🌳 (öğretici)
+
+**Atmosfer:** sabah sisi, dev eğreltiotları, güneş huzmeleri (god-rays), kuş sesleri, ortada akan
+nehir. Paralaks katmanlar: uzak dağ → ağaç taçları → yol → ön planda yapraklar (hafif sallanır).
+
+**Yerleşim:**
+- 2 giriş: **A – Çiftlik Yolu** (üst) ve **B – Patika** (alt); haritanın 1/3'ünde birleşir.
+- Nehri **Kütük Köprü**'den geçer (dar boğaz → Stego için ideal).
+- 8 kara slotu + 1 gizli büyük slot (★).
+- Yuva haritanın sağında, bir ağaç kovuğunun önünde.
+
+**Özel mekanik — Devrik Ağaç:** 50 💰 karşılığı tıklanınca ağaç yuvarlanıp kaldırılır, yolun yanında **★ büyük slot** açılır
+(L1'de Brachio yok → öğretici: büyük slotları L2'ye hazırlar; L1'de herhangi bir dino 2× menzil bonusu alır).
+**Bonus:** Meyve ağaçları — dokunulunca 10 💰 (60 sn'de bir), dikkat dağıtıcı mikro-ödül.
+
+**Açık dinolar:** Raptor, T-Rex, Stego, Pachy · **Düşmanlar:** Tavuk, Horoz, Hindi, Koyun
+
+| Zaman | Dalga | İçerik | Öğretilen |
+|---|---|---|---|
+| 0-10s | Hazırlık | 250 💰, rehber balon "Boş yuvaya dokun" | yerleştirme |
+| 10-30s | W1 | 12 tavuk (A) | otomatik saldırı, ödül |
+| 30-50s | W2 | 8 tavuk + 3 horoz (A, B) | ikinci yol, öncelik |
+| 50-70s | W3 | 10 tavuk + 4 hindi (B) | yükseltme |
+| 70-95s | W4 | 10 tavuk + 2 horoz + 4 koyun (A+B) | Stego ile yün kırpma |
+| 95-120s | W5 Final "Kümes İsyanı" | 16 tavuk + 3 hindi + 4 koyun + **Dev Horoz** | aktif yetenekler |
+
+**Prototip denge ölçümü** (hızlandırılmış simülasyon, strateji başına 3 oyun): dino koymayan oyuncu 46. sn'de kaybeder. Yalnızca raptor koyan 6–7 yumurtayla, karışık dino koyup yükselten 11–14 yumurtayla kazanır. Meteor, kükreme ve devrik ağacı da kullanan oyuncu 14–20 yumurta kurtarır; üç yıldız ustalık ister. Level ~2 dk 9 sn sürer.
+
+### 6.2 Level 2 — Metropol 🏙️ (çoklu yol + çevre etkileşimi)
+
+**Atmosfer:** gün batımından geceye geçen kalabalık şehir. Neon tabelalar, kornalar, gökdelen gölgeleri.
+**60. saniyede gece olur:** sokak lambaları yanar, dino göz parlamaları belirir (sadece görsel + müzik değişimi).
+Yuva: **Doğa Tarihi Müzesi**'nin bahçesinde (dino iskeletleri arasında — görsel espri).
+
+**Yerleşim:**
+- **A – Çiftlik Kamyonu** (sol cadde; kamyonun arka kapağı açılır, hayvanlar döker) ve **B – Otoyol** (üst).
+- Yollar kavşakta birleşir; ızgara şehir blokları arasında keskin 90° dönüşler (Trike hat saldırısı için uzun düzlükler).
+- 8 kara slotu (kaldırım), 3 **çatı slotu (P)** sadece Pteranodon, 1 **Park (B)** büyük slotu → Brachio.
+
+**Özel mekanikler:**
+1. **Trafik Işığı 🚦:** tıkla → 3 sn kırmızı, o kavşaktaki düşmanlar durur. Cooldown 15 sn. (2 adet)
+2. **Metro Tüneli 🚇:** bazı düşmanlar "M" girişinde kaybolur, 3 sn sonra 2. "M"den çıkar (kısayol!).
+   Oyuncu tünel çıkışına savunma kurmayı öğrenir. Çıkışta 1 sn "sersem" (göz kamaşması).
+3. **Kalabalık NPC'ler:** kaldırımda kaçışan insanlar (görsel canlılık, oyuna etkisiz).
+
+**Açık dinolar:** +Triceratops, +Brachiosaurus, +Pteranodon · **Yeni düşmanlar:** Kuzu, Dana, Antilop
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-10s | Hazırlık | 300 💰 |
+| 10-30s | W1 | 10 tavuk + 6 kuzu (A) |
+| 30-50s | W2 | 4 hindi + 6 koyun (A) + 4 antilop (B) |
+| 50-70s | W3 | 3 dana + 12 kuzu (B, bir kısmı metroya girer) |
+| 60s | 🌙 Gece olayı | |
+| 70-95s | W4 | 6 antilop + 4 dana + 8 koyun (A+B) |
+| 95-120s | W5 Final "Rodeo" | 20 karışık + **Rodeo Dana** |
+
+### 6.3 Level 3 — Volkan Adası 🌋 (deniz + kara, dinamik harita)
+
+**Atmosfer:** turkuaz deniz, beyaz kum, palmiyeler, ortada tüten volkan; adanın tepesinde antik
+taş **Tapınak Yuva**. Su shader'ı (dalga kaydırma), köpük, martılar.
+
+**Yerleşim:**
+- **3 deniz rotası:** Sal rotası (batı), Feribot iskelesi (güney), Ördek filosu (kuzeydoğu).
+- Deniz birimleri kıyıya ulaşınca **karaya çıkar** ve kara yolundan devam eder (sal yolcuları iner).
+- 4 **su slotu (M)** → Mosasaurus. 8 kara, 1 uçurum (P), 1 büyük (B).
+
+**Özel mekanikler:**
+1. **Gelgit (60. sn) 🌊:** su çekilir → batıda **kum yolu** belirir, yeni bir kara rotası açılır
+   (kara düşmanları kısayoldan gelir). Uyarı: 5 sn önce ekran kenarında dalga ikonu.
+   Aynı anda 1 su slotu karaya dönüşür (orada Mosasaurus varsa otomatik başka su slotuna yüzer).
+2. **Volkan (90. sn) 🌋:** 3 lav bombası rastgele yol noktalarına düşer (gölgesi 2 sn önce görünür):
+   düşmanlara 200 hasar, **dinolara zarar vermez** ama o slotu 5 sn "sıcak" yapar (yerleştirme yok).
+   Oyuncu yeteneği ile birleşince büyük kombo anı.
+3. **Islak Düşmanlar:** batan saldan düşen hayvanlar yüzerek kıyıya gider (−%30 hız), Mosasaurus için kolay av.
+
+**Açık dinolar:** tüm 8 · **Düşmanlar:** tüm kara + Korsan Ördek + Sal + Kaptan Bizon
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-10s | Hazırlık | 350 💰 |
+| 10-30s | W1 | 10 korsan ördek (deniz) + 8 tavuk (iskele) |
+| 30-50s | W2 | 2 sal (8 yolcu) + 4 antilop |
+| 50-70s | W3 | 6 ördek + 3 dana + 6 hindi · **60s Gelgit** |
+| 70-95s | W4 | 3 sal + 2 bizon (kum yolundan) + 10 kuzu · **90s Volkan** |
+| 95-120s | W5 Final "Kaptan Bizon" | Feribot + 4 dana + ördek filosu |
+
+---
+
+## 7. Arayüz (UI/UX) ve Oyuncu Akışı
+
+**Ekranlar:** Başlık → Level Haritası (3 düğüm, yıldızlar) → Oyun → Sonuç → (Fosil Müzesi: meta-yükseltmeler, dino ansiklopedisi).
+
+**HUD (oyun içi):**
+```
+┌──────────────────────────────────────────────────────────────┐
+│ 🥚 18/20   💰 245   Dalga 3/5  ⏱ 01:12   [⏩ 2x] [⏸]         │
+│                                                              │
+│                    (oyun alanı)                              │
+│                                                              │
+│ [☄️ Meteor 35s] [📣 Kükreme]          [Sonraki dalga ▶ +14💰] │
+└──────────────────────────────────────────────────────────────┘
+```
+- **Slota dokun → alt kart dizisi** (mobilde radyal menü parmağın altında kalır): uygun dinolar (fiyat, yetersizse gri) + menzil önizleme dairesi; ikinci dokunuşla onay.
+- **Dinoya dokun →** yükselt / sat / hedefleme modu.
+- **Dalga önizleme:** sonraki dalganın düşman ikonları giriş okunun yanında.
+- **Hız:** 1x / 2x. **Erişilebilirlik:** renk körü modu (menzil/hasar renkleri), titreşim/sarsıntı kapatma, metin boyutu.
+- **Dil:** TR (varsayılan) + EN, `i18n/*.json`.
+
+---
+
+## 8. Görsel Sanat Yönü (Art Direction)
+
+**Stil:** "Kalın konturlu, sıcak, cartoon-vektör" — mobil premium TD kalitesinde, sevimli ama enerjik.
+Bu repodaki konsept görseller bu stil rehberine göre üretildi (`art/character_sheet.html`).
+
+| Kural | Değer |
+|---|---|
+| Kontur | Tek renk `#2A1A12` (koyu kahve, siyah değil), 5px @256px |
+| Işık | Sol üstten; her ana forma 1 yarı saydam parlama (`#fff` %28) + 1 gölge tonu |
+| Palet — dinolar | Doğal ama doygun: yeşil `#6AA84F`, turuncu `#E07A2E`, teal `#5F9E8F`, mavi-gri `#8A9FC7` |
+| Palet — düşmanlar | Çiftlik tonları: krem/beyaz → kahve → koyu kahve (tier ile koyulaşır) |
+| Yön | Dinolar sağa (yola), düşmanlar sola (yuvaya) bakar |
+| Göz | Büyük, beyaz parlak noktalı; kızgın kaş = "saldırgan"; dinolarda kararlı kaş |
+| Silüet testi | Her karakter siyah silüetle 64px'te tanınabilmeli |
+| Zemin gölgesi | Her birimde elips gölge (`#000` %20) → zemine oturma hissi |
+| Ölçek | Tavuk 0.6×, koyun 0.9×, dana 1.1×, bizon 1.5× (oyun içi) · Brachio 1.6×, Raptor 0.8× |
+| Level paletleri | Orman: yeşil/altın sis · Şehir: gri-mor + neon turuncu · Ada: turkuaz/kum/lav turuncu |
+
+**Efekt (VFX) dili:** toz bulutları (krem), darbe yıldızları (sarı `#FFD34A`), su sıçraması (açık mavi), tüy/yün parçacıkları,
+kritik vuruşta "CHOMP!" çizgi-roman yazıları, ekran sarsıntısı (Brachio/Bizon).
+
+---
+
+## 9. Animasyon Planı
+
+### 9.1 Araç: DinoRig + Rig Stüdyosu (ücretsiz)
+**Neden Spine değil?** Spine'da hem editör hem runtime lisans ister (runtime'ı kullanan herkesin Spine lisansı olmalı).
+Ücretsiz alternatifleri değerlendirdik:
+
+| Seçenek | Ücret | Artı | Eksi | Karar |
+|---|---|---|---|---|
+| DragonBones | Ücretsiz | Spine benzeri editör | Yıllardır güncellenmiyor, Phaser 3 eklentisi eski | ✗ |
+| Rive | Ücretsiz plan sınırlı | Güzel editör, durum makineleri | Ayrı çizim katmanı; 150 birimlik TD sahnesine uygun değil | ✗ |
+| Blender (3D→2D) | Ücretsiz | Güçlü | 2D cut-out için ağır, öğrenmesi zor | İleride |
+| **DinoRig + Rig Stüdyosu** | **Ücretsiz, bize ait** | Pipeline'ımıza tam oturur, bağımlılıksız, mobilde hafif | Spine kadar gelişmiş değil (mesh/IK yok) | **✓ Seçildi** |
+
+- **DinoRig runtime** (`src/anim/dinorig.js`, ~190 satır, bağımlılıksız):
+  - Kemik hiyerarşisi, rotate/translate/scale anahtar kareleri (doğrusal + `stepped`), döngü, olaylar (`hit`, `complete`).
+  - Canvas çizimi (`drawCanvas`) ve **Phaser 3 köprüsü** (`PhaserRig`: her parça bir Image, hepsi bir Container içinde).
+  - Phaser 3 içinde test edildi: 6 karakter aynı anda oynadı ve `hit` olayları doğru tetiklendi.
+- **Dosya biçimi:** Spine 4.x JSON'unun alt kümesi. İleride Spine alınırsa dosyalar *Import Data* ile doğrudan açılır (geçiş kapısı açık kalır).
+- **Rig Stüdyosu** (`art/rig-studio.html`, tarayıcıda çalışır, kurulum yok):
+  - 18 karakter gömülü; kemik seç, **Döndür / Taşı / Pivot** modlarıyla sürükle.
+  - Zaman çizelgesinde anahtar kareler (renkli elmaslar), oynat/durdur, döngü, 0.25×–1× hız, **soğan kabuğu** (önceki/sonraki kare gölgesi).
+  - Sayısal giriş, **`hit` olayı ekleme**, yeni animasyon, süreyi esnetme, geri al/yinele (100 adım), tarayıcıda otomatik kayıt.
+  - Dışa aktarma: JSON kopyala / indir → `art/rig/<karakter>/<karakter>.json`.
+  - Tablet ve telefonda da çalışır (dokunmatik sürükleme).
+- **Otomasyon:** `tools/export-rig.cjs` SVG karakterlerinden hazır rig üretir: parça PNG'leri, kemik hiyerarşisi, dönme noktaları, atlas ve geçici animasyonlar (idle, hit, attack/walk + `hit` olayı). Animatör sıfırdan başlamaz; Rig Stüdyosu'nda cilalar.
+- **Doğrulama:** `tools/preview-rig.cjs` her animasyonu DinoRig ile oynatır, kare şeridi üretir (`art/export/rig_preview_*.png`) ve her saldırıda `hit` olayının tam 1 kez tetiklendiğini test eder. Şu an 18 karakter / 53 animasyon geçiyor.
+- **Bilinen sınırlar → yol haritası:** mesh deformasyonu ve IK yok. Kuyruk bükülmesi gerekirse kuyruk 2-3 kemiğe bölünür (zincir). Easing için ara anahtar kare kullanılır; ileride Rig Stüdyosu'na bezier eğri eklenebilir.
+
+### 9.2 Animasyon listesi
+
+**Yöntem: DinoRig ile cut-out (parçalı) iskelet animasyonu.** Her SVG karakter zaten adlandırılmış parçalara ayrılmış durumda:
+`tail`, `leg_back`, `body`, `leg_front`, `arm`, `neck`, `head`, `jaw`, `fx`… (`art/export/rig_manifest.json`).
+Bu parçalar otomatik olarak DinoRig kemiklerine ve slotlarına dönüştürülür.
+Kare kare çizime göre **10× daha ucuz**, çözünürlükten bağımsız ve dosya boyutu çok küçük.
+
+| Durum | Dinolar | Düşmanlar | Süre |
+|---|---|---|---|
+| `idle` | nefes (body scale 1→1.03), kuyruk sallanması, göz kırpma | yerinde tıpırdanma | 1.2-2 sn döngü |
+| `walk/run` | (Pachy/Trike hücum) | bacak salınımı + gövde zıplaması (bob) | 0.4-0.6 sn döngü |
+| `attack` | anticipation → hit → recovery (12 ilkesi) | — | 0.4-1.0 sn |
+| `hit` | — | beyaz flaş (1 kare) + squash | 0.15 sn |
+| `special` | kükreme, dalış, sudan sıçrama | ötüş, kabarma, izdiham | 0.6-1.2 sn |
+| `die` | — | "poof" bulut + tüy/yün saçılması, ödül kehribarı sıçrar | 0.5 sn |
+| `place` | gökten düşüş + toz + squash&stretch | — | 0.35 sn |
+
+**Örnek saldırı zamanlamaları (60 fps):**
+- **T-Rex ısırık:** 0-15 kare geri eğilme (head −12°, jaw açılır) → 16-20 kare öne fırlama (head +18°, jaw kapanır, kamera mikro-sarsıntı) → 21-40 geri dönüş.
+- **Stego kuyruk:** tail parçası pivotu kalçada, 0→−35°→+300° tam tur, kuyrukta motion-trail efekti.
+- **Brachio ezme:** leg_front 0→−40° (kaldır, 30 kare, yavaş) → +5° (6 kare, sert) → toz + shake.
+- **Mosasaurus:** su yüzeyinde gölge → yay (Bezier) üzerinde sıçrama, havada jaw snap, dalış + sıçrama parçacıkları.
+- **Pteranodon:** slot etrafında elips yörünge → hedefe ease-in dalış → gaga vuruşu → ease-out tırmanış.
+
+---
+
+## 10. Ses ve Müzik
+- **Müzik:** level başına 1 parça, dinamik katmanlı (Hazırlık: perküsyon yok → Dalga: tam ritim → Final: tempo +%10, koro "uga uga").
+  Orman: marimba + tribal davul · Şehir: funky bas + synth · Ada: steel drum + surf gitar.
+- **SFX:** her dino 1 saldırı + 1 yerleşme sesi; her düşman 1 yürüyüş/çığlık + ölüm "poof". Kritik ısırıkta "CHOMP".
+- Ses havuzu + çakışma limiti (aynı sesten maks 4 eşzamanlı; tavuk sürüsünde kakofoniyi engeller).
+- Kaynak: lisanslı SFX kütüphaneleri + sfxr/jsfxr ile prosedürel retro efektler; ilerde ses sanatçısı.
+
+---
+
+## 11. Teknoloji Mimarisi
+
+### 11.1 Yığın (Stack)
+| Katman | Seçim | Neden |
+|---|---|---|
+| Dil | **TypeScript** | Tip güvenli veri modelleri (birim/dalga şemaları) |
+| Oyun motoru | **Phaser 3** (WebGL, Canvas fallback) | 2D TD için olgun: sprite atlası, tween, parçacık, kamera, input, ses dahili |
+| Alternatif | PixiJS v8 + kendi döngümüz | Daha fazla kontrol; ama daha çok altyapı işi → MVP için Phaser |
+| Build | **Vite** | Hızlı HMR, statik çıktı |
+| İskelet animasyon | **DinoRig** (kendi runtime'ımız, `PhaserRig` köprüsü) + Rig Stüdyosu | Ücretsiz, lisanssız; bkz. §9.1 |
+| Mobil paketleme | **Capacitor** (iOS/Android) + Haptics, Preferences, App, StatusBar eklentileri | Tek kod tabanı: web demo + mağaza uygulaması |
+| Harita | **Tiled** (.tmj JSON) | Yol eğrileri (polyline), slotlar (object layer), çevre nesneleri |
+| UI | Phaser sahneleri + (menüler için) hafif DOM/CSS overlay | Metin keskinliği, erişilebilirlik |
+| Ses | Phaser Sound (WebAudio) | Dahili; gerekirse Howler.js |
+| Kayıt | `localStorage` (yıldızlar, fosil puanı, ayarlar) | Backend gerekmez |
+| Test | **Vitest** (oyun mantığı) + **Playwright** (smoke + ekran görüntüsü regresyonu) | Bu ortamda Playwright hazır |
+| Dağıtım | App Store + Google Play (ücretli uygulama); web demosu statik hosting + **PWA** | Bkz. §1.2 |
+| Analitik (ops.) | Basit event log: level başlat/bitir, sızan düşman tipi | Denge ayarı için |
+
+### 11.2 Mimari
+```
+src/
+ ├─ main.ts                 # Phaser config, sahne kayıtları
+ ├─ scenes/                 # Boot, Preload, Title, LevelSelect, Game, UI(HUD), Result
+ ├─ core/                   # Motor bağımsız, saf TS (test edilebilir)
+ │   ├─ sim/World.ts        # sabit adımlı (fixed timestep 60Hz) simülasyon
+ │   ├─ sim/Pathing.ts      # yol eğrisi üzerinde mesafe-tabanlı ilerleme (t ∈ [0,1])
+ │   ├─ sim/Targeting.ts    # spatial hash ile menzil sorgusu, hedefleme modları
+ │   ├─ sim/Combat.ts       # hasar formülü, zırh, debuff/buff sistemi
+ │   ├─ sim/Waves.ts        # zaman çizelgeli dalga oynatıcı
+ │   └─ sim/Events.ts       # gelgit, volkan, trafik ışığı, metro
+ ├─ entities/               # Dino, Enemy, Projectile — görsel (Phaser) ↔ sim (core) köprüsü
+ ├─ anim/dinorig.js         # ✅ DinoRig runtime + PhaserRig köprüsü (repoda hazır)
+ ├─ anim/Actor.ts           # durum makinesi (idle→attack→idle), hit olayı → hasar anı
+ └─ data/                   # dinos.json, enemies.json, levels/*.json, waves/*.json
+```
+- **Simülasyon/görsel ayrımı:** `core/` Phaser'a bağımlı değil → headless denge simülatörü ve birim testleri aynı kodu kullanır.
+- **Düşman ilerlemesi:** her düşman yol üzerindeki *mesafe* (`s`) ile tutulur; "İlk" hedefleme = en büyük `s`. Pachy geri itmesi = `s -= 40`. Ucuz ve deterministik.
+- **Performans:** obje havuzlama (mermi, parçacık, düşman), tek atlas → az draw call, hedef: orta seviye telefonda 60 fps, ~150 eşzamanlı birim (kalabalık sürüler pişirilmiş sprite sheet ile, §1.3).
+- **Hasar zamanlaması:** saldırı animasyonlarına `hit` olayı (event) konur; hasar, animasyondaki darbe karesinde uygulanır → görsel ve oyun mantığı senkron.
+- **Deniz katmanı:** deniz rotaları ayrı path'ler; `katman` alanı hedef uygunluğunu belirler. Kıyıya varan birim `landingPathId`'ye aktarılır.
+- **Ölçek:** 1280×720 mantıksal çözünürlük, `Scale.FIT`; @1x/@2x atlaslar cihaz DPR'ına göre yüklenir.
+
+---
+
+## 12. Görsel Üretim Otomasyonu (Asset Pipeline)
+
+### 12.1 Bugün çalışan otomatik pipeline (bu repoda)
+```
+tools/art_source.py ──► art/characters/*.svg, art/levels/*.svg   (vektör master, katmanlı)
+                              │
+tools/render-assets.cjs ──────┤ (headless Chromium / Playwright)
+                              ├─► art/export/png/*@1x.png, *@2x.png      (oyun içi sprite'lar)
+                              ├─► art/export/atlas_characters.png/.json  (Phaser JSON-hash atlası)
+                              ├─► art/export/rig_manifest.json           (animasyon parça listesi)
+                              ├─► art/character_sheet.html               (konsept galeri, veriden üretilir)
+                              └─► art/export/contact_sheet.png           (review / görsel regresyon)
+                              │
+tools/export-rig.cjs ─────────┼─► art/rig/<karakter>/images/*.png        (parça başına PNG)
+                              ├─► art/rig/<karakter>/<karakter>.json     (kemikler, slotlar, idle/hit/attack|walk, hit olayı)
+                              └─► art/rig/<karakter>/.atlas + .png       (oyun atlası: animatörden önce oyunda oynar)
+                              │
+tools/build-rig-studio.cjs ───┼─► art/rig-studio.html                    (animasyon editörü, tüm karakterler gömülü)
+tools/preview-rig.cjs ────────┴─► art/export/rig_preview_*.png           (DinoRig ile oynatma + hit olayı testi)
+```
+Çalıştırma: `python3 tools/art_source.py && node tools/render-assets.cjs && node tools/export-rig.cjs && node tools/build-rig-studio.cjs && node tools/preview-rig.cjs` — tek komutla tüm görseller yeniden üretilir.
+Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri güncel.
+
+### 12.2 Hedef üretim hattı (4 aşama)
+
+**Aşama A — Konsept keşfi (AI destekli, insan seçimli)**
+- Görsel üretim modelleri (ör. Flux / SDXL; yerel **ComfyUI** veya bulut API) ile her karakter için 20-40 varyasyon.
+- **Prompt şablonu** veriden üretilir (`data/*.json` → `prompts/*.txt`):
+  `"{tür}, {saldırı pozu}, cartoon game character, thick dark-brown outline, flat colors with soft highlight, side view facing {yön}, white background, mobile tower defense style"`
+- **Stil kilidi:** onaylanan 15-20 görselle bir **LoRA** eğitilir → tüm sonraki üretimler aynı stilde.
+  Alternatif: referans görsel ile *IP-Adapter / style reference*.
+- ComfyUI workflow'u JSON olarak repoda; `tools/gen_concepts.py` ComfyUI API'sine batch kuyruk gönderir, sonuçları `art/concepts/{karakter}/` altına toplar.
+- Otomatik **arka plan silme** (rembg / BiRefNet) + kontakt sayfası → sanat yönetmeni seçer.
+- ⚠️ Lisans: kullanılan modelin ticari kullanım lisansı kontrol edilmeli; AI çıktısı **final değil, referans** olarak kullanılır.
+
+**Aşama B — Temiz vektör/final çizim (insan + araç)**
+- Seçilen konsept, Figma/Illustrator/Inkscape'te **katman adlandırma standardıyla** temizlenir:
+  `tail, leg_back, body, leg_front, arm, neck, head, jaw, eye_l, eye_r, fx`.
+- Pipeline bu isimleri okur; standart dışı isim → CI hatası (**linter**: `tools/lint_svg.py`).
+- Otomatik kontroller: kontur rengi = `#2A1A12`, viewBox 256, palet dışı renk uyarısı, silüet 64px tanınırlık (otomatik küçük önizleme).
+
+**Aşama C — Rig + animasyon (yarı otomatik)**
+**Karar: DinoRig + Rig Stüdyosu.** Hat çalışır durumda (`tools/export-rig.cjs`):
+1. Her `<g id>` katmanı ayrı PNG'ye kesilir (iç içe parçalar, ör. kafa içindeki çene, ayrı tutulur).
+2. Kemik hiyerarşisi kurulur: `root → body → neck → head → jaw` gibi. Dönme noktası sezgiseldir: bacak kalçadan, kuyruk ve kafa gövdeye en yakın kenardan, çene menteşeden döner.
+3. **Prosedürel şablonlar** her karaktere geçici animasyonlar yazar:
+   - `idle`: nefes, kuyruk ve kanat salınımı
+   - `hit`: squash
+   - `walk` (düşmanlar): bacak salınımı ve gövde zıplaması
+   - `attack` (dinolar): T-Rex ısırık, Stego kuyruk savurma, Brachio ezme, Mosa sıçrama, Ptera dalış… Hepsinde darbe anına `hit` olayı konur.
+4. Atlas da üretildiği için oyun, animatör beklemeden **ilk günden canlı karakterlerle** geliştirilir.
+5. Animatör **Rig Stüdyosu**'nda karakteri açar, dönme noktalarını (Pivot modu) düzeltir ve son animasyonları yapar. Kaydettiği JSON'u `art/rig/<karakter>/` altına koyar; oyun bir sonraki derlemede kullanır.
+6. Kalabalık düşmanlar için animasyonlar sprite sheet'e pişirilir (mobil performans, §1.3).
+7. CI'da `preview-rig.cjs` her değişiklikte animasyonları oynatır ve `hit` olaylarını test eder.
+- **Alternatif (ileride):** 3D→2D. Blender low-poly model, headless render ile sprite sheet'e çevrilir.
+
+**Aşama D — Paketleme + CI**
+- GitHub Actions: SVG değiştiğinde → `art_source`/`render-assets` → atlas → **görsel regresyon** (contact sheet piksel farkı, Playwright `toHaveScreenshot`) → PR'a önizleme görseli yorum olarak eklenir.
+- Atlas sıkıştırma: `oxipng` / WebP; mobil için @1x, masaüstü için @2x.
+- Ses için benzer: `tools/sfx/*.json` (jsfxr parametreleri) → otomatik `.ogg/.mp3` üretimi.
+
+### 12.3 Ne otomatik, ne insan?
+| İş | Otomatik | İnsan |
+|---|---|---|
+| Konsept varyasyonları | ✅ batch üretim, arka plan silme, kontakt sayfası | seçim, yön verme |
+| Final vektör | ⚠️ stil/isim linteri | çizim, temizlik |
+| PNG export, atlas, çoklu çözünürlük | ✅ | — |
+| Rig parçalama, kemik, pivot, atlas | ✅ `export-rig.cjs` | pivot ince ayarı (Rig Stüdyosu) |
+| idle/walk/hit animasyonları (geçici) | ✅ prosedürel şablon + runtime doğrulama | Rig Stüdyosu'nda cilalama |
+| Saldırı/özel animasyonlar | — | ✅ animatör |
+| Galeri, review, regresyon | ✅ CI | onay |
+
+---
+
+## 13. Yol Haritası ve Sprint Planı
+
+| Sprint (1 hf) | Hedef | Çıktı |
+|---|---|---|
+| **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
+| **S1** 🟡 | Mobil prototip (**Level 1 oynanabilir sürümü hazır:** `dist/level1.html`) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
+| **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
+| **S4** | Level 2 | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
+| **S5** | Level 3 | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
+| **S6** | Denge + içerik | Headless simülatör ile denge, Zor mod + meydan okumalar + Sonsuz Ada (çıkışta dahil), cihaz matrisi testleri, i18n |
+| **S7** | Yayın | Performans, mağaza görselleri, fragman, App Store/Google Play gönderimi (4,99 USD), web demosu |
+
+**MVP tanımı:** S3 sonu. L1, **telefonda** tam oynanabilir; görsel ve his final kalitesinde.
+
+---
+
+## 14. Riskler ve Açık Sorular
+| Risk | Etki | Önlem |
+|---|---|---|
+| 2 dk çok kısa → strateji derinliği az | Orta | Erken çağırma bonusu, 3⭐ hedefi, meta-ilerleme, (ops.) "Uzun Mod" 5 dk |
+| Mobilde okunabilirlik (küçük birimler) | Yüksek | Silüet testleri, ölçek tablosu, yakınlaştırma (pinch) |
+| AI görsel lisans/tutarlılık | Orta | AI sadece konsept; final vektör insan kontrollü; LoRA stil kilidi |
+| 4,99 USD için içerik süresi kısa | Yüksek | Zor mod, meydan okumalar, Sonsuz Ada çıkışta dahil; ücretsiz güncellemeler (§1.2) |
+| Kendi animasyon aracımızın bakımı | Orta | Küçük kod tabanı (runtime ~200 satır); CI'da `preview-rig` testi; Spine-uyumlu JSON → gerekirse Spine'a geçiş |
+| Mağaza onayı (web görünümü uygulama) | Orta | Yerel his: haptik, tam ekran, çevrimdışı çalışma, hızlı açılış; Apple'ın "sadece web sitesi" reddine karşı tam oyun |
+| Kapsam kayması (yeni dino istekleri) | Orta | Veri-tabanlı sistem; yeni dino = JSON + SVG + 1 saldırı davranışı |
+
+**Kararlaştırılanlar (v0.3):** ad = Dino Defence · 4,99 USD ücretli; tüm leveller ve modlar dahil, perk/IAP yok · mobil öncelikli · animasyon: DinoRig + Rig Stüdyosu (ücretsiz).
+
+**Kalan açık soru:**
+1. Ücretsiz web demosu Level 1'in tamamı mı olsun, yalnızca ilk 3 dalga mı?
+
+---
+
+## 15. Bu Repodaki Dosyalar
+```
+dino-defence/
+├─ GAME_DESIGN.md                ← bu doküman (Dino Defence GDD)
+├─ data/
+│   ├─ dinos.json                ← 8 dino istatistikleri (oyun motoru okur)
+│   └─ enemies.json              ← 10 düşman istatistikleri
+├─ art/
+│   ├─ characters/*.svg          ← vektör master (katmanlı, rig'e hazır)
+│   ├─ levels/*.svg              ← 3 level yerleşim şeması
+│   ├─ character_sheet.html      ← konsept galeri (veriden otomatik)
+│   ├─ rig/<karakter>/           ← otomatik rig (parçalar, iskelet JSON, atlas)
+│   ├─ rig-studio.html           ← animasyon editörü (tarayıcıda açılır)
+│   └─ export/                   ← otomatik üretilen PNG, atlas, rig manifestosu, contact sheet, rig önizlemeleri
+└─ tools/
+    ├─ art_source.py             ← SVG kaynak üretici
+    ├─ render-assets.cjs         ← SVG→PNG→atlas→galeri pipeline (Playwright)
+    ├─ export-rig.cjs            ← SVG→DinoRig (kemik, slot, geçici animasyonlar, hit olayı, atlas)
+    ├─ build-rig-studio.cjs      ← Rig Stüdyosu'nu karakterler gömülü olarak derler
+    ├─ build-level1.cjs          ← Level 1'i tek HTML dosyası olarak derler (→ dist/level1.html)
+    ├─ rig-studio/studio.html    ← editör kaynağı
+    └─ preview-rig.cjs           ← DinoRig ile oynatıp doğrular (kare şeridi + hit testi)
+src/
+├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
+└─ game/level1.html              ← Level 1 oyun kaynağı (Phaser 3.90 + DinoRig, dokunmatik HUD)
+dist/
+└─ level1.html                   ← oynanabilir Level 1 (tüm görseller gömülü, kurulumsuz)
+```

@@ -1,0 +1,302 @@
+{
+ "skeleton": {
+  "spine": "4.2.00",
+  "x": -128,
+  "y": -24,
+  "width": 256,
+  "height": 256,
+  "images": "./images/"
+ },
+ "bones": [
+  {
+   "name": "root"
+  },
+  {
+   "name": "body",
+   "parent": "root",
+   "x": -14,
+   "y": 96
+  },
+  {
+   "name": "water_back",
+   "parent": "root",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "name": "fx",
+   "parent": "root",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "x": -73,
+   "y": -37
+  },
+  {
+   "name": "arm",
+   "parent": "body",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": 41,
+   "y": 19
+  },
+  {
+   "name": "jaw",
+   "parent": "head",
+   "x": 28,
+   "y": 24
+  }
+ ],
+ "slots": [
+  {
+   "name": "water_back",
+   "bone": "water_back",
+   "attachment": "water_back"
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "attachment": "tail"
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "attachment": "body"
+  },
+  {
+   "name": "arm",
+   "bone": "arm",
+   "attachment": "arm"
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "attachment": "head"
+  },
+  {
+   "name": "jaw",
+   "bone": "jaw",
+   "attachment": "jaw"
+  },
+  {
+   "name": "fx",
+   "bone": "fx",
+   "attachment": "fx"
+  }
+ ],
+ "skins": [
+  {
+   "name": "default",
+   "attachments": {
+    "water_back": {
+     "water_back": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 512,
+      "height": 144
+     }
+    },
+    "tail": {
+     "tail": {
+      "x": -18,
+      "y": -22,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 72,
+      "height": 88
+     }
+    },
+    "body": {
+     "body": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 356,
+      "height": 316
+     }
+    },
+    "arm": {
+     "arm": {
+      "x": 11,
+      "y": 10,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 184,
+      "height": 124
+     }
+    },
+    "head": {
+     "head": {
+      "x": 50.5,
+      "y": 36,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 202,
+      "height": 144
+     }
+    },
+    "jaw": {
+     "jaw": {
+      "x": 30,
+      "y": -9,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 160,
+      "height": 60
+     }
+    },
+    "fx": {
+     "fx": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 512,
+      "height": 208
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "hit": {}
+ },
+ "animations": {
+  "idle": {
+   "bones": {
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.6,
+       "x": 0,
+       "y": 3
+      },
+      {
+       "time": 1.2,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "tail": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.6,
+       "value": 5
+      },
+      {
+       "time": 1.2,
+       "value": 0
+      }
+     ]
+    },
+    "head": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.6,
+       "value": -3
+      },
+      {
+       "time": 1.2,
+       "value": 0
+      }
+     ]
+    }
+   }
+  },
+  "hit": {
+   "bones": {
+    "body": {
+     "scale": [
+      {
+       "x": 1,
+       "y": 1
+      },
+      {
+       "time": 0.06,
+       "x": 1.12,
+       "y": 0.88
+      },
+      {
+       "time": 0.15,
+       "x": 1,
+       "y": 1
+      }
+     ]
+    }
+   }
+  },
+  "attack": {
+   "bones": {
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": -60
+      },
+      {
+       "time": 0.25,
+       "x": 0,
+       "y": 10
+      },
+      {
+       "time": 0.5,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.9,
+       "x": 0,
+       "y": -60
+      }
+     ]
+    },
+    "jaw": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.4,
+       "value": -16
+      },
+      {
+       "time": 0.5,
+       "value": 6
+      },
+      {
+       "time": 0.9,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.5,
+     "name": "hit"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+enemy_ordek.png
+size:1024,178
+filter:Linear,Linear
+body
+bounds:0,0,298,178
+head
+bounds:814,0,196,140
+fx
+bounds:300,0,512,170
