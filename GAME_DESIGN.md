@@ -1,6 +1,6 @@
 # 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.5)
 
-> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 6 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
+> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 10 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
 > Kuleler yerine **dinozorlar** yerleştirilir. Dinozorların yuvasına (yumurtalara) saldıran
 > **çiftlik hayvanları** (tavuktan bizona) durdurulur.
 
@@ -35,7 +35,7 @@
 | Tür | 2D Tower Defense (slot tabanlı yerleştirme) |
 | Platform | **Mobil öncelikli:** iOS + Android mağaza uygulaması (web derlemesi Capacitor ile paketlenir); tarayıcıda ücretsiz Level 1 demosu |
 | İş modeli | **Ücretli oyun, 4,99 USD**, tek seferlik; tüm leveller ve modlar dahil. Uygulama içi satın alma, perk satışı ve reklam **yok** |
-| Oturum | 6 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~15-18 dk |
+| Oturum | 10 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~25-30 dk |
 | Hedef kitle | 8+ yaş, casual / mid-core TD oyuncuları |
 | Ton | Komik, sevimli ama "oyunlaşmış" kaos: kızgın kaşlı tavuklar, toslayan pachy'ler |
 | Kamera | Sabit, hafif eğik üstten (¾ top-down) görünüm, **yatay (landscape) 16:9**, telefon çentiği için güvenli alan payı |
@@ -65,8 +65,8 @@ inanıp yuvaya akın ediyor. Ormandan şehre, oradan volkan adasına kadar yumur
   1. **App Store + Google Play:** aynı web derlemesi **Capacitor** ile yerel uygulamaya paketlenir. Ücretli uygulama olarak listelenir; ödeme mağazada yapılır, oyun içinde ödeme kodu yok.
   2. **Web demosu (ücretsiz):** Level 1 tarayıcıda oynanır ve sonunda mağaza bağlantısı gösterilir (pazarlama hunisi). Kurulum gerektirmeyen PWA.
   3. (Opsiyonel) itch.io / Steam masaüstü sürümü, daha sonra.
-- **Fiyat: 4,99 USD.** Bu fiyata **6 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
-- ⚠️ **İçerik/fiyat dengesi:** 6 level × 2 dk ≈ 14 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
+- **Fiyat: 4,99 USD.** Bu fiyata **10 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
+- ⚠️ **İçerik/fiyat dengesi:** 10 level × 2 dk ≈ 22 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
   - **Zor mod (Kâbus):** düşman canı +%60, 1 yumurta kaybı = yıldız kaybı.
   - **Meydan okumalar:** level başına 3 kısıt, ör. "sadece etoburlar", "en fazla 5 dino", "yetenek kullanmadan".
   - **Sonsuz Ada modu:** Level 3 haritasında giderek zorlaşan sonsuz dalgalar ve yerel skor tablosu.
@@ -403,7 +403,7 @@ iner ve Kızılay kavşağında A'ya katılır. 8 kara, 2 çatı, 1 büyük (Gü
 (tiftik yünü ve danalar Stego/Trike ister); Trike + Ptera (Atakule) + Stego + Brachio karması 9–13,
 trafik ışıklarını ve yetenekleri de kullanan oyuncu 20 yumurtayla kazanır. Level ~2 dk 15 sn.
 
-### 6.5 Level 5 — İstanbul 🌉 (Boğaz, köprü, vapur, gece — final)
+### 6.5 Level 5 — İstanbul 🌉 (Boğaz, köprü, vapur)
 
 **Atmosfer:** gün batımından geceye dönen İstanbul. Ortadan **Boğaz** akar; üstünde **15 Temmuz Şehitler Köprüsü**,
 Avrupa yakasında büyük **cami** (kubbe + 4 minare), **Ortaköy Camii**, **Galata Kulesi**; denizde **Kız Kulesi**,
@@ -482,6 +482,106 @@ D — korsan ördekler Mabeyn deniz kapısından çıkar, rıhtımdan dolaşıp 
 yalnız raptor 10, Mosasaurus'lu karma 7–8, kapıları, tabloları ve atları kullanan oyuncu 14–16 yumurtayla kazanır.
 İlk sürümde kayık yolcuları rıhtımdan yuvaya ~140 birimde vardığı için her strateji kaybediyordu; yolcular artık rıhtım
 boyunca sarayın yanından dolaşıp bahçe kapısından girer. Sultan Koçu 1500 → 1250 can, 300 → 240 yün.
+
+---
+
+### 6.7 Level 7 — Güneş Koyu 🏖️ (kumsal, cankurtaran, büyük dalgalar)
+
+**Atmosfer:** güneşli tatil koyu: üstte renkli plaj kulübeleri ve palmiyeli taş promenat, ortada kumsal (şemsiyeler, havlular, deniz kabukları), altta şamandıralı deniz ve yelkenliler. Yuva dev bir **kumdan kalenin** önünde.
+
+**Yerleşim:** A (batı promenat) ve B (doğu promenat) kumsalda zikzak çizen ahşap iskele yollarıyla kaleye iner. S ve D deniz rotaları: ördekler ve **deniz bisikletleri** kıyıya yanaşır, kumsal boyunca yürür. 8 kara, 1 büyük (kalenin önü), 3 su (deniz) ve 2 çatı (**cankurtaran kuleleri**, menzil ×1,3) yuvası.
+
+**Mekanikler:**
+1. **Cankurtaran bayrağı 🚩** (2 adet): dokununca düdük çalar, kıyıya yanaşanlar 3 sn durur (bekleme 16 sn).
+2. **Büyük dalga 🌊:** 40. sn'den itibaren her 28 sn'de bir dalga kumsala vurur: kumsaldaki (boss olmayan) hayvanlar 30 birim geri itilir ve 1 sn sersemler.
+3. **Kum merdivenleri:** iskelenin kuma indiği yerlerde hayvanlar %40 yavaşlar.
+4. **Dondurma arabası 🍦** (2 adet): dokununca +10 kehribar, 60 sn'de bir dolar.
+
+**Yeni düşmanlar:** Deniz Bisikleti (sal türü, 2 yolcu: kuzu + koyun) · **Dev Lastik Ördek** (boss: 1300 can, yüzer, 5 sn'de bir 2 yavru ördek çağırır).
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-12s | Hazırlık | 600 💰 (can ×0,58) |
+| 12s | W1 | 6 tavuk (A) + 4 ördek (S) |
+| 34s | W2 | 4 kuzu (B) + deniz bisikleti (D) + 2 hindi (A) |
+| 54s | W3 | 5 ördek (D) + 2 dana (A) + 2 antilop (B) |
+| 74s | W4 | 2 deniz bisikleti (S) + 3 koyun + 2 dana (B) + bizon (A) |
+| 96s | W5 "Dev Lastik Ördek!" | 5 ördek + 4 kuzu + 2 dana + 2 antilop + **Dev Lastik Ördek** |
+
+**Denge (bot):** dino koymayan 60. sn'de kaybeder; yalnız raptor 6, karışık 13, yetenekleri kullanan 11 yumurta. İlk sürümde yollar kısa olduğu için her strateji kaybediyordu; yollar kumsalda zikzak yapacak şekilde uzatıldı, salların yerine 2 yolculu deniz bisikleti kondu.
+
+### 6.8 Level 8 — Karlı Zirve 🏔️ (dağ patikası, teleferik, çığ, tipi)
+
+**Atmosfer:** altta çam ormanı ve çayır, ortada kayalık eğimler ve buzul gölü, üstte karlı yamaçlar; yuva zirvedeki **dağ kulübesinde** (bacası tüter, kırmızı bayrak). Kardan adam, karlı kayalıklar.
+
+**Yerleşim:** A ve B patikaları iki yandan **serpantin** (zikzak) çizerek zirveye çıkar ve son düzlükte birleşir. 9 kara yuvası, 1 büyük (**Yayla**, ×1,1), 2 çatı (**Kayalık**, ×1,3). Su yok (Mosasaurus bu bölümde yok).
+
+**Mekanikler:**
+1. **Çığ 🏔️** (2 kar saçağı): dokununca çığ kopar; işaretli bölgedeki hayvanlara 70 hasar, 50 birim geri itme, 1,5 sn sersemletme.
+2. **Teleferik 🚡:** A'daki bazı hayvanlar alt istasyonda kabine biner, 3 sn sonra üst istasyonda iner (metronun dağ hâli; kabin kablo boyunca gider).
+3. **Buzlu yokuşlar:** dik patika parçalarında %40 yavaşlama.
+4. **Tipi ❄️ (55. sn):** hayvanlar %20 yavaş (dağ keçisi, tiftik ve yak etkilenmez).
+
+**Yeni düşmanlar:** **Dağ Keçisi** (170 can, 6 sn'de bir 50 birim sıçrar, kara dayanıklı) · **Dağ Yakı** (boss: 1500 can, zırh 4, 300 yün + hızlı yeniden uzama, izdiham "HÖRR!").
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-12s | Hazırlık | 520 💰 (can ×0,72) |
+| 12s | W1 | 6 kuzu (A) + 3 tiftik (B) |
+| 32s | W2 | 3 dağ keçisi (A) + 4 koyun (B) + 3 hindi (A) |
+| 52s | W3 | 2 dana (B) + 4 tiftik (A, yarısı teleferik) + 6 kuzu (B) |
+| 72s | W4 | 3 dağ keçisi (B) + 2 dana (A, teleferik) + 3 koyun (A) + bizon (B) |
+| 97s | W5 "Dağ Yakı!" | 4 tiftik + 6 kuzu + 2 dana + 3 dağ keçisi + **Dağ Yakı** |
+
+**Denge (bot):** yalnız raptor 3-8, karışık 14, yetenekleri kullanan 16-20 yumurta.
+
+### 6.9 Level 9 — Krallık Şatosu 🏰 (köy, hendek, asma köprü, mancınık)
+
+**Atmosfer:** ortaçağ krallığı: kırmızı çatılı köy evleri, yel değirmeni, ekin tarlaları, sancaklı turnuva alanı; sağda hendekle çevrili, dört kuleli şato. Yuva şatonun avlusunda, ana kulenin önünde.
+
+**Yerleşim:** A köyden geçip **asma köprüden** şatoya girer; B kuzeyden gelip A'ya katılır; C: ördekler hendek boyunca yüzüp köprünün dibinden karaya çıkar. 7 kara, 1 büyük (**Turnuva alanı**, ×1,15), 2 çatı (**Şato kuleleri**, ×1,3), 2 su (hendek) yuvası.
+
+**Mekanikler:**
+1. **Asma köprü 🌉:** dokununca köprü kalkar, hayvanlar 5 sn köprü başında bekler (bekleme 20 sn).
+2. **Mancınık 🪨:** dokununca menzildeki (330) en kalabalık sürüye kaya atar: 42 yarıçapta 130 hasar (bekleme 16 sn).
+
+**Yeni düşmanlar:** **Şövalye Dana** (360 can, zırh 4, itilemez) · **Kara Şövalye Boğa** (boss: 1600 can, zırh 6, ara ara "HÜCUM!").
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-12s | Hazırlık | 560 💰 (can ×0,68) |
+| 12s | W1 | 8 tavuk (A) + 5 kuzu (B) |
+| 32s | W2 | 2 horoz (A) + 8 tavuk (B) + 5 ördek (C) |
+| 52s | W3 | 2 şövalye dana (A) + 4 koyun (B) + 3 hindi (A) |
+| 72s | W4 | 2 şövalye dana (B) + 5 ördek (C) + 3 antilop (A) + bizon (A) |
+| 97s | W5 "Kara Şövalye!" | 8 tavuk + 5 kuzu + 2 şövalye dana + 4 ördek + **Kara Şövalye Boğa** |
+
+**Denge (bot):** yalnız raptor 10, karışık 7, yetenekleri kullanan 13 yumurta.
+
+### 6.10 Level 10 — Titan · Satürn 🪐 (uzay üssü, roketler, solucan deliği — final)
+
+**Atmosfer:** Satürn'ün en büyük ayı **Titan**'da bir uzay üssü. Turuncu toz ve kraterler, gerçek Titan gibi **sıvı metan gölleri**, güneş panelleri, yaşam modülleri, antenler. Ufukta halkalarıyla büyük **Satürn** ve uzakta **Jüpiter**. Yuva cam **biyokubbenin** içinde. Tüm hayvanlar cam fanuslu uzay kaskı takar.
+
+**Yerleşim:** A ve B metal koridorları kubbeye çıkar. R1 (üstten) ve R2 (alttan) **kargo roketleri** iniş pistlerine iner. 9 kara, 1 büyük (**Krater**), 2 su (**metan gölü**: Mosasaurus menzildeki her şeye yetişir), 2 çatı (yaşam modülü ve güneş paneli, ×1,2) yuvası.
+
+**Mekanikler:**
+1. **Düşük yerçekimi:** Pachy, Stego, Pteranodon, Kükreme, çığ benzeri tüm geri itmeler **×1,5**; sıçrayan hayvanlar da daha uzağa sıçrar.
+2. **Solucan deliği 🌀:** A'daki bazı hayvanlar girdaba girip 2,5 sn sonra diğer girdaptan çıkar ("IŞINLANDI!").
+3. **Yerçekimi jeneratörü** (2 adet): dokununca çevresindekilere 25 hasar, geri savurma ve 1,5 sn havada asılı kalma (bekleme 18 sn).
+4. **Kargo roketi:** havadayken yalnız Raptor ve Pteranodon vurabilir; düşürülürse "DÜŞTÜ!", piste inerse 3 yolcu çıkar.
+
+**Yeni düşmanlar:** Kargo Roketi (600 can, yolcu: kuzu, tavuk, kuzu) · **Ay İneği** (boss: 1600 can, zırh 4, 5 sn'de bir 70 birim "HOPLA!").
+
+| Zaman | Dalga | İçerik |
+|---|---|---|
+| 0-12s | Hazırlık | 560 💰 (can ×0,62) |
+| 12s | W1 | 8 tavuk (A) + 4 kuzu (B) |
+| 32s | W2 | roket (R1) + 2 antilop (B) + 3 hindi (A) |
+| 52s | W3 | 2 dana (A, solucan deliği) + 6 kuzu (B) + roket (R2) |
+| 72s | W4 | 2 roket + 4 koyun + 2 dana + bizon |
+| 97s | W5 "Ay İneği!" | 6 kuzu + 3 antilop + 2 dana + roket + **Ay İneği** |
+
+**Denge (bot):** yalnız raptor 9, karışık 5, yetenekleri kullanan 10-13 yumurta (en zor bölüm).
 
 ---
 
@@ -587,7 +687,12 @@ Kare kare çizime göre **10× daha ucuz**, çözünürlükten bağımsız ve do
 ## 10. Ses ve Müzik
 - **Müzik:** level başına 1 parça, dinamik katmanlı (Hazırlık: perküsyon yok → Dalga: tam ritim → Final: tempo +%10, koro "uga uga").
   Orman: marimba + tribal davul · Şehir: funky bas + synth · Ada: steel drum + surf gitar.
-- **SFX:** her dino 1 saldırı + 1 yerleşme sesi; her düşman 1 yürüyüş/çığlık + ölüm "poof". Kritik ısırıkta "CHOMP".
+- **Gece:** yalnız Beylerbeyi Sarayı'nda (avizeler oyunu etkilediği için) ve çok hafif bir alacakaranlık olarak kaldı; Londra ve İstanbul'da gece yok.
+- **SFX (uygulandı, sentez):** ses dosyası yok; tüm sesler Web Audio ile gerçek zamanlı üretilir ve kompresörlü ana kanaldan çıkar.
+  - **Kükreme:** iki akortsuz testere + kare dalga → doyum (tanh) → üç gırtlak formantı (ağız açılıp kapanırken kayar) → alçak geçiren; üstüne 24-38 Hz gırtlak titreşimi (hırıltı), nefes gürültüsü ve göğüs titreşimi (sub). Anne Dino Kükremesi, T-Rex Sv3 ve boss dalgası kullanır.
+  - **Yerleşme:** her dinoya kendi sesi: Raptor tiz çift çığlık, T-Rex derin kükreme, Brachio uzun boğuk çağrı, Stego/Pachy/Trike homurtu, Ptera çığlık; hepsine yere basış "güm"ü.
+  - **Pençe** (iki hızlı savuruş + kazıma), **ısırık** (diş takırtısı + ezilme + gövde), darbe, patlama, su, çığ gürlemesi, zincir, düdük, solucan deliği "vuuum"u, savaş borusu (dalga başı). Kehribar sesi yumuşak bir zil.
+  - Her ses perde olarak ±%8 rastgeleleşir; aynı sesin peş peşe çalınması türe göre 50-400 ms aralıkla sınırlanır.
 - Ses havuzu + çakışma limiti (aynı sesten maks 4 eşzamanlı; tavuk sürüsünde kakofoniyi engeller).
 - Kaynak: lisanslı SFX kütüphaneleri + sfxr/jsfxr ile prosedürel retro efektler; ilerde ses sanatçısı.
 
@@ -721,7 +826,7 @@ Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri günc
 | Sprint (1 hf) | Hedef | Çıktı |
 |---|---|---|
 | **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
-| **S1** 🟡 | Mobil prototip (**6 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S1** 🟡 | Mobil prototip (**10 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
 | **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
 | **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
 | **S4** 🟡 | Level 2 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
@@ -763,7 +868,7 @@ dino-defence/
 ├─ art/
 │   ├─ characters/*.svg          ← vektör master (katmanlı, rig'e hazır)
 │   ├─ levels/*.svg              ← level yerleşim şemaları
-│   ├─ backgrounds/*.svg|webp    ← 6 level arka planı (+ gece ışıkları, gelgit katmanı)
+│   ├─ backgrounds/*.svg|webp    ← 10 level arka planı (+ saray avizeleri, gelgit katmanı)
 │   ├─ character_sheet.html      ← konsept galeri (veriden otomatik)
 │   ├─ rig/<karakter>/           ← otomatik rig (parçalar, iskelet JSON, atlas)
 │   ├─ rig-studio.html           ← animasyon editörü (tarayıcıda açılır)
@@ -781,5 +886,5 @@ src/
 ├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
 └─ game/game.html                ← oyun kaynağı: ortak motor + LEVELS ayarları (Phaser 3.90 + DinoRig, dokunmatik HUD)
 dist/
-└─ index.html                    ← oynanabilir oyun: level seçimi, 6 level (tüm görseller gömülü, kurulumsuz)
+└─ index.html                    ← oynanabilir oyun: level seçimi, 10 level (tüm görseller gömülü, kurulumsuz)
 ```
