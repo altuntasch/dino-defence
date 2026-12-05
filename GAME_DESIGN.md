@@ -1,6 +1,6 @@
-# 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.4)
+# 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.5)
 
-> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 5 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
+> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 6 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
 > Kuleler yerine **dinozorlar** yerleştirilir. Dinozorların yuvasına (yumurtalara) saldıran
 > **çiftlik hayvanları** (tavuktan bizona) durdurulur.
 
@@ -35,7 +35,7 @@
 | Tür | 2D Tower Defense (slot tabanlı yerleştirme) |
 | Platform | **Mobil öncelikli:** iOS + Android mağaza uygulaması (web derlemesi Capacitor ile paketlenir); tarayıcıda ücretsiz Level 1 demosu |
 | İş modeli | **Ücretli oyun, 4,99 USD**, tek seferlik; tüm leveller ve modlar dahil. Uygulama içi satın alma, perk satışı ve reklam **yok** |
-| Oturum | 5 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~12-15 dk |
+| Oturum | 6 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~15-18 dk |
 | Hedef kitle | 8+ yaş, casual / mid-core TD oyuncuları |
 | Ton | Komik, sevimli ama "oyunlaşmış" kaos: kızgın kaşlı tavuklar, toslayan pachy'ler |
 | Kamera | Sabit, hafif eğik üstten (¾ top-down) görünüm, **yatay (landscape) 16:9**, telefon çentiği için güvenli alan payı |
@@ -65,8 +65,8 @@ inanıp yuvaya akın ediyor. Ormandan şehre, oradan volkan adasına kadar yumur
   1. **App Store + Google Play:** aynı web derlemesi **Capacitor** ile yerel uygulamaya paketlenir. Ücretli uygulama olarak listelenir; ödeme mağazada yapılır, oyun içinde ödeme kodu yok.
   2. **Web demosu (ücretsiz):** Level 1 tarayıcıda oynanır ve sonunda mağaza bağlantısı gösterilir (pazarlama hunisi). Kurulum gerektirmeyen PWA.
   3. (Opsiyonel) itch.io / Steam masaüstü sürümü, daha sonra.
-- **Fiyat: 4,99 USD.** Bu fiyata **5 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
-- ⚠️ **İçerik/fiyat dengesi:** 5 level × 2 dk ≈ 12 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
+- **Fiyat: 4,99 USD.** Bu fiyata **6 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
+- ⚠️ **İçerik/fiyat dengesi:** 6 level × 2 dk ≈ 14 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
   - **Zor mod (Kâbus):** düşman canı +%60, 1 yumurta kaybı = yıldız kaybı.
   - **Meydan okumalar:** level başına 3 kısıt, ör. "sadece etoburlar", "en fazla 5 dino", "yetenek kullanmadan".
   - **Sonsuz Ada modu:** Level 3 haritasında giderek zorlaşan sonsuz dalgalar ve yerel skor tablosu.
@@ -221,6 +221,7 @@ Varsayılan: T-Rex=En Güçlü, Pteranodon=En Hızlı, diğerleri=İlk.
 | D1 | **Korsan Ördek** 🌊 | 60 | 65 | 0 | 6 | 1 | Deniz şeridinde yüzer | **Mosasaurus**, Raptor |
 | D2 | **Sal** 🌊 | 400 | 30 | 2 | 20 | 0 | Kıyıda 4 koyun/kuzu indirir; batarsa yolcular ıslak yüzer | **Mosasaurus** |
 | A1 | **Tiftik Keçisi** ❄️ | 140 | 42 | 1 | 14 | 2 | *Tiftik*: 150 hasarı emen yün, 2 sn vurulmazsa saniyede 15 yeniden uzar; ayazdan etkilenmez | **Stegosaurus** |
+| B1 | **Saltanat Kayığı** 🚣 | 520 | 26 | 1 | 35 | 0 | Deniz kapısına yanaşır, 4 yolcu (koyun, kuzu, hindi, kuzu) indirir; yolcular rıhtım boyunca bahçeye dolaşır | **Mosasaurus** |
 | İ1 | **Vapur** ⛴️ | 650 | 24 | 2 | 40 | 0 | Üsküdar iskelesinde 4 yolcu (kuzu, tiftik, koyun, kuzu) indirir; batarsa yolcular yüzer | **Mosasaurus** |
 
 **Bosslar / mini-bosslar**
@@ -230,6 +231,7 @@ Varsayılan: T-Rex=En Güçlü, Pteranodon=En Hızlı, diğerleri=İlk.
 | L2 | **Rodeo Dana** (1800 ❤, zırh 5) | Sırtında kovboy kuzu; %50 canda kuzu atlar ve ayrı koşar. |
 | L3 | **Kaptan Bizon** (6000 ❤) | Feribotla gelir; feribot kıyıya yanaşana kadar dokunulmaz (yalnız Mosasaurus vurabilir), sonra 4 dana indirir ve kendisi iner. |
 | L4 | **Dev Tiftik** (1500 ❤, zırh 3) | Kocaman tiftik: 400 hasarlık yün, saniyede 40 yeniden uzar; ayaza dayanıklı. Stego + Trike gerekir. |
+| L6 | **Sultan Koçu** (1250 ❤, zırh 4) | Altın yapağılı koç: 240 yün, 8 sn'de bir "TOS!" diyerek koşar. Mabeyn kapısını kapatıp Stego + Trike ile karşıla. |
 | L5 | **Boğaz Mandası** (1700 ❤, zırh 5) | Boğaz'ı yüzerek geçer, Üsküdar iskelesinden karaya çıkar. Suda Mosasaurus, karada Triceratops. |
 
 **Okunabilirlik kuralları:** her düşman sola (yuvaya doğru) bakar; tier arttıkça silüet büyür ve renk
@@ -433,6 +435,50 @@ Karaköy ve Üsküdar iskeleleri, Çamlıca parkı, simitçi tezgâhları. **70.
 **Prototip denge ölçümü:** dino koymayan oyuncu 49. sn'de kaybeder; yalnız raptor koyan oyuncu ~8, Mosasaurus'lu
 karma 6, köprü bariyeri ve yetenekleri de kullanan oyuncu ~14 yumurtayla kazanır (son level, bilerek en zoru).
 İlk sürüm (450 💰, can ×0,95, daha kalabalık W2-W3) her stratejide 80-100. sn'de kaybettirdiği için hafifletildi.
+
+### 6.6 Level 6 — Beylerbeyi Sarayı 🏛️ (saray odaları, teras bahçeler, Boğaz)
+
+**Gerçek yapıdan alınanlar** (araştırma: TDV İslâm Ansiklopedisi, Archnet, İstanbul Tarihi):
+Sultan Abdülaziz için 1861-65'te Boğaz'ın Anadolu yakasında yaptırılan yazlık ve misafir sarayı. Güneyde devlet işlerinin
+görüldüğü **Mabeyn**, kuzeyde aile bölümü **Harem**; ikisini ortadaki **Havuzlu Salon** birleştirir. Salonun ortasında
+**deniz suyuyla beslenen oval havuz ve yunuslu fıskiye** vardır. Odalar koridorsuz, birbirine açılır; zeminlerde serinlik
+için **Mısır hasırı**, tavanlarda **Bohemya kristali avizeler**, yerlerde **Hereke halıları**. Saray yamaçtan kıyıya inen
+**kademeli teras bahçeler** içindedir: istinat duvarına gömülü **Mermer (Serdab) Köşk**, üst terasta büyük havuzun karşısında
+**Sarı Köşk**, Osmanlı saraylarında ayakta kalan tek ahır yapısı **Has Ahır**. Kıyıda **iki deniz kapısı** ve çadır çatılı
+**iki deniz köşkü** (Harem ve Selamlık) bulunur; 15 Temmuz Şehitler Köprüsü'nün Anadolu ayağı sarayın hemen yanından geçer.
+
+**Harita:** deniz altta, rıhtım ve deniz köşkleri; ortada sarayın kesit planı (Harem — Havuzlu Salon — Mabeyn,
+odalar ve kapılar Hereke halısı koşularıyla); üstte iki istinat duvarıyla ayrılmış teras bahçeler; solda Has Ahır,
+sağda köprü. **Yuva Havuzlu Salon'da, havuzun önünde.**
+
+**Rotalar:** A — Harem bahçe kapısından (üst teras → merdivenler → Harem kapısı → Harem odaları, ~950 birim);
+B — Mabeyn tarafından (Mermer Köşk'ün yanından → Mabeyn kapısı → Mabeyn odaları, ~820 birim);
+K — Saltanat kayıkları Harem deniz kapısına yanaşır, yolcular rıhtım boyunca yürüyüp bahçeden A'ya katılır;
+D — korsan ördekler Mabeyn deniz kapısından çıkar, rıhtımdan dolaşıp B'ye katılır.
+
+**Mekanikler (önceki levellerin üzerine):**
+1. **🌊 Havuzlu Salon havuzu (yeni):** deniz suyuyla dolu havuz bir su yuvasıdır; buradaki Mosasaurus **karadaki hayvanlara da** sıçrar (menzil ×0,85). Yuvanın son savunması.
+2. **🚪 Saray kapıları (L2 trafik ışığının saray hali):** Harem ve Mabeyn kapılarına dokun → 4 sn kapanır, önündekiler bekler (bekleme 16 sn).
+3. **🐎 Has Ahır (yeni):** ahıra dokun → atlar bahçe yollarında dörtnala koşar: bahçedeki hayvanlara 20 hasar, 1,4 sn sersemletme, küçükleri 50 birim geri iter (boss 0,6 sn). İlk kullanım 15. sn, bekleme 30 sn.
+4. **✨ Avizeler (70. sn, L2 gecesinin saray hali):** akşam olur, Bohemya kristali avizeler yanar: **saray içindeki yuvalardaki** dinolar (Harem, Mabeyn, havuz) %25 hızlı saldırır.
+5. **Teras yuvaları:** Mermer Köşk (büyük yuva, menzil ×1,1), iki deniz köşkü çatısı (Pteranodon, menzil ×1,3), rıhtımda 3 kara, denizde 2 su yuvası.
+6. **Boss "Sultan Koçu!"** — Mabeyn kapısından girer; kapıyı tam önünde kapatmak en etkili hamledir.
+
+**Saygı kuralı:** saray bir müze; dinolar odaları korur, hiçbir şey yıkılmaz ya da yanmaz.
+
+| Zaman | Dalga | İçerik (oynanabilir sürüm, denge sonrası) |
+|---|---|---|
+| 0-12s | Hazırlık | 480 💰 (düşman canı ×0,8) |
+| 12-32s | W1 | 8 tavuk (A) + 6 kuzu (B) |
+| 32-52s | W2 | 6 ördek (D) + 3 hindi (A) + 2 antilop (B) |
+| 52-72s | W3 | 1 saltanat kayığı (4 yolcu) + 2 dana (B) + 3 tiftik (A) · 70s **Avizeler** |
+| 72-97s | W4 | 2 kayık + 3 antilop (A) + 2 dana (B) + 1 bizon (A) |
+| 97s+ | W5 Final "Sultan Koçu!" | 6 ördek + 2 dana + 3 tiftik + 5 kuzu + **Sultan Koçu** |
+
+**Prototip denge ölçümü:** dino koymayan oyuncu 45. sn'de kaybeder; denize hiç dino koymayan (yalnız kara) oyuncu kaybeder;
+yalnız raptor 10, Mosasaurus'lu karma 8, kapıları boss'a karşı kullanan oyuncu 16 yumurtayla kazanır.
+İlk sürümde kayık yolcuları rıhtımdan yuvaya ~140 birimde vardığı için her strateji kaybediyordu; yolcular artık rıhtım
+boyunca sarayın yanından dolaşıp bahçe kapısından girer. Sultan Koçu 1500 → 1250 can, 300 → 240 yün.
 
 ---
 
@@ -668,12 +714,13 @@ Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri günc
 | Sprint (1 hf) | Hedef | Çıktı |
 |---|---|---|
 | **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
-| **S1** 🟡 | Mobil prototip (**5 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S1** 🟡 | Mobil prototip (**6 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
 | **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
 | **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
 | **S4** 🟡 | Level 2 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
 | **S5** 🟡 | Level 3 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
 | **S5b** 🟡 | Level 4 Ankara + Level 5 İstanbul (prototipte oynanabilir) | Ayaz/kar, tiftik keçisi, Atakule terası, köprü bariyeri, simitçi, vapur, Dev Tiftik, Boğaz Mandası |
+| **S5c** 🟡 | Level 6 Beylerbeyi Sarayı (prototipte oynanabilir) | Saray kesit planı, Havuzlu Salon havuzu, saray kapıları, Has Ahır atları, avizeler, saltanat kayığı, Sultan Koçu |
 | **S6** | Denge + içerik | Headless simülatör ile denge, Zor mod + meydan okumalar + Sonsuz Ada (çıkışta dahil), cihaz matrisi testleri, i18n |
 | **S7** | Yayın | Performans, mağaza görselleri, fragman, App Store/Google Play gönderimi (4,99 USD), web demosu |
 
@@ -709,7 +756,7 @@ dino-defence/
 ├─ art/
 │   ├─ characters/*.svg          ← vektör master (katmanlı, rig'e hazır)
 │   ├─ levels/*.svg              ← level yerleşim şemaları
-│   ├─ backgrounds/*.svg|webp    ← 5 level arka planı (+ gece ışıkları, gelgit katmanı)
+│   ├─ backgrounds/*.svg|webp    ← 6 level arka planı (+ gece ışıkları, gelgit katmanı)
 │   ├─ character_sheet.html      ← konsept galeri (veriden otomatik)
 │   ├─ rig/<karakter>/           ← otomatik rig (parçalar, iskelet JSON, atlas)
 │   ├─ rig-studio.html           ← animasyon editörü (tarayıcıda açılır)
@@ -727,5 +774,5 @@ src/
 ├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
 └─ game/game.html                ← oyun kaynağı: ortak motor + LEVELS ayarları (Phaser 3.90 + DinoRig, dokunmatik HUD)
 dist/
-└─ index.html                    ← oynanabilir oyun: level seçimi, 5 level (tüm görseller gömülü, kurulumsuz)
+└─ index.html                    ← oynanabilir oyun: level seçimi, 6 level (tüm görseller gömülü, kurulumsuz)
 ```

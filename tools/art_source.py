@@ -1119,3 +1119,226 @@ if __name__ == "__main__":
     (bg / "level5_bg.svg").write_text(level5_bg(), encoding="utf-8")
     (bg / "level5_lights.svg").write_text(level5_lights(), encoding="utf-8")
     print("Level 4 (Ankara) ve Level 5 (İstanbul) arka planları yazıldı")
+
+
+# --------------------------------------------------------------------------- LEVEL 6 · BEYLERBEYİ SARAYI
+# Deniz altta (Boğaz), rıhtım + iki deniz köşkü, ortada sarayın kesit planı
+# (Harem · Havuzlu Salon · Mabeyn), üstte kademeli teras bahçeler (Mermer Köşk, Sarı Köşk), solda Has Ahır.
+L6_A = "M-10 70 H200 V110 H60 V145 H240 V205 H150 V258 H295"
+L6_B = "M440 -10 V70 H580 V145 H400 V205 H490 V258 H345"
+L6_K = "M420 372 V344 H250 C218 344 200 328 200 306 V292 H106 V145"
+L6_D = "M160 372 V316 H410 C428 316 440 310 440 300 V292 H534 V145"
+L6_PAL = (120, 165, 520, 282)   # saray dış duvarı
+L6_LAMPS = [(30, 50), (230, 52), (120, 128), (250, 128), (420, 128), (560, 52), (600, 128), (20, 150), (180, 300), (460, 300), (300, 112)]
+L6_CHAND = [(174, 184), (216, 184), (320, 180), (424, 184), (466, 184), (126 + 12, 276), (502, 276)]
+
+
+def _clip_path(d, x0, y0, x1, y1, inside=True):
+    """Yolu saray içi/dışı parçalarına böl (ızgara yollar için örnekleyerek)."""
+    import re
+    tok = re.findall(r"[MLHVC]|-?\d+(?:\.\d+)?", d)
+    abs_d, i, cx, cy, cmd = [], 0, 0.0, 0.0, "M"
+    while i < len(tok):
+        if tok[i] in "MLHVC":
+            cmd = tok[i]; i += 1
+        if cmd in "ML":
+            cx, cy = float(tok[i]), float(tok[i + 1]); i += 2
+            abs_d.append(f"{'M' if cmd == 'M' else 'L'}{cx} {cy}"); cmd = "L"
+        elif cmd == "H":
+            cx = float(tok[i]); i += 1; abs_d.append(f"L{cx} {cy}")
+        elif cmd == "V":
+            cy = float(tok[i]); i += 1; abs_d.append(f"L{cx} {cy}")
+        elif cmd == "C":
+            v = tok[i:i + 6]; i += 6; cx, cy = float(v[4]), float(v[5]); abs_d.append("C" + " ".join(v))
+    raw = _sample_path(" ".join(abs_d), 12)
+    pts = [raw[0]]
+    for (ax, ay), (bx, by) in zip(raw, raw[1:]):
+        n = max(1, int(((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5 / 2))
+        pts += [(ax + (bx - ax) * k / n, ay + (by - ay) * k / n) for k in range(1, n + 1)]
+    segs, cur = [], []
+    for x, y in pts:
+        ins = x0 < x < x1 and y0 < y < y1
+        if ins == inside:
+            cur.append((x, y))
+        elif cur:
+            segs.append(cur); cur = []
+    if cur:
+        segs.append(cur)
+    return ["M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in s) for s in segs if len(s) > 1]
+
+
+def _tent_kiosk(x, y):
+    """Deniz köşkü: sekizgen gövde, çadır biçimli çatı."""
+    o = [f'<ellipse cx="{x+4}" cy="{y+16}" rx="34" ry="8" fill="#000" opacity=".2" stroke="none"/>',
+         f'<rect x="{x-26}" y="{y-10}" width="52" height="26" rx="3" fill="#f3efe6" stroke-width="3.5"/>']
+    for i in range(5):
+        o.append(f'<path d="M{x-22+i*11} {y+14} V{y} Q{x-18+i*11} {y-6} {x-14+i*11} {y} V{y+14}" fill="#9fc7d8" stroke-width="1.6"/>')
+    o.append(f'<path d="M{x-32} {y-8} L{x} {y-40} L{x+32} {y-8} Z" fill="#c9d3da" stroke-width="3.5"/>')
+    for i in range(1, 6):
+        o.append(f'<path d="M{x} {y-40} L{x-32+i*64/6:.1f} {y-8}" fill="none" stroke="#9aa6b0" stroke-width="1.6"/>')
+    o.append(f'<path d="M{x-32} {y-8} Q{x-24} {y-2} {x-16} {y-8} Q{x-8} {y-2} {x} {y-8} Q{x+8} {y-2} {x+16} {y-8} Q{x+24} {y-2} {x+32} {y-8}" fill="none" stroke="{OL}" stroke-width="2.5"/>'
+             f'<circle cx="{x}" cy="{y-42}" r="3" fill="#c9a23a" stroke-width="1.5"/>')
+    return "".join(o)
+
+
+def _horse_head(x, y, c):
+    return (f'<path d="M{x} {y} q-2 -10 4 -14 l2 -5 2 5 q8 2 9 10 l-2 4 q-4 0 -6 -3 l-3 6 z" fill="{c}" stroke-width="2"/>'
+            f'<circle cx="{x+7}" cy="{y-9}" r="1.2" fill="{OL}" stroke="none"/>')
+
+
+def level6_bg():
+    rnd = random.Random(61)
+    x0, y0, x1, y1 = L6_PAL
+    o = ['<rect width="640" height="360" fill="#8fbf66" stroke="none"/>']
+    # teraslar: üst (koyu), orta, alt bahçe
+    o.append('<rect x="0" y="0" width="640" height="96" fill="#7fb05a" stroke="none"/>'
+             '<rect x="0" y="96" width="640" height="32" fill="#88b860" stroke="none"/>')
+    for _ in range(140):
+        x, y = rnd.randint(0, 640), rnd.randint(0, 280)
+        o.append(f'<path d="M{x} {y} l2 -5 l2 5" fill="none" stroke="#6a9a48" stroke-width="1.5" opacity=".6"/>')
+    # istinat duvarları (taş), merdivenler yol geçişlerinde
+    for wy in (96, 128):
+        o.append(f'<rect x="-5" y="{wy-4}" width="650" height="9" fill="#cfc5b0" stroke-width="3"/>')
+        for xx in range(0, 640, 16):
+            o.append(f'<path d="M{xx} {wy-4} V{wy+5}" fill="none" stroke="#a89c84" stroke-width="1.2"/>')
+    # Sarı Köşk ve büyük havuz (üst teras)
+    o.append('<rect x="282" y="52" width="116" height="26" rx="12" fill="#3fa9d6" stroke-width="4"/>'
+             '<rect x="288" y="57" width="104" height="16" rx="8" fill="#6fc6e6" stroke="none"/>'
+             '<path d="M300 66 q5 -3 10 0 q5 3 10 0 M350 64 q5 -3 10 0 q5 3 10 0" fill="none" stroke="#e6f7fc" stroke-width="2"/>')
+    o.append('<rect x="306" y="10" width="68" height="34" rx="3" fill="#f2cf5b" stroke-width="3.5"/>'
+             '<path d="M300 12 L340 -2 L380 12 Z" fill="#c98f3a" stroke-width="3"/>'
+             + "".join(f'<rect x="{312+i*14}" y="20" width="8" height="14" rx="4" fill="#fff6d8" stroke-width="1.8"/>' for i in range(5))
+             + '<rect x="334" y="30" width="12" height="14" rx="6" fill="#8a5a2b" stroke-width="2"/>')
+    # Mermer (Serdab) Köşk: istinat duvarına gömülü, üç kemerli mermer yapı
+    o.append('<rect x="352" y="82" width="56" height="28" rx="2" fill="#f7f4ee" stroke-width="3.5"/>'
+             + "".join(f'<path d="M{358+i*17} 108 V96 Q{363+i*17} 89 {368+i*17} 96 V108" fill="#b9c3cb" stroke-width="2"/>' for i in range(3))
+             + '<path d="M350 82 H410" fill="none" stroke="#a9b4bd" stroke-width="4"/>')
+    # bahçe parterleri ve fıskiyeler (alt teras)
+    for px, py in [(110, 150), (290, 150), (350, 150), (530, 156)]:
+        o.append(f'<ellipse cx="{px}" cy="{py}" rx="18" ry="7" fill="#e88aa8" stroke-width="2.5"/>'
+                 f'<ellipse cx="{px}" cy="{py}" rx="10" ry="3.5" fill="#f6d36a" stroke="none"/>')
+    # Has Ahır (solda)
+    o.append('<g transform="translate(-8 0)"><ellipse cx="58" cy="226" rx="44" ry="8" fill="#000" opacity=".2" stroke="none"/>'
+             '<rect x="16" y="176" width="80" height="48" rx="3" fill="#e8d9bc" stroke-width="3.5"/>'
+             '<path d="M10 178 L56 160 L102 178 Z" fill="#b9573f" stroke-width="3.5"/>'
+             + "".join(f'<rect x="{22+i*18}" y="196" width="14" height="26" rx="6" fill="#6e4620" stroke-width="2"/>' for i in range(4))
+             + _horse_head(24, 206, "#8a5a2b") + _horse_head(42, 206, "#fffaf0") + _horse_head(60, 206, "#3a2a20") + _horse_head(78, 206, "#c4884a") + '</g>')
+    # ağaçlar: servi, manolya, çınar
+    o.append(_trees([(20, 34, 12), (60, 30, 10), (250, 30, 12), (420, 30, 10), (500, 76, 11), (620, 70, 10), (24, 112, 9), (150, 118, 7),
+                     (260, 112, 8), (470, 112, 8), (540, 118, 9), (640, 112, 9), (100, 300, 0)][:-1], rnd))
+    for cx, cy in [(240, 82), (462, 40), (14, 140), (628, 150), (260, 150), (380, 150)]:
+        o.append(f'<path d="M{cx} {cy+14} q-6 -10 0 -28 q6 18 0 28 z" fill="#2f5a2a" stroke-width="2.5"/>')
+    # bahçe yolları (çakıl)
+    for w, c in ((34, OL), (28, "#e6d6aa")):
+        for d in (L6_A, L6_B):
+            for seg in _clip_path(d, x0, y0, x1, y1, inside=False):
+                o.append(f'<path d="{seg}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    for x, y in [(200, 92), (200, 128), (60, 128), (580, 92), (580, 128)]:   # merdiven basamakları
+        o.append("".join(f'<path d="M{x-12} {y-6+i*4} H{x+12}" fill="none" stroke="#a89c84" stroke-width="1.6"/>' for i in range(4)))
+    # rıhtım + deniz
+    o.append('<rect x="-5" y="282" width="650" height="22" fill="#ddd5c4" stroke-width="3.5"/>'
+             + "".join(f'<path d="M{xx} 284 V302" fill="none" stroke="#c2b8a2" stroke-width="1.2"/>' for xx in range(0, 640, 20)))
+    o.append('<rect x="-5" y="302" width="650" height="64" fill="#2f86c0" stroke-width="4"/><rect x="-5" y="312" width="650" height="54" fill="#3fb0d8" stroke="none" opacity=".7"/>')
+    for _ in range(26):
+        x, y = rnd.randint(0, 630), rnd.randint(310, 356)
+        o.append(f'<path d="M{x} {y} q4 -3 8 0 q4 3 8 0" fill="none" stroke="#bfe9f7" stroke-width="2" opacity=".7"/>')
+    for d in (L6_K, L6_D):
+        o.append(f'<path d="{d}" fill="none" stroke="#e6f7fc" stroke-width="3" stroke-dasharray="9 9" opacity=".8" clip-path="url(#sea)"/>')
+    o.insert(0, '<defs><clipPath id="sea"><rect x="0" y="302" width="640" height="70"/></clipPath></defs>')
+    for w, c in ((32, OL), (26, "#e6d6aa")):
+        for d in ("M200 300 V292 H106 V140", "M440 300 V292 H534 V140"):
+            o.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>')
+    # deniz kapıları (rıhtımdaki iki kapı)
+    for gx in (200, 440):
+        o.append(f'<rect x="{gx-26}" y="280" width="12" height="26" fill="#f3efe6" stroke-width="3"/><rect x="{gx+14}" y="280" width="12" height="26" fill="#f3efe6" stroke-width="3"/>'
+                 f'<path d="M{gx-26} 280 Q{gx} 262 {gx+26} 280" fill="none" stroke="{OL}" stroke-width="4"/><path d="M{gx-24} 280 Q{gx} 265 {gx+24} 280" fill="none" stroke="#f3efe6" stroke-width="3"/>'
+                 f'<circle cx="{gx}" cy="270" r="3" fill="#c9a23a" stroke-width="1.5"/>')
+    # ---- SARAY: kesit planı
+    o.append(f'<rect x="{x0+5}" y="{y0+6}" width="{x1-x0}" height="{y1-y0}" fill="#000" opacity=".22" stroke="none"/>')
+    o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="#f3efe6" stroke-width="7"/>')
+    # oda zeminleri: Harem (gül), Havuzlu Salon (mermer), Mabeyn (mavi-gri)
+    rooms = [(126, 171, 69, 61, "#ecd2c8"), (201, 171, 66, 61, "#efd9c4"), (126, 238, 69, 38, "#ecd2c8"), (201, 238, 66, 38, "#efd9c4"),
+             (373, 171, 66, 61, "#d9dfe6"), (445, 171, 69, 61, "#d2dbe4"), (373, 238, 66, 38, "#d9dfe6"), (445, 238, 69, 38, "#d2dbe4")]
+    for rx, ry, rw, rh, c in rooms:
+        o.append(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" fill="{c}" stroke="none"/>')
+        # Mısır hasırı dokusu
+        for k in range(ry + 6, ry + rh, 8):
+            o.append(f'<path d="M{rx+3} {k} H{rx+rw-3}" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>')
+    # Havuzlu Salon: dama mermer
+    for i in range(0, 100, 10):
+        for j in range(0, 112, 10):
+            if (i // 10 + j // 10) % 2 == 0:
+                o.append(f'<rect x="{273+i}" y="{168+j}" width="10" height="10" fill="#e4ddd0" stroke="none"/>')
+    # duvarlar (kapı boşlukları rota geçişlerinde)
+    def wall_v(x, ya, yb, gaps):
+        cur = ya
+        for g0 in sorted(gaps):
+            if g0 - 15 > cur:
+                o.append(f'<path d="M{x} {cur} V{g0-15}" fill="none" stroke="{OL}" stroke-width="6"/>')
+            cur = g0 + 15
+        if yb > cur:
+            o.append(f'<path d="M{x} {cur} V{yb}" fill="none" stroke="{OL}" stroke-width="6"/>')
+
+    def wall_h(y, xa, xb, gaps):
+        cur = xa
+        for g0 in sorted(gaps):
+            if g0 - 15 > cur:
+                o.append(f'<path d="M{cur} {y} H{g0-15}" fill="none" stroke="{OL}" stroke-width="6"/>')
+            cur = g0 + 15
+        if xb > cur:
+            o.append(f'<path d="M{cur} {y} H{xb}" fill="none" stroke="{OL}" stroke-width="6"/>')
+    wall_v(198, y0, y1, [205, 258]); wall_v(270, y0, y1, [258]); wall_v(370, y0, y1, [258]); wall_v(442, y0, y1, [205, 258])
+    wall_h(235, x0, 198, [150]); wall_h(235, 198, 270, []); wall_h(235, 370, 442, []); wall_h(235, 442, x1, [490])
+    # Hereke halısı koşuları (saray içi rota)
+    for w, c in ((26, OL), (22, "#b8322a"), (14, "#d4a83a"), (10, "#9e2a22")):
+        for d in (L6_A, L6_B):
+            for seg in _clip_path(d, x0 - 2, y0 - 8, x1 + 2, y1 + 4, inside=True):
+                o.append(f'<path d="{seg}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="miter"/>')
+    # dış duvar (halıların üstünde, kapılarda boşluk)
+    for xa, xb in ((x0, 225), (255, 385), (415, x1)):
+        o.append(f'<path d="M{xa} {y0} H{xb}" fill="none" stroke="{OL}" stroke-width="7"/>')
+    o.append(f'<path d="M{x0} {y1} H{x1}" fill="none" stroke="{OL}" stroke-width="7"/>')
+    # Havuzlu Salon: deniz suyuyla beslenen oval havuz + yunuslu fıskiye
+    o.append('<ellipse cx="320" cy="216" rx="40" ry="24" fill="#d9d2c2" stroke-width="4"/>'
+             '<ellipse cx="320" cy="216" rx="33" ry="18" fill="#3fa9d6" stroke-width="3"/>'
+             '<ellipse cx="316" cy="212" rx="22" ry="9" fill="#6fc6e6" stroke="none"/>'
+             '<path d="M313 218 q-4 -12 6 -16 q8 -2 9 6 l4 -2 -2 6 q-6 2 -10 -2 q-2 6 -7 8 z" fill="#9aa6b0" stroke-width="2"/>'
+             '<path d="M322 202 q-8 -10 -16 -2 M322 202 q8 -10 16 -2" fill="none" stroke="#e6f7fc" stroke-width="2"/>')
+    # avizeler (Bohemya kristali) ve cephe pilastrları
+    for cx, cy in L6_CHAND:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="6" fill="#fff6d0" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="2.4" fill="#c9a23a" stroke="none"/>')
+    for xx in list(range(130, 230, 18)) + list(range(410, 520, 18)):
+        o.append(f'<rect x="{xx-2}" y="{y1-3}" width="5" height="7" fill="#e2d8c4" stroke-width="1.5"/>')
+    # deniz köşkleri (Harem solda, Selamlık sağda)
+    o.append(_tent_kiosk(56, 284) + _tent_kiosk(584, 284))
+    # 15 Temmuz Şehitler Köprüsü'nün Anadolu ayağı (sarayın hemen yanından geçer)
+    o.append('<rect x="606" y="-5" width="30" height="372" fill="#4a4d52" stroke-width="4"/>'
+             '<path d="M621 -5 V367" fill="none" stroke="#f2e6c8" stroke-width="2" stroke-dasharray="10 9"/>'
+             '<path d="M604 -5 V367 M638 -5 V367" fill="none" stroke="#e04a3a" stroke-width="2.5"/>'
+             '<rect x="600" y="230" width="42" height="12" fill="#d9dde2" stroke-width="3"/>')
+    o.append(_flag(300, 112, 26))
+    for x, y in L6_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff6c8" stroke-width="2.5"/>')
+    return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
+
+
+def level6_lights():
+    o = ['<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="c"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset=".5" stop-color="#ffe7a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="b"><stop offset="0" stop-color="#d9b0ff" stop-opacity=".9"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient></defs>']
+    for x, y in L6_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="26" fill="url(#g)" stroke="none"/>')
+    for x, y in L6_CHAND:   # avizeler
+        o.append(f'<circle cx="{x}" cy="{y}" r="22" fill="url(#c)" stroke="none" opacity=".85"/>')
+    for y in range(10, 360, 34):   # köprü ışıkları
+        o.append(f'<circle cx="621" cy="{y}" r="14" fill="url(#b)" stroke="none"/>')
+    for x, y in [(56, 262), (584, 262), (340, 24), (380, 96)]:
+        o.append(f'<circle cx="{x}" cy="{y}" r="34" fill="url(#g)" stroke="none" opacity=".7"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">{"".join(o)}</svg>\n'
+
+
+if __name__ == "__main__":
+    bg = ROOT / "art" / "backgrounds"
+    (bg / "level6_bg.svg").write_text(level6_bg(), encoding="utf-8")
+    (bg / "level6_lights.svg").write_text(level6_lights(), encoding="utf-8")
+    print("Level 6 (Beylerbeyi Sarayı) arka planı yazıldı")

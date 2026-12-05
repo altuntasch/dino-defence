@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const b64 = (f, mime = 'image/png') => `data:${mime};base64,` + fs.readFileSync(f).toString('base64');
 const NEED = ['dino_raptor', 'dino_trex', 'dino_stego', 'dino_pachy', 'dino_trike', 'dino_brachio', 'dino_ptera', 'dino_mosa',
   'enemy_tavuk', 'enemy_horoz', 'enemy_hindi', 'enemy_koyun', 'enemy_kuzu', 'enemy_dana', 'enemy_antilop', 'enemy_bizon', 'enemy_ordek', 'prop_yuva'];
-const BGS = ['level1_bg', 'level2_bg', 'level2_lights', 'level3_bg', 'level3_tide', 'level4_bg', 'level5_bg', 'level5_lights'];
+const BGS = ['level1_bg', 'level2_bg', 'level2_lights', 'level3_bg', 'level3_tide', 'level4_bg', 'level5_bg', 'level5_lights', 'level6_bg', 'level6_lights'];
 const chars = {}, thumbs = {}, bgs = {};
 for (const n of NEED) {
   const d = path.join(ROOT, 'art', 'rig', n);
