@@ -264,7 +264,7 @@ const LEVELS = [
       { start: 76, groups: [['vapur', 'V', 2, 8, 0], ['antilop', 'A', 3, 2.8, 2], ['dana', 'B', 2, 5, 4], ['bizon', 'A', 1, 0, 10]] },
       { start: 100, name: 'Boğaz Mandası!', groups: [['manda', 'V', 1, 0, 0], ['dana', 'A', 2, 4.5, 2], ['ordek', 'D', 5, 1.0, 1], ['tiftik', 'B', 3, 2.5, 5], ['kuzu', 'A', 4, 1.2, 8]] },
     ] },
-  { id: 6, name: 'Beylerbeyi Sarayı', sub: 'Harem, Havuzlu Salon, Has Ahır, deniz kapıları', bg: 'level6_bg', lights: 'level6_lights', start: 480, hpMul: 0.8, night: 70,
+  { id: 6, name: 'Beylerbeyi Sarayı', sub: 'Harem, Havuzlu ve Mavi Salon, Has Ahır, tablolar', bg: 'level6_bg', lights: 'level6_lights', start: 480, hpMul: 0.8, night: 70,
     nightBanner: '✨ Avizeler yandı', nightTip: 'Bohemya kristali avizeler yandı: saray içindeki dinolar %25 hızlı saldırır!',
     routes: {
       A: 'M-10 70 H200 V110 H60 V145 H240 V205 H150 V258 H295',
@@ -275,12 +275,15 @@ const LEVELS = [
     slots: [[130, 90], [300, 140], [520, 108], [210, 183, 'land', { indoor: true, name: 'Harem' }], [430, 183, 'land', { indoor: true, name: 'Mabeyn' }],
       [320, 296], [255, 296], [320, 214, 'water', { pool: true, indoor: true, rangeMul: 0.85, name: 'Havuzlu Salon havuzu' }],
       [56, 276, 'roof', { rangeMul: 1.3, name: 'Harem deniz köşkü' }], [584, 276, 'roof', { rangeMul: 1.3, name: 'Selamlık deniz köşkü' }],
-      [380, 98, 'big', { rangeMul: 1.1, name: 'Mermer Köşk' }], [240, 330, 'water'], [380, 330, 'water'], [385, 296]],
+      [380, 98, 'big', { rangeMul: 1.1, name: 'Mermer Köşk' }], [240, 330, 'water'], [380, 330, 'water'], [385, 296], [320, 180, 'roof', { rangeMul: 1.4, indoor: true, name: 'Mavi Salon eyvanı' }]],
     nest: { x: 320, y: 262 }, hintSlot: 3,
     dinos: ['raptor', 'trex', 'stego', 'pachy', 'trike', 'brachio', 'ptera', 'mosa'],
-    traffic: [{ x: 240, y: 168, ix: 240, iy: 164, r: 30, kind: 'door' }, { x: 400, y: 168, ix: 400, iy: 164, r: 30, kind: 'door' }],
+    traffic: [{ x: 240, y: 168, ix: 240, iy: 164, r: 30, kind: 'door' }, { x: 400, y: 168, ix: 400, iy: 164, r: 30, kind: 'door' },
+      { x: 181, y: 236, ix: 181, iy: 236, r: 48, kind: 'painting' }, { x: 459, y: 236, ix: 459, iy: 236, r: 48, kind: 'painting' }],
+    stairs: [[200, 94, 16], [200, 128, 16], [60, 128, 16], [580, 94, 16], [580, 128, 16], [106, 160, 16], [534, 160, 16], [240, 150, 14], [400, 150, 14]],
+    tips: [{ t: 22, msg: '🪜 Merdivenlerde hayvanlar %40 yavaşlar: basamakların yanındaki yuvalar çok verimli!' }, { t: 40, msg: '🖼️ Harem ve Mabeyn\'deki Boğaz tablolarına dokun: yakındaki hayvanlar 3 sn hayran kalıp durur!' }],
     stable: { x: 48, y: 196, cd: 30, first: 15, yMax: 165, run: [[150, 145], [200, 112], [90, 112]] },
-    startTip: 'Beylerbeyi Sarayı! Havuzlu Salon\'un havuzuna Mosasaurus koy: deniz suyuyla dolu, herkese yetişir. 🚪 Kapılara ve 🐎 Has Ahır\'a dokun!',
+    startTip: 'Beylerbeyi Sarayı! Havuzun üstündeki Mavi Salon eyvanına Pteranodon, deniz suyuyla dolu havuza Mosasaurus koy. 🚪 Kapılara ve 🐎 Has Ahır\'a dokun!',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 1.1, 0], ['kuzu', 'B', 6, 1.3, 3]] },
       { start: 32, groups: [['ordek', 'D', 6, 1.1, 0], ['hindi', 'A', 3, 2.5, 2], ['antilop', 'B', 2, 3, 5]] },
@@ -443,6 +446,7 @@ function step(dt) {
   G.stableCd = Math.max(0, G.stableCd - dt);
   if (LV.night && !G.night && G.time >= LV.night) startNight();
   if (LV.snow && !G.snow && G.time >= LV.snow) startSnow();
+  if (LV.tips) for (const tp of LV.tips) if (!G.seen['tip' + tp.t] && G.time >= tp.t) { G.seen['tip' + tp.t] = true; toast(tp.msg, 4200); }
   if (LV.tide) {
     if (!G.tideWarn && G.time >= LV.tide.t - 5) { G.tideWarn = true; toast('🌊 Gelgit geliyor! Batıda kum yolu açılacak.', 3500); }
     if (!G.tideDone && G.time >= LV.tide.t) doTide();
@@ -500,11 +504,11 @@ function updateEnemy(e, dt) {
     if (e.tunnel <= 0) { e.s = G.metro.outS; e.stun = 1; e.rig.container.setVisible(true); const p = posAt(e.route, e.s); e.x = p.x; e.y = p.y; popText(e.x, e.y - 40, 'Metro!', '#8fb8ff', 22); ring(e.x, e.y, 20, 0x2b5fd9); }
     return;
   }
-  e.wait = G.traffic.some((t) => t.red > 0 && Math.hypot(e.x - t.x, e.y - t.y) < (t.r || 32));
+  const wt = G.traffic.find((t) => t.red > 0 && Math.hypot(e.x - t.x, e.y - t.y) < (t.r || 32)); e.wait = !!wt; e.admire = wt && wt.kind === 'painting';
   e.rush = Math.max(0, e.rush - dt);
   if (e.def.stampede && e.stun <= 0) { e.stampede -= dt; if (e.stampede <= 0) { e.stampede = 8; e.rush = 2; popText(e.x, e.y - 60, e.def.rushTxt || 'İZDİHAM!', '#ff8a3a', 24); scene.cameras.main.shake(200, 0.004); } }
   if (e.stun > 0) e.stun -= dt * (e.def.stampede ? 2 : 1);
-  else if (!e.wait) e.s += (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * dt;
+  else if (!e.wait) e.s += (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
   if (e.def.raft && e.s >= e.route.waterS) return unload(e);
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
     e.metroDone = true; e.tunnel = LV.metro.time; e.rig.container.setVisible(false); ring(e.x, e.y, 20, 0x2b5fd9);
@@ -800,7 +804,7 @@ function roar() {
   for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = Math.max(0, e.s - 30); }
   updateUI();
 }
-const TK = { barrier: ['Köprü bariyeri', 4, 18, 'KÖPRÜ KAPALI!'], door: ['Saray kapısı', 4, 16, 'KAPI KAPANDI!'], light: ['Trafik ışığı', 3, 15, 'DUR!'] };
+const TK = { barrier: ['Köprü bariyeri', 4, 18, 'KÖPRÜ KAPALI!'], door: ['Saray kapısı', 4, 16, 'KAPI KAPANDI!'], painting: ['Tablo', 3, 20, 'HAYRAN KALDILAR!'], light: ['Trafik ışığı', 3, 15, 'DUR!'] };
 function trafficTap(t) {
   const [nm, red, cd, txt] = TK[t.kind || 'light'];
   if (t.cd > 0) return toast(`${nm} ${Math.ceil(t.cd)} sn sonra hazır`);
@@ -844,7 +848,7 @@ function render(rdt) {
       if (e.shield > 0) bg.fillStyle(0xffffff).fillRoundedRect(x, y - 8, w * (e.shield / e.woolMax), 6, 3);
       if (e.shred > 0) bg.fillStyle(0x8fb8ff).fillRoundedRect(x + w + 6, y - 2, 12, 12, 3);
     }
-    if (e.stun > 0 || e.wait) { bg.fillStyle(e.wait ? 0xff4a3a : 0xffd34a); for (let k = 0; k < 3; k++) { const a = scene.time.now / 200 + k * 2.1; bg.fillCircle(e.x * U + Math.cos(a) * 22, (e.y - 52) * U + Math.sin(a) * 6, 5); } }
+    if (e.stun > 0 || e.wait) { bg.fillStyle(e.wait ? (e.admire ? 0xff8aa8 : 0xff4a3a) : 0xffd34a); for (let k = 0; k < 3; k++) { const a = scene.time.now / 200 + k * 2.1; bg.fillCircle(e.x * U + Math.cos(a) * 22, (e.y - 52) * U + Math.sin(a) * 6, 5); } }
   }
   for (const d of G.dinos) d.rig.container.setDepth(d.type === 'ptera' ? 8700 : (d.y + 8) * U);
   if (G.snow && scene.snowG) { // kar taneleri
@@ -901,6 +905,18 @@ function drawProps() {
       g.lineStyle(3, 0x2a1a12).strokeCircle(x - 26, y, 6);
       if (t.cd > 0 && t.red <= 0) { g.lineStyle(5, 0xfffaf0, 0.9).beginPath(); g.arc(x, y, 44, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - t.cd / 18)); g.strokePath(); }
       else if (t.cd <= 0) g.lineStyle(4, 0xffd34a, 0.6 + 0.4 * Math.sin(scene.time.now / 200)).strokeCircle(x, y, 44);
+      continue;
+    }
+    if (t.kind === 'painting') { // yağlıboya Boğaz manzarası: altın varaklı çerçeve
+      const on = t.red > 0, w = 56, h = 38;
+      g.fillStyle(0xc9a23a).lineStyle(4, 0x2a1a12).fillRect(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12).strokeRect(x - w / 2 - 6, y - h / 2 - 6, w + 12, h + 12);
+      g.fillStyle(0xf6c27a).fillRect(x - w / 2, y - h / 2, w, h * 0.5).fillStyle(0x2f86c0).fillRect(x - w / 2, y, w, h / 2);
+      g.fillStyle(0xfff6d0).fillCircle(x + 14, y - 8, 5);
+      g.fillStyle(0x6e4620).fillTriangle(x - 20, y + 2, x - 2, y + 2, x - 8, y + 10).lineStyle(2, 0x2a1a12).lineBetween(x - 11, y + 2, x - 11, y - 14);
+      g.fillStyle(0xfffaf0).fillTriangle(x - 10, y - 13, x - 10, y, x - 1, y);
+      if (on) g.lineStyle(6, 0xffd34a, 0.9).strokeCircle(x, y, (t.r || 40) * U * (0.9 + 0.1 * Math.sin(scene.time.now / 120)));
+      if (t.cd > 0 && t.red <= 0) { g.lineStyle(5, 0xfffaf0, 0.9).beginPath(); g.arc(x, y, 46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - t.cd / 20)); g.strokePath(); }
+      else if (t.cd <= 0) g.lineStyle(4, 0xffd34a, 0.6 + 0.4 * Math.sin(scene.time.now / 200)).strokeCircle(x, y, 46);
       continue;
     }
     if (t.kind === 'door') { // saray kapısı: açıkken kanatlar yana, kapalıyken kapanır
@@ -974,7 +990,7 @@ function onTap(p) {
   const x = p.worldX / U, y = p.worldY / U;
   if (G.aiming) return castMeteor(x, y);
   if (LV.log && !G.logCleared && Math.hypot(x - LV.log.x, y - LV.log.y) < 40) return clearLog();
-  for (const t of G.traffic) if (Math.hypot(x - t.ix, y - t.iy) < (t.kind === 'barrier' ? 32 : 26)) return trafficTap(t);
+  for (const t of G.traffic) if (Math.hypot(x - t.ix, y - t.iy) < (t.kind === 'barrier' || t.kind === 'painting' ? 32 : 26)) return trafficTap(t);
   if (LV.stable && Math.hypot(x - LV.stable.x, y - LV.stable.y) < 34) return stableTap();
   for (const f of G.fruits) if (Math.hypot(x - f.x, y - f.y) < 26) {
     if (f.t > 0) return toast(LV.fruitKind === 'simit' ? `Simitler ${Math.ceil(f.t)} sn sonra fırından çıkar` : `Meyveler ${Math.ceil(f.t)} sn sonra olgunlaşır`);

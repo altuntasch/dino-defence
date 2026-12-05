@@ -462,7 +462,10 @@ D — korsan ördekler Mabeyn deniz kapısından çıkar, rıhtımdan dolaşıp 
 3. **🐎 Has Ahır (yeni):** ahıra dokun → atlar bahçe yollarında dörtnala koşar: bahçedeki hayvanlara 20 hasar, 1,4 sn sersemletme, küçükleri 50 birim geri iter (boss 0,6 sn). İlk kullanım 15. sn, bekleme 30 sn.
 4. **✨ Avizeler (70. sn, L2 gecesinin saray hali):** akşam olur, Bohemya kristali avizeler yanar: **saray içindeki yuvalardaki** dinolar (Harem, Mabeyn, havuz) %25 hızlı saldırır.
 5. **Teras yuvaları:** Mermer Köşk (büyük yuva, menzil ×1,1), iki deniz köşkü çatısı (Pteranodon, menzil ×1,3), rıhtımda 3 kara, denizde 2 su yuvası.
-6. **Boss "Sultan Koçu!"** — Mabeyn kapısından girer; kapıyı tam önünde kapatmak en etkili hamledir.
+6. **🟦 Mavi Salon (eklendi):** Havuzlu Salon'un hemen üstündeki kat; kesitte mavi-altın galeri ve iki yana bakan eyvanlar olarak çizilir. Eyvan bir çatı yuvasıdır: Pteranodon menzil ×1,4 ve saray içi sayıldığı için akşam avizelerinden de güç alır.
+7. **🪜 Merdivenler (eklendi):** Harem Binek Salonu'nun iki ucunda bahçelere çıkan merdivenler (kapı önleri), teras istinat duvarlarındaki taş merdivenler ve rıhtımdan bahçeye çıkış basamakları. Basamaklarda hayvanlar %40 yavaşlar; yanındaki yuvalar daha verimlidir.
+8. **🖼️ Tablolar (eklendi):** Harem ve Mabeyn'in duvarlarında altın çerçeveli Boğaz manzaraları. Dokununca 48 birim içindeki hayvanlar 3 sn hayran kalıp durur (bekleme 20 sn). Not: Beylerbeyi'ne özgü tablo listesi bulunamadı; Ayvazovski'nin Abdülaziz için çok sayıda Boğaz manzarası yaptığı biliniyor, tablolar genel "Boğaz manzarası" olarak çizildi.
+9. **Boss "Sultan Koçu!"** — Mabeyn kapısından girer; kapıyı tam önünde kapatmak en etkili hamledir.
 
 **Saygı kuralı:** saray bir müze; dinolar odaları korur, hiçbir şey yıkılmaz ya da yanmaz.
 
@@ -476,7 +479,7 @@ D — korsan ördekler Mabeyn deniz kapısından çıkar, rıhtımdan dolaşıp 
 | 97s+ | W5 Final "Sultan Koçu!" | 6 ördek + 2 dana + 3 tiftik + 5 kuzu + **Sultan Koçu** |
 
 **Prototip denge ölçümü:** dino koymayan oyuncu 45. sn'de kaybeder; denize hiç dino koymayan (yalnız kara) oyuncu kaybeder;
-yalnız raptor 10, Mosasaurus'lu karma 8, kapıları boss'a karşı kullanan oyuncu 16 yumurtayla kazanır.
+yalnız raptor 10, Mosasaurus'lu karma 7–8, kapıları, tabloları ve atları kullanan oyuncu 14–16 yumurtayla kazanır.
 İlk sürümde kayık yolcuları rıhtımdan yuvaya ~140 birimde vardığı için her strateji kaybediyordu; yolcular artık rıhtım
 boyunca sarayın yanından dolaşıp bahçe kapısından girer. Sultan Koçu 1500 → 1250 can, 300 → 240 yün.
 

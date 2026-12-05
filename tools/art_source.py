@@ -1130,7 +1130,7 @@ L6_K = "M420 372 V344 H250 C218 344 200 328 200 306 V292 H106 V145"
 L6_D = "M160 372 V316 H410 C428 316 440 310 440 300 V292 H534 V145"
 L6_PAL = (120, 165, 520, 282)   # saray dış duvarı
 L6_LAMPS = [(30, 50), (230, 52), (120, 128), (250, 128), (420, 128), (560, 52), (600, 128), (20, 150), (180, 300), (460, 300), (300, 112)]
-L6_CHAND = [(174, 184), (216, 184), (320, 180), (424, 184), (466, 184), (126 + 12, 276), (502, 276)]
+L6_CHAND = [(174, 184), (216, 184), (424, 184), (466, 184), (126 + 12, 276), (502, 276)]
 
 
 def _clip_path(d, x0, y0, x1, y1, inside=True):
@@ -1233,8 +1233,9 @@ def level6_bg():
         for d in (L6_A, L6_B):
             for seg in _clip_path(d, x0, y0, x1, y1, inside=False):
                 o.append(f'<path d="{seg}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
-    for x, y in [(200, 92), (200, 128), (60, 128), (580, 92), (580, 128)]:   # merdiven basamakları
-        o.append("".join(f'<path d="M{x-12} {y-6+i*4} H{x+12}" fill="none" stroke="#a89c84" stroke-width="1.6"/>' for i in range(4)))
+    for x, y in [(200, 94), (200, 128), (60, 128), (580, 94), (580, 128)]:   # taş merdivenler
+        o.append(f'<rect x="{x-15}" y="{y-10}" width="30" height="20" fill="#e2d8c4" stroke-width="2.5"/>'
+                 + "".join(f'<path d="M{x-15} {y-7+i*4.5} H{x+15}" fill="none" stroke="#a89c84" stroke-width="1.6"/>' for i in range(4)))
     # rıhtım + deniz
     o.append('<rect x="-5" y="282" width="650" height="22" fill="#ddd5c4" stroke-width="3.5"/>'
              + "".join(f'<path d="M{xx} 284 V302" fill="none" stroke="#c2b8a2" stroke-width="1.2"/>' for xx in range(0, 640, 20)))
@@ -1304,6 +1305,15 @@ def level6_bg():
              '<ellipse cx="316" cy="212" rx="22" ry="9" fill="#6fc6e6" stroke="none"/>'
              '<path d="M313 218 q-4 -12 6 -16 q8 -2 9 6 l4 -2 -2 6 q-6 2 -10 -2 q-2 6 -7 8 z" fill="#9aa6b0" stroke-width="2"/>'
              '<path d="M322 202 q-8 -10 -16 -2 M322 202 q8 -10 16 -2" fill="none" stroke="#e6f7fc" stroke-width="2"/>')
+    # Mavi Salon: Havuzlu Salon'un üstündeki kat; kesitte mavi-altın galeri ve iki yöne bakan eyvanlar
+    o.append('<rect x="276" y="168" width="88" height="22" rx="3" fill="#2f5fa8" stroke-width="3"/>'
+             '<rect x="280" y="171" width="80" height="16" rx="2" fill="none" stroke="#d4a83a" stroke-width="1.6"/>'
+             + "".join(f'<circle cx="{286+i*11}" cy="179" r="2" fill="#d4a83a" stroke="none"/>' for i in range(8))
+             + '<path d="M272 196 V178 Q280 166 288 178 V196 Z M352 196 V178 Q360 166 368 178 V196 Z" fill="#3d6fba" stroke-width="2.5"/>')
+    # Harem Binek Salonu merdivenleri: iki uçta bahçelere çıkan basamaklar (kapı önleri)
+    for mx in (240, 400):
+        o.append(f'<rect x="{mx-16}" y="140" width="32" height="24" fill="#e2d8c4" stroke-width="2.5"/>'
+                 + "".join(f'<path d="M{mx-16} {143+k*5} H{mx+16}" fill="none" stroke="#a89c84" stroke-width="1.6"/>' for k in range(4)))
     # avizeler (Bohemya kristali) ve cephe pilastrları
     for cx, cy in L6_CHAND:
         o.append(f'<circle cx="{cx}" cy="{cy}" r="6" fill="#fff6d0" stroke-width="2"/><circle cx="{cx}" cy="{cy}" r="2.4" fill="#c9a23a" stroke="none"/>')
