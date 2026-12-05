@@ -618,3 +618,96 @@ if __name__ == "__main__":
     bg.mkdir(parents=True, exist_ok=True)
     (bg / "level1_bg.svg").write_text(level1_bg(), encoding="utf-8")
     print("oyun arka planı yazıldı: art/backgrounds/level1_bg.svg")
+
+
+# --------------------------------------------------------------------------- LEVEL 2 · METROPOL arka planı
+L2_ROAD_A = "M-10 102 H340 V212 H460 V322 H650"
+L2_ROAD_B = "M460 -10 V212"
+L2_BUILDINGS = [  # x, y, w, h, renk
+    (10, 8, 92, 54, "#c7a3c4"), (114, 8, 98, 54, "#9fb1c4"), (224, 8, 92, 54, "#d6a98a"),
+    (10, 145, 96, 66, "#b4c49f"), (118, 145, 96, 66, "#c4b7a6"), (226, 145, 66, 66, "#9fb1c4"),
+    (372, 8, 62, 122, "#d6a98a"), (490, 8, 142, 92, "#c7a3c4"), (490, 112, 142, 70, "#b4c49f"), (362, 252, 58, 100, "#c4b7a6"),
+]
+L2_LAMPS = [(30, 82), (150, 122), (250, 82), (322, 150), (358, 228), (420, 192), (440, 250), (480, 120), (480, 40), (500, 302), (570, 342), (300, 122), (70, 122)]
+
+
+def _roof(x, y, w, h, c, rnd):
+    s = [f'<rect x="{x+6}" y="{y+8}" width="{w}" height="{h}" rx="4" fill="#000" opacity=".25" stroke="none"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}" stroke-width="4"/>',
+         f'<rect x="{x+5}" y="{y+5}" width="{w-10}" height="{h-10}" rx="2" fill="#fff" opacity=".12" stroke="none"/>']
+    for _ in range(rnd.randint(2, 4)):  # klima kutuları, su tankları
+        bx, by = x + rnd.randint(8, max(9, w - 22)), y + rnd.randint(8, max(9, h - 20))
+        if rnd.random() < .5:
+            s.append(f'<rect x="{bx}" y="{by}" width="14" height="10" rx="2" fill="#d9dde2" stroke-width="2.5"/><circle cx="{bx+7}" cy="{by+5}" r="3" fill="#8a9098" stroke="none"/>')
+        else:
+            s.append(f'<circle cx="{bx+7}" cy="{by+7}" r="7" fill="#a8743a" stroke-width="2.5"/><circle cx="{bx+7}" cy="{by+7}" r="3" fill="#6e4620" stroke="none"/>')
+    if rnd.random() < .4:
+        s.append(f'<rect x="{x+w-24}" y="{y+6}" width="16" height="16" rx="2" fill="#8fd0f0" stroke-width="2.5"/>')
+    return "".join(s)
+
+
+def level2_bg():
+    rnd = random.Random(21)
+    o = ['<rect width="640" height="360" fill="#bdb6a8" stroke="none"/>']
+    for _ in range(220):  # kaldırım taşları
+        x, y = rnd.randint(0, 640), rnd.randint(0, 360)
+        o.append(f'<rect x="{x}" y="{y}" width="8" height="5" fill="#a9a294" stroke="none" opacity=".6"/>')
+    # park
+    o.append('<rect x="14" y="228" width="290" height="120" rx="14" fill="#6fae58" stroke-width="4"/>'
+             '<path d="M20 300 Q100 260 160 285 T300 270" fill="none" stroke="#e8d9b0" stroke-width="10"/>'
+             '<ellipse cx="240" cy="315" rx="34" ry="16" fill="#4aa8d8" stroke-width="3"/><path d="M226 312 q6 -4 12 0" fill="none" stroke="#bfe3f5" stroke-width="2"/>')
+    for x, y, r in [(40, 250, 14), (70, 330, 16), (120, 248, 12), (280, 245, 13), (290, 335, 11), (200, 335, 12), (30, 300, 10)]:
+        o.append(f'<circle cx="{x+3}" cy="{y+5}" r="{r}" fill="#000" opacity=".2" stroke="none"/><circle cx="{x}" cy="{y}" r="{r}" fill="#3d7a33" stroke-width="3"/><circle cx="{x-r*.3:.0f}" cy="{y-r*.3:.0f}" r="{r*.35:.0f}" fill="#fff" opacity=".18" stroke="none"/>')
+    # binalar
+    for b in L2_BUILDINGS:
+        o.append(_roof(*b, rnd))
+    # müze (yuvanın evi)
+    o.append('<rect x="506" y="214" width="132" height="76" rx="4" fill="#000" opacity=".25" stroke="none"/>'
+             '<rect x="500" y="206" width="132" height="76" rx="4" fill="#efe6d2" stroke-width="4"/>'
+             '<path d="M500 206 L566 186 L632 206 Z" fill="#e2d4b4" stroke-width="4"/>'
+             + "".join(f'<circle cx="{512+i*15}" cy="278" r="5" fill="#fffaf0" stroke-width="2.5"/>' for i in range(9))
+             + '<path d="M544 234 q8 -10 16 0 q8 10 16 0 M552 244 h32 M556 252 v10 M580 252 v10" fill="none" stroke="#a8956a" stroke-width="4"/>'
+             '<rect x="590" y="226" width="30" height="20" rx="3" fill="#8fd0f0" stroke-width="2.5"/>')
+    # yollar: kaldırım bandı -> kenar -> asfalt -> şerit
+    for w, c in ((48, "#d7d0c2"), (36, "#2a1a12"), (32, "#4a4d52")):
+        for d in (L2_ROAD_A, L2_ROAD_B):
+            o.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>')
+    for d in (L2_ROAD_A, L2_ROAD_B):
+        o.append(f'<path d="{d}" fill="none" stroke="#f2e6c8" stroke-width="2" stroke-dasharray="10 9" stroke-linejoin="round"/>')
+    for (x, y, vert) in [(318, 102, True), (340, 128, False), (460, 190, False), (440, 212, True), (482, 212, True), (460, 300, False)]:  # yaya geçitleri
+        for k in range(-12, 13, 6):
+            o.append(f'<rect x="{x-1.5 if vert else x+k-1.5}" y="{y+k-1.5 if vert else y-1.5}" width="{3 if not vert else 10}" height="{10 if not vert else 3}" fill="#f5f1e6" stroke="none" transform="translate({-5 if vert else 0} {0 if vert else -5})"/>')
+    # sokak lambaları
+    for x, y in L2_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff6c8" stroke-width="2.5"/>')
+    # park etmiş arabalar
+    for x, y, c, r in [(200, 122, "#e04a3a", 0), (40, 82, "#4a90d9", 0), (480, 70, "#f0c040", 90), (600, 342, "#5fae6a", 0), (392, 228, "#d9dde2", 0)]:
+        o.append(f'<g transform="rotate({r} {x} {y})"><rect x="{x-12}" y="{y-6}" width="24" height="12" rx="4" fill="{c}" stroke-width="2.5"/>'
+                 f'<rect x="{x-5}" y="{y-4}" width="10" height="8" rx="2" fill="#8fd0f0" stroke="none" opacity=".9"/></g>')
+    # çiftlik kamyonu (giriş A)
+    o.append('<rect x="-30" y="84" width="58" height="34" rx="4" fill="#b8332a" stroke-width="4"/>'
+             '<path d="M-26 88 L24 114 M24 88 L-26 114" fill="none" stroke="#f5f1e6" stroke-width="4"/>'
+             '<rect x="28" y="92" width="10" height="18" rx="2" fill="#6e4620" stroke-width="3"/>')
+    # otoyol tabelası (giriş B)
+    o.append('<rect x="480" y="2" width="40" height="18" rx="3" fill="#2f7d4f" stroke-width="3"/><path d="M488 11 h22 m-6 -5 l6 5 l-6 5" fill="none" stroke="#fff" stroke-width="2.5"/>')
+    return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
+
+
+def level2_lights():
+    rnd = random.Random(5)
+    o = ['<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="w"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient></defs>']
+    for x, y in L2_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="30" fill="url(#g)" stroke="none"/>')
+    for x, y, w, h, _ in L2_BUILDINGS:
+        for _ in range(rnd.randint(2, 4)):
+            o.append(f'<circle cx="{x+rnd.randint(10, w-10)}" cy="{y+rnd.randint(10, h-10)}" r="{rnd.randint(8, 14)}" fill="url(#w)" stroke="none"/>')
+    o.append('<ellipse cx="566" cy="250" rx="80" ry="50" fill="url(#w)" stroke="none" opacity=".7"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">{"".join(o)}</svg>\n'
+
+
+if __name__ == "__main__":
+    bg = ROOT / "art" / "backgrounds"
+    (bg / "level2_bg.svg").write_text(level2_bg(), encoding="utf-8")
+    (bg / "level2_lights.svg").write_text(level2_lights(), encoding="utf-8")
+    print("Level 2 arka planı + gece ışıkları yazıldı")

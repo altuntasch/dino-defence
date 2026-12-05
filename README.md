@@ -5,7 +5,7 @@ yuvadaki yumurtalara saldıran çiftlik hayvanları (tavuktan bizona) durdurulur
 3 level (Orman · Metropol · Volkan Adası), level başına ~2 dakika. Ücretli oyun (4,99 USD), uygulama içi satın alma yok.
 
 - **Tasarım dokümanı:** [`GAME_DESIGN.md`](GAME_DESIGN.md)
-- **Oynanabilir Level 1:** [`dist/level1.html`](dist/level1.html) — tarayıcıda açılır, kurulum gerekmez
+- **Oynanabilir oyun (Level 1 + Level 2):** [`dist/index.html`](dist/index.html) — tarayıcıda açılır, kurulum gerekmez
 - **Animasyon editörü:** [`art/rig-studio.html`](art/rig-studio.html) — Rig Stüdyosu (DinoRig)
 - **Konsept sayfası:** [`art/character_sheet.html`](art/character_sheet.html)
 
@@ -20,7 +20,8 @@ node tools/render-assets.cjs         # PNG @1x/@2x, sprite atlası, galeri
 node tools/export-rig.cjs            # SVG -> DinoRig iskeletleri + geçici animasyonlar
 node tools/preview-rig.cjs           # animasyonları oynatıp doğrular (hit olayı testi)
 node tools/build-rig-studio.cjs      # Rig Stüdyosu
-node tools/build-level1.cjs          # dist/level1.html
+node tools/render-backgrounds.cjs    # level arka planları (WebP)
+node tools/build-game.cjs            # dist/index.html
 ```
 Gereken: Python 3 + Pillow, Node 18+, `playwright` (Chromium).
 

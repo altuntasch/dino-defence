@@ -275,7 +275,7 @@ nehir. Paralaks katmanlar: uzak dağ → ağaç taçları → yol → ön planda
 | 70-95s | W4 | 10 tavuk + 2 horoz + 4 koyun (A+B) | Stego ile yün kırpma |
 | 95-120s | W5 Final "Kümes İsyanı" | 16 tavuk + 3 hindi + 4 koyun + **Dev Horoz** | aktif yetenekler |
 
-**Prototip denge ölçümü** (hızlandırılmış simülasyon, strateji başına 3 oyun): dino koymayan oyuncu 46. sn'de kaybeder. Yalnızca raptor koyan 6–7 yumurtayla, karışık dino koyup yükselten 11–14 yumurtayla kazanır. Meteor, kükreme ve devrik ağacı da kullanan oyuncu 14–20 yumurta kurtarır; üç yıldız ustalık ister. Level ~2 dk 9 sn sürer.
+**Prototip denge ölçümü** (hızlandırılmış simülasyon, strateji başına 3 oyun): dino koymayan oyuncu 46. sn'de kaybeder. Yalnızca raptor koyan 6–7 yumurtayla, karışık dino koyup yükselten 11–14 yumurtayla kazanır. Meteor, kükreme ve devrik ağacı da kullanan oyuncu 12–20 yumurta kurtarır; üç yıldız ustalık ister. Level ~2 dk 9 sn sürer. (Ortak motora geçişte Dev Horoz geri itmeye bağışık oldu; ölçüm 12–14 yumurtaya indi.)
 
 ### 6.2 Level 2 — Metropol 🏙️ (çoklu yol + çevre etkileşimi)
 
@@ -286,7 +286,8 @@ Yuva: **Doğa Tarihi Müzesi**'nin bahçesinde (dino iskeletleri arasında — g
 **Yerleşim:**
 - **A – Çiftlik Kamyonu** (sol cadde; kamyonun arka kapağı açılır, hayvanlar döker) ve **B – Otoyol** (üst).
 - Yollar kavşakta birleşir; ızgara şehir blokları arasında keskin 90° dönüşler (Trike hat saldırısı için uzun düzlükler).
-- 8 kara slotu (kaldırım), 3 **çatı slotu (P)** sadece Pteranodon, 1 **Park (B)** büyük slotu → Brachio.
+- 8 kara slotu (kaldırım), 3 **çatı slotu (P)** sadece Pteranodon, 1 **Park (B)** büyük slotu → Brachio (parkta görüş açık: menzil ×1,2).
+- Rota A batıdan girer, iki keskin dönüşle müze bahçesine iner; Rota B kuzeyden iner ve ikinci kavşakta A'ya katılır.
 
 **Özel mekanikler:**
 1. **Trafik Işığı 🚦:** tıkla → 3 sn kırmızı, o kavşaktaki düşmanlar durur. Cooldown 15 sn. (2 adet)
@@ -296,15 +297,21 @@ Yuva: **Doğa Tarihi Müzesi**'nin bahçesinde (dino iskeletleri arasında — g
 
 **Açık dinolar:** +Triceratops, +Brachiosaurus, +Pteranodon · **Yeni düşmanlar:** Kuzu, Dana, Antilop
 
-| Zaman | Dalga | İçerik |
+**Yeni düşman davranışları (oynanabilir sürümde):** Kuzu → 60 birim içindeki dinolar %15 yavaş saldırır (kalp efekti). Dana → geri itilemez, zırh 3. Antilop → 7 sn'de bir 40 birim sıçrar, tırnakların %30'undan kaçar. **Rodeo Dana** (boss: 1500 can, zırh 4, 8 yumurta) canı yarıya inince sırtındaki kovboy kuzu hızlanmış olarak atlar ("YİİHAA!").
+**Yeni dino davranışları:** Triceratops → hedef doğrultusunda menzil boyunca delici hat; vurduklarının zırhını 4 sn −3 (Sv2: −5) kırar; Sv3 12 sn'de bir hücum. Brachiosaurus → hedefte 80 (Sv2: 110) yarıçaplı ezme, %40 yavaşlatma, ekran sarsıntısı; Sv3 20 sn'de bir tüm haritaya deprem. Pteranodon → çatıdan hedefe dalıp döner, varsayılan hedef "en hızlı"; Sv2 küçük hayvanları 150 birim geri taşır, Sv3 ikinci hedef.
+
+| Zaman | Dalga | İçerik (oynanabilir sürüm, denge sonrası) |
 |---|---|---|
-| 0-10s | Hazırlık | 300 💰 |
-| 10-30s | W1 | 10 tavuk + 6 kuzu (A) |
-| 30-50s | W2 | 4 hindi + 6 koyun (A) + 4 antilop (B) |
-| 50-70s | W3 | 3 dana + 12 kuzu (B, bir kısmı metroya girer) |
-| 60s | 🌙 Gece olayı | |
-| 70-95s | W4 | 6 antilop + 4 dana + 8 koyun (A+B) |
-| 95-120s | W5 Final "Rodeo" | 20 karışık + **Rodeo Dana** |
+| 0-12s | Hazırlık | 400 💰 (L2 düşman canı ×0,85) |
+| 12-32s | W1 | 10 tavuk + 4 kuzu (A) |
+| 32-52s | W2 | 3 hindi + 2 koyun (A) + 3 antilop (B) |
+| 52-72s | W3 | 2 dana + 8 kuzu (A, kuzuların yarısı metroya girer) |
+| 60s | 🌙 Gece olayı | ekran kararır, sokak lambaları ve vitrinler yanar |
+| 72-95s | W4 | 3 antilop (B) + 2 dana (A, metro) + 4 koyun (A) |
+| 95s+ | W5 Final "Rodeo!" | 8 kuzu + 4 antilop + 4 koyun + 2 dana + **Rodeo Dana** |
+
+**Prototip denge ölçümü** (strateji başına 3 oyun): dino koymayan oyuncu 48. sn'de kaybeder. Yalnızca raptor koyan oyuncu çoğunlukla 3–5 yumurtayla zar zor kazanır ya da kaybeder (antiloplar ve danalar yeni dinoları gerektirir). Trike + Ptera + Stego + Brachio karması 5–15, trafik ışığı ve yetenekleri de kullanan oyuncu 13–18 yumurta kurtarır. Level ~2 dk 15 sn sürer.
+İlk tasarımdaki dalgalar (W1 6 kuzu, W4 6 antilop + 4 dana + 8 koyun, 20 karışık final) her stratejide 80. saniyeden önce kaybettirdiği için hafifletildi. Antilop hızı 110→75, canı 200→130; kuzu hızı 85→70; dana canı 480→380 (`data/enemies.json`).
 
 ### 6.3 Level 3 — Volkan Adası 🌋 (deniz + kara, dinamik harita)
 
@@ -570,10 +577,10 @@ Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri günc
 | Sprint (1 hf) | Hedef | Çıktı |
 |---|---|---|
 | **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
-| **S1** 🟡 | Mobil prototip (**Level 1 oynanabilir sürümü hazır:** `dist/level1.html`) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S1** 🟡 | Mobil prototip (**Level 1 + Level 2 oynanabilir sürümü hazır:** `dist/index.html`) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
 | **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
 | **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
-| **S4** | Level 2 | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
+| **S4** 🟡 | Level 2 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
 | **S5** | Level 3 | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
 | **S6** | Denge + içerik | Headless simülatör ile denge, Zor mod + meydan okumalar + Sonsuz Ada (çıkışta dahil), cihaz matrisi testleri, i18n |
 | **S7** | Yayın | Performans, mağaza görselleri, fragman, App Store/Google Play gönderimi (4,99 USD), web demosu |
@@ -619,12 +626,13 @@ dino-defence/
     ├─ render-assets.cjs         ← SVG→PNG→atlas→galeri pipeline (Playwright)
     ├─ export-rig.cjs            ← SVG→DinoRig (kemik, slot, geçici animasyonlar, hit olayı, atlas)
     ├─ build-rig-studio.cjs      ← Rig Stüdyosu'nu karakterler gömülü olarak derler
-    ├─ build-level1.cjs          ← Level 1'i tek HTML dosyası olarak derler (→ dist/level1.html)
+    ├─ render-backgrounds.cjs    ← level arka planlarını SVG'den 1280×720 WebP'ye çevirir
+    ├─ build-game.cjs            ← oyunu tek HTML dosyası olarak derler (→ dist/index.html)
     ├─ rig-studio/studio.html    ← editör kaynağı
     └─ preview-rig.cjs           ← DinoRig ile oynatıp doğrular (kare şeridi + hit testi)
 src/
 ├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
-└─ game/level1.html              ← Level 1 oyun kaynağı (Phaser 3.90 + DinoRig, dokunmatik HUD)
+└─ game/game.html                ← oyun kaynağı: ortak motor + LEVELS ayarları (Phaser 3.90 + DinoRig, dokunmatik HUD)
 dist/
-└─ level1.html                   ← oynanabilir Level 1 (tüm görseller gömülü, kurulumsuz)
+└─ index.html                    ← oynanabilir oyun: level seçimi, Level 1 + Level 2 (tüm görseller gömülü, kurulumsuz)
 ```
