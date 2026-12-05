@@ -13,6 +13,6 @@
                "ozel": "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; sadece 2x2 büyük slot", "yukseltme": ["Ağır Adım: alan 110px", "Deprem: 20 sn'de bir tüm haritaya 25 hasar"], "level": 2 },
   "ptera":   { "ad": "Pteranodon", "rol": "Hava birimi (yukarıdan dalış)", "maliyet": 130, "hasar": 22, "atisAraligi": 1.4, "menzil": 220, "hedef": ["kara","deniz"], "slot": "cati",
                "ozel": "Çatı/uçurum slotu; hızlı düşmanlara öncelik", "yukseltme": ["Kaldır-At: küçük düşmanı kapıp yolun başına bırakır", "Sürü: 2. pteranodon"], "level": 2 },
-  "mosa":    { "ad": "Mosasaurus", "rol": "Deniz canavarı (sudan atlayıp ısırır)", "maliyet": 160, "hasar": 120, "atisAraligi": 3.0, "menzil": 150, "hedef": ["deniz","kiyi"], "slot": "su",
+  "mosa":    { "ad": "Mosasaurus", "rol": "Deniz canavarı (sudan atlayıp ısırır)", "maliyet": 140, "hasar": 120, "atisAraligi": 3.0, "menzil": 150, "hedef": ["deniz","kiyi"], "slot": "su",
                "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır", "yukseltme": ["Derin Dalış: menzil 200", "Girdap: deniz şeridini 3 sn %60 yavaşlatır"], "level": 3 }
 }

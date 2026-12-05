@@ -1,13 +1,13 @@
-// Oyunun tamamını (Level 1 + Level 2) tek bir HTML dosyası olarak derler -> dist/index.html
+// Oyunun tamamını (Level 1-3) tek bir HTML dosyası olarak derler -> dist/index.html
 // Tüm görseller, rig verileri ve oyun verisi gömülür; yalnızca Phaser CDN'den yüklenir.
 // Çalıştır: node tools/build-game.cjs  (önce export-rig.cjs, render-assets.cjs, render-backgrounds.cjs)
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const b64 = (f, mime = 'image/png') => `data:${mime};base64,` + fs.readFileSync(f).toString('base64');
-const NEED = ['dino_raptor', 'dino_trex', 'dino_stego', 'dino_pachy', 'dino_trike', 'dino_brachio', 'dino_ptera',
-  'enemy_tavuk', 'enemy_horoz', 'enemy_hindi', 'enemy_koyun', 'enemy_kuzu', 'enemy_dana', 'enemy_antilop', 'prop_yuva'];
-const BGS = ['level1_bg', 'level2_bg', 'level2_lights'];
+const NEED = ['dino_raptor', 'dino_trex', 'dino_stego', 'dino_pachy', 'dino_trike', 'dino_brachio', 'dino_ptera', 'dino_mosa',
+  'enemy_tavuk', 'enemy_horoz', 'enemy_hindi', 'enemy_koyun', 'enemy_kuzu', 'enemy_dana', 'enemy_antilop', 'enemy_bizon', 'enemy_ordek', 'prop_yuva'];
+const BGS = ['level1_bg', 'level2_bg', 'level2_lights', 'level3_bg', 'level3_tide'];
 const chars = {}, thumbs = {}, bgs = {};
 for (const n of NEED) {
   const d = path.join(ROOT, 'art', 'rig', n);

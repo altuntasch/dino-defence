@@ -334,8 +334,28 @@ taş **Tapınak Yuva**. Su shader'ı (dalga kaydırma), köpük, martılar.
 
 **Açık dinolar:** tüm 8 · **Düşmanlar:** tüm kara + Korsan Ördek + Sal + Kaptan Bizon
 
-| Zaman | Dalga | İçerik |
+**Oynanabilir sürümde uygulananlar:**
+- **Harita:** Tapınak yuva adanın kuzeybatısında; ana patika adayı volkanın çevresinde dolanarak yuvaya çıkar (~900 birim). Sal rotası batıdan, feribot güneyden (iskelenin ucuna yanaşır, yolcular iskeleden yürür), ördek filosu doğu kıyısı boyunca gelir; hepsi ana patikaya katılır.
+- **Deniz katmanı:** Rotaların iniş noktasına kadarki kısmı denizdir. Sudaki hayvanlara yalnız Raptor, Pteranodon ve Mosasaurus yetişir. Yüzmeyen hayvanlar suda %30 yavaştır.
+- **Mosasaurus:** yalnız 4 su yuvasına konur; denizdeki ve kıyıya yeni çıkmış (ilk 60 birim) hayvanlara sıçrayıp ısırır. ≤60 canlı deniz birimini tek ısırıkta yutar, sallara 1,7 kat hasar verir. Sv2 menzil 200, Sv3 girdap (sudakileri 3 sn %60 yavaşlatır). Fiyat 160→140.
+- **Sal / Feribot:** sal kıyıya varınca 4 yolcu (kuzu, koyun) indirir; denizde batırılırsa yolcular suda yüzerek gelir (Mosasaurus'a kolay av). Feribot (900 can, zırh 3) Kaptan Bizon + 2 dana taşır.
+- **Bizon:** 8 sn'de bir 2 sn izdiham (hız 90); sersemletme yarı sürer. **Kaptan Bizon** (boss): 1500 can, zırh 5, 6 yumurta.
+- **Gelgit (60. sn):** 5 sn önce uyarı; batıda kum dili ve kum yolu belirir, 4. ve 5. dalganın bir kısmı bu yoldan gelir. Kum dilindeki su yuvası karaya döner; üzerindeki Mosasaurus boş bir su yuvasına yüzer, yoksa parası iade edilir.
+- **Volkan (90. ve 110. sn):** 3 lav bombası; düşeceği yerde 2 sn önce gölge belirir. 40 birim içindeki hayvanlara 200 hasar; boş yuvaları 5 sn kızdırır (yerleştirme yok), dinolara zarar vermez.
+
+| Zaman | Dalga | İçerik (oynanabilir sürüm, denge sonrası) |
 |---|---|---|
+| 0-12s | Hazırlık | 450 💰 (L3 düşman canı ×0,95) |
+| 12-32s | W1 | 8 korsan ördek (doğu, deniz) + 8 tavuk (güney iskele) |
+| 32-52s | W2 | 2 sal (batı, 8 yolcu) + 3 antilop (güney) |
+| 52-72s | W3 | 6 ördek + 2 dana (batı) + 5 hindi (güney) · 60s **Gelgit** |
+| 72-97s | W4 | 2 sal + 1 bizon + 6 kuzu (kum yolu) · 90s **Volkan** |
+| 97s+ | W5 Final "Kaptan Bizon!" | Feribot (Kaptan Bizon + 2 dana) + 2 dana + 6 ördek + 4 kuzu · 110s ikinci volkan |
+
+**Prototip denge ölçümü** (strateji başına 3 oyun): dino koymayan oyuncu 48. sn'de kaybeder. Yalnız kara dinoları koyan oyuncu 10–14, Mosasaurus'lu karma 7–11, Brachio + Mosasaurus + yetenek kullanan oyuncu 9–13 yumurtayla kazanır. Kaptan Bizon'u durdurmak (feribotu denizde batırmak ya da meteor + kükreme ile karşılamak) üç yıldızın anahtarıdır. Level ~2 dk 5 sn sürer.
+İlk denemede yollar çok kısaydı (~330 birim; hayvanlar yuvaya 5 sn'de varıyordu); harita, patika volkanı dolaşacak şekilde yeniden çizildi. Bizon değerleri 2200 can / zırh 6 / 10 yumurta → 1100 / 4 / 4 (`data/enemies.json`).
+
+---|---|---|
 | 0-10s | Hazırlık | 350 💰 |
 | 10-30s | W1 | 10 korsan ördek (deniz) + 8 tavuk (iskele) |
 | 30-50s | W2 | 2 sal (8 yolcu) + 4 antilop |
@@ -577,11 +597,11 @@ Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri günc
 | Sprint (1 hf) | Hedef | Çıktı |
 |---|---|---|
 | **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
-| **S1** 🟡 | Mobil prototip (**Level 1 + Level 2 oynanabilir sürümü hazır:** `dist/index.html`) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S1** 🟡 | Mobil prototip (**3 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
 | **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
 | **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
 | **S4** 🟡 | Level 2 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
-| **S5** | Level 3 | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
+| **S5** 🟡 | Level 3 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
 | **S6** | Denge + içerik | Headless simülatör ile denge, Zor mod + meydan okumalar + Sonsuz Ada (çıkışta dahil), cihaz matrisi testleri, i18n |
 | **S7** | Yayın | Performans, mağaza görselleri, fragman, App Store/Google Play gönderimi (4,99 USD), web demosu |
 
@@ -634,5 +654,5 @@ src/
 ├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
 └─ game/game.html                ← oyun kaynağı: ortak motor + LEVELS ayarları (Phaser 3.90 + DinoRig, dokunmatik HUD)
 dist/
-└─ index.html                    ← oynanabilir oyun: level seçimi, Level 1 + Level 2 (tüm görseller gömülü, kurulumsuz)
+└─ index.html                    ← oynanabilir oyun: level seçimi, 3 level (tüm görseller gömülü, kurulumsuz)
 ```

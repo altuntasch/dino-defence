@@ -711,3 +711,174 @@ if __name__ == "__main__":
     (bg / "level2_bg.svg").write_text(level2_bg(), encoding="utf-8")
     (bg / "level2_lights.svg").write_text(level2_lights(), encoding="utf-8")
     print("Level 2 arka planı + gece ışıkları yazıldı")
+
+
+# --------------------------------------------------------------------------- LEVEL 3 · VOLKAN ADASI arka planı
+# Rotalar oyunla aynı (src/game/game.html LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
+def _cr(pts):
+    """Catmull-Rom noktaları -> yumuşak kübik SVG yolu (oyun da aynı yolu kullanır)."""
+    P = [pts[0]] + pts + [pts[-1]]
+    d = f"M{pts[0][0]} {pts[0][1]}"
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f" C{c1[0]:.0f} {c1[1]:.0f} {c2[0]:.0f} {c2[1]:.0f} {p2[0]} {p2[1]}"
+    return d
+
+
+# Rotalar oyunla aynı (src/game/game.html LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
+L3_W = _cr([(-10, 236), (40, 236), (80, 232), (118, 228), (165, 258), (240, 284), (330, 284), (420, 278), (495, 250), (530, 196),
+            (518, 140), (470, 112), (428, 140), (392, 176), (330, 192), (262, 182), (222, 152), (205, 138)])
+L3_S = _cr([(150, 372), (190, 360), (240, 354), (282, 352), (302, 350), (302, 326), (302, 302), (318, 288), (330, 284)])
+L3_NE = _cr([(650, 286), (610, 276), (592, 232), (594, 190), (590, 140), (564, 108), (540, 120), (518, 140)])
+L3_C = _cr([(-10, 118), (40, 122), (92, 128), (140, 142), (160, 190), (165, 258)])
+L3_LAND = {"W": (118, 228), "S": (302, 350), "NE": (564, 108)}
+L3_ISLAND = ("M120 150 C140 100 230 70 330 60 C420 52 520 62 556 96 C580 130 570 220 560 250 "
+             "C540 296 480 314 420 314 C330 318 230 312 170 288 C120 265 100 200 120 150 Z")
+L3_SANDBAR = "M-10 96 C40 100 100 106 136 126 C150 150 128 196 100 206 C68 214 38 198 26 172 C16 150 -10 146 -10 146 Z"
+L3_SLOTS = [(195, 205), (230, 228), (370, 232), (440, 224), (478, 180), (488, 82), (128, 190), (552, 160),
+            (334, 128), (300, 236), (80, 272), (70, 172), (400, 340), (626, 232)]
+L3_NEST = (205, 138)
+
+
+def _sample_path(d, n=12):
+    """M/L/C komutlu basit yol -> nokta listesi."""
+    import re
+    tok = re.findall(r"[MLCZ]|-?\d+(?:\.\d+)?", d)
+    pts, i, cur, cmd = [], 0, (0, 0), "M"
+    while i < len(tok):
+        if tok[i] in "MLCZ":
+            cmd = tok[i]; i += 1
+            if cmd == "Z":
+                continue
+        if cmd == "M":
+            cur = (float(tok[i]), float(tok[i + 1])); pts.append(cur); i += 2; cmd = "L"
+        elif cmd == "L":
+            cur = (float(tok[i]), float(tok[i + 1])); pts.append(cur); i += 2
+        elif cmd == "C":
+            c1, c2, e = [(float(tok[i + k]), float(tok[i + k + 1])) for k in (0, 2, 4)]; i += 6
+            for s in range(1, n + 1):
+                t = s / n; u = 1 - t
+                pts.append((u**3 * cur[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t**3 * e[0],
+                            u**3 * cur[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t**3 * e[1]))
+            cur = e
+    return pts
+
+
+def _split_at(pts, p):
+    i = min(range(len(pts)), key=lambda k: (pts[k][0] - p[0]) ** 2 + (pts[k][1] - p[1]) ** 2)
+    return pts[:i + 1], pts[i:]
+
+
+def _pts_d(pts):
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+
+
+def _palm(x, y, s, rnd):
+    lean = rnd.uniform(-10, 10)
+    o = [f'<ellipse cx="{x+6}" cy="{y+2}" rx="{14*s:.0f}" ry="{5*s:.0f}" fill="#000" opacity=".2" stroke="none"/>',
+         f'<path d="M{x} {y} Q{x+lean*.5:.0f} {y-14*s:.0f} {x+lean:.0f} {y-28*s:.0f}" fill="none" stroke="{OL}" stroke-width="{7*s:.1f}"/>'
+         f'<path d="M{x} {y} Q{x+lean*.5:.0f} {y-14*s:.0f} {x+lean:.0f} {y-28*s:.0f}" fill="none" stroke="#a8743a" stroke-width="{4*s:.1f}"/>']
+    tx, ty = x + lean, y - 28 * s
+    for a in range(0, 360, 72):
+        a2 = a + rnd.uniform(-12, 12)
+        import math
+        ex, ey = tx + math.cos(math.radians(a2)) * 18 * s, ty + math.sin(math.radians(a2)) * 11 * s
+        mx, my = tx + math.cos(math.radians(a2 - 25)) * 12 * s, ty + math.sin(math.radians(a2 - 25)) * 9 * s - 4 * s
+        o.append(f'<path d="M{tx:.1f} {ty:.1f} Q{mx:.1f} {my:.1f} {ex:.1f} {ey:.1f} Q{(tx+ex)/2:.1f} {(ty+ey)/2+3*s:.1f} {tx:.1f} {ty:.1f} Z" fill="#4f9a3a" stroke-width="2.5"/>')
+    o.append(f'<circle cx="{tx:.1f}" cy="{ty+2:.1f}" r="{3*s:.1f}" fill="#7a5a2a" stroke-width="2"/>')
+    return "".join(o)
+
+
+def level3_bg():
+    rnd = random.Random(31)
+    W, S, NE, C = (_sample_path(d) for d in (L3_W, L3_S, L3_NE, L3_C))
+    wW, lW = _split_at(W, L3_LAND["W"]); wS, lS = _split_at(S, L3_LAND["S"]); wNE, lNE = _split_at(NE, L3_LAND["NE"])
+    land_paths = [lW, lS, lNE]
+    o = ['<defs><radialGradient id="sea" cx=".55" cy=".52" r=".7"><stop offset=".45" stop-color="#3fb0d8"/><stop offset="1" stop-color="#1f6fa8"/></radialGradient>'
+         '<radialGradient id="sun3" cx="0.8" cy="0.05" r="0.9"><stop offset="0" stop-color="#fff6c8" stop-opacity=".3"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs>',
+         '<rect width="640" height="360" fill="url(#sea)" stroke="none"/>']
+    for _ in range(70):  # dalgacıklar
+        x, y = rnd.randint(0, 640), rnd.randint(0, 360)
+        o.append(f'<path d="M{x} {y} q6 -4 12 0 q6 4 12 0" fill="none" stroke="#bfe9f7" stroke-width="2" opacity=".55"/>')
+    # sığlık halesi + kumsal + çim
+    o.append(f'<path d="{L3_ISLAND}" fill="#7fd6ea" stroke="none" transform="translate(360 190) scale(1.1) translate(-360 -190)" opacity=".8"/>')
+    o.append(f'<path d="{L3_ISLAND}" fill="#f0dc9e" stroke-width="5"/>')
+    o.append(f'<path d="{L3_ISLAND}" fill="#62a84f" stroke-width="4" transform="translate(352 186) scale(.86) translate(-352 -186)"/>')
+    for _ in range(90):  # çim tutamları
+        x, y = rnd.randint(150, 540), rnd.randint(90, 290)
+        o.append(f'<path d="M{x} {y} l2 -5 l2 5 l2 -4 l2 4" fill="none" stroke="#85c063" stroke-width="1.5"/>')
+    # deniz şeritleri (köpük izi)
+    for pts in (wW, wS, wNE):
+        o.append(f'<path d="{_pts_d(pts)}" fill="none" stroke="#e6f7fc" stroke-width="3" stroke-dasharray="9 9" opacity=".8"/>')
+    # volkan
+    o.append('<ellipse cx="334" cy="142" rx="62" ry="14" fill="#000" opacity=".2" stroke="none"/>'
+             '<path d="M270 140 C290 120 304 84 314 70 L354 70 C364 84 378 120 398 140 Z" fill="#7a5a44" stroke-width="5"/>'
+             '<path d="M300 132 C310 110 318 90 322 76 M346 76 C352 96 360 116 370 134" fill="none" stroke="#5e4433" stroke-width="4"/>'
+             '<path d="M314 70 L354 70 L348 80 Q334 74 320 80 Z" fill="#ff6a2a" stroke-width="3"/>'
+             '<path d="M328 78 C326 92 332 100 328 112 M342 78 C346 90 340 98 344 108" fill="none" stroke="#ff8a3a" stroke-width="4"/>'
+             '<path d="M328 78 C326 92 332 100 328 112 M342 78 C346 90 340 98 344 108" fill="none" stroke="#ffd34a" stroke-width="1.6"/>')
+    # patikalar
+    for w, c in ((30, OL), (26, "#b08a52"), (20, "#d8b878")):
+        for pts in land_paths:
+            o.append(f'<path d="{_pts_d(pts)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    # iskele (güney) ve sal rıhtımı (batı)
+    o.append('<rect x="291" y="300" width="22" height="64" fill="#a8743a" stroke-width="4"/>'
+             + "".join(f'<path d="M291 {y} H313" fill="none" stroke="#6e4620" stroke-width="2.5"/>' for y in range(310, 364, 9))
+             + '<circle cx="288" cy="340" r="4" fill="#6e4620" stroke-width="2.5"/><circle cx="316" cy="340" r="4" fill="#6e4620" stroke-width="2.5"/>')
+    o.append('<rect x="96" y="216" width="26" height="24" rx="3" fill="#a8743a" stroke-width="3.5"/><path d="M100 222 H118 M100 228 H118 M100 234 H118" fill="none" stroke="#6e4620" stroke-width="2"/>')
+    # tapınak yuva platformu
+    nx, ny = L3_NEST
+    o.append(f'<ellipse cx="{nx+4}" cy="{ny+8}" rx="46" ry="22" fill="#000" opacity=".22" stroke="none"/>'
+             f'<ellipse cx="{nx}" cy="{ny}" rx="44" ry="22" fill="#cfc2a4" stroke-width="4"/><ellipse cx="{nx}" cy="{ny-3}" rx="34" ry="15" fill="#e2d7bc" stroke-width="3"/>')
+    for dx in (-46, 46):
+        o.append(f'<rect x="{nx+dx-6}" y="{ny-40}" width="12" height="40" rx="2" fill="#e2d7bc" stroke-width="3.5"/><rect x="{nx+dx-9}" y="{ny-46}" width="18" height="8" rx="2" fill="#cfc2a4" stroke-width="3"/>')
+    # palmiyeler, taşlar
+    keep = [(x, y) for x, y in L3_SLOTS] + [L3_NEST, (334, 110), (150, 112)]
+    palms = []
+    for _ in range(500):
+        x, y = rnd.randint(130, 560), rnd.randint(80, 300)
+        if any(_near_poly(x, y, p, 26) or _near_poly(x, y - 24, p, 22) for p in land_paths + [C]) or any((x - a) ** 2 + (y - 14 - b) ** 2 < 40 ** 2 for a, b in keep):
+            continue
+        if 268 < x < 400 and 60 < y < 150:
+            continue
+        if any((x - a) ** 2 + (y - b) ** 2 < 26 ** 2 for a, b in palms):
+            continue
+        palms.append((x, y))
+        if len(palms) > 26:
+            break
+    for x, y in sorted(palms, key=lambda p: p[1]):
+        if rnd.random() < .7:
+            o.append(_palm(x, y, rnd.uniform(.8, 1.1), rnd))
+        else:
+            o.append(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="6" fill="#9aa0a6" stroke-width="3"/><ellipse cx="{x-2}" cy="{y-2}" rx="4" ry="2" fill="#fff" opacity=".35" stroke="none"/>')
+    # kumsalda deniz kabukları + sandık
+    for x, y in [(150, 120), (520, 290), (200, 300), (560, 210)]:
+        o.append(f'<path d="M{x} {y} q4 -8 8 0 z" fill="#f6b4a0" stroke-width="2"/>')
+    o.append('<rect x="408" y="288" width="22" height="14" rx="2" fill="#8a5a2b" stroke-width="3"/><path d="M408 294 H430" fill="none" stroke="#ffd34a" stroke-width="2.5"/>')
+    o.append('<rect width="640" height="360" fill="url(#sun3)" stroke="none"/>')
+    return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
+
+
+def level3_tide():
+    """Gelgitte (60. sn) beliren kum yolu katmanı: kum dili + patika."""
+    C = _sample_path(L3_C)
+    o = [f'<path d="{L3_SANDBAR}" fill="#7fd6ea" stroke="none" opacity=".8" transform="translate(60 150) scale(1.12) translate(-60 -150)"/>',
+         f'<path d="{L3_SANDBAR}" fill="#ead39a" stroke="{OL}" stroke-width="4"/>']
+    rnd = random.Random(3)
+    for _ in range(18):
+        x, y = rnd.randint(0, 120), rnd.randint(104, 200)
+        o.append(f'<path d="M{x} {y} q4 -3 8 0" fill="none" stroke="#c9b27a" stroke-width="2"/>')
+    for w, c in ((30, OL), (26, "#b08a52"), (20, "#d8b878")):
+        o.append(f'<path d="{_pts_d(C)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    for x, y in [(30, 150), (110, 182)]:
+        o.append(f'<path d="M{x} {y} q4 -8 8 0 z" fill="#f6b4a0" stroke="{OL}" stroke-width="2"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" stroke-linejoin="round">{"".join(o)}</svg>\n'
+
+
+if __name__ == "__main__":
+    bg = ROOT / "art" / "backgrounds"
+    (bg / "level3_bg.svg").write_text(level3_bg(), encoding="utf-8")
+    (bg / "level3_tide.svg").write_text(level3_tide(), encoding="utf-8")
+    print("Level 3 arka planı + gelgit katmanı yazıldı")

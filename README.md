@@ -5,7 +5,8 @@ yuvadaki yumurtalara saldıran çiftlik hayvanları (tavuktan bizona) durdurulur
 3 level (Orman · Metropol · Volkan Adası), level başına ~2 dakika. Ücretli oyun (4,99 USD), uygulama içi satın alma yok.
 
 - **Tasarım dokümanı:** [`GAME_DESIGN.md`](GAME_DESIGN.md)
-- **Oynanabilir oyun (Level 1 + Level 2):** [`dist/index.html`](dist/index.html) — tarayıcıda açılır, kurulum gerekmez
+- **Hemen oyna:** https://altuntasch.github.io/dino-defence/ (telefonda yatay)
+- **Oynanabilir oyun (3 level):** [`dist/index.html`](dist/index.html) — tarayıcıda açılır, kurulum gerekmez
 - **Animasyon editörü:** [`art/rig-studio.html`](art/rig-studio.html) — Rig Stüdyosu (DinoRig)
 - **Konsept sayfası:** [`art/character_sheet.html`](art/character_sheet.html)
 
