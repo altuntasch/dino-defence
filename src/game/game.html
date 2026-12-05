@@ -1139,14 +1139,31 @@ function finish(win) {
 }
 
 // ===================================================================== ölçekleme + başlat
+let lastVP = '';
+function viewport() { // iOS ana ekran uygulamasında döndürme sonrası innerWidth geç güncellenir: en güvenilir ölçüyü al
+  const de = document.documentElement, vv = window.visualViewport;
+  let w = de.clientWidth || innerWidth, h = de.clientHeight || innerHeight;
+  if (vv && vv.width > 0) { w = Math.min(w, Math.round(vv.width * vv.scale)); h = Math.min(h, Math.round(vv.height * vv.scale)); }
+  const land = matchMedia('(orientation: landscape)').matches;
+  if (land && h > w) [w, h] = [h, w]; // yön bilgisi ölçüden önce güncellenirse
+  return [w, h];
+}
 function fit() {
-  const cs = getComputedStyle(document.body), pw = innerWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const cs = getComputedStyle(document.body), [vw, vh] = viewport();
+  lastVP = vw + 'x' + vh;
+  const pw = vw - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
   const k = Math.min(pw / W, ph / H), st = $('stage');
   st.style.width = W * k + 'px'; st.style.height = H * k + 'px'; document.documentElement.style.setProperty('--k', k); document.body.classList.toggle('small', k < 0.6);
   if ($('hint').style.display === 'block') showHint();
   if (typeof game !== 'undefined') game.scale.refresh();
 }
 addEventListener('resize', fit); fit();
+if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+addEventListener('orientationchange', () => [60, 250, 600, 1200].forEach((t) => setTimeout(fit, t)));
+addEventListener('pageshow', () => setTimeout(fit, 100));
+setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); }, 700); // olay kaçarsa yakala
+// çevrimdışı oyun + otomatik güncelleme (yalnız https'te)
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- tam ekran: düğme + telefonu yan çevirip ilk dokunuşta otomatik
 const FS = {
   el: document.documentElement,
