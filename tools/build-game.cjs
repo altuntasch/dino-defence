@@ -1,4 +1,4 @@
-// Oyunun tamamını (Level 1-5) tek bir HTML dosyası olarak derler -> dist/index.html
+// Oyunun tamamını (Level 1-6) tek bir HTML dosyası olarak derler -> dist/index.html
 // Tüm görseller, rig verileri ve oyun verisi gömülür; yalnızca Phaser CDN'den yüklenir.
 // Çalıştır: node tools/build-game.cjs  (önce export-rig.cjs, render-assets.cjs, render-backgrounds.cjs)
 const fs = require('fs');
@@ -25,4 +25,10 @@ const html = tpl.replace('/*__DINORIG__*/', () => fs.readFileSync(path.join(ROOT
   .replace('/*__ASSETS__*/', () => 'const ASSETS = ' + JSON.stringify(assets).replace(/</g, '\\u003c') + ';');
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist', 'index.html'), html);
+for (const n of [192, 512]) fs.copyFileSync(path.join(ROOT, 'art', 'icon', `icon-${n}.png`), path.join(ROOT, 'dist', `icon-${n}.png`));
+fs.writeFileSync(path.join(ROOT, 'dist', 'manifest.webmanifest'), JSON.stringify({
+  name: 'Dino Defence', short_name: 'Dino Defence', lang: 'tr', start_url: './', scope: './', display: 'fullscreen', orientation: 'landscape',
+  background_color: '#1c2a18', theme_color: '#1c2a18',
+  icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any maskable' })),
+}, null, 2));
 console.log(`✓ dist/index.html (${(html.length / 1024 / 1024).toFixed(2)} MB)`);
