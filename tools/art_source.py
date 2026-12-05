@@ -646,62 +646,206 @@ def _roof(x, y, w, h, c, rnd):
     return "".join(s)
 
 
+LDN_COLS = ("#b5654a", "#c98a6a", "#d8c8a8", "#a39486", "#a8b4be", "#c9b28a", "#9c5a44")
+
+
+def _ldn_roof(x, y, w, h, c, rnd):
+    """Londra sıra evleri: arduvaz çatı sırtı + baca grupları (bacada turuncu çömlekler)."""
+    s = [f'<rect x="{x+6}" y="{y+8}" width="{w}" height="{h}" rx="3" fill="#000" opacity=".25" stroke="none"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{c}" stroke-width="4"/>']
+    if w >= h:  # sırt yatay
+        s.append(f'<rect x="{x+4}" y="{y+4}" width="{w-8}" height="{h/2-4:.0f}" fill="#fff" opacity=".13" stroke="none"/>'
+                 f'<path d="M{x+4} {y+h/2:.0f} H{x+w-4}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/>')
+        spots = [(x + w * f, y + h / 2) for f in (.2, .5, .8)][: max(1, min(3, w // 34))]
+    else:
+        s.append(f'<rect x="{x+4}" y="{y+4}" width="{w/2-4:.0f}" height="{h-8}" fill="#fff" opacity=".13" stroke="none"/>'
+                 f'<path d="M{x+w/2:.0f} {y+4} V{y+h-4}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/>')
+        spots = [(x + w / 2, y + h * f) for f in (.2, .5, .8)][: max(1, min(3, h // 34))]
+    for cx, cy in spots:
+        s.append(f'<rect x="{cx-9:.0f}" y="{cy-5:.0f}" width="18" height="10" rx="1.5" fill="#8a4a36" stroke-width="2.5"/>'
+                 + "".join(f'<circle cx="{cx-5+k*5:.0f}" cy="{cy:.0f}" r="2.2" fill="#e08a4a" stroke-width="1.5"/>' for k in range(3)))
+    if rnd.random() < .3:
+        s.append(f'<rect x="{x+w-22}" y="{y+6}" width="14" height="10" rx="2" fill="#8fd0f0" stroke-width="2.5"/>')
+    return "".join(s)
+
+
+def _ukflag(x, y, w=18, h=11):
+    """Küçük Union Jack (sol üst köşe x,y) + direk."""
+    return (f'<path d="M{x} {y+h+10} V{y}" fill="none" stroke="{OL}" stroke-width="2"/>'
+            f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#1f3f8f" stroke-width="1.8"/>'
+            f'<path d="M{x} {y} L{x+w} {y+h} M{x+w} {y} L{x} {y+h}" stroke="#fff" stroke-width="3"/>'
+            f'<path d="M{x} {y} L{x+w} {y+h} M{x+w} {y} L{x} {y+h}" stroke="#cf2b2b" stroke-width="1.2"/>'
+            f'<path d="M{x+w/2} {y} V{y+h} M{x} {y+h/2} H{x+w}" stroke="#fff" stroke-width="4"/>'
+            f'<path d="M{x+w/2} {y} V{y+h} M{x} {y+h/2} H{x+w}" stroke="#cf2b2b" stroke-width="2"/></g>')
+
+
+def _bigben(x, y):
+    """Elizabeth Kulesi (Big Ben): (x,y) = dip ortası; toplam yükseklik ~64."""
+    st = "#d9c48e"
+    o = [f'<ellipse cx="{x+8}" cy="{y+3}" rx="22" ry="6" fill="#000" opacity=".25" stroke="none"/>',
+         f'<rect x="{x-12}" y="{y-24}" width="24" height="24" fill="{st}" stroke-width="3.5"/>']
+    o += [f'<path d="M{x-6+k*6} {y-20} V{y-4}" fill="none" stroke="#a8925e" stroke-width="1.6"/>' for k in range(3)]
+    o.append(f'<rect x="{x-15}" y="{y-44}" width="30" height="22" rx="1" fill="{st}" stroke-width="3.5"/>'
+             f'<circle cx="{x}" cy="{y-33}" r="9" fill="#fffaf0" stroke-width="2.5"/>'
+             f'<circle cx="{x}" cy="{y-33}" r="6.5" fill="none" stroke="#c9a640" stroke-width="1.2"/>'
+             f'<path d="M{x} {y-33} V{y-39} M{x} {y-33} L{x+4} {y-31}" fill="none" stroke="{OL}" stroke-width="1.8" stroke-linecap="round"/>'
+             f'<rect x="{x-13}" y="{y-50}" width="26" height="7" fill="#e8d6a2" stroke-width="2.5"/>'
+             f'<path d="M{x-13} {y-50} L{x} {y-63} L{x+13} {y-50} Z" fill="#4a5560" stroke-width="3"/>'
+             f'<circle cx="{x}" cy="{y-63}" r="2" fill="#e0b23a" stroke-width="1.2"/>')
+    return "".join(o)
+
+
+def _parliament(x, y, w, h):
+    """Westminster Sarayı çatısı: taş blok, gotik pencere şeritleri, kenar kuleleri (pinnacle)."""
+    o = [f'<rect x="{x+6}" y="{y+8}" width="{w}" height="{h}" rx="3" fill="#000" opacity=".25" stroke="none"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#d9c48e" stroke-width="4"/>',
+         f'<rect x="{x+8}" y="{y+8}" width="{w-16}" height="{h-16}" rx="2" fill="#5e6a74" stroke-width="2.5"/>',
+         f'<path d="M{x+w/2} {y+10} V{y+h-10}" fill="none" stroke="#7d8a95" stroke-width="2"/>']
+    for k in range(int((h - 16) // 12)):
+        yy = y + 14 + k * 12
+        o.append(f'<path d="M{x+12} {yy} h{w/2-16:.0f} M{x+w/2+4:.0f} {yy} h{w/2-16:.0f}" fill="none" stroke="#48525b" stroke-width="1.4"/>')
+    for k in range(int(h // 16) + 1):
+        for xx in (x, x + w):
+            o.append(f'<circle cx="{xx}" cy="{y+4+k*16}" r="3" fill="#e8d6a2" stroke-width="1.8"/>')
+    return "".join(o)
+
+
+def _london_eye(cx, cy, r, base_y):
+    o = [f'<ellipse cx="{cx+10}" cy="{base_y+2}" rx="{r*.8:.0f}" ry="7" fill="#000" opacity=".22" stroke="none"/>',
+         f'<path d="M{cx-22} {base_y} L{cx} {cy} L{cx+22} {base_y}" fill="none" stroke="{OL}" stroke-width="7" stroke-linejoin="round"/>',
+         f'<path d="M{cx-22} {base_y} L{cx} {cy} L{cx+22} {base_y}" fill="none" stroke="#eef2f4" stroke-width="3.5" stroke-linejoin="round"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{OL}" stroke-width="7"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#eef2f4" stroke-width="3.5"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r-5}" fill="none" stroke="#c9d4da" stroke-width="1.4"/>']
+    import math
+    for k in range(16):
+        a = k * math.pi / 8
+        o.append(f'<path d="M{cx} {cy} L{cx+(r-4)*math.cos(a):.1f} {cy+(r-4)*math.sin(a):.1f}" fill="none" stroke="#c9d4da" stroke-width="1"/>')
+    for k in range(16):
+        a = k * math.pi / 8 + .2
+        o.append(f'<ellipse cx="{cx+(r+3)*math.cos(a):.1f}" cy="{cy+(r+3)*math.sin(a):.1f}" rx="3.6" ry="2.6" fill="#bfe6f5" stroke-width="1.6"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#eef2f4" stroke-width="2.5"/>')
+    return "".join(o)
+
+
+def _bus(x, y, rot=0):
+    """Kırmızı çift katlı otobüs (üstten)."""
+    return (f'<g transform="rotate({rot} {x} {y})"><rect x="{x-22+3}" y="{y-8+4}" width="44" height="16" rx="3" fill="#000" opacity=".25" stroke="none"/>'
+            f'<rect x="{x-22}" y="{y-8}" width="44" height="16" rx="3" fill="#d32a2a" stroke-width="2.8"/>'
+            f'<rect x="{x-18}" y="{y-4}" width="32" height="8" rx="2" fill="#b31f1f" stroke="none"/>'
+            f'<rect x="{x+15}" y="{y-6}" width="5" height="12" rx="1.5" fill="#8fd0f0" stroke-width="1.5"/>'
+            f'<rect x="{x-10}" y="{y-2.5}" width="8" height="5" rx="1" fill="#f0c75e" stroke="none" opacity=".8"/></g>')
+
+
+def _cab(x, y, rot=0):
+    return (f'<g transform="rotate({rot} {x} {y})"><rect x="{x-12}" y="{y-6}" width="24" height="12" rx="4" fill="#1f2226" stroke-width="2.5"/>'
+            f'<rect x="{x-5}" y="{y-4}" width="10" height="8" rx="2" fill="#8fd0f0" stroke="none" opacity=".9"/>'
+            f'<rect x="{x+6}" y="{y-2}" width="3" height="4" fill="#f0c040" stroke="none"/></g>')
+
+
+def _booth(x, y):
+    """Kırmızı telefon kulübesi (üstten, hafif perspektif)."""
+    return (f'<rect x="{x-5+2}" y="{y-5+3}" width="11" height="11" fill="#000" opacity=".25" stroke="none"/>'
+            f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="2" fill="#d32a2a" stroke-width="2.5"/>'
+            f'<rect x="{x-3}" y="{y-3}" width="6" height="6" rx="1" fill="#b31f1f" stroke="none"/>'
+            f'<circle cx="{x}" cy="{y}" r="1.5" fill="#f0c75e" stroke="none"/>')
+
+
 def level2_bg():
+    """Level 2 · LONDRA: oynanış (yollar, slotlar, trafik, metro) Metropol ile aynı; görünüm Londra."""
     rnd = random.Random(21)
-    o = ['<rect width="640" height="360" fill="#bdb6a8" stroke="none"/>']
+    o = ['<rect width="640" height="360" fill="#c2bcb0" stroke="none"/>']
     for _ in range(220):  # kaldırım taşları
         x, y = rnd.randint(0, 640), rnd.randint(0, 360)
-        o.append(f'<rect x="{x}" y="{y}" width="8" height="5" fill="#a9a294" stroke="none" opacity=".6"/>')
-    # park
+        o.append(f'<rect x="{x}" y="{y}" width="8" height="5" fill="#aea79a" stroke="none" opacity=".6"/>')
+    # Thames (sağ üst) + rıhtım (Embankment)
+    o.append('<rect x="490" y="-6" width="160" height="60" fill="#5b8fa8" stroke="none"/>'
+             '<path d="M490 54 H650" fill="none" stroke-width="4"/>'
+             '<rect x="490" y="54" width="160" height="6" fill="#b8ad98" stroke="none"/>')
+    for x, y in [(510, 14), (600, 10), (530, 34), (620, 30), (566, 22)]:
+        o.append(f'<path d="M{x} {y} q6 -4 12 0 q6 4 12 0" fill="none" stroke="#a9d3e6" stroke-width="2" opacity=".7"/>')
+    o.append('<rect x="490" y="60" width="142" height="40" fill="#d9d0bd" stroke="none"/>')
+    for x in (500, 524, 610, 626):
+        o.append(f'<circle cx="{x+2}" cy="{84}" r="9" fill="#000" opacity=".2" stroke="none"/><circle cx="{x}" cy="80" r="9" fill="#4f8f3a" stroke-width="3"/>')
+    o.append(_london_eye(566, 46, 34, 94))
+    # park (St James's Park)
     o.append('<rect x="14" y="228" width="290" height="120" rx="14" fill="#6fae58" stroke-width="4"/>'
              '<path d="M20 300 Q100 260 160 285 T300 270" fill="none" stroke="#e8d9b0" stroke-width="10"/>'
              '<ellipse cx="240" cy="315" rx="34" ry="16" fill="#4aa8d8" stroke-width="3"/><path d="M226 312 q6 -4 12 0" fill="none" stroke="#bfe3f5" stroke-width="2"/>')
+    for x, y, cc in [(90, 312, "#e04a6a"), (110, 318, "#f0c040"), (130, 312, "#e04a6a"), (180, 254, "#f0c040"), (196, 258, "#e04a6a")]:
+        o.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{cc}" stroke-width="2"/>')
     for x, y, r in [(40, 250, 14), (70, 330, 16), (120, 248, 12), (280, 245, 13), (290, 335, 11), (200, 335, 12), (30, 300, 10)]:
         o.append(f'<circle cx="{x+3}" cy="{y+5}" r="{r}" fill="#000" opacity=".2" stroke="none"/><circle cx="{x}" cy="{y}" r="{r}" fill="#3d7a33" stroke-width="3"/><circle cx="{x-r*.3:.0f}" cy="{y-r*.3:.0f}" r="{r*.35:.0f}" fill="#fff" opacity=".18" stroke="none"/>')
-    # binalar
+    # sıra evler
     for b in L2_BUILDINGS:
-        o.append(_roof(*b, rnd))
-    # müze (yuvanın evi)
+        x, y, w, h, _ = b
+        if (x, y) in ((372, 8), (490, 8)):
+            continue
+        o.append(_ldn_roof(x, y, w, h, rnd.choice(LDN_COLS), rnd))
+    # Westminster + Big Ben
+    o.append(_parliament(372, 8, 62, 122))
+    o.append(_bigben(403, 66))
+    o.append(_ukflag(378, 112))
+    # Doğa Tarihi Müzesi (yuvanın evi): terakota + mavi-gri bantlar, ikiz kuleler
     o.append('<rect x="506" y="214" width="132" height="76" rx="4" fill="#000" opacity=".25" stroke="none"/>'
-             '<rect x="500" y="206" width="132" height="76" rx="4" fill="#efe6d2" stroke-width="4"/>'
-             '<path d="M500 206 L566 186 L632 206 Z" fill="#e2d4b4" stroke-width="4"/>'
-             + "".join(f'<circle cx="{512+i*15}" cy="278" r="5" fill="#fffaf0" stroke-width="2.5"/>' for i in range(9))
+             '<rect x="500" y="206" width="132" height="76" rx="4" fill="#e3bf94" stroke-width="4"/>'
+             + "".join(f'<path d="M503 {y} H629" fill="none" stroke="#8f9eab" stroke-width="3"/>' for y in (222, 238, 266))
+             + "".join(f'<path d="M{512+i*15} 282 v-10 q5 -7 10 0 v10" fill="#6e5a48" stroke-width="2"/>' for i in range(8))
              + '<path d="M544 234 q8 -10 16 0 q8 10 16 0 M552 244 h32 M556 252 v10 M580 252 v10" fill="none" stroke="#a8956a" stroke-width="4"/>'
              '<rect x="590" y="226" width="30" height="20" rx="3" fill="#8fd0f0" stroke-width="2.5"/>')
+    for tx, top in ((512, 176), (620, 176), (566, 186)):
+        o.append(f'<rect x="{tx-9}" y="{top+10}" width="18" height="{206-top-8}" fill="#e3bf94" stroke-width="3"/>'
+                 f'<path d="M{tx-9} {top+18} H{tx+9}" fill="none" stroke="#8f9eab" stroke-width="2.5"/>'
+                 f'<path d="M{tx-10} {top+10} L{tx} {top-8} L{tx+10} {top+10} Z" fill="#5e6a74" stroke-width="3"/>')
     # yollar: kaldırım bandı -> kenar -> asfalt -> şerit
     for w, c in ((48, "#d7d0c2"), (36, "#2a1a12"), (32, "#4a4d52")):
         for d in (L2_ROAD_A, L2_ROAD_B):
             o.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>')
     for d in (L2_ROAD_A, L2_ROAD_B):
-        o.append(f'<path d="{d}" fill="none" stroke="#f2e6c8" stroke-width="2" stroke-dasharray="10 9" stroke-linejoin="round"/>')
-    for (x, y, vert) in [(318, 102, True), (340, 128, False), (460, 190, False), (440, 212, True), (482, 212, True), (460, 300, False)]:  # yaya geçitleri
+        o.append(f'<path d="{d}" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-dasharray="10 9" stroke-linejoin="round"/>')
+    for (x, y, vert) in [(318, 102, True), (340, 128, False), (460, 190, False), (440, 212, True), (482, 212, True), (460, 300, False)]:  # zebra geçitleri
         for k in range(-12, 13, 6):
             o.append(f'<rect x="{x-1.5 if vert else x+k-1.5}" y="{y+k-1.5 if vert else y-1.5}" width="{3 if not vert else 10}" height="{10 if not vert else 3}" fill="#f5f1e6" stroke="none" transform="translate({-5 if vert else 0} {0 if vert else -5})"/>')
     # sokak lambaları
     for x, y in L2_LAMPS:
         o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff6c8" stroke-width="2.5"/>')
-    # park etmiş arabalar
-    for x, y, c, r in [(200, 122, "#e04a3a", 0), (40, 82, "#4a90d9", 0), (480, 70, "#f0c040", 90), (600, 342, "#5fae6a", 0), (392, 228, "#d9dde2", 0)]:
-        o.append(f'<g transform="rotate({r} {x} {y})"><rect x="{x-12}" y="{y-6}" width="24" height="12" rx="4" fill="{c}" stroke-width="2.5"/>'
-                 f'<rect x="{x-5}" y="{y-4}" width="10" height="8" rx="2" fill="#8fd0f0" stroke="none" opacity=".9"/></g>')
+    # telefon kulübeleri + posta kutusu
+    for x, y in [(228, 84), (130, 124), (350, 240), (452, 132)]:
+        o.append(_booth(x, y))
+    o.append('<circle cx="292" cy="84" r="5" fill="#d32a2a" stroke-width="2.5"/><path d="M289 84 h6" stroke="#2a1a12" stroke-width="1.5"/>')
+    # otobüsler ve taksiler
+    o.append(_bus(200, 124) + _bus(394, 230))
+    for x, y, r in [(40, 82, 0), (480, 72, 90), (600, 342, 0)]:
+        o.append(_cab(x, y, r))
     # çiftlik kamyonu (giriş A)
     o.append('<rect x="-30" y="84" width="58" height="34" rx="4" fill="#b8332a" stroke-width="4"/>'
              '<path d="M-26 88 L24 114 M24 88 L-26 114" fill="none" stroke="#f5f1e6" stroke-width="4"/>'
              '<rect x="28" y="92" width="10" height="18" rx="2" fill="#6e4620" stroke-width="3"/>')
-    # otoyol tabelası (giriş B)
-    o.append('<rect x="480" y="2" width="40" height="18" rx="3" fill="#2f7d4f" stroke-width="3"/><path d="M488 11 h22 m-6 -5 l6 5 l-6 5" fill="none" stroke="#fff" stroke-width="2.5"/>')
+    # otoyol tabelası (giriş B, İngiliz mavi)
+    o.append('<rect x="480" y="2" width="40" height="18" rx="3" fill="#1f4aa8" stroke-width="3"/><path d="M488 11 h22 m-6 -5 l6 5 l-6 5" fill="none" stroke="#fff" stroke-width="2.5"/>')
     return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
 
 
 def level2_lights():
+    import math
     rnd = random.Random(5)
     o = ['<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>'
-         '<radialGradient id="w"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient></defs>']
+         '<radialGradient id="w"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="e"><stop offset="0" stop-color="#d8f0ff" stop-opacity=".95"/><stop offset="1" stop-color="#5aa0ff" stop-opacity="0"/></radialGradient></defs>']
     for x, y in L2_LAMPS:
         o.append(f'<circle cx="{x}" cy="{y}" r="30" fill="url(#g)" stroke="none"/>')
     for x, y, w, h, _ in L2_BUILDINGS:
+        if (x, y) in ((372, 8), (490, 8)):
+            continue
         for _ in range(rnd.randint(2, 4)):
             o.append(f'<circle cx="{x+rnd.randint(10, w-10)}" cy="{y+rnd.randint(10, h-10)}" r="{rnd.randint(8, 14)}" fill="url(#w)" stroke="none"/>')
+    o.append('<circle cx="403" cy="33" r="22" fill="url(#w)" stroke="none"/>')  # Big Ben saati
+    for k in range(0, 108, 18):
+        o.append(f'<circle cx="{376 if k % 36 == 0 else 430}" cy="{18+k}" r="10" fill="url(#w)" stroke="none" opacity=".7"/>')
+    for k in range(16):  # London Eye kabinleri
+        a = k * math.pi / 8 + .2
+        o.append(f'<circle cx="{566+37*math.cos(a):.1f}" cy="{46+37*math.sin(a):.1f}" r="9" fill="url(#e)" stroke="none"/>')
+    o.append('<circle cx="566" cy="46" r="14" fill="url(#e)" stroke="none" opacity=".8"/>')
     o.append('<ellipse cx="566" cy="250" rx="80" ry="50" fill="url(#w)" stroke="none" opacity=".7"/>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">{"".join(o)}</svg>\n'
 
@@ -1397,10 +1541,13 @@ def _m_trees(rnd, bands_l, bands_r, n=60, rr=(12, 26), ylim=(-10, 370)):
     return "".join(o)
 
 
-def _m_blocks(rnd, bands_l, bands_r, cols=("#c7a3c4", "#9fb1c4", "#d6a98a", "#b4c49f", "#c4b7a6", "#e0c0a0")):
+def _m_blocks(rnd, bands_l, bands_r, cols=("#c7a3c4", "#9fb1c4", "#d6a98a", "#b4c49f", "#c4b7a6", "#e0c0a0"), roof=None, sides=(-1, 1)):
     """Kenar şeritlerine şehir blokları: yol bantlarının arasına yerleşir."""
     o = []
+    roof = roof or _roof
     for side, bands in ((-1, bands_l), (1, bands_r)):
+        if side not in sides:
+            continue
         # boş y aralıklarını bul
         cuts = sorted((max(0, by - bw - 8), min(360, by + bw + 8)) for by, bw in bands)
         free, cur = [], -6
@@ -1414,7 +1561,7 @@ def _m_blocks(rnd, bands_l, bands_r, cols=("#c7a3c4", "#9fb1c4", "#d6a98a", "#b4
             while b - y > 34:
                 h = min(b - y - 6, rnd.randint(50, 110))
                 x = -MARG + 6 if side < 0 else 646
-                o.append(_roof(x, int(y), MARG - 14, int(h), rnd.choice(cols), rnd))
+                o.append(roof(x, int(y), MARG - 14, int(h), rnd.choice(cols), rnd))
                 y += h + 14
     return "".join(o)
 
@@ -1431,6 +1578,30 @@ def _ext_roads(segs, layers, dash=None):
 
 
 ASPH = ((48, "#d7d0c2"), (36, OL), (32, "#4a4d52"))
+
+
+def _l2_right_margin():
+    """Londra sağ kenar: Thames üstte haritaya bağlanır ve sağa doğru aşağı akar; aradaki kıyı şeridi ağaçlı."""
+    o = ['<path d="M640 -6 H750 V370 H676 V60 H640 Z" fill="#5b8fa8" stroke="none"/>',
+         '<path d="M640 54 H664 Q676 54 676 66 V370" fill="none" stroke-width="4"/>',
+         '<rect x="640" y="60" width="30" height="310" fill="#d9d0bd" stroke="none"/>']
+    for x, y in [(700, 40), (720, 120), (690, 190), (716, 250), (700, 350), (660, 20)]:
+        o.append(f'<path d="M{x} {y} q6 -4 12 0 q6 4 12 0" fill="none" stroke="#a9d3e6" stroke-width="2" opacity=".7"/>')
+    for y in (90, 140, 190, 240):
+        o.append(f'<circle cx="{657}" cy="{y+4}" r="9" fill="#000" opacity=".2" stroke="none"/><circle cx="655" cy="{y}" r="9" fill="#4f8f3a" stroke-width="3"/>')
+    return "".join(o)
+
+
+def _tower_bridge(x, y):
+    """Tower Bridge: A rotasının sağ uzantısı nehri bu köprüyle geçer (üstten, iki kule + mavi gergi)."""
+    o = []
+    for tx in (x - 18, x + 26):
+        o.append(f'<rect x="{tx-11+4}" y="{y-24+6}" width="22" height="48" rx="2" fill="#000" opacity=".25" stroke="none"/>'
+                 f'<rect x="{tx-11}" y="{y-24}" width="22" height="48" rx="2" fill="#d9c9a6" stroke-width="3.5"/>'
+                 + "".join(f'<path d="M{tx-11+a} {y-24+b} l4 -6 l4 6 z" fill="#5e6a74" stroke-width="1.5"/>' for a, b in ((0, 6), (14, 6), (0, 48), (14, 48)))
+                 + f'<path d="M{tx-7} {y-18} L{tx} {y-28} L{tx+7} {y-18} Z" fill="#5e6a74" stroke-width="2.5"/>')
+    o.append(f'<path d="M{x-7} {y-20} H{x+15} M{x-7} {y+20} H{x+15}" fill="none" stroke="#6fa3cf" stroke-width="4"/>')
+    return "".join(o)
 
 
 def widen(svg_text, over="", fixes=()):
@@ -1455,8 +1626,10 @@ def wide_all():
           + _ext_roads([f"M{-MARG-10} 70 H16", f"M{-MARG-10} 300 H16"], ((42, OL), (36, "#b08a52"), (28, "#c9a66b"))))
     # L2 metropol (kamyon yolu solda, A'nın sonu sağda)
     r = R(102)
-    l2 = (_m_speckles(r, 40, "#a9a294") + _m_blocks(r, [(102, 24)], [(322, 24)])
-          + _ext_roads([f"M{-MARG-10} 102 H-28", f"M626 322 H{640+MARG+10}"], ASPH, "#f2e6c8"))
+    l2 = (_m_speckles(r, 40, "#aea79a") + _m_blocks(r, [(102, 24)], [], cols=LDN_COLS, roof=_ldn_roof, sides=(-1,))
+          + _l2_right_margin()
+          + _ext_roads([f"M{-MARG-10} 102 H-28", f"M626 322 H{640+MARG+10}"], ASPH, "#f5f1e6")
+          + _tower_bridge(698, 322))
     # L3 deniz
     r = R(103)
     l3 = "".join(f'<path d="M{x:.0f} {y:.0f} q6 -4 12 0 q6 4 12 0" fill="none" stroke="#bfe9f7" stroke-width="2" opacity=".55"/>'

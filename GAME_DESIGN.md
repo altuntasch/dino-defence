@@ -283,11 +283,11 @@ nehir. Paralaks katmanlar: uzak dağ → ağaç taçları → yol → ön planda
 
 **Prototip denge ölçümü** (hızlandırılmış simülasyon, strateji başına 3 oyun): dino koymayan oyuncu 46. sn'de kaybeder. Yalnızca raptor koyan 6–7 yumurtayla, karışık dino koyup yükselten 11–14 yumurtayla kazanır. Meteor, kükreme ve devrik ağacı da kullanan oyuncu 12–20 yumurta kurtarır; üç yıldız ustalık ister. Level ~2 dk 9 sn sürer. (Ortak motora geçişte Dev Horoz geri itmeye bağışık oldu; ölçüm 12–14 yumurtaya indi.)
 
-### 6.2 Level 2 — Metropol 🏙️ (çoklu yol + çevre etkileşimi)
+### 6.2 Level 2 — Londra 🇬🇧 (çoklu yol + çevre etkileşimi)
 
-**Atmosfer:** gün batımından geceye geçen kalabalık şehir. Neon tabelalar, kornalar, gökdelen gölgeleri.
+**Atmosfer:** gün batımından geceye geçen Londra. **Big Ben** ve Westminster Sarayı, Thames kıyısında **London Eye**, kırmızı çift katlı otobüsler, siyah taksiler, kırmızı telefon kulübeleri, zebra geçitleri, St James's Park; geniş ekranda sağ kenarda Thames ve **Tower Bridge**. Metro girişleri Londra metrosunun yuvarlak tabelasıyla (Tube) gösterilir. (İlk sürümdeki adı "Metropol"; yollar, slotlar, trafik ışıkları, metro ve dalgalar aynen korundu, yalnızca görünüm Londra oldu.)
 **60. saniyede gece olur:** sokak lambaları yanar, dino göz parlamaları belirir (sadece görsel + müzik değişimi).
-Yuva: **Doğa Tarihi Müzesi**'nin bahçesinde (dino iskeletleri arasında — görsel espri).
+Yuva: Londra **Doğa Tarihi Müzesi**'nin (terakota cephe, ikiz kuleler) bahçesinde (dino iskeletleri arasında — görsel espri).
 
 **Yerleşim:**
 - **A – Çiftlik Kamyonu** (sol cadde; kamyonun arka kapağı açılır, hayvanlar döker) ve **B – Otoyol** (üst).
