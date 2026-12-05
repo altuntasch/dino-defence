@@ -1,6 +1,6 @@
-# 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.3)
+# 🦖 Dino Defence — Oyun Tasarım Dokümanı (GDD v0.4)
 
-> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 3 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
+> **Mobil öncelikli**, web teknolojisiyle yazılan, ücretli (premium), 5 levelden oluşan, her leveli ~2 dakika süren bir **tower defense** oyunu.
 > Kuleler yerine **dinozorlar** yerleştirilir. Dinozorların yuvasına (yumurtalara) saldıran
 > **çiftlik hayvanları** (tavuktan bizona) durdurulur.
 
@@ -35,7 +35,7 @@
 | Tür | 2D Tower Defense (slot tabanlı yerleştirme) |
 | Platform | **Mobil öncelikli:** iOS + Android mağaza uygulaması (web derlemesi Capacitor ile paketlenir); tarayıcıda ücretsiz Level 1 demosu |
 | İş modeli | **Ücretli oyun, 4,99 USD**, tek seferlik; tüm leveller ve modlar dahil. Uygulama içi satın alma, perk satışı ve reklam **yok** |
-| Oturum | 3 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~8-10 dk |
+| Oturum | 5 level × ~2 dk (+ 10 sn hazırlık) → tam oyun ~12-15 dk |
 | Hedef kitle | 8+ yaş, casual / mid-core TD oyuncuları |
 | Ton | Komik, sevimli ama "oyunlaşmış" kaos: kızgın kaşlı tavuklar, toslayan pachy'ler |
 | Kamera | Sabit, hafif eğik üstten (¾ top-down) görünüm, **yatay (landscape) 16:9**, telefon çentiği için güvenli alan payı |
@@ -65,8 +65,8 @@ inanıp yuvaya akın ediyor. Ormandan şehre, oradan volkan adasına kadar yumur
   1. **App Store + Google Play:** aynı web derlemesi **Capacitor** ile yerel uygulamaya paketlenir. Ücretli uygulama olarak listelenir; ödeme mağazada yapılır, oyun içinde ödeme kodu yok.
   2. **Web demosu (ücretsiz):** Level 1 tarayıcıda oynanır ve sonunda mağaza bağlantısı gösterilir (pazarlama hunisi). Kurulum gerektirmeyen PWA.
   3. (Opsiyonel) itch.io / Steam masaüstü sürümü, daha sonra.
-- **Fiyat: 4,99 USD.** Bu fiyata **3 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
-- ⚠️ **İçerik/fiyat dengesi:** 3 level × 2 dk ≈ 10 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
+- **Fiyat: 4,99 USD.** Bu fiyata **5 levelin tamamı ve tüm modlar** (Zor mod, meydan okumalar, Sonsuz Ada) çıkışta dahildir; ek ücretli içerik (DLC) yok.
+- ⚠️ **İçerik/fiyat dengesi:** 5 level × 2 dk ≈ 12 dk temel içerik 4,99 USD için az kalır. Bu yüzden aşağıdakiler **çıkış sürümünde** yer alır (hiçbiri satılmaz):
   - **Zor mod (Kâbus):** düşman canı +%60, 1 yumurta kaybı = yıldız kaybı.
   - **Meydan okumalar:** level başına 3 kısıt, ör. "sadece etoburlar", "en fazla 5 dino", "yetenek kullanmadan".
   - **Sonsuz Ada modu:** Level 3 haritasında giderek zorlaşan sonsuz dalgalar ve yerel skor tablosu.
@@ -116,7 +116,7 @@ inanıp yuvaya akın ediyor. Ormandan şehre, oradan volkan adasına kadar yumur
 ### 2.2 Yıldız Sistemi
 - ⭐⭐⭐ = hiç yumurta kaybı yok · ⭐⭐ = ≥15 yumurta · ⭐ = ≥1 yumurta.
 - Yıldızlar **Fosil Puanı**'na dönüşür → meta-ilerleme ekranında kalıcı küçük bonuslar
-  (ör. "+%10 raptor menzili"). 3 level kısa olduğu için tekrar oynanabilirliği bu sağlar.
+  (ör. "+%10 raptor menzili"). Leveller kısa olduğu için tekrar oynanabilirliği bu sağlar.
   **Fosil Puanı satın alınamaz**, yalnızca oynayarak kazanılır.
 
 ### 2.3 Oyuncu Aktif Yetenekleri (2 adet, cooldown'lu)
@@ -220,6 +220,8 @@ Varsayılan: T-Rex=En Güçlü, Pteranodon=En Hızlı, diğerleri=İlk.
 | 8 | **Bizon** | 2200 | 30→90 | 6 | 120 | 10 | *İzdiham*: 8 sn'de bir 2 sn hız patlaması | Trike + T-Rex |
 | D1 | **Korsan Ördek** 🌊 | 60 | 65 | 0 | 6 | 1 | Deniz şeridinde yüzer | **Mosasaurus**, Raptor |
 | D2 | **Sal** 🌊 | 400 | 30 | 2 | 20 | 0 | Kıyıda 4 koyun/kuzu indirir; batarsa yolcular ıslak yüzer | **Mosasaurus** |
+| A1 | **Tiftik Keçisi** ❄️ | 140 | 42 | 1 | 14 | 2 | *Tiftik*: 150 hasarı emen yün, 2 sn vurulmazsa saniyede 15 yeniden uzar; ayazdan etkilenmez | **Stegosaurus** |
+| İ1 | **Vapur** ⛴️ | 650 | 24 | 2 | 40 | 0 | Üsküdar iskelesinde 4 yolcu (kuzu, tiftik, koyun, kuzu) indirir; batarsa yolcular yüzer | **Mosasaurus** |
 
 **Bosslar / mini-bosslar**
 | Level | Boss | Mekanik |
@@ -227,6 +229,8 @@ Varsayılan: T-Rex=En Güçlü, Pteranodon=En Hızlı, diğerleri=İlk.
 | L1 | **Dev Horoz** (900 ❤) | Ötüşüyle 3 sn'de bir 2 tavuk çağırır. |
 | L2 | **Rodeo Dana** (1800 ❤, zırh 5) | Sırtında kovboy kuzu; %50 canda kuzu atlar ve ayrı koşar. |
 | L3 | **Kaptan Bizon** (6000 ❤) | Feribotla gelir; feribot kıyıya yanaşana kadar dokunulmaz (yalnız Mosasaurus vurabilir), sonra 4 dana indirir ve kendisi iner. |
+| L4 | **Dev Tiftik** (1500 ❤, zırh 3) | Kocaman tiftik: 400 hasarlık yün, saniyede 40 yeniden uzar; ayaza dayanıklı. Stego + Trike gerekir. |
+| L5 | **Boğaz Mandası** (1700 ❤, zırh 5) | Boğaz'ı yüzerek geçer, Üsküdar iskelesinden karaya çıkar. Suda Mosasaurus, karada Triceratops. |
 
 **Okunabilirlik kuralları:** her düşman sola (yuvaya doğru) bakar; tier arttıkça silüet büyür ve renk
 koyulaşır (beyaz tavuk → koyu kahve bizon). Zırhlı düşmanlarda can barının yanında 🛡 ikonu.
@@ -362,6 +366,73 @@ taş **Tapınak Yuva**. Su shader'ı (dalga kaydırma), köpük, martılar.
 | 50-70s | W3 | 6 ördek + 3 dana + 6 hindi · **60s Gelgit** |
 | 70-95s | W4 | 3 sal + 2 bizon (kum yolundan) + 10 kuzu · **90s Volkan** |
 | 95-120s | W5 Final "Kaptan Bizon" | Feribot + 4 dana + ördek filosu |
+
+### 6.4 Level 4 — Ankara 🇹🇷 (başkent: Anıtkabir, Atakule, Kızılay, ayaz)
+
+**Atmosfer:** gri-bej başkent sokakları, kışa dönen bir gün. Sol üstte **Anıtkabir** (sütunlu Aslanlı Yol ve
+Tören Meydanı ile parkı), altta **Atakule**, ortada **Kızılay/Güvenpark**, sağda kuğulu **Kuğulu Park**.
+Yuva Kuğulu Park'ın yanında.
+
+**Saygı kuralı:** Anıtkabir yalnızca fon olarak çizilir: üzerinde yol, dino yuvası ya da patlama efekti yoktur;
+hayvanlar onun önündeki caddeden geçer. (Aynı kural L5'teki camiler için de geçerlidir.)
+
+**Yerleşim:** Rota A batıdan girer, Kızılay'da iki kez kıvrılıp yuvaya iner (~830 birim); Rota B kuzeydoğudan
+iner ve Kızılay kavşağında A'ya katılır. 8 kara, 2 çatı, 1 büyük (Güvenpark, Brachio) yuva +
+**Atakule seyir terası** (çatı yuvası, menzil ×1,4 — Pteranodon için).
+
+**Mekanikler (L2 üzerine):**
+1. **🚦 Kızılay trafik ışıkları** (2 adet) ve **🚇 Ankaray** metro kısayolu — L2'deki gibi.
+2. **❄️ Ayaz (60. sn):** kar yağmaya başlar; tüm hayvanlar %20 yavaşlar — **tiftik keçileri hariç**.
+3. **🐐 Tiftik keçisi:** koyunun yün kalkanı, ama 2 sn vurulmazsa yeniden uzar. Sürekli baskı + Stegosaurus kırpması ister.
+4. **Boss "Dev Tiftik!"** — 400 yünlü, zırh 3, yünü hızla yenilenen dev keçi.
+
+**Açık dinolar:** Mosasaurus hariç 7 dino (denizi yok).
+
+| Zaman | Dalga | İçerik (oynanabilir sürüm, denge sonrası) |
+|---|---|---|
+| 0-12s | Hazırlık | 420 💰 (düşman canı ×0,9) |
+| 12-32s | W1 | 8 tavuk (A) + 6 kuzu (B) |
+| 32-52s | W2 | 3 tiftik (A) + 3 hindi + 3 antilop (B) |
+| 52-72s | W3 | 2 dana (A, metro) + 8 kuzu (B) + 3 tiftik (A) · 60s **Ayaz** |
+| 72-97s | W4 | 3 antilop (B) + 2 dana (A, metro) + 4 tiftik (A) + 1 bizon (B) |
+| 97s+ | W5 Final "Dev Tiftik!" | 4 tiftik + 6 kuzu + 2 dana + 3 antilop + **Dev Tiftik** |
+
+**Prototip denge ölçümü:** dino koymayan oyuncu 49. sn'de kaybeder; yalnız raptor koyan oyuncu kaybeder
+(tiftik yünü ve danalar Stego/Trike ister); Trike + Ptera (Atakule) + Stego + Brachio karması 9–13,
+trafik ışıklarını ve yetenekleri de kullanan oyuncu 20 yumurtayla kazanır. Level ~2 dk 15 sn.
+
+### 6.5 Level 5 — İstanbul 🌉 (Boğaz, köprü, vapur, gece — final)
+
+**Atmosfer:** gün batımından geceye dönen İstanbul. Ortadan **Boğaz** akar; üstünde **15 Temmuz Şehitler Köprüsü**,
+Avrupa yakasında büyük **cami** (kubbe + 4 minare), **Ortaköy Camii**, **Galata Kulesi**; denizde **Kız Kulesi**,
+Karaköy ve Üsküdar iskeleleri, Çamlıca parkı, simitçi tezgâhları. **70. sn'de gece** (köprü ve minare ışıkları yanar).
+
+**Yerleşim:** Rota A Anadolu yakasından girer, **köprüden** Boğaz'ı geçer, Avrupa yakasında kıvrılarak yuvaya iner
+(~880 birim). Rota B batıdan gelip köprü çıkışında katılır. **Vapur rotası (V)** güneyden Boğaz'a girer,
+Üsküdar iskelesine yanaşır; **ördek rotası (D)** kuzeyden Boğaz boyunca iner ve Karaköy'den karaya çıkar.
+8 kara, 1 büyük, 3 **Boğaz su yuvası** (Mosasaurus) + **Galata Kulesi** (çatı yuvası, menzil ×1,4).
+
+**Mekanikler (L2 + L3 üzerine):**
+1. **🚧 Köprü bariyeri:** dokununca köprüdeki herkes 4 sn durur (geniş alan, bekleme 18 sn). Yanında bir trafik ışığı daha var.
+2. **🥯 Simitçi:** iki tezgâha dokun → +10 💰, 60 sn sonra yeni simit (L1'in meyve ağacının şehir hali).
+3. **⛴️ Vapur:** L3'teki sal/feribot mantığı; batırılırsa yolcular Boğaz'da yüzer.
+4. **🌊 Deniz katmanı:** sudaki hayvanlara yalnız Raptor, Pteranodon ve Mosasaurus yetişir.
+5. **Boss "Boğaz Mandası!"** — Boğaz'ı yüzerek geçen zırhlı manda.
+
+**Açık dinolar:** tüm 8.
+
+| Zaman | Dalga | İçerik (oynanabilir sürüm, denge sonrası) |
+|---|---|---|
+| 0-12s | Hazırlık | 500 💰 (düşman canı ×0,82) |
+| 12-34s | W1 | 8 tavuk (A, köprüden) + 6 ördek (D, Boğaz) |
+| 34-56s | W2 | 1 vapur (4 yolcu) + 2 antilop (A) + 3 hindi (B) |
+| 56-76s | W3 | 5 kuzu (B) + 2 dana (A) + 5 ördek (D) + 2 tiftik (A) · 70s **Gece** |
+| 76-100s | W4 | 2 vapur + 3 antilop + 2 dana (B) + 1 bizon (A) |
+| 100s+ | W5 Final "Boğaz Mandası!" | **Boğaz Mandası** + 2 dana + 5 ördek + 3 tiftik + 4 kuzu |
+
+**Prototip denge ölçümü:** dino koymayan oyuncu 49. sn'de kaybeder; yalnız raptor koyan oyuncu ~8, Mosasaurus'lu
+karma 6, köprü bariyeri ve yetenekleri de kullanan oyuncu ~14 yumurtayla kazanır (son level, bilerek en zoru).
+İlk sürüm (450 💰, can ×0,95, daha kalabalık W2-W3) her stratejide 80-100. sn'de kaybettirdiği için hafifletildi.
 
 ---
 
@@ -597,11 +668,12 @@ Bir rengi/statı değiştirmek → yeniden çalıştır → atlas + galeri günc
 | Sprint (1 hf) | Hedef | Çıktı |
 |---|---|---|
 | **S0** ✅ | Tasarım + konsept | Bu GDD, 18 karakter + 3 harita konsepti, otomatik asset pipeline, DinoRig runtime + Rig Stüdyosu |
-| **S1** 🟡 | Mobil prototip (**3 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
+| **S1** 🟡 | Mobil prototip (**5 levelin tamamı oynanabilir:** `dist/index.html`, https://altuntasch.github.io/dino-defence/) | Vite+Phaser+TS iskeleti, `PhaserRig` ile canlı geçici karakterler, Capacitor ile gerçek telefonda çalışma, L1 yolu, 2 dino + 2 düşman, dokunmatik yerleştirme |
 | **S2** | Çekirdek sistemler | Tüm L1 dinoları/düşmanları, yükseltme, dalga oynatıcı, HUD, yıldız, kayıt |
 | **S3** | Animasyon & his | Rig Stüdyosu'nda L1 dinolarının son animasyonları, `hit` olaylarıyla hasar senkronu, VFX, haptik, ses v1 → **L1 dikey dilim (vertical slice)** |
 | **S4** 🟡 | Level 2 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Şehir haritası, çoklu yol, trafik ışığı, metro, Trike/Brachio/Ptera, gece geçişi |
 | **S5** 🟡 | Level 3 (prototipte oynanabilir; final animasyon ve ses bekliyor) | Deniz katmanı, Mosasaurus, sal/ördek, gelgit, volkan, Kaptan Bizon |
+| **S5b** 🟡 | Level 4 Ankara + Level 5 İstanbul (prototipte oynanabilir) | Ayaz/kar, tiftik keçisi, Atakule terası, köprü bariyeri, simitçi, vapur, Dev Tiftik, Boğaz Mandası |
 | **S6** | Denge + içerik | Headless simülatör ile denge, Zor mod + meydan okumalar + Sonsuz Ada (çıkışta dahil), cihaz matrisi testleri, i18n |
 | **S7** | Yayın | Performans, mağaza görselleri, fragman, App Store/Google Play gönderimi (4,99 USD), web demosu |
 
@@ -636,7 +708,8 @@ dino-defence/
 │   └─ enemies.json              ← 10 düşman istatistikleri
 ├─ art/
 │   ├─ characters/*.svg          ← vektör master (katmanlı, rig'e hazır)
-│   ├─ levels/*.svg              ← 3 level yerleşim şeması
+│   ├─ levels/*.svg              ← level yerleşim şemaları
+│   ├─ backgrounds/*.svg|webp    ← 5 level arka planı (+ gece ışıkları, gelgit katmanı)
 │   ├─ character_sheet.html      ← konsept galeri (veriden otomatik)
 │   ├─ rig/<karakter>/           ← otomatik rig (parçalar, iskelet JSON, atlas)
 │   ├─ rig-studio.html           ← animasyon editörü (tarayıcıda açılır)
@@ -654,5 +727,5 @@ src/
 ├─ anim/dinorig.js               ← DinoRig runtime + PhaserRig köprüsü
 └─ game/game.html                ← oyun kaynağı: ortak motor + LEVELS ayarları (Phaser 3.90 + DinoRig, dokunmatik HUD)
 dist/
-└─ index.html                    ← oynanabilir oyun: level seçimi, 3 level (tüm görseller gömülü, kurulumsuz)
+└─ index.html                    ← oynanabilir oyun: level seçimi, 5 level (tüm görseller gömülü, kurulumsuz)
 ```

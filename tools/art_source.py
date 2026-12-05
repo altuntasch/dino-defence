@@ -882,3 +882,240 @@ if __name__ == "__main__":
     (bg / "level3_bg.svg").write_text(level3_bg(), encoding="utf-8")
     (bg / "level3_tide.svg").write_text(level3_tide(), encoding="utf-8")
     print("Level 3 arka planı + gelgit katmanı yazıldı")
+
+
+# --------------------------------------------------------------------------- ortak şehir yardımcıları (L4, L5)
+def _asphalt(paths, side=48, edge=36, top=32, dash=True):
+    o = []
+    for w, c in ((side, "#d7d0c2"), (edge, OL), (top, "#4a4d52")):
+        for d in paths:
+            o.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"/>')
+    if dash:
+        for d in paths:
+            o.append(f'<path d="{d}" fill="none" stroke="#f2e6c8" stroke-width="2" stroke-dasharray="10 9" stroke-linejoin="round"/>')
+    return "".join(o)
+
+
+def _trees(spots, rnd, cols=("#3d7a33", "#4f8f3a", "#2f5a2a", "#5a9a40")):
+    o = []
+    for x, y, r in sorted(spots, key=lambda t: t[1]):
+        o.append(f'<ellipse cx="{x+3}" cy="{y+r*.6:.0f}" rx="{r}" ry="{r*.45:.0f}" fill="#000" opacity=".2" stroke="none"/>'
+                 f'<circle cx="{x}" cy="{y}" r="{r}" fill="{rnd.choice(cols)}" stroke-width="3"/>'
+                 f'<circle cx="{x-r*.3:.0f}" cy="{y-r*.3:.0f}" r="{r*.38:.0f}" fill="#fff" opacity=".16" stroke="none"/>')
+    return "".join(o)
+
+
+def _flag(x, y, h=34):
+    """Türk bayrağı (direk dibi x,y)."""
+    fx, fy = x + 2, y - h
+    return (f'<path d="M{x} {y} V{y-h-2}" fill="none" stroke="{OL}" stroke-width="3"/>'
+            f'<rect x="{fx}" y="{fy}" width="24" height="16" fill="#e30a17" stroke-width="2"/>'
+            f'<circle cx="{fx+9}" cy="{fy+8}" r="5" fill="#fff" stroke="none"/><circle cx="{fx+10.4}" cy="{fy+8}" r="4" fill="#e30a17" stroke="none"/>'
+            f'<path d="M{fx+15.5} {fy+8} l3.2 -1.1 -2 2.7 0 -3.3 2 2.7 z" fill="#fff" stroke="none"/>')
+
+
+# --------------------------------------------------------------------------- LEVEL 4 · ANKARA
+L4_A = "M-10 262 H110 V200 H240 V250 H360 V170 H450 V262 H560"
+L4_B = "M560 -10 V80 H360 V170"
+L4_SLOTS = [(70, 232), (175, 232), (300, 218), (330, 140), (410, 140), (480, 120), (500, 226), (400, 300),
+            (600, 120), (200, 300), (300, 286), (405, 215)]
+L4_LAMPS = [(60, 280), (150, 182), (230, 270), (300, 268), (342, 150), (380, 190), (430, 150), (470, 240), (540, 280), (540, 100), (400, 62), (580, 40)]
+
+
+def _anitkabir(x, y):
+    """Anıtkabir: Aslanlı Yol + Tören Meydanı + sütunlu Şeref Holü (saygılı, sade fon görseli)."""
+    o = [f'<rect x="{x-96}" y="{y-44}" width="196" height="104" rx="8" fill="#000" opacity=".18" stroke="none"/>',
+         f'<rect x="{x-100}" y="{y-50}" width="196" height="104" rx="8" fill="#e8dcc0" stroke-width="4"/>',  # tören meydanı
+         f'<rect x="{x-92}" y="{y-42}" width="180" height="88" rx="4" fill="#d9cba8" stroke="none" opacity=".7"/>']
+    for i in range(9):  # meydan taş deseni
+        o.append(f'<path d="M{x-92+i*20} {y-42} V{y+46}" fill="none" stroke="#cbbb94" stroke-width="1.5"/>')
+    # aslanlı yol (sola uzanır)
+    o.append(f'<rect x="{x-196}" y="{y+6}" width="98" height="20" fill="#e8dcc0" stroke-width="3.5"/>')
+    for i in range(6):
+        for dy in (2, 30):
+            o.append(f'<rect x="{x-190+i*15}" y="{y+dy-4}" width="8" height="6" rx="2" fill="#bfae86" stroke-width="2"/>')
+    # şeref holü: kaide, sütunlar, düz çatı
+    hx, hy = x + 8, y - 46
+    o.append(f'<rect x="{hx-70}" y="{hy+30}" width="140" height="14" fill="#cdbd98" stroke-width="3.5"/>'
+             f'<rect x="{hx-62}" y="{hy-2}" width="124" height="32" fill="#efe6cf" stroke-width="3.5"/>')
+    for i in range(9):
+        o.append(f'<rect x="{hx-58+i*14}" y="{hy+2}" width="6" height="28" fill="#fffaf0" stroke-width="1.8"/>')
+    o.append(f'<rect x="{hx-66}" y="{hy-12}" width="132" height="12" fill="#e2d4b0" stroke-width="3.5"/>'
+             f'<rect x="{hx-56}" y="{hy-20}" width="112" height="8" fill="#d6c79f" stroke-width="3"/>')
+    o.append(_flag(x - 86, y - 40, 40))
+    return "".join(o)
+
+
+def _atakule(x, y):
+    """Atakule: gövde + seyir terası diski + kubbe. (x,y) = gövde dibi; terasın merkezi y-58."""
+    t = y - 58
+    return (f'<ellipse cx="{x+10}" cy="{y+4}" rx="34" ry="9" fill="#000" opacity=".22" stroke="none"/>'
+            f'<ellipse cx="{x}" cy="{y}" rx="22" ry="8" fill="#c9c3b6" stroke-width="3.5"/>'
+            f'<path d="M{x-9} {y} L{x-7} {t+6} L{x+7} {t+6} L{x+9} {y} Z" fill="#f2f0ea" stroke-width="3.5"/>'
+            f'<path d="M{x-2} {y-4} V{t+10}" fill="none" stroke="#bfc6cc" stroke-width="3"/>'
+            f'<ellipse cx="{x}" cy="{t+6}" rx="30" ry="10" fill="#8fb8d8" stroke-width="3.5"/>'
+            f'<ellipse cx="{x}" cy="{t}" rx="32" ry="11" fill="#dfe7ee" stroke-width="3.5"/>'
+            f'<path d="M{x-24} {t-6} Q{x} {t-34} {x+24} {t-6}" fill="#9fc9e8" stroke-width="3.5"/>'
+            f'<path d="M{x} {t-26} V{t-40}" fill="none" stroke="{OL}" stroke-width="3"/><circle cx="{x}" cy="{t-41}" r="2.5" fill="#e04a3a" stroke-width="1.5"/>')
+
+
+def level4_bg():
+    rnd = random.Random(41)
+    o = ['<rect width="640" height="360" fill="#c9c0ae" stroke="none"/>']
+    for _ in range(200):
+        x, y = rnd.randint(0, 640), rnd.randint(0, 360)
+        o.append(f'<rect x="{x}" y="{y}" width="8" height="5" fill="#b5ac98" stroke="none" opacity=".6"/>')
+    # Anıtkabir parkı (Barış Parkı ağaçları) + Anıtkabir
+    o.append('<rect x="6" y="58" width="244" height="124" rx="12" fill="#7aa85e" stroke-width="4"/>')
+    o.append(_trees([(20, 74, 9), (238, 72, 10), (20, 168, 10), (238, 170, 9), (60, 172, 8), (120, 174, 8), (190, 174, 8)], rnd))
+    o.append(_anitkabir(148, 118))
+    # Güvenpark (döngünün içi) ve Kuğulu Park (yuva)
+    o.append('<rect x="372" y="182" width="66" height="68" rx="10" fill="#7aa85e" stroke-width="4"/>')
+    o.append(_trees([(384, 194, 8), (428, 240, 8), (430, 194, 7)], rnd))
+    o.append('<rect x="510" y="150" width="128" height="96" rx="14" fill="#7aa85e" stroke-width="4"/>'
+             '<ellipse cx="584" cy="196" rx="40" ry="22" fill="#4aa8d8" stroke-width="3.5"/><path d="M566 192 q6 -4 12 0 M590 204 q6 -4 12 0" fill="none" stroke="#bfe3f5" stroke-width="2"/>')
+    for sx, sy in ((574, 194), (600, 188)):  # kuğular
+        o.append(f'<path d="M{sx-8} {sy+4} Q{sx} {sy+10} {sx+8} {sy+3} Q{sx+2} {sy+2} {sx+1} {sy-8} Q{sx+1} {sy-12} {sx+5} {sy-11}" fill="#fff" stroke-width="2.2"/>'
+                 f'<path d="M{sx+5} {sy-11} l3 1" fill="none" stroke="#f08a3a" stroke-width="2.2"/>')
+    o.append(_trees([(522, 162, 9), (628, 164, 8), (524, 236, 8), (626, 234, 9)], rnd))
+    # bina blokları (apartmanlar, bakanlıklar)
+    for b in [(10, 190, 86, 58, "#d8c8b0"), (124, 210, 104, 30, "#c4b7a6"), (252, 190, 96, 48, "#d6b8a0"), (374, 92, 72, 66, "#e0d2b8"),
+              (462, 92, 86, 64, "#c7b5c4"), (580, 60, 56, 76, "#b4c49f"), (374, 4, 92, 64, "#d0c4b0"), (10, 276, 96, 80, "#c4b7a6"),
+              (152, 276, 76, 70, "#e0d2b8"), (372, 276, 66, 76, "#d6b8a0"), (462, 276, 40, 76, "#b4c49f")]:
+        o.append(_roof(*b, rnd))
+    o.append(_asphalt([L4_A, L4_B]))
+    for (x, y, vert) in [(110, 222, False), (240, 222, False), (338, 170, True), (382, 170, True), (450, 200, False), (360, 120, False), (540, 80, True)]:
+        for k in range(-12, 13, 6):
+            o.append(f'<rect x="{x-5+k if not vert else x-5}" y="{y-1.5 if not vert else y+k-1.5}" width="{3 if not vert else 10}" height="{10 if not vert else 3}" fill="#f5f1e6" stroke="none" transform="translate(0 {-5 if not vert else 0})"/>')
+    for x, y in L4_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff6c8" stroke-width="2.5"/>')
+    # Ankara otobüsü + taksiler
+    o.append('<rect x="60" y="250" width="40" height="14" rx="4" fill="#5b8fd1" stroke-width="2.5"/><rect x="66" y="253" width="28" height="5" rx="1" fill="#cfe6f5" stroke="none"/>')
+    for x, y, r in [(300, 240, 0), (470, 70, 0), (440, 200, 90)]:
+        o.append(f'<g transform="rotate({r} {x} {y})"><rect x="{x-11}" y="{y-6}" width="22" height="12" rx="4" fill="#f0c040" stroke-width="2.5"/><rect x="{x-4}" y="{y-4}" width="9" height="8" rx="2" fill="#8fd0f0" stroke="none"/></g>')
+    o.append(_atakule(300, 344))
+    return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
+
+
+# --------------------------------------------------------------------------- LEVEL 5 · İSTANBUL
+L5_A = "M650 236 H420 V110 H210 V220 H130 V285 H190"
+L5_B = "M-10 170 H120 V110 H210"
+L5_V = "M318 372 V256 C318 244 330 238 374 238 L420 236"
+L5_D = "M330 -10 V200 C330 220 310 236 290 240 L250 236 L212 224"
+L5_SLOTS = [(165, 150), (170, 250), (80, 205), (255, 268), (450, 78), (470, 190), (560, 200), (580, 276),
+            (250, 150), (470, 280), (354, 44), (362, 170), (360, 270)]
+L5_STRAIT = ("M290 -10 C284 60 296 120 288 180 C282 240 296 300 288 370 L372 370 C380 300 366 240 374 180 C382 120 368 60 374 -10 Z")
+L5_LAMPS = [(250, 96), (380, 96), (430, 136), (500, 96), (600, 136), (180, 96), (100, 156), (196, 180), (150, 236), (226, 250), (290, 96), (330, 96), (370, 96)]
+
+
+def _mosque(x, y, s=1.0, minarets=4):
+    """Klasik Osmanlı camisi silueti (fon görseli): kaide, yarım kubbeler, ana kubbe, minareler."""
+    def S(v):
+        return v * s
+    o = [f'<ellipse cx="{x+S(6)}" cy="{y+S(4)}" rx="{S(64)}" ry="{S(10)}" fill="#000" opacity=".2" stroke="none"/>',
+         f'<rect x="{x-S(48)}" y="{y-S(26)}" width="{S(96)}" height="{S(28)}" fill="#e9e1d0" stroke-width="3.5"/>']
+    for i in range(6):
+        o.append(f'<path d="M{x-S(42)+i*S(16)} {y-S(4)} V{y-S(14)} Q{x-S(36)+i*S(16)} {y-S(20)} {x-S(30)+i*S(16)} {y-S(14)} V{y-S(4)}" fill="#8a7a62" stroke-width="1.8"/>')
+    for dx in (-30, 30):
+        o.append(f'<path d="M{x+S(dx)-S(16)} {y-S(26)} Q{x+S(dx)} {y-S(46)} {x+S(dx)+S(16)} {y-S(26)} Z" fill="#a9b4bd" stroke-width="3"/>')
+    o.append(f'<rect x="{x-S(26)}" y="{y-S(36)}" width="{S(52)}" height="{S(10)}" fill="#e9e1d0" stroke-width="3"/>'
+             f'<path d="M{x-S(28)} {y-S(36)} Q{x} {y-S(78)} {x+S(28)} {y-S(36)} Z" fill="#b9c3cb" stroke-width="3.5"/>'
+             f'<path d="M{x} {y-S(64)} V{y-S(76)}" fill="none" stroke="#c9a23a" stroke-width="2.5"/>')
+    xs = [-58, 58, -44, 44][:minarets]
+    for dx in xs:
+        mx, top = x + S(dx), y - S(92 if abs(dx) > 50 else 84)
+        o.append(f'<rect x="{mx-S(4)}" y="{top}" width="{S(8)}" height="{y-top}" fill="#f2ece0" stroke-width="2.5"/>'
+                 f'<rect x="{mx-S(6)}" y="{top+S(26)}" width="{S(12)}" height="{S(4)}" fill="#e2d8c4" stroke-width="2"/>'
+                 f'<path d="M{mx-S(5)} {top} L{mx} {top-S(16)} L{mx+S(5)} {top} Z" fill="#9aa6b0" stroke-width="2.2"/>')
+    return "".join(o)
+
+
+def _galata(x, y):
+    """Galata Kulesi: (x,y) = dip; seyir balkonu y-46."""
+    return (f'<ellipse cx="{x+8}" cy="{y+3}" rx="26" ry="7" fill="#000" opacity=".22" stroke="none"/>'
+            f'<path d="M{x-15} {y} L{x-13} {y-40} L{x+13} {y-40} L{x+15} {y} Z" fill="#d9c6a6" stroke-width="3.5"/>'
+            + "".join(f'<path d="M{x-14} {y-8-i*10} H{x+14}" fill="none" stroke="#b8a27e" stroke-width="1.6"/>' for i in range(4))
+            + f'<rect x="{x-4}" y="{y-24}" width="8" height="10" rx="4" fill="#5a4a3a" stroke-width="1.8"/>'
+            f'<rect x="{x-18}" y="{y-48}" width="36" height="8" rx="2" fill="#efe3cc" stroke-width="3"/>'
+            f'<path d="M{x-16} {y-48} L{x} {y-80} L{x+16} {y-48} Z" fill="#6f8796" stroke-width="3.5"/>')
+
+
+def _kizkulesi(x, y):
+    return (f'<ellipse cx="{x}" cy="{y+6}" rx="22" ry="9" fill="#9aa0a6" stroke-width="3"/>'
+            f'<rect x="{x-12}" y="{y-14}" width="24" height="18" fill="#f2ece0" stroke-width="3"/>'
+            f'<rect x="{x-6}" y="{y-34}" width="12" height="22" fill="#f2ece0" stroke-width="3"/>'
+            f'<path d="M{x-8} {y-34} L{x} {y-48} L{x+8} {y-34} Z" fill="#6f8796" stroke-width="2.5"/>')
+
+
+def level5_bg():
+    rnd = random.Random(51)
+    o = ['<rect width="640" height="360" fill="#c7bfae" stroke="none"/>']
+    for _ in range(160):
+        x, y = rnd.randint(0, 640), rnd.randint(0, 360)
+        o.append(f'<rect x="{x}" y="{y}" width="8" height="5" fill="#b3aa96" stroke="none" opacity=".6"/>')
+    # Anadolu yakası tepesi (Çamlıca) yeşili
+    o.append('<path d="M384 150 C430 142 470 150 512 148 L512 304 C470 310 420 308 384 304 Z" fill="#7aa85e" stroke-width="4"/>')
+    # boğaz
+    o.append(f'<path d="{L5_STRAIT}" fill="#2f86c0" stroke-width="5"/>')
+    o.append(f'<path d="{L5_STRAIT}" fill="#3fb0d8" stroke="none" transform="translate(331 180) scale(.8 1) translate(-331 -180)" opacity=".6"/>')
+    for _ in range(26):
+        x, y = rnd.randint(296, 364), rnd.randint(0, 360)
+        o.append(f'<path d="M{x} {y} q4 -3 8 0 q4 3 8 0" fill="none" stroke="#bfe9f7" stroke-width="2" opacity=".7"/>')
+    # su yolları (köpük izi)
+    o.append('<path d="M318 372 V256 C318 244 330 238 366 238" fill="none" stroke="#e6f7fc" stroke-width="3" stroke-dasharray="9 9" opacity=".8"/>'
+             '<path d="M330 -10 V200 C330 220 310 236 296 240" fill="none" stroke="#e6f7fc" stroke-width="3" stroke-dasharray="9 9" opacity=".8"/>')
+    # binalar: Avrupa yakası (taş/ahşap), Anadolu yakası (renkli ahşap evler)
+    for b in [(10, 190, 96, 22, "#d6b8a0"), (140, 128, 54, 70, "#c4b7a6"), (226, 186, 46, 30, "#e0d2b8"),
+              (140, 236, 60, 34, "#d8c8b0"), (220, 260, 60, 92, "#c7a3c4"), (10, 296, 110, 60, "#b4c49f"),
+              (540, 128, 98, 84, "#e0c0a0"), (400, 4, 74, 86, "#c7b5c4"), (536, 4, 100, 86, "#d6a98a"), (536, 276, 100, 80, "#b4c49f")]:
+        o.append(_roof(*b, rnd))
+    o.append(_trees([(398, 166, 9), (500, 166, 8), (440, 172, 7), (398, 290, 9), (500, 292, 8), (436, 296, 7), (500, 212, 7)], rnd))
+    # yollar + köprü
+    o.append(_asphalt([L5_A, L5_B]))
+    o.append('<rect x="214" y="226" width="80" height="18" fill="#a8743a" stroke-width="3.5"/>'  # Karaköy iskelesi
+             + "".join(f'<path d="M{x} 228 V242" fill="none" stroke="#6e4620" stroke-width="2"/>' for x in range(224, 292, 10)))
+    # 15 Temmuz Şehitler Köprüsü: kuleler + kablolar (yol tablası asfaltta)
+    o.append('<path d="M262 104 Q330 150 398 104" fill="none" stroke="#e04a3a" stroke-width="3"/>'
+             '<path d="M262 116 Q330 160 398 116" fill="none" stroke="#e04a3a" stroke-width="3"/>')
+    for tx in (282, 378):
+        o.append(f'<rect x="{tx-5}" y="76" width="10" height="56" rx="2" fill="#d9dde2" stroke-width="3"/><rect x="{tx-7}" y="84" width="14" height="5" fill="#bfc6cc" stroke-width="2"/>')
+    for i in range(6):
+        x = 292 + i * 15
+        o.append(f'<path d="M{x} 96 V{104 + abs(x-330)*0.0}" fill="none" stroke="#e04a3a" stroke-width="1.5"/>')
+    # simgeler
+    o.append(_mosque(64, 150, 0.82, 4))          # tarihi yarımada camisi
+    o.append(_mosque(262, 82, 0.42, 2))           # Ortaköy Camii (köprü dibinde)
+    o.append(_galata(250, 200))
+    o.append(_kizkulesi(352, 330))
+    o.append(_flag(596, 196, 30))
+    o.append('<rect x="372" y="228" width="40" height="18" fill="#a8743a" stroke-width="3.5"/>'  # Üsküdar iskelesi
+             + "".join(f'<path d="M{x} 230 V244" fill="none" stroke="#6e4620" stroke-width="2"/>' for x in range(380, 412, 8)))
+    for x, y in L5_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#fff6c8" stroke-width="2.5"/>')
+    # kırmızı tramvay (İstiklal) + vapur iskele tabelası
+    o.append('<rect x="146" y="102" width="40" height="15" rx="4" fill="#c0392b" stroke-width="2.5"/><rect x="151" y="105" width="30" height="5" fill="#f5e6c8" stroke="none"/>')
+    return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
+
+
+def level5_lights():
+    rnd = random.Random(8)
+    o = ['<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="b"><stop offset="0" stop-color="#d9b0ff" stop-opacity=".9"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient></defs>']
+    for x, y in L5_LAMPS:
+        o.append(f'<circle cx="{x}" cy="{y}" r="26" fill="url(#g)" stroke="none"/>')
+    for i in range(9):  # köprü ışıkları
+        o.append(f'<circle cx="{268 + i*16}" cy="{108 + (abs(330-(268+i*16))*-0.0)}" r="14" fill="url(#b)" stroke="none"/>')
+    for x, y in [(64, 110), (262, 62), (250, 160), (352, 300)]:  # cami, Ortaköy, Galata, Kız Kulesi aydınlatması
+        o.append(f'<circle cx="{x}" cy="{y}" r="{rnd.randint(36, 46)}" fill="url(#g)" stroke="none" opacity=".75"/>')
+    for _ in range(14):
+        x, y = rnd.choice([(rnd.randint(400, 630), rnd.randint(10, 90)), (rnd.randint(540, 630), rnd.randint(176, 260)), (rnd.randint(140, 280), rnd.randint(130, 340))])
+        o.append(f'<circle cx="{x}" cy="{y}" r="{rnd.randint(8, 13)}" fill="url(#g)" stroke="none" opacity=".8"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">{"".join(o)}</svg>\n'
+
+
+if __name__ == "__main__":
+    bg = ROOT / "art" / "backgrounds"
+    (bg / "level4_bg.svg").write_text(level4_bg(), encoding="utf-8")
+    (bg / "level5_bg.svg").write_text(level5_bg(), encoding="utf-8")
+    (bg / "level5_lights.svg").write_text(level5_lights(), encoding="utf-8")
+    print("Level 4 (Ankara) ve Level 5 (İstanbul) arka planları yazıldı")
