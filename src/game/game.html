@@ -149,6 +149,10 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 {
 // ===================================================================== veri
 const W = 1280, H = 720, U = 2; // harita birimi (640x360) -> mantıksal piksel
+const MARG = 100, WMAX = W + 2 * MARG * U; // geniş ekran: haritanın iki yanında 100 birimlik manzara (1680 px'e kadar)
+let SW = W; // o anki sahne genişliği (16:9'da 1280, uzun telefonlarda 1680'e kadar)
+const OFFX = () => (SW - W) / 2; // haritanın sahnedeki yatay kayması (px)
+const LEAD = 110; // yanlardan giren yollarda ekran dışı giriş (dokunulmaz, hızlı)
 const DINOS = ASSETS.dinos, ENEM = ASSETS.enemies;
 ENEM.devhoroz = { ad: 'Dev Horoz', can: 900, hiz: 32, zirh: 1, odul: 80, yumurtaKaybi: 5, sprite: 'horoz', boss: true, tint: 0xffb0a0 };
 ENEM.rodeo = { ad: 'Rodeo Dana', can: 1500, hiz: 28, zirh: 4, odul: 150, yumurtaKaybi: 8, sprite: 'dana', boss: true, tint: 0xffd0a0 };
@@ -207,7 +211,7 @@ const LEVELS = [
       { start: 70, groups: [['tavuk', 'A', 10, 0.9, 0], ['horoz', 'A', 2, 4, 2], ['koyun', 'B', 4, 2.8, 1]] },
       { start: 95, name: 'Kümes İsyanı!', groups: [['tavuk', 'A', 8, 0.8, 0], ['tavuk', 'B', 8, 0.8, 3], ['hindi', 'A', 3, 3, 4], ['koyun', 'B', 4, 2.4, 6], ['devhoroz', 'A', 1, 0, 10]] },
     ] },
-  { id: 2, name: 'Metropol', sub: 'Trafik ışıkları, metro tüneli, gece', bg: 'level2_bg', lights: 'level2_lights', start: 400, hpMul: 0.85, night: 60,
+  { id: 2, lead: false, name: 'Metropol', sub: 'Trafik ışıkları, metro tüneli, gece', bg: 'level2_bg', lights: 'level2_lights', start: 400, hpMul: 0.85, night: 60,
     routes: { A: 'M-10 102 H340 V212 H460 V322 H612', B: { d: 'M460 -10 V212', join: 'A' } },
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 165], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
@@ -326,15 +330,21 @@ function nearestS(r, x, y) { let bi = 0, bd = 1e9; r.pts.forEach((p, i) => { con
 function buildRoutes(L) {
   const raw = {}, out = {};
   for (const [k, v] of Object.entries(L.routes)) raw[k] = sample(typeof v === 'string' ? v : v.d);
+  const lead = {}; // kenardan giren yolların önüne yatay giriş (oyun alanını değiştirmez)
+  for (const [k, pts] of Object.entries(raw)) {
+    const p0 = pts[0], dir = p0.x < 0 ? -1 : p0.x > 640 ? 1 : 0;
+    if (!dir || L.lead === false) { lead[k] = []; continue; }
+    lead[k] = []; for (let d = LEAD; d > 0; d -= 2) lead[k].push({ x: p0.x + dir * d, y: p0.y });
+  }
   for (const [k, v] of Object.entries(L.routes)) {
-    if (typeof v === 'string') { out[k] = mkRoute(raw[k]); continue; }
-    let pts = raw[k];
+    if (typeof v === 'string') { out[k] = mkRoute(lead[k].concat(raw[k])); out[k].lead = lead[k].length ? LEAD : 0; continue; }
+    let pts = lead[k].concat(raw[k]);
     if (v.join) {
       const base = raw[v.join], end = raw[k][raw[k].length - 1];
       let ji = 0, jd = 1e9; base.forEach((p, i) => { const d = Math.hypot(p.x - end.x, p.y - end.y); if (d < jd) { jd = d; ji = i; } });
       pts = raw[k].concat(base.slice(ji + 1));
     }
-    out[k] = mkRoute(pts);
+    out[k] = mkRoute(pts); out[k].lead = lead[k].length ? LEAD : 0;
     out[k].waterS = v.land ? nearestS(out[k], ...v.land) : 0; // bu noktaya kadar deniz
     out[k].coast = !!v.coast;
   }
@@ -350,6 +360,18 @@ function posAt(r, s) {
 
 // ===================================================================== ses
 let AC = null, muted = false;
+function unlockAudio() { // iOS: ses ancak dokunuşla açılır; ana ekran uygulamasında arka plandan dönünce yeniden askıya alınır
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // sessize alma anahtarına takılmasın (iOS 17+)
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state !== 'running') {
+      AC.resume();
+      const b = AC.createBuffer(1, 1, 22050), src = AC.createBufferSource(); src.buffer = b; src.connect(AC.destination); src.start(0); // sessiz tık: kilidi açar
+    }
+  } catch (e) {}
+}
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, unlockAudio, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); });
 function sfx(kind) {
   if (muted || !AC) return;
   const S = { place: [180, 90, 'triangle', 0.25, 0.18], coin: [880, 1320, 'square', 0.06, 0.09], chomp: [140, 60, 'sawtooth', 0.18, 0.12],
@@ -392,7 +414,8 @@ class Play extends Phaser.Scene {
   }
   create() {
     scene = this;
-    this.add.image(0, 0, LV.bg).setOrigin(0).setDisplaySize(W, H);
+    this.add.image(-MARG * U, 0, LV.bg).setOrigin(0).setDisplaySize(WMAX, H);
+    this.cameras.main.setScroll(-OFFX(), 0);
     const g = this.add.graphics();
     if (!this.textures.exists('claw')) {
       g.fillStyle(0x2a1a12).fillTriangle(16, 4, 36, 11, 16, 18);
@@ -402,21 +425,21 @@ class Play extends Phaser.Scene {
       g.generateTexture('rock', 48, 48);
     }
     g.destroy();
-    if (LV.tide) this.tideImg = this.add.image(0, 0, LV.tide.img).setOrigin(0).setDisplaySize(W, H).setAlpha(0).setDepth(1);
+    if (LV.tide) this.tideImg = this.add.image(-MARG * U, 0, LV.tide.img).setOrigin(0).setDisplaySize(WMAX, H).setAlpha(0).setDepth(1);
     this.slotG = this.add.graphics().setDepth(2);
     this.bombG = this.add.graphics().setDepth(8950);
     if (LV.snow) {
-      this.snowRect = this.add.rectangle(0, 0, W, H, 0xf4f8ff, 1).setOrigin(0).setAlpha(0).setDepth(8790);
+      this.snowRect = this.add.rectangle(-MARG * U, 0, WMAX, H, 0xf4f8ff, 1).setOrigin(0).setAlpha(0).setDepth(8790);
       this.snowG = this.add.graphics().setDepth(8960);
-      this.flakes = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 30 + Math.random() * 40, r: 2 + Math.random() * 3, p: Math.random() * 6 }));
+      this.flakes = Array.from({ length: 90 }, () => ({ x: -MARG * U + Math.random() * WMAX, y: Math.random() * H, v: 30 + Math.random() * 40, r: 2 + Math.random() * 3, p: Math.random() * 6 }));
     }
     this.rangeG = this.add.graphics().setDepth(3);
     this.propG = this.add.graphics().setDepth(4);
     this.barG = this.add.graphics().setDepth(9000);
     this.aimG = this.add.graphics().setDepth(9001);
     if (LV.lights) {
-      this.dark = this.add.rectangle(0, 0, W, H, 0x0a1030, 1).setOrigin(0).setAlpha(0).setDepth(8800);
-      this.lightImg = this.add.image(0, 0, LV.lights).setOrigin(0).setDisplaySize(W, H).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(8801);
+      this.dark = this.add.rectangle(-MARG * U, 0, WMAX, H, 0x0a1030, 1).setOrigin(0).setAlpha(0).setDepth(8800);
+      this.lightImg = this.add.image(-MARG * U, 0, LV.lights).setOrigin(0).setDisplaySize(WMAX, H).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(8801);
     }
     if (LV.log) {
       const L = LV.log;
@@ -523,6 +546,7 @@ function updateEnemy(e, dt) {
   e.rush = Math.max(0, e.rush - dt);
   if (e.def.stampede && e.stun <= 0) { e.stampede -= dt; if (e.stampede <= 0) { e.stampede = 8; e.rush = 2; popText(e.x, e.y - 60, e.def.rushTxt || 'İZDİHAM!', '#ff8a3a', 24); scene.cameras.main.shake(200, 0.004); } }
   if (e.stun > 0) e.stun -= dt * (e.def.stampede ? 2 : 1);
+  else if (e.s < e.route.lead) e.s += Math.max(e.speed, 40) * 3 * dt;
   else if (!e.wait) e.s += (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
   if (e.def.raft && e.s >= e.route.waterS) return unload(e);
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
@@ -536,7 +560,7 @@ function updateEnemy(e, dt) {
   }
   if (e.type === 'devhoroz') {
     e.summon -= dt;
-    if (e.summon <= 0) { e.summon = 3; for (let k = 0; k < 2; k++) { const c = spawn('tavuk', e.rt, e.wave, Math.max(0, e.s - 12 - k * 10)); G.waves[e.wave].total++; c.hopped = true; } }
+    if (e.summon <= 0) { e.summon = 3; for (let k = 0; k < 2; k++) { const c = spawn('tavuk', e.rt, e.wave, back0(e, 12 + k * 10)); G.waves[e.wave].total++; c.hopped = true; } }
   }
   if (e.type === 'antilop' && e.stun <= 0 && !e.wait) {
     e.jump -= dt;
@@ -571,7 +595,7 @@ function kill(e) {
   if (e.def.boss) { scene.cameras.main.shake(300, 0.01); banner(`${e.def.ad} düştü!`); }
   if (e.def.raft) {
     sfx('splash'); ring(e.x, e.y, 30, 0xbfe9f7); popText(e.x, e.y - 50, 'BATTI!', '#bfe9f7', 28);
-    e.def.passengers.forEach((p, i) => { const c = spawn(p, e.rt, e.wave, Math.max(0, e.s - i * 9)); G.waves[e.wave].total++; c.stun = 0.6; });
+    e.def.passengers.forEach((p, i) => { const c = spawn(p, e.rt, e.wave, back0(e, i * 9)); G.waves[e.wave].total++; c.stun = 0.6; });
   }
 }
 function unload(e) { // sal kıyıya vardı: yolcular iner
@@ -614,7 +638,9 @@ function leak(e) {
   popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚`, '#ff8070', 30);
   scene.tweens.add({ targets: scene.nest.container, x: '+=6', yoyo: true, repeat: 3, duration: 40 });
 }
-const targetable = (e) => !e.gone && e.tunnel <= 0;
+const back = (e, d) => Math.max(Math.min(e.s, e.route.lead), e.s - d); // geri itme: harita kenarında durur
+const back0 = (e, d) => Math.max(e.route.lead, e.s - d);
+const targetable = (e) => !e.gone && e.tunnel <= 0 && e.s >= e.route.lead;
 const inWater = (e) => e.route.waterS > 0 && e.s < e.route.waterS;
 function canHit(d, e) { // deniz katmanı: sudakilere yalnız raptor, pteranodon, mosasaurus yetişir
   if (d.type === 'mosa') return d.slot.pool || inWater(e) || e.route.coast || (e.route.waterS > 0 && e.s < e.route.waterS + 60);
@@ -699,7 +725,7 @@ function strike(d) {
   if (!t || !targetable(t) || Math.hypot(t.x - d.x, t.y - d.y) > st.range + 10) t = pickTarget(d, inRange(d, st.range));
   if (d.type === 'stego') {
     const hits = inRange(d, st.range); ring(d.x, d.y, st.range, 0x7fd0a8);
-    for (const e of hits) { damage(e, st.dmg, { strip: true }); if (!NOKB(e)) e.s = Math.max(0, e.s - 15); if (d.level >= 3) { e.slow = 2; e.slowF = 0.7; } }
+    for (const e of hits) { damage(e, st.dmg, { strip: true }); if (!NOKB(e)) e.s = back(e, 15); if (d.level >= 3) { e.slow = 2; e.slowF = 0.7; } }
     if (hits.length) sfx('thud'); return;
   }
   if (!t) return;
@@ -718,7 +744,7 @@ function strike(d) {
   if (d.type === 'pachy') {
     const kb = d.level >= 2 ? 70 : 40, list = [t];
     if (d.level >= 3) list.push(...G.enemies.filter((e) => targetable(e) && canHit(d, e) && e !== t && Math.hypot(e.x - t.x, e.y - t.y) < 60).slice(0, 2));
-    list.forEach((e, i) => { damage(e, i ? st.dmg / 2 : st.dmg); if (!e.gone && !NOKB(e)) { e.s = Math.max(0, e.s - kb); e.stun = Math.max(e.stun, 0.6); } });
+    list.forEach((e, i) => { damage(e, i ? st.dmg / 2 : st.dmg); if (!e.gone && !NOKB(e)) { e.s = back(e, kb); e.stun = Math.max(e.stun, 0.6); } });
     star(t.x, t.y - 20); sfx('thud'); return;
   }
   if (d.type === 'trike') {
@@ -740,7 +766,7 @@ function strike(d) {
   }
   if (d.type === 'ptera') {
     damage(t, st.dmg); sfx('screech');
-    if (d.level >= 2 && !t.gone && SMALL(t)) { t.s = Math.max(0, t.s - 150); t.stun = 0.5; t.hop = t.hopLen = 0.5; popText(t.x, t.y - 50, 'KALDIR-AT!', '#ffd34a', 22); }
+    if (d.level >= 2 && !t.gone && SMALL(t)) { t.s = back(t, 150); t.stun = 0.5; t.hop = t.hopLen = 0.5; popText(t.x, t.y - 50, 'KALDIR-AT!', '#ffd34a', 22); }
     if (d.level >= 3) { const o = pickTarget(d, inRange(d, st.range).filter((e) => e !== t)); if (o) { damage(o, st.dmg); star(o.x, o.y - 20); } }
     return;
   }
@@ -816,7 +842,7 @@ function roar() {
   if (G.roarT > 0 || !G.running) return;
   G.roarT = 50; sfx('boom'); scene.cameras.main.shake(400, 0.008);
   ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('ANNE DİNO KÜKREDİ!');
-  for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = Math.max(0, e.s - 30); }
+  for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = back(e, 30); }
   updateUI();
 }
 const TK = { barrier: ['Köprü bariyeri', 4, 18, 'KÖPRÜ KAPALI!'], door: ['Saray kapısı', 4, 16, 'KAPI KAPANDI!'], painting: ['Tablo', 3, 20, 'HAYRAN KALDILAR!'], light: ['Trafik ışığı', 3, 15, 'DUR!'] };
@@ -830,7 +856,7 @@ function stableTap() { // Has Ahır: atlar bahçe yollarında dörtnala koşar, 
   if (G.stableCd > 0) return toast(`Atlar ${Math.ceil(G.stableCd)} sn sonra hazır`);
   G.stableCd = S.cd; sfx('thud'); scene.cameras.main.shake(300, 0.006); banner('🐎 Has Ahır\'ın atları salındı!');
   let n = 0;
-  for (const e of G.enemies) if (targetable(e) && !inWater(e) && e.y < S.yMax) { n++; e.stun = Math.max(e.stun, e.def.boss ? 0.6 : 1.4); if (!NOKB(e)) e.s = Math.max(0, e.s - 50); damage(e, 20); burst(e.x, e.y, 0xd9c9a3, 4); }
+  for (const e of G.enemies) if (targetable(e) && !inWater(e) && e.y < S.yMax) { n++; e.stun = Math.max(e.stun, e.def.boss ? 0.6 : 1.4); if (!NOKB(e)) e.s = back(e, 50); damage(e, 20); burst(e.x, e.y, 0xd9c9a3, 4); }
   for (const [k, [tx, ty]] of S.run.entries()) { // koşan atlar
     const h = scene.add.text(S.x * U, S.y * U, '🐎', { fontSize: '54px' }).setOrigin(0.5).setDepth(8650).setScale(-1, 1);
     scene.tweens.add({ targets: h, x: tx * U, y: ty * U, delay: k * 120, duration: 900, ease: 'Quad.Out', onComplete: () => scene.tweens.add({ targets: h, alpha: 0, duration: 300, onComplete: () => h.destroy() }) });
@@ -868,7 +894,7 @@ function render(rdt) {
   for (const d of G.dinos) d.rig.container.setDepth(d.type === 'ptera' ? 8700 : (d.y + 8) * U);
   if (G.snow && scene.snowG) { // kar taneleri
     const sg = scene.snowG; sg.clear().fillStyle(0xffffff, 0.9);
-    for (const f of scene.flakes) { f.y += f.v * rdt; f.p += rdt; if (f.y > H) { f.y = -5; f.x = Math.random() * W; } sg.fillCircle(f.x + Math.sin(f.p) * 8, f.y, f.r); }
+    for (const f of scene.flakes) { f.y += f.v * rdt; f.p += rdt; if (f.y > H) { f.y = -5; f.x = -MARG * U + Math.random() * WMAX; } sg.fillCircle(f.x + Math.sin(f.p) * 8, f.y, f.r); }
   }
   const bm = scene.bombG; bm.clear();
   for (const b of G.bombs) { // volkan bombası: büyüyen gölge + yay çizen kaya
@@ -1088,7 +1114,7 @@ function renderLevels() {
 }
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (b) startLevel(+b.dataset.lv); });
 function startLevel(id) {
-  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {}
+  unlockAudio();
   LV = LEVELS.find((l) => l.id === id) || LEVELS[0]; ROUTES = buildRoutes(LV);
   ['ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open'));
   if (G) closeSheet();
@@ -1118,7 +1144,7 @@ function toast(msg, ms = 2400) { const t = $('toast'); t.textContent = msg; t.cl
 function banner(msg) { const b = $('banner'); b.textContent = msg; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 function showHint() {
   if (!G || G.placed) return; const h = $('hint'), k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1, s = LV.slots[LV.hintSlot];
-  h.style.left = s[0] * U * k + 'px'; h.style.top = s[1] * U * k + 'px'; h.style.display = 'block';
+  h.style.left = (s[0] * U + OFFX()) * k + 'px'; h.style.top = s[1] * U * k + 'px'; h.style.display = 'block';
 }
 function hideHint() { $('hint').style.display = 'none'; }
 
@@ -1152,8 +1178,10 @@ function fit() {
   const cs = getComputedStyle(document.body), [vw, vh] = viewport();
   lastVP = vw + 'x' + vh;
   const pw = vw - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const k = Math.min(pw / W, ph / H), st = $('stage');
-  st.style.width = W * k + 'px'; st.style.height = H * k + 'px'; document.documentElement.style.setProperty('--k', k); document.body.classList.toggle('small', k < 0.6);
+  SW = Math.round(Math.max(W, Math.min(WMAX, H * pw / ph)) / 2) * 2; // uzun ekranda sahne yanlara genişler
+  const k = Math.min(pw / SW, ph / H), st = $('stage');
+  st.style.width = SW * k + 'px'; st.style.height = H * k + 'px';
+  if (typeof game !== 'undefined' && game.scale && (game.scale.gameSize.width !== SW)) { game.scale.resize(SW, H); if (scene && scene.cameras) { scene.cameras.resize(SW, H); scene.cameras.main.setScroll(-OFFX(), 0); } } document.documentElement.style.setProperty('--k', k); document.body.classList.toggle('small', k < 0.6);
   if ($('hint').style.display === 'block') showHint();
   if (typeof game !== 'undefined') game.scale.refresh();
 }
@@ -1193,7 +1221,7 @@ for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEve
 FS.ui();
 renderLevels();
 G = freshState();
-var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: W, height: H, backgroundColor: '#3b6630', scene: [Play],
+var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
 window.__dd = { get G() { return G; }, get LV() { return LV; }, startLevel, place: (i, t) => place(G.slots[i], t), upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; d.level++; return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game };
 }

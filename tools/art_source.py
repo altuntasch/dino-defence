@@ -1352,3 +1352,147 @@ if __name__ == "__main__":
     (bg / "level6_bg.svg").write_text(level6_bg(), encoding="utf-8")
     (bg / "level6_lights.svg").write_text(level6_lights(), encoding="utf-8")
     print("Level 6 (Beylerbeyi Sarayı) arka planı yazıldı")
+
+
+# --------------------------------------------------------------------------- GENİŞ EKRAN: tüm haritalara yan kenar (x -100..0 ve 640..740)
+# Oyun alanı 640x360 aynı kalır; uzun telefonlarda (19.5:9, 20:9, 21:9) görünen yan şeritlere manzara çizilir.
+# Yanlardan giren yollar kenara kadar uzatılır (oyun, hayvanları bu uzantıda dokunulmaz ve hızlı yürütür).
+MARG = 100
+
+
+def _margin_xy(rnd, side, pad=8):
+    return (rnd.uniform(-MARG + pad, -pad) if side < 0 else rnd.uniform(640 + pad, 640 + MARG - pad)), rnd.uniform(0, 360)
+
+
+def _free(y, bands, r):
+    return all(abs(y - by) > bw + r for by, bw in bands)
+
+
+def _m_speckles(rnd, n, col, kind="rect"):
+    o = []
+    for side in (-1, 1):
+        for _ in range(n):
+            x, y = _margin_xy(rnd, side, 0)
+            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="8" height="5" fill="{col}" stroke="none" opacity=".6"/>' if kind == "rect"
+                     else f'<path d="M{x:.0f} {y:.0f} l2 -6 l2 6 l2 -5 l2 5" fill="none" stroke="{col}" stroke-width="1.5"/>')
+    return "".join(o)
+
+
+def _m_trees(rnd, bands_l, bands_r, n=60, rr=(12, 26), ylim=(-10, 370)):
+    trees = []
+    for side, bands in ((-1, bands_l), (1, bands_r)):
+        for _ in range(n * 4):
+            r = rnd.randint(*rr)
+            x = rnd.uniform(-MARG - 6, -4) if side < 0 else rnd.uniform(644, 640 + MARG + 6)
+            y = rnd.uniform(*ylim)
+            if not _free(y, bands, r + 6) or any((x - a) ** 2 + (y - b) ** 2 < (max(r, q) * .9) ** 2 for a, b, q in trees):
+                continue
+            trees.append((x, y, r))
+    o = []
+    for x, y, r in sorted(trees, key=lambda t: t[1]):
+        c = rnd.choice(["#2f5a2a", "#3d7a33", "#4f8f3a", "#2a4d26", "#5a9a40"])
+        o.append(f'<ellipse cx="{x+4:.0f}" cy="{y+r*.7:.0f}" rx="{r}" ry="{r*.45:.0f}" fill="#000" opacity=".22" stroke="none"/>'
+                 f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{c}" stroke-width="4"/>'
+                 f'<circle cx="{x-r*.3:.0f}" cy="{y-r*.3:.0f}" r="{r*.4:.0f}" fill="#fff" opacity=".16" stroke="none"/>')
+    return "".join(o)
+
+
+def _m_blocks(rnd, bands_l, bands_r, cols=("#c7a3c4", "#9fb1c4", "#d6a98a", "#b4c49f", "#c4b7a6", "#e0c0a0")):
+    """Kenar şeritlerine şehir blokları: yol bantlarının arasına yerleşir."""
+    o = []
+    for side, bands in ((-1, bands_l), (1, bands_r)):
+        # boş y aralıklarını bul
+        cuts = sorted((max(0, by - bw - 8), min(360, by + bw + 8)) for by, bw in bands)
+        free, cur = [], -6
+        for a, b in cuts:
+            if a > cur:
+                free.append((cur, a))
+            cur = max(cur, b)
+        free.append((cur, 366))
+        for a, b in free:
+            y = a + 6
+            while b - y > 34:
+                h = min(b - y - 6, rnd.randint(50, 110))
+                x = -MARG + 6 if side < 0 else 646
+                o.append(_roof(x, int(y), MARG - 14, int(h), rnd.choice(cols), rnd))
+                y += h + 14
+    return "".join(o)
+
+
+def _ext_roads(segs, layers, dash=None):
+    o = []
+    for w, c in layers:
+        for d in segs:
+            o.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="butt"/>')
+    if dash:
+        for d in segs:
+            o.append(f'<path d="{d}" fill="none" stroke="{dash}" stroke-width="2" stroke-dasharray="10 9" stroke-linecap="butt"/>')
+    return "".join(o)
+
+
+ASPH = ((48, "#d7d0c2"), (36, OL), (32, "#4a4d52"))
+
+
+def widen(svg_text, over="", fixes=()):
+    s = svg_text.replace('viewBox="0 0 640 360" width="640" height="360"', f'viewBox="{-MARG} 0 {640 + 2 * MARG} 360" width="{640 + 2 * MARG}" height="360"')
+    s = s.replace('<rect width="640" height="360"', f'<rect x="{-MARG-10}" width="{640 + 2 * MARG + 20}" height="360"')
+    for a, b in fixes:
+        s = s.replace(a, b)
+    if over:
+        i = s.rfind("</g></svg>")
+        i = i if i >= 0 else s.rfind("</svg>")
+        s = s[:i] + over + s[i:]
+    return s
+
+
+def wide_all():
+    bg = ROOT / "art" / "backgrounds"
+    R = random.Random
+    import re
+    # L1 orman
+    r = R(101)
+    l1 = (_m_speckles(r, 30, "#6b9a4a", "grass") + _m_trees(r, [(70, 22), (300, 22)], [], 60)
+          + _ext_roads([f"M{-MARG-10} 70 H16", f"M{-MARG-10} 300 H16"], ((42, OL), (36, "#b08a52"), (28, "#c9a66b"))))
+    # L2 metropol (kamyon yolu solda, A'nın sonu sağda)
+    r = R(102)
+    l2 = (_m_speckles(r, 40, "#a9a294") + _m_blocks(r, [(102, 24)], [(322, 24)])
+          + _ext_roads([f"M{-MARG-10} 102 H-28", f"M626 322 H{640+MARG+10}"], ASPH, "#f2e6c8"))
+    # L3 deniz
+    r = R(103)
+    l3 = "".join(f'<path d="M{x:.0f} {y:.0f} q6 -4 12 0 q6 4 12 0" fill="none" stroke="#bfe9f7" stroke-width="2" opacity=".55"/>'
+                 for x, y in (_margin_xy(r, s) for s in [-1, 1] * 14))
+    l3 += "".join(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{r.randint(6, 12)}" ry="5" fill="#9aa0a6" stroke-width="2.5"/>'
+                  for x, y in [(-60, 40), (-30, 330), (700, 60), (690, 340)])
+    tide_over = (f'<rect x="{-MARG-10}" y="100" width="{MARG+16}" height="38" rx="14" fill="#ead39a" stroke="{OL}" stroke-width="4"/>'
+                 + "".join(f'<path d="M{w} 118 H4" fill="none" stroke="{c}" stroke-width="{k}" stroke-linecap="round"/>'
+                           for w, (k, c) in [(-MARG - 10, (30, OL)), (-MARG - 10, (26, "#b08a52")), (-MARG - 10, (20, "#d8b878"))]))
+    # L4 Ankara
+    r = R(104)
+    l4 = (_m_speckles(r, 40, "#b5ac98") + _m_blocks(r, [(262, 24)], [])
+          + _ext_roads([f"M{-MARG-10} 262 H16"], ASPH, "#f2e6c8"))
+    # L5 İstanbul
+    r = R(105)
+    l5 = (_m_speckles(r, 40, "#b3aa96") + _m_blocks(r, [(170, 24)], [(236, 24)])
+          + _ext_roads([f"M{-MARG-10} 170 H16", f"M626 236 H{640+MARG+10}"], ASPH, "#f2e6c8"))
+    # L6 Beylerbeyi: teras bantları, istinat duvarları, rıhtım ve deniz kenarlara kadar; köprünün ötesi koru
+    r = R(106)
+    l6 = (_m_trees(r, [(70, 20), (96, 8), (128, 8), (330, 60)], [(96, 8), (128, 8), (330, 60)], 40, (9, 16), (-10, 270))
+          + "".join(f'<path d="M{x} {y} q-6 -10 0 -28 q6 18 0 28 z" fill="#2f5a2a" stroke-width="2.5"/>' for x, y in [(-70, 160), (-30, 250), (690, 170), (720, 250)])
+          + _ext_roads([f"M{-MARG-10} 70 H16"], ((34, OL), (28, "#e6d6aa"))))
+    l6_fix = [(f'x="0" y="0" width="640" height="96"', f'x="{-MARG-10}" y="0" width="{640+2*MARG+20}" height="96"'),
+              (f'x="0" y="96" width="640" height="32"', f'x="{-MARG-10}" y="96" width="{640+2*MARG+20}" height="32"')]
+    s6 = re.sub(r'<rect x="-5" (y="[^"]+") width="650"', f'<rect x="{-MARG-10}" \\1 width="{640+2*MARG+20}"', level6_bg())
+    s6 = s6.replace('<rect x="0" y="302" width="640" height="70"/>', f'<rect x="{-MARG-10}" y="302" width="{640+2*MARG+20}" height="70"/>')
+    out = {
+        "level1_bg": widen(level1_bg(), l1), "level2_bg": widen(level2_bg(), l2), "level2_lights": widen(level2_lights()),
+        "level3_bg": widen(level3_bg(), l3), "level3_tide": widen(level3_tide(), tide_over),
+        "level4_bg": widen(level4_bg(), l4), "level5_bg": widen(level5_bg(), l5), "level5_lights": widen(level5_lights()),
+        "level6_bg": widen(s6, l6, l6_fix), "level6_lights": widen(level6_lights()),
+    }
+    for k, v in out.items():
+        (bg / f"{k}.svg").write_text(v, encoding="utf-8")
+    print("geniş ekran arka planları yazıldı (840x360 birim)")
+
+
+if __name__ == "__main__":
+    wide_all()

@@ -635,6 +635,10 @@ src/
 - **Hasar zamanlaması:** saldırı animasyonlarına `hit` olayı (event) konur; hasar, animasyondaki darbe karesinde uygulanır → görsel ve oyun mantığı senkron.
 - **Deniz katmanı:** deniz rotaları ayrı path'ler; `katman` alanı hedef uygunluğunu belirler. Kıyıya varan birim `landingPathId`'ye aktarılır.
 - **Ölçek:** 1280×720 mantıksal çözünürlük, `Scale.FIT`; @1x/@2x atlaslar cihaz DPR'ına göre yüklenir.
+- **Geniş ekran (uygulandı):** oyun alanı 1280×720 sabit (zorluk, rota ve slotlar değişmez); her haritanın iki yanında 100 birimlik (200 px) dekor şeridi vardır (arka planlar 1680×720). Sahne genişliği ekran oranına göre 1280–1680 arası seçilir, kamera ortalanır → 16:9'dan 21:9'a kadar tüm telefonlar siyah bant olmadan dolar; 4:3 tabletlerde üst/alt ince bant kalır.
+- **Giriş yolu (lead-in):** haritanın dışından başlayan rotalara 110 birimlik düz giriş eklenir; düşmanlar bu kısımda hedeflenemez ve 3× hızla yürür, böylece dalga zamanlaması eskisiyle aynı kalır. Geri itmeler giriş yoluna taşmaz.
+- **Ses kilidi (mobil/PWA):** her dokunuşta WebAudio bağlamı `resume` edilir + sessiz buffer çalınır; iOS 17+'da `navigator.audioSession.type='playback'`; uygulama arka plandan dönünce ses yeniden açılır.
+- **PWA:** `manifest.webmanifest` (fullscreen, yatay) + network-first service worker → ana ekran uygulaması açılışta güncellenir, çevrimdışı da çalışır.
 
 ---
 
