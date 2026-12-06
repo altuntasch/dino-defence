@@ -8,6 +8,15 @@
     "leg_front",
     "fx"
   ],
+  "dino_compy": [
+    "tail",
+    "leg_back",
+    "body",
+    "neck",
+    "head",
+    "leg_front",
+    "arm"
+  ],
   "dino_mosa": [
     "water_back",
     "tail",
@@ -130,6 +139,9 @@
     "body",
     "arm",
     "head"
+  ],
+  "prop_in": [
+    "den"
   ],
   "prop_yuva": [
     "nest_back",

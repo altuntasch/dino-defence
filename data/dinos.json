@@ -14,5 +14,7 @@
   "ptera":   { "ad": "Pteranodon", "rol": "Hava birimi (yukarıdan dalış)", "maliyet": 130, "hasar": 22, "atisAraligi": 1.4, "menzil": 220, "hedef": ["kara","deniz"], "slot": "cati",
                "ozel": "Çatı/uçurum slotu; hızlı düşmanlara öncelik", "yukseltme": ["Kaldır-At: küçük düşmanı kapıp yolun başına bırakır", "Sürü: 2. pteranodon"], "level": 2 },
   "mosa":    { "ad": "Mosasaurus", "rol": "Deniz canavarı (sudan atlayıp ısırır)", "maliyet": 140, "hasar": 120, "atisAraligi": 3.0, "menzil": 150, "hedef": ["deniz","kiyi"], "slot": "su",
-               "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır", "yukseltme": ["Derin Dalış: menzil 200", "Girdap: deniz şeridini 3 sn %60 yavaşlatır"], "level": 3 }
+               "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır", "yukseltme": ["Derin Dalış: menzil 200", "Girdap: deniz şeridini 3 sn %60 yavaşlatır"], "level": 3 },
+  "compy":   { "ad": "Kompsognatus Sürüsü", "rol": "Yolu keser (küçük sürü)", "maliyet": 70, "hasar": 6, "atisAraligi": 0.8, "menzil": 100, "hedef": ["kara"], "slot": "kara",
+               "ozel": "İnden 3 kompi çıkar, yolda hayvanları durdurup dövüşür; ölen kompi 8 sn'de yeniden doğar. 📍 ile toplanma noktasını taşı.", "yukseltme": ["Güçlü Sürü: kompi canı ve hasarı +%50", "Kalabalık Sürü: 4. kompi, hızlı yeniden doğma"], "level": 1 }
 }

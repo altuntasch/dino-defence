@@ -105,6 +105,26 @@ DINOS["raptor"] = svg(
         '<path d="M196 146 L212 144 M198 158 L214 154 M204 168 L216 162" fill="none" stroke-width="3" opacity=".55"/>'),
 )
 
+DINOS["compy"] = svg(
+    g("tail", '<path d="M84 136 C58 132 34 124 10 108 C28 134 54 152 86 154 Z" fill="#8cc04a"/>'
+        '<path d="M34 122 L42 138 M52 128 L58 144" fill="none" stroke="#4f7a24" stroke-width="5"/>')
+    + g("leg_back", '<path d="M102 156 L94 190 L104 214 L88 222 L120 222 L114 210 L110 190 L118 160 Z" fill="#6a9a34"/>')
+    + g("body", '<ellipse cx="118" cy="140" rx="40" ry="26" transform="rotate(-10 118 140)" fill="#8cc04a"/>'
+        '<ellipse cx="124" cy="152" rx="26" ry="9" fill="#f2e6a8" stroke="none"/>'
+        f'<ellipse cx="108" cy="126" rx="18" ry="6" {HL}/>'
+        '<path d="M100 120 L104 134 M114 116 L118 130 M128 114 L130 126" fill="none" stroke="#4f7a24" stroke-width="6"/>')
+    + g("neck", '<path d="M142 132 Q154 108 164 98 L180 108 Q166 122 156 146 Z" fill="#8cc04a"/>')
+    + g("head", '<path d="M156 98 Q162 70 192 70 Q222 72 234 90 Q232 106 200 108 L178 110 Q158 108 156 98 Z" fill="#8cc04a"/>'
+        '<path d="M186 100 L232 96" fill="none" stroke-width="4"/>'
+        + teeth([(196, 100), (210, 99), (224, 98)], size=6)
+        + '<path d="M170 72 Q176 60 188 64" fill="none" stroke="#e0a040" stroke-width="6"/>'
+        + eye(186, 84, 9, 2, 0, "M174 72 L200 78"))
+    + g("leg_front", '<ellipse cx="128" cy="158" rx="16" ry="20" fill="#8cc04a"/>'
+        '<path d="M132 172 L124 198 L136 214 L120 222 L156 222 L148 212 L142 196 L146 174 Z" fill="#8cc04a"/>')
+    + g("arm", '<path d="M158 128 Q178 124 190 134 L184 140 Q172 136 156 140 Z" fill="#8cc04a"/>'
+        '<path d="M178 138 L182 150 L186 140 L190 150 L192 138 Z" fill="#f2e6c8" stroke-width="3"/>'),
+)
+
 _plates = [(64, 124, 30, "#e06c3c"), (90, 108, 42, "#f0a04a"), (118, 102, 50, "#e06c3c"),
            (146, 106, 42, "#f0a04a"), (172, 118, 30, "#e06c3c")]
 DINOS["stego"] = svg(
@@ -414,6 +434,23 @@ ENEMIES["ordek"] = svg(
 )
 
 PROPS = {}
+PROPS["in"] = svg(
+    g("den", '<path d="M24 214 Q30 140 84 112 Q128 92 172 112 Q226 138 232 214 Z" fill="#9a8a74"/>'
+        '<path d="M60 150 Q90 118 128 110 M176 128 Q204 150 214 196" fill="none" stroke="#7a6a56" stroke-width="5"/>'
+        f'<ellipse cx="100" cy="128" rx="30" ry="8" {HL}/>'
+        '<path d="M84 214 Q84 160 128 150 Q172 160 172 214 Z" fill="#3a2a22"/>'
+        '<path d="M98 214 Q100 174 128 168 Q156 174 158 214 Z" fill="#241812" stroke="none"/>'
+        '<circle cx="114" cy="190" r="5" fill="#ffd34a" stroke="none"/><circle cx="130" cy="190" r="5" fill="#ffd34a" stroke="none"/>'
+        '<circle cx="115" cy="191" r="2.2" fill="#1b1410" stroke="none"/><circle cx="131" cy="191" r="2.2" fill="#1b1410" stroke="none"/>'
+        '<path d="M40 214 L56 200 L70 214 Z M188 214 L200 196 L214 214 Z" fill="#5a9a40"/>'
+        '<path d="M30 214 Q34 196 46 190 M222 214 Q218 196 206 188" fill="none" stroke="#5a9a40" stroke-width="6"/>'
+        '<path d="M58 222 L84 212" stroke="#f4efe0" stroke-width="7"/><circle cx="56" cy="222" r="5" fill="#f4efe0" stroke-width="3"/><circle cx="86" cy="211" r="5" fill="#f4efe0" stroke-width="3"/>'
+        '<path d="M172 222 L196 226" stroke="#f4efe0" stroke-width="6"/>'
+        '<path d="M150 96 V58" fill="none" stroke-width="4"/><path d="M150 58 L178 66 L150 76 Z" fill="#7cc05a"/>'
+        '<path d="M160 64 L166 70 M158 70 L164 66" fill="none" stroke="#f4efe0" stroke-width="2"/>'),
+    shadow=(128, 222, 108),
+)
+
 PROPS["yuva"] = svg(
     g("nest_back", '<ellipse cx="128" cy="156" rx="92" ry="30" fill="#8a5a2b"/>')
     + g("eggs", '<ellipse cx="96" cy="140" rx="22" ry="30" fill="#f4efe0"/>'
