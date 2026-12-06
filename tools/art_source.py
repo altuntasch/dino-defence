@@ -191,26 +191,47 @@ DINOS["trike"] = svg(
         + eye(206, 140, 6, 2, 0, "M196 132 L216 134")),
 )
 
-DINOS["mosa"] = svg(
-    g("water_back", '<path d="M0 196 Q32 182 64 196 T128 196 T192 196 T256 196 L256 256 L0 256 Z" fill="#3a8fc4"/>')
-    + g("tail", '<path d="M36 196 L10 178 L18 212 Z" fill="#335f8a"/>')
-    + g("body", '<path d="M30 204 C40 122 110 72 170 62 L198 94 C140 100 92 142 80 208 Z" fill="#3e6f9e"/>'
-        '<path d="M80 208 C92 142 140 100 198 94 L192 108 C142 114 104 152 94 210 Z" fill="#d3e6ec" stroke-width="3"/>'
-        f'<path d="M58 150 C76 112 112 88 150 78" fill="none" stroke="#fff" stroke-width="8" opacity=".25"/>'
-        '<path d="M70 120 L78 126 M90 100 L98 108 M112 86 L118 96" fill="none" stroke="#2a5179" stroke-width="5"/>')
-    + g("arm", '<path d="M108 124 L84 152 L124 138 Z M150 100 L136 126 L166 110 Z" fill="#335f8a"/>')
-    + g("head", '<path d="M196 78 L248 66 L244 98 Q220 106 184 92 Z" fill="#8e2432"/>'
-        '<path d="M160 66 Q190 44 236 54 Q252 58 250 68 L196 80 Z" fill="#3e6f9e"/>'
-        + teeth([(210, 76), (224, 73), (238, 70)], size=7)
-        + g("jaw", '<path d="M184 92 Q220 106 246 96 L248 104 Q214 120 178 104 Z" fill="#3e6f9e"/>'
-            + teeth([(206, 100), (222, 101), (236, 99)], down=False, size=7))
-        + eye(196, 64, 7, 2, 0, "M184 54 L208 58"))
-    + g("fx", '<path d="M0 214 Q32 202 64 214 T128 214 T192 214 T256 214 L256 256 L0 256 Z" fill="#2f78a8"/>'
-        '<path d="M20 214 Q36 206 52 214 M150 216 Q166 208 182 216" fill="none" stroke="#bfe3f5" stroke-width="4"/>'
-        '<circle cx="56" cy="176" r="6" fill="#bfe3f5" stroke-width="3"/><circle cx="96" cy="172" r="5" fill="#bfe3f5" stroke-width="3"/>'
-        '<circle cx="26" cy="164" r="7" fill="#bfe3f5" stroke-width="3"/><circle cx="110" cy="186" r="4" fill="#bfe3f5" stroke-width="3"/>'),
-    shadow=None,
-)
+def _mosa():
+    """Mosasaurus: dikdörtgen deniz kutusu yok; sudaki köpüklü bir halkadan kavis yaparak yükselir."""
+    ridge = "".join(f'<path d="M{x-7} {y+4} L{x+dx} {y-12} L{x+7} {y-3} Z" fill="#2a5179" stroke-width="3"/>'
+                    for x, y, dx in [(66, 160, -4), (80, 134, -2), (98, 112, 0), (120, 95, 2), (144, 83, 4)])
+    spots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#2f5a86" stroke="none"/>'
+                    for x, y, r in [(74, 176, 5), (88, 150, 6), (104, 128, 5), (126, 110, 6), (150, 96, 4), (70, 196, 4)])
+    return svg(
+        g("water_back", '<ellipse cx="124" cy="210" rx="102" ry="24" fill="#2f78a8"/>'
+            '<ellipse cx="124" cy="206" rx="84" ry="15" fill="#21618c" stroke="none"/>')
+        + g("tail", '<path d="M60 214 Q46 196 24 168 Q32 188 34 202 Q24 212 10 224 Q38 218 62 218 Z" fill="#335f8a"/>'
+            '<path d="M30 180 Q38 196 44 206" fill="none" stroke="#5a8fc0" stroke-width="3"/>')
+        + g("body", ridge
+            + '<path d="M50 214 C56 140 110 86 172 74 L196 104 C146 114 110 150 106 214 Z" fill="#3e6f9e"/>'
+            '<path d="M106 214 C110 150 146 114 196 104 L190 120 C150 130 124 162 122 214 Z" fill="#e3eef0" stroke-width="3.5"/>'
+            '<path d="M118 186 L108 184 M126 158 L114 154 M140 136 L130 130 M160 122 L152 114" fill="none" stroke="#b8ccd4" stroke-width="3"/>'
+            + spots +
+            '<path d="M64 168 C78 126 114 96 160 84" fill="none" stroke="#fff" stroke-width="7" opacity=".25"/>')
+        + g("arm", '<path d="M124 146 Q100 150 80 178 Q92 182 104 176 Q118 168 134 154 Z" fill="#335f8a"/>'
+            '<path d="M98 166 L118 154" fill="none" stroke="#5a8fc0" stroke-width="2.5"/>')
+        + g("head", '<path d="M190 94 L252 78 L248 104 Q222 112 186 100 Z" fill="#8e2432"/>'
+            '<path d="M196 100 L246 90" fill="none" stroke="#c0485a" stroke-width="4"/>'
+            '<path d="M158 76 Q184 50 224 56 Q250 62 254 76 L196 94 Q174 98 160 88 Z" fill="#3e6f9e"/>'
+            '<path d="M170 62 Q196 50 226 56" fill="none" stroke="#fff" stroke-width="5" opacity=".28"/>'
+            '<circle cx="242" cy="66" r="2.5" fill="#1b2a3a" stroke="none"/>'
+            + teeth([(204, 88), (216, 85), (228, 82), (240, 79)], size=7)
+            + g("jaw", '<path d="M186 100 Q222 112 250 102 L250 110 Q216 126 178 110 Z" fill="#3e6f9e"/>'
+                '<path d="M190 112 Q216 120 244 110" fill="none" stroke="#e3eef0" stroke-width="4"/>'
+                + teeth([(206, 108), (220, 108), (234, 105)], down=False, size=7))
+            + eye(198, 70, 7, 2, 0, "M186 60 L210 64", iris="#c0392b"))
+        + g("fx", '<path d="M22 210 A102 24 0 0 0 226 210 Q200 200 170 206 Q146 212 124 208 Q100 204 76 210 Q50 214 22 210 Z" fill="#3a8fc4"/>'
+            '<path d="M22 210 A102 24 0 0 0 226 210" fill="none" stroke="#e8f7ff" stroke-width="5"/>'
+            '<path d="M44 214 Q60 208 76 214 M150 214 Q168 207 186 214 M98 222 Q112 216 126 222" fill="none" stroke="#bfe3f5" stroke-width="3.5"/>'
+            '<path d="M44 206 Q50 192 60 200 Q66 186 76 198 Q86 190 92 204" fill="#e8f7ff" stroke-width="3"/>'
+            '<path d="M102 206 Q110 192 118 200 Q126 188 134 204" fill="#e8f7ff" stroke-width="3"/>'
+            '<circle cx="40" cy="180" r="5" fill="#bfe3f5" stroke-width="2.5"/><circle cx="140" cy="186" r="4" fill="#bfe3f5" stroke-width="2.5"/>'
+            '<circle cx="24" cy="160" r="4" fill="#bfe3f5" stroke-width="2.5"/><circle cx="150" cy="172" r="3" fill="#bfe3f5" stroke-width="2"/>'),
+        shadow=None,
+    )
+
+
+DINOS["mosa"] = _mosa()
 
 DINOS["ptera"] = svg(
     g("wing_back", '<path d="M118 110 L16 80 Q40 108 28 142 Q70 124 112 138 Z" fill="#9a4630"/>'

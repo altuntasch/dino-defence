@@ -684,6 +684,26 @@ Kare kare çizime göre **10× daha ucuz**, çözünürlükten bağımsız ve do
 
 ---
 
+### 9.x Seviye atlama (uygulandı)
+Kingdom Rush'taki gibi her yükseltme dinonun görünüşünü değiştirir (istatistikler aynı; yalnız görsel):
+- **Animasyon:** dino çömelir, beyaz/altın parlar, ışık konisi ve yıldız kıvılcımları içinde büyüyerek zıplar; kısa bir kükreme, "SEVİYE 2!" ve kazanılan yeteneğin adı yazar.
+- **Büyüme:** Sv2 ×1,12, Sv3 ×1,24.
+- **Zemin ve rütbe:** Sv2 gümüş halka, Sv3 nabız gibi atan altın halka; slotun önünde 2-3 altın yıldız.
+- **Aksesuarlar** (rig kemiğine bağlı, animasyonla oynar):
+
+| Dino | Sv2 | Sv3 |
+|---|---|---|
+| Raptor | altın pençe bileziği | kırmızı tüy tepeliği + savaş boyası |
+| T-Rex | kemik kolye | altın taç |
+| Stego | altın uçlu plakalar | çelik dikenli kuyruk topuzu + yerde diken halısı |
+| Pachy | demir miğfer | kırmızı sorguç + altın kenar |
+| Trike | çelik boynuz uçları | altın işlemeli kırmızı zırh örtüsü |
+| Brachio | altın halhal | kırmızı-altın boyunluk |
+| Ptera | pilot gözlüğü | eşlik eden 2. pteranodon (birlikte dalar) |
+| Mosa | altın yüzgeç tepeliği | dönen girdap |
+
+Mosasaurus yeniden çizildi: dikdörtgen deniz kutusu yerine köpüklü bir su halkasından kavis yaparak yükselir.
+
 ## 10. Ses ve Müzik
 - **Müzik:** level başına 1 parça, dinamik katmanlı (Hazırlık: perküsyon yok → Dalga: tam ritim → Final: tempo +%10, koro "uga uga").
   Orman: marimba + tribal davul · Şehir: funky bas + synth · Ada: steel drum + surf gitar.
