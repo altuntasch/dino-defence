@@ -28,7 +28,7 @@ YouTube Playables uyumluluğunu eklemek. Mevcut 10 bölümün zorluğu değişme
 Yayın adımı: YouTube Playables geliştirici portalına başvuru (davetle), `dist-playables/index.html` paketinin portal test aracında denenmesi, mağaza görselleri ve açıklama.
 
 ## Sonra
-- **4. seviye iki dallı yükseltme:** 3. seviyeden sonra dino iki uzmanlıktan birini seçer (ör. T-Rex → *Tiran*: tek hedefe dev ısırık, ya da *Sürü Lideri*: çevresindeki dinoları hızlandırır). Şimdilik yok; oyuncu istediğinde eklenecek.
+- **4. seviye iki dallı yükseltme:** tüm dinolar için taslak plan [`SEVIYE4_PLANI.md`](SEVIYE4_PLANI.md); onay bekliyor.
 - Yıldızlarla açılan kalıcı yükseltme ağacı, Kahramanlık/Demir modları, dünya haritası.
 
 ## Denge kuralı

@@ -111,12 +111,14 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 /* dik ekran (YouTube Playables ve dik tutulan telefonlar) */
 .portrait #stage{border-radius:0;box-shadow:none;background:#1c2a18}
 .portrait #vig{display:none}
-.portrait #top{flex-wrap:wrap;row-gap:calc(var(--k)*10px)}
+.portrait #top{flex-wrap:wrap;row-gap:calc(var(--k)*10px);justify-content:flex-end}
+.portrait #stats{flex:1 1 100%;justify-content:space-around}
+.portrait #top .sp{display:none}
 .portrait #abil{bottom:calc(var(--k)*24px)}
 .portrait #next{bottom:calc(var(--k)*24px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
 .portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
-.portrait #toast{max-width:92%}
+.portrait #toast{max-width:92%;top:calc(var(--k)*200px)}
 .portrait .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .portrait .panel{max-width:94vw}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}
