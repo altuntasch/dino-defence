@@ -21,8 +21,17 @@ const assets = {
   chars, thumbs, bgs,
 };
 const tpl = fs.readFileSync(path.join(ROOT, 'src', 'game', 'game.html'), 'utf8');
+// Dış istek yok: Phaser ve yazı tipi dosyanın içine gömülür (çevrimdışı çalışır, YouTube Playables kuralı)
+const V = (f) => path.join(ROOT, 'vendor', f);
+const phaser = fs.readFileSync(V('phaser-3.90.0.min.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+const font = (f, range) => `@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600 800;font-display:swap;src:url(${b64(V(f), 'font/woff2')}) format('woff2');unicode-range:${range}}`;
+const fonts = font('baloo2-latin-ext.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF')
+  + font('baloo2-latin.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 const html = tpl.replace('/*__DINORIG__*/', () => fs.readFileSync(path.join(ROOT, 'src', 'anim', 'dinorig.js'), 'utf8'))
-  .replace('/*__ASSETS__*/', () => 'const ASSETS = ' + JSON.stringify(assets).replace(/</g, '\\u003c') + ';');
+  .replace('/*__ASSETS__*/', () => 'const ASSETS = ' + JSON.stringify(assets).replace(/</g, '\\u003c') + ';')
+  .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/phaser@[^"]+"><\/script>/, () => `<script>${phaser}</script>`)
+  .replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*<link href="https:\/\/fonts\.googleapis\.com[^>]+>/, () => `<style>${fonts}</style>`);
+if (/cdn\.jsdelivr|fonts\.googleapis/.test(html)) throw new Error('dış bağlantı kaldı');
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist', 'index.html'), html);
 for (const n of [192, 512]) fs.copyFileSync(path.join(ROOT, 'art', 'icon', `icon-${n}.png`), path.join(ROOT, 'dist', `icon-${n}.png`));
@@ -37,9 +46,14 @@ self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || !(u.origin === location.origin || u.hostname === 'cdn.jsdelivr.net' || u.hostname.endsWith('googleapis.com') || u.hostname.endsWith('gstatic.com'))) return;
+  if (e.request.method !== 'GET' || !(u.origin === location.origin)) return;
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => { if (r.ok || r.type === 'opaque') { const k = r.clone(); caches.open(C).then((c) => c.put(e.request, k)); } return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then((m) => m || caches.match('./'))));
 });
 `);
-console.log(`✓ dist/index.html (${(html.length / 1024 / 1024).toFixed(2)} MB)`);
+// YouTube Playables paketi: SDK betiği ilk sırada; manifest/servis çalışanı yok
+const pl = html.replace('<head>', '<head>\n<script src="https://www.youtube.com/game_api/v1"></script>')
+  .replace(/<link rel="manifest"[^>]*>\s*/, '').replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
+fs.mkdirSync(path.join(ROOT, 'dist-playables'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'dist-playables', 'index.html'), pl);
+console.log(`✓ dist/index.html (${(html.length / 1024 / 1024).toFixed(2)} MB) · dist-playables/index.html`);

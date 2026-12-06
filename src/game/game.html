@@ -109,7 +109,17 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .off{filter:grayscale(1) brightness(1.6);opacity:.35}
 .endbtns{display:flex;gap:calc(var(--k)*14px);justify-content:center;flex-wrap:wrap}
 #rot{position:fixed;inset:0;background:#1c2a18;color:var(--cream);display:none;place-items:center;text-align:center;z-index:9;font-size:22px;padding:24px}
-@media (pointer:coarse) and (orientation:portrait){#rot{display:grid}}
+/* dik ekran (YouTube Playables ve dik tutulan telefonlar) */
+.portrait #stage{border-radius:0;box-shadow:none;background:#1c2a18}
+.portrait #vig{display:none}
+.portrait #top{flex-wrap:wrap;row-gap:calc(var(--k)*10px)}
+.portrait #abil{bottom:calc(var(--k)*24px)}
+.portrait #next{bottom:calc(var(--k)*24px)}
+.portrait #wprev{bottom:calc(var(--k)*130px)}
+.portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
+.portrait #toast{max-width:92%}
+.portrait .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portrait .panel{max-width:94vw}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}
 </style>
 </head>
@@ -165,6 +175,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 // ===================================================================== veri
 const W = 1280, H = 720, U = 2; // harita birimi (640x360) -> mantıksal piksel
 const MARG = 100, WMAX = W + 2 * MARG * U; // geniş ekran: haritanın iki yanında 100 birimlik manzara (1680 px'e kadar)
+let MAPK = 1, MAPY = 0; // harita ölçeği ve dikey kayması (dik ekranda harita ortadadır)
 let SW = W; // o anki sahne genişliği (16:9'da 1280, uzun telefonlarda 1680'e kadar)
 const OFFX = () => (SW - W) / 2; // haritanın sahnedeki yatay kayması (px)
 const LEAD = 110; // yanlardan giren yollarda ekran dışı giriş (dokunulmaz, hızlı)
@@ -539,7 +550,7 @@ function roarV(t, f, dur, vol, o = {}) { // f: temel perde, o.bright: formant ka
 }
 const SFXGAP = { warp: 0.2, claw: 0.07, chomp: 0.08, coin: 0.05, thud: 0.07, splash: 0.1, screech: 0.15, boom: 0.12, place: 0.1, roar: 0.4 };
 function sfx(kind, arg) {
-  if (muted || !AC || AC.state !== 'running') return;
+  if (quiet() || !AC || AC.state !== 'running') return;
   const t = AC.currentTime + 0.005; if (SFXGAP[kind] && LAST[kind] && t - LAST[kind] < SFXGAP[kind]) return; LAST[kind] = t;
   audioBus(); const r = () => 0.92 + Math.random() * 0.16;
   switch (kind) {
@@ -602,7 +613,25 @@ function freshState() {
     snow: false, surfT: LV.surf ? LV.surf.first : 0, tideWarn: false, tideDone: false, eruptions: LV.volcano ? [LV.volcano.t, LV.volcano.again].filter(Boolean) : [], bombs: [],
     metro: m ? { route: m.route, inS: nearestS(ROUTES[m.route], ...m.inPt), outS: nearestS(ROUTES[m.route], ...m.outPt) } : null };
 }
-const best = { get(id) { try { return +localStorage.getItem('dd:l' + id) || 0; } catch (e) { return 0; } }, set(id, v) { try { localStorage.setItem('dd:l' + id, v); } catch (e) {} } };
+// ---- YouTube Playables köprüsü: SDK yoksa (GitHub Pages, artifact) oyun bugünkü gibi localStorage ile çalışır
+const YT = (typeof ytgame !== 'undefined' && ytgame.IN_PLAYABLES_ENV) ? ytgame : null;
+const store = { // küçük anahtar-değer kaydı: Playables'ta ytgame.game.saveData, değilse localStorage
+  d: {}, ready: null,
+  get(k) { if (!YT) { try { return localStorage.getItem(k); } catch (e) { return null; } } return k in this.d ? this.d[k] : null; },
+  set(k, v) { v = String(v); if (!YT) { try { localStorage.setItem(k, v); } catch (e) {} return; } this.d[k] = v; clearTimeout(this.t); this.t = setTimeout(() => YT.game.saveData(JSON.stringify(this.d)).catch(() => {}), 300); },
+};
+store.ready = YT ? YT.game.loadData().then((s) => { try { store.d = JSON.parse(s || '{}') || {}; } catch (e) { store.d = {}; } }).catch(() => {}) : Promise.resolve();
+let sysAudio = true; // platformun ses ayarı
+const quiet = () => muted || !sysAudio;
+if (YT) {
+  try { sysAudio = YT.system.isAudioEnabled(); YT.system.onAudioEnabledChange((on) => { sysAudio = on; }); } catch (e) {}
+  try {
+    YT.system.onPause(() => { if (typeof pause === 'function') pause(true); if (AC) AC.suspend().catch(() => {}); });
+    YT.system.onResume(() => { if (AC) AC.resume().catch(() => {}); });
+  } catch (e) {}
+}
+const best = { get(id) { return +store.get('dd:l' + id) || 0; }, set(id, v) { store.set('dd:l' + id, v); } };
+const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 
 // ===================================================================== Phaser sahnesi
 const RIGDATA = {}, ATL = {};
@@ -618,6 +647,7 @@ class Play extends Phaser.Scene {
   }
   create() {
     scene = this;
+    if (YT && !Play.ready) { Play.ready = 1; try { YT.game.firstFrameReady(); } catch (e) {} store.ready.then(() => { try { YT.game.gameReady(); } catch (e) {} }); }
     this.add.image(-MARG * U, 0, LV.bg).setOrigin(0).setDisplaySize(WMAX, H);
     this.cameras.main.setScroll(-OFFX(), 0);
     const g = this.add.graphics();
@@ -1156,7 +1186,7 @@ function initHero() {
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
   h.g = scene.add.graphics().setDepth(9060);
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
-  let n = 0; try { n = +localStorage.getItem('dd-hero-tip') || 0; localStorage.setItem('dd-hero-tip', n + 1); } catch (_) {}
+  const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
   if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Anne Dino! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
 }
 function heroDown() {
@@ -1297,7 +1327,7 @@ function musicTick() {
   audioBus();
   if (!MUS) { MUS = AC.createGain(); MUS.gain.value = 0; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; MUS.connect(lp); lp.connect(AC.destination); }
   const th = THEMES[LV.id] || THEMES[1], now = AC.currentTime;
-  const on = !muted && G.running && !G.paused && !G.over;
+  const on = !quiet() && G.running && !G.paused && !G.over;
   MUS.gain.setTargetAtTime(on ? 0.16 : 0, now, on ? 0.6 : 0.15);
   if (th !== musTheme) { musTheme = th; musMotif = motifFor(th); musStep = 0; musT = now + 0.1; }
   if (!on) { musT = Math.max(musT, now + 0.05); return; }
@@ -1917,7 +1947,7 @@ function toast(msg, ms = 2400, img) { const t = $('toast'); if (img) t.innerHTML
 function banner(msg) { const b = $('banner'); b.textContent = msg; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 function showHint() {
   if (!G || G.placed) return; const h = $('hint'), k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1, s = LV.slots[LV.hintSlot];
-  h.style.left = (s[0] * U + OFFX()) * k + 'px'; h.style.top = s[1] * U * k + 'px'; h.style.display = 'block';
+  h.style.left = (s[0] * U + OFFX()) * MAPK + 'px'; h.style.top = MAPY + s[1] * U * MAPK + 'px'; h.style.display = 'block';
 }
 function hideHint() { $('hint').style.display = 'none'; }
 
@@ -1925,6 +1955,7 @@ function finish(win) {
   if (G.over) return; G.over = true; closeSheet();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (stars > best.get(LV.id)) best.set(LV.id, stars);
+  if (YT) try { YT.engagement.sendScore({ value: totalStars() }).catch(() => {}); } catch (e) {}
   $('end-title').textContent = win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…';
   $('end-stars').innerHTML = [1, 2, 3].map((i) => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('');
   $('end-text').textContent = win ? `${G.eggs}/20 yumurta kurtarıldı · ${G.kills} hayvan geri püskürtüldü · ${Math.floor(G.time / 60)}:${String(Math.floor(G.time % 60)).padStart(2, '0')}`
@@ -1955,9 +1986,17 @@ function fit() {
   const cs = getComputedStyle(document.body), [vw, vh] = viewport();
   lastVP = vw + 'x' + vh;
   const pw = vw - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ph = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  SW = Math.round(Math.max(W, Math.min(WMAX, H * pw / ph)) / 2) * 2; // uzun ekranda sahne yanlara genişler
-  const k = Math.min(pw / SW, ph / H), st = $('stage');
-  st.style.width = SW * k + 'px'; st.style.height = H * k + 'px';
+  const portrait = ph > pw * 1.15; // dik ekran: harita tam genişlikte ortada, arayüz üstte ve altta
+  document.body.classList.toggle('portrait', portrait);
+  SW = portrait ? W : Math.round(Math.max(W, Math.min(WMAX, H * pw / ph)) / 2) * 2; // uzun ekranda sahne yanlara genişler
+  let k = Math.min(pw / SW, ph / H); const st = $('stage'), gm = $('game');
+  if (portrait) {
+    const mk = pw / SW, mh = H * mk, my = Math.round(Math.max(pw * 0.2, (ph - mh) / 2 - pw * 0.04));
+    MAPK = mk; MAPY = my; k = Math.min(pw / 860, ph / 1100);
+    st.style.width = pw + 'px'; st.style.height = ph + 'px'; gm.style.top = my + 'px'; gm.style.height = mh + 'px'; gm.style.bottom = 'auto';
+  } else {
+    MAPK = k; MAPY = 0; st.style.width = SW * k + 'px'; st.style.height = H * k + 'px'; gm.style.top = gm.style.height = gm.style.bottom = '';
+  }
   if (typeof game !== 'undefined' && game.scale && (game.scale.gameSize.width !== SW)) { game.scale.resize(SW, H); if (scene && scene.cameras) { scene.cameras.resize(SW, H); scene.cameras.main.setScroll(-OFFX(), 0); } } document.documentElement.style.setProperty('--k', k); document.body.classList.toggle('small', k < 0.6);
   if ($('hint').style.display === 'block') showHint();
   if (typeof game !== 'undefined') game.scale.refresh();
@@ -1968,15 +2007,15 @@ addEventListener('orientationchange', () => [60, 250, 600, 1200].forEach((t) => 
 addEventListener('pageshow', () => setTimeout(fit, 100));
 setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); }, 700); // olay kaçarsa yakala
 // çevrimdışı oyun + otomatik güncelleme (yalnız https'te)
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!YT && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- tam ekran: düğme + telefonu yan çevirip ilk dokunuşta otomatik
 const FS = {
   el: document.documentElement,
-  can() { return !!(this.el.requestFullscreen || this.el.webkitRequestFullscreen); },
+  can() { return !YT && !!(this.el.requestFullscreen || this.el.webkitRequestFullscreen); },
   on() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone; },
   async enter() {
     try { await (this.el.requestFullscreen ? this.el.requestFullscreen({ navigationUI: 'hide' }) : this.el.webkitRequestFullscreen()); } catch (e) { return; }
-    try { await screen.orientation.lock('landscape'); } catch (e) {}
+    if (landscape()) try { await screen.orientation.lock('landscape'); } catch (e) {}
   },
   exit() { (document.exitFullscreen || document.webkitExitFullscreen).call(document); },
   toggle() {
@@ -1984,6 +2023,7 @@ const FS = {
     if (document.fullscreenElement || document.webkitFullscreenElement) this.exit(); else this.enter();
   },
   ui() {
+    if (YT) { $('b-fs').style.display = $('b-fs2').style.display = 'none'; $('fsnote').textContent = ''; return; } // Playables kendi tam ekranını yönetir
     const on = this.on(); $('b-fs').style.display = on && !(document.fullscreenElement || document.webkitFullscreenElement) ? 'none' : '';
     $('b-fs2').style.display = on ? 'none' : '';
     $('fsnote').textContent = on ? 'Prototip: tüm leveller açık.' : this.can() ? 'Telefonu yan çevirip ekrana dokununca tam ekrana geçer.' : 'iPhone: Paylaş ⬆️ → Ana Ekrana Ekle ile tam ekran oynanır.';
@@ -1997,10 +2037,11 @@ addEventListener('orientationchange', () => { fsAsked = false; });
 for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { FS.ui(); setTimeout(fit, 120); });
 FS.ui();
 renderLevels();
+store.ready.then(renderLevels); // Playables kaydı gelince yıldızları yenile
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
-window.__dd = { get G() { return G; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, place: (i, t) => place(G.slots[i], t), upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game };
+window.__dd = { get G() { return G; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game };
 }
 </script>
 </body>
