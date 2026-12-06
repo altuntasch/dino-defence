@@ -927,6 +927,8 @@ function spawn(type, rt, wave, s) {
     rig.container.add(hg);
   }
   G.enemies.push(e); G.waves[wave].spawned++; G.waves[wave].alive++;
+  if (def.boss) setTimeout(() => { const d = G.dinos[Math.floor(Math.random() * G.dinos.length)], h = G.hero; if (h && !h.dead && Math.random() < 0.5) say(h.x, h.y, LINES.hero, { h: 66, force: true }); else if (d) say(d.x, d.y, LINES.boss, { force: true }); }, 1200);
+  else if (LINES.enemy[type] && G.time > enemySayT && Math.random() < 0.06) { enemySayT = G.time + 14; setTimeout(() => !e.gone && say(e.x, e.y, LINES.enemy[type], { h: 46, gap: 4 }), 2500); }
   if (!G.seen[type]) { G.seen[type] = true; if (INTRO[type]) toast(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key]); }
   return e;
 }
@@ -996,7 +998,7 @@ function damage(e, amt, src = {}) {
 function kill(e) {
   e.gone = true; G.kills++; G.amber += e.def.odul; G.waves[e.wave].alive--;
   poof(e.x, e.y); popText(e.x, e.y - 30, `+${e.def.odul} 🟠`, '#ffd34a', 24); sfx('coin');
-  e.rig.container.destroy();
+  if (e.def.raft) e.rig.container.destroy(); else deathAnim(e);
   if (e.def.boss) { sfx('boom'); scene.cameras.main.shake(300, 0.01); banner(`${e.def.ad} düştü!`); }
   if (e.def.raft) {
     if (LV.space) { sfx('boom'); ring(e.x, e.y, 34, 0xff8a3a); burst(e.x, e.y, 0xff8a3a, 10); popText(e.x, e.y - 50, 'DÜŞTÜ!', '#ffb070', 28); }
@@ -1062,6 +1064,7 @@ function leak(e) {
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
   popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚`, '#ff8070', 30);
   scene.tweens.add({ targets: scene.nest.container, x: '+=6', yoyo: true, repeat: 3, duration: 40 });
+  const h = G.hero; if (h && !h.dead && Math.random() < 0.4) say(h.x, h.y, LINES.heroHit, { h: 66, gap: 12 });
 }
 const back = (e, d) => Math.max(Math.min(e.s, e.route.lead), e.s - d * (LV.kb || 1)); // geri itme: harita kenarında durur
 const back0 = (e, d) => Math.max(e.route.lead, e.s - d);
@@ -1113,7 +1116,9 @@ function place(slot, type) {
   rig.container.y -= 60; rig.container.setAlpha(0);
   scene.tweens.add({ targets: rig.container, y: '+=60', alpha: 1, duration: 260, ease: 'Bounce.Out', onComplete: () => ring(slot.x, slot.y + 6, 30, 0xd9c9a3) });
   if (type === 'brachio') scene.cameras.main.shake(200, 0.006);
-  sfx('place', type); drawSlots(); return true;
+  sfx('place', type); drawSlots();
+  if (LINES[type] && Math.random() < 0.35) setTimeout(() => G.dinos.includes(d) && say(d.x, d.y, LINES[type], { h: type === 'brachio' ? 90 : 64 }), 350);
+  return true;
 }
 // ===================================================================== seviye atlama: büyüme, aksesuarlar, animasyon
 // Aksesuarlar karakterin SVG koordinatlarında (256x256, ayak 128,232) çizilir ve rig kemiğine bağlanır (animasyonla birlikte oynar).
@@ -1243,6 +1248,7 @@ function levelUp(d) {
   drawDeco(d); ring(d.x, d.y, 50, 0xffd34a);
   popText(d.x, d.y - 78, 'SEVİYE ' + lv + '!', '#ffd34a', 30);
   setTimeout(() => popText(d.x, d.y - 52, def.yukseltme[lv - 2].split(':')[0] + '!', '#fffaf0', 22), 260);
+  if (Math.random() < 0.5) setTimeout(() => G.dinos.includes(d) && say(d.x, d.y, LINES.up, { h: 100 }), 900);
 }
 // ===================================================================== Kompsognatus sürüsü: yolu kesen birim
 const COMPY = { hp: [70, 105, 120], dmg: [7, 10.5, 12], n: [3, 3, 4], resp: [8, 8, 5], rate: 0.8 };
@@ -1293,7 +1299,7 @@ function updateCompy(d, dt) {
     u.moving = moving;
     if (e && Math.hypot(e.x - u.x, e.y - u.y) < 16) {
       u.face = e.x > u.x ? 1 : -1; u.cd -= dt;
-      if (u.cd <= 0) { u.cd = COMPY.rate; damage(e, COMPY.dmg[d.level - 1]); u.rig.play('attack', false); if (Math.random() < 0.35) sfx('claw'); }
+      if (u.cd <= 0) { u.cd = COMPY.rate; damage(e, COMPY.dmg[d.level - 1]); u.rig.play('attack', false); if (Math.random() < 0.4) fxSlash(e.x, e.y); if (Math.random() < 0.35) sfx('claw'); }
     }
     const c = u.rig.container; u.rig.update(dt); c.setPosition(u.x * U, u.y * U).setDepth(u.y * U); c.scaleX = sc * u.face; c.scaleY = sc;
     if (u.hp < u.max) { const w = 26; g.fillStyle(0x2a1a12, 1).fillRect(u.x * U - w / 2 - 2, (u.y - 30) * U - 2, w + 4, 9).fillStyle(0x7cd04a, 1).fillRect(u.x * U - w / 2, (u.y - 30) * U, w * u.hp / u.max, 5); }
@@ -1359,13 +1365,13 @@ function updateHero(dt) {
   h.moving = moving;
   if (e && Math.hypot(e.x - h.x, e.y - h.y) < 22) {
     h.face = e.x > h.x ? 1 : -1; h.cd -= dt; h.idleT = 0;
-    if (h.cd <= 0) { h.cd = HERO.rate; const dm = damage(e, HERO.dmg[h.lv - 1]); h.rig.play('attack', false); if (Math.random() < 0.5) sfx('chomp');
+    if (h.cd <= 0) { h.cd = HERO.rate; const dm = damage(e, HERO.dmg[h.lv - 1]); h.rig.play('attack', false); fxBite(e.x, e.y); if (Math.random() < 0.5) sfx('chomp');
       h.xp += dm; if (h.lv < 3 && h.xp >= HERO.xp[h.lv]) heroLevel(); }
   } else { h.idleT += dt; if (h.idleT > 2 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + 12 * dt); }
   if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YAVRULARIMA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
   h.rig.update(dt); const sc = 0.3 * (1 + 0.08 * (h.lv - 1));
   c.setPosition(h.x * U, h.y * U).setDepth(h.y * U + 1); c.scaleX = sc * h.face; c.scaleY = sc;
-  const g = h.g; g.clear(); const w = 44, bx = h.x * U - w / 2, by = (h.y - 50) * U;
+  const g = h.g; g.clear(); const w = 44, bx = h.x * U - w / 2, by = (h.y - 40) * U;
   if (h.sel) g.lineStyle(5, 0xffd34a, 0.9).strokeEllipse(h.x * U, (h.y + 2) * U, 70, 24);
   if (h.dest) g.lineStyle(4, 0xffd34a, 0.7).strokeCircle(h.dest.x * U, h.dest.y * U, 12);
   g.fillStyle(0x2a1a12, 1).fillRect(bx - 2, by - 2, w + 4, 10).fillStyle(0x7cd04a, 1).fillRect(bx, by, w * h.hp / h.max, 6);
@@ -1381,9 +1387,139 @@ function updateHeroBtn() {
 }
 function heroTap(x, y) { // true: dokunuş kahramanla ilgiliydi
   const h = G.hero; if (!h || h.dead) return false;
-  if (Math.hypot(x - h.x, y - (h.y - 14)) < 26) { h.sel = !h.sel; if (h.sel) { toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); } updateHeroBtn(); return true; }
+  if (Math.hypot(x - h.x, y - (h.y - 14)) < 26) { h.sel = !h.sel; if (h.sel) { toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
   if (h.sel) { h.sel = false; h.dest = { x: Math.max(8, Math.min(632, x)), y: Math.max(20, Math.min(352, y)) }; freeUnit(h); sfx('whistle'); updateHeroBtn(); return true; }
   return false;
+}
+// ===================================================================== vuruş efektleri ve ölüm animasyonu
+function fxSlash(x, y, col = 0xffffff) {
+  const g = scene.add.graphics().setPosition(x * U, (y - 16) * U).setDepth(9300);
+  for (let k = -1; k <= 1; k++) g.lineStyle(5, col, 0.95).beginPath().moveTo(-18 + k * 9, -16).lineTo(14 + k * 9, 16).strokePath();
+  g.setScale(0.4); scene.tweens.add({ targets: g, scale: 1.1, alpha: 0, duration: 260, ease: 'Cubic.Out', onComplete: () => g.destroy() });
+}
+function fxBite(x, y) {
+  const mk = (dir) => { const g = scene.add.graphics().setPosition(x * U, (y - 16) * U + dir * 26).setDepth(9300);
+    g.fillStyle(0xffffff, 1).lineStyle(3, 0x2a1a12, 1);
+    for (let k = -2; k <= 2; k++) { g.beginPath().moveTo(k * 12 - 6, 0).lineTo(k * 12, dir * -14).lineTo(k * 12 + 6, 0).closePath().fillPath().strokePath(); }
+    scene.tweens.add({ targets: g, y: (y - 16) * U + dir * 4, duration: 110, ease: 'Quad.In', onComplete: () => scene.tweens.add({ targets: g, alpha: 0, duration: 180, onComplete: () => g.destroy() }) }); };
+  mk(-1); mk(1);
+}
+function fxDust(x, y, n = 6, col = 0xd9c9a3) {
+  for (let k = 0; k < n; k++) { const a = Math.PI * (k / (n - 1)), g = scene.add.graphics().setPosition(x * U, y * U).setDepth(y * U + 2);
+    g.fillStyle(col, 0.9).fillCircle(0, 0, 7 + Math.random() * 5);
+    scene.tweens.add({ targets: g, x: (x + Math.cos(a) * (18 + Math.random() * 12) * (k % 2 ? 1 : -1)) * U, y: (y - 6 - Math.random() * 10) * U, alpha: 0, scale: 1.8, duration: 420 + Math.random() * 160, ease: 'Cubic.Out', onComplete: () => g.destroy() }); }
+}
+const FEATHER = { tavuk: 0xffffff, horoz: 0xd0502a, devhoroz: 0xd0502a, hindi: 0x8a5a3a, ordek: 0xffe14a, devordek: 0xffe14a, kuzu: -1, koyun: -1, tiftik: -1, koc: -1, devkeci: -1 };
+function deathAnim(e) {
+  const c = e.rig.container, col = FEATHER[e.type];
+  e.rig.images.forEach((im) => im && im.setTintFill(0xffffff));
+  scene.tweens.add({ targets: c, y: c.y - 40 * U, angle: 200 * (e.face || 1), alpha: 0, scaleX: c.scaleX * 0.5, scaleY: c.scaleY * 0.5, duration: 420, ease: 'Cubic.Out', onComplete: () => c.destroy() });
+  const n = col === undefined ? 0 : 7;
+  for (let k = 0; k < n; k++) {
+    const g = scene.add.graphics().setPosition(e.x * U, (e.y - 14) * U).setDepth(9200);
+    if (col === -1) g.fillStyle(0xf4efe0, 1).lineStyle(2, 0x2a1a12, 0.8).fillCircle(0, 0, 7).strokeCircle(0, 0, 7);
+    else g.fillStyle(col, 1).lineStyle(2, 0x2a1a12, 0.8).fillEllipse(0, 0, 18, 7).strokeEllipse(0, 0, 18, 7);
+    const dx = (Math.random() - 0.5) * 70, up = 20 + Math.random() * 30;
+    scene.tweens.add({ targets: g, x: g.x + dx * U, y: g.y - up * U, angle: (Math.random() - 0.5) * 300, duration: 380, ease: 'Cubic.Out',
+      onComplete: () => scene.tweens.add({ targets: g, y: g.y + 30 * U, x: g.x + (Math.random() - 0.5) * 30, alpha: 0, angle: g.angle + 120, duration: 700, ease: 'Sine.InOut', onComplete: () => g.destroy() }) });
+  }
+}
+// ===================================================================== müzik: bölüm temasına göre sentezlenen döngü (sakin / dalga davulu / boss gerilimi)
+const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], HICAZ = [0, 1, 4, 5, 7, 8, 10], LYD = [0, 2, 4, 6, 7, 9, 11];
+const THEMES = {
+  1: { bpm: 100, root: 60, scale: MAJ, prog: [0, 5, 3, 4], lead: 'marimba', bass: 'triangle', drums: 'tribal', seed: 11 },
+  2: { bpm: 112, root: 57, scale: MIN, prog: [0, 5, 2, 6], lead: 'brass', bass: 'saw', drums: 'rock', seed: 22 },
+  3: { bpm: 104, root: 62, scale: MAJ, prog: [0, 4, 5, 3], lead: 'steel', bass: 'triangle', drums: 'tribal', seed: 33 },
+  4: { bpm: 96, root: 57, scale: HICAZ, prog: [0, 6, 0, 4], lead: 'pluck', bass: 'triangle', drums: 'davul', seed: 44 },
+  5: { bpm: 92, root: 59, scale: HICAZ, prog: [0, 3, 6, 0], lead: 'flute', bass: 'triangle', drums: 'davul', seed: 55 },
+  6: { bpm: 94, root: 62, scale: MIN, prog: [0, 3, 4, 0], lead: 'harp', bass: 'triangle', drums: 'soft', seed: 66 },
+  7: { bpm: 120, root: 64, scale: MAJ, prog: [0, 3, 4, 3], lead: 'steel', bass: 'saw', drums: 'rock', seed: 77 },
+  8: { bpm: 88, root: 57, scale: DOR, prog: [0, 6, 3, 0], lead: 'flute', bass: 'triangle', drums: 'soft', seed: 88 },
+  9: { bpm: 102, root: 57, scale: MIN, prog: [0, 6, 5, 4], lead: 'pluck', bass: 'triangle', drums: 'march', seed: 99 },
+  10: { bpm: 108, root: 60, scale: LYD, prog: [0, 1, 5, 4], lead: 'synth', bass: 'saw', drums: 'synth', seed: 1010 },
+};
+let MUS = null, musT = 0, musStep = 0, musTheme = null, musMotif = null;
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+function motifFor(th) { let a = th.seed * 9301 + 49297; const R = () => ((a = (a * 9301 + 49297) % 233280) / 233280);
+  const m = []; for (let i = 0; i < 16; i++) m.push(R() < (i % 4 === 0 ? 0.9 : 0.55) ? [0, 2, 4, 2, 7, 4, 1, 5, 3][Math.floor(R() * 9)] : null); m[0] = 0; return m; }
+function note(th, deg) { const s = th.scale, o = Math.floor(deg / 7); return th.root + s[((deg % 7) + 7) % 7] + 12 * o; }
+function inst(kind, t, f, dur, vol) {
+  const g = AC.createGain(); g.connect(MUS);
+  const osc = (type, ff, gv, d2 = dur) => { const o = AC.createOscillator(); o.type = type; o.frequency.value = ff; const gg = AC.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(gv, t + 0.01); gg.gain.exponentialRampToValueAtTime(0.0001, t + d2); o.connect(gg); gg.connect(g); o.start(t); o.stop(t + d2 + 0.05); return o; };
+  g.gain.value = vol;
+  if (kind === 'marimba') { osc('sine', f, 0.9, 0.35); osc('sine', f * 4, 0.25, 0.08); }
+  else if (kind === 'steel') { osc('sine', f, 0.8, 0.5); osc('sine', f * 2.01, 0.3, 0.3); osc('triangle', f * 3, 0.1, 0.12); }
+  else if (kind === 'harp') { osc('triangle', f, 0.8, 0.6); osc('sine', f * 2, 0.25, 0.3); }
+  else if (kind === 'flute') { const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = f; const v = AC.createOscillator(); v.frequency.value = 5.5; const vg = AC.createGain(); vg.gain.value = f * 0.012; v.connect(vg); vg.connect(o.frequency);
+    const gg = AC.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.linearRampToValueAtTime(0.7, t + 0.06); gg.gain.setValueAtTime(0.7, t + dur * 0.6); gg.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(gg); gg.connect(g); o.start(t); v.start(t); o.stop(t + dur + 0.05); v.stop(t + dur + 0.05);
+    nz(t, 0.08, 'bandpass', f * 2, f * 2, 3, vol * 0.25, MUS); }
+  else { // pluck / brass / synth / saw bas: filtrelenmiş testere
+    const o = AC.createOscillator(); o.type = kind === 'synth' ? 'square' : 'sawtooth'; o.frequency.value = f;
+    const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = kind === 'synth' ? 6 : 2;
+    const top = kind === 'brass' ? 2200 : kind === 'synth' ? 3200 : 2600; lp.frequency.setValueAtTime(top, t); lp.frequency.exponentialRampToValueAtTime(kind === 'brass' ? 900 : 300, t + dur);
+    const gg = AC.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(0.6, t + (kind === 'brass' ? 0.04 : 0.005)); gg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(gg); gg.connect(g); o.start(t); o.stop(t + dur + 0.05);
+  }
+}
+function drum(kind, t, v) {
+  if (kind === 'kick') { tn(t, 0.22, 'sine', 120, 42, 0.9 * v, MUS); }
+  else if (kind === 'tom') { tn(t, 0.25, 'sine', 180, 90, 0.6 * v, MUS); nz(t, 0.05, 'bandpass', 300, 200, 2, 0.2 * v, MUS); }
+  else if (kind === 'snare') { nz(t, 0.16, 'bandpass', 1800, 1200, 0.8, 0.5 * v, MUS); tn(t, 0.08, 'triangle', 220, 160, 0.25 * v, MUS); }
+  else if (kind === 'hat') { nz(t, 0.04, 'highpass', 8000, 9000, 0.7, 0.16 * v, MUS); }
+  else if (kind === 'clap') { for (let k = 0; k < 3; k++) nz(t + k * 0.012, 0.05, 'bandpass', 1500, 1400, 1.5, 0.3 * v, MUS); }
+}
+const DRUMS = { // 16'lık adımlar: k=kick, s=snare, t=tom, h=hat, c=clap, d=davul (kick+tom)
+  tribal: 'k..t..k.t.k.t.tt', rock: 'k.h.s.h.k.k.s.h.', davul: 'd..t..d.t..d.t..', soft: 'k...h...k...h...', march: 's.ss.s.ss.s.ssss', synth: 'k.h.c.h.k.h.c.hh',
+};
+function musicTick() {
+  if (!AC || AC.state !== 'running' || !G || !LV) return;
+  audioBus();
+  if (!MUS) { MUS = AC.createGain(); MUS.gain.value = 0; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; MUS.connect(lp); lp.connect(AC.destination); }
+  const th = THEMES[LV.id] || THEMES[1], now = AC.currentTime;
+  const on = !muted && G.running && !G.paused && !G.over;
+  MUS.gain.setTargetAtTime(on ? 0.16 : 0, now, on ? 0.6 : 0.15);
+  if (th !== musTheme) { musTheme = th; musMotif = motifFor(th); musStep = 0; musT = now + 0.1; }
+  if (!on) { musT = Math.max(musT, now + 0.05); return; }
+  const sp = 60 / th.bpm / 4, fight = G.enemies.some((e) => !e.gone) || G.queue.length > 0, boss = G.enemies.some((e) => !e.gone && e.def.boss);
+  while (musT < now + 0.3) {
+    const st = musStep % 16, bar = Math.floor(musStep / 16) % 4, deg = th.prog[bar], t = musT;
+    if (st === 0) for (const k of [0, 2, 4]) inst('harp', t, mtof(note(th, deg + k) - 12), sp * 15, 0.05); // akor dokusu
+    if (st === 0 || st === 8 || (fight && (st === 6 || st === 14))) inst(th.bass === 'saw' ? 'pluck' : 'harp', t, mtof(note(th, deg) - 24), sp * 3, th.bass === 'saw' ? 0.22 : 0.38);
+    if (st % 2 === 0) { const m = musMotif[(st / 2) + (bar % 2) * 8]; if (m !== null && m !== undefined) inst(th.lead, t, mtof(note(th, deg + m)), sp * (th.lead === 'flute' ? 3.5 : 2.5), fight ? 0.3 : 0.2); }
+    if (fight) { const c = DRUMS[th.drums][st];
+      if (c === 'k') drum('kick', t, 1); else if (c === 's') drum('snare', t, 1); else if (c === 't') drum('tom', t, 1); else if (c === 'h') drum('hat', t, 1); else if (c === 'c') drum('clap', t, 1); else if (c === 'd') { drum('kick', t, 1); drum('tom', t, 0.6); }
+      if (st % 2 === 1 && th.drums !== 'tribal' && th.drums !== 'davul') drum('hat', t, 0.6); }
+    else if (st === 0 || st === 8) drum('hat', t, 0.5);
+    if (boss && st % 4 === 0) inst('pluck', t, mtof(note(th, deg) - 36), sp * 3.5, 0.3);
+    musStep++; musT += sp;
+  }
+}
+setInterval(musicTick, 100);
+// ===================================================================== tek tük replikler (konuşma balonu)
+const LINES = {
+  raptor: ['Hızlıyım, avlanıyorum!', 'Pençelerim hazır!'], trex: ['Acıktım!', 'Büyük ısırık geliyor!'], stego: ['Dikenlerime dikkat!', 'Kuyruğum sallanıyor!'],
+  pachy: ['Kafam sağlam!', 'Toslamaya hazırım!'], trike: ['Boynuzlar hazır!', 'Zırhını kırarım!'], brachio: ['Yukarıdan her şey görünüyor.', 'Yer sarsılacak!'],
+  ptera: ['Gökyüzü benim!', 'Tepeden dalıyorum!'], mosa: ['Su benim bölgem!', 'Derinlerden geliyorum!'], compy: ['Sürü, toplanın!', 'Kimse geçemez!'],
+  up: ['Güçlendim!', 'Daha büyük, daha güçlü!', 'Bunu hissettim!'],
+  hero: ['Geliyorum yavrularım!', 'Yumurtalarıma dokunma!', 'Annenize sorun!'], heroHit: ['Hayır! Yumurtam!', 'Bir daha olmayacak!'],
+  boss: ['O da ne öyle?!', 'Dev bir şey geliyor!', 'Hep birlikte!'],
+  enemy: { tavuk: 'Gıdak!', horoz: 'Ü-ürü-üüü!', kuzu: 'Mee!', koyun: 'Meee!', dana: 'Mööö!', ordek: 'Vak vak!', hindi: 'Glu glu!', bizon: 'Hörrr!', antilop: 'Hop!' },
+};
+let sayT = 0, enemySayT = 0, lastLine = '';
+function say(x, y, list, opt = {}) {
+  const now = G.time; if (!opt.force && now < sayT) return false;
+  const pool = Array.isArray(list) ? list : [list]; let txt = pool[Math.floor(Math.random() * pool.length)];
+  if (txt === lastLine && pool.length > 1) txt = pool[(pool.indexOf(txt) + 1) % pool.length];
+  lastLine = txt; sayT = now + (opt.gap || 9);
+  const t = scene.add.text(0, 0, txt, { fontFamily: 'Baloo 2, sans-serif', fontSize: '24px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0.5);
+  const w = t.width + 26, h = t.height + 10, g = scene.add.graphics();
+  g.fillStyle(0xfffaf0, 1).lineStyle(4, 0x2a1a12, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 14).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
+  g.fillTriangle(-8, h / 2 - 2, 8, h / 2 - 2, -4, h / 2 + 12).lineBetween(-8, h / 2, -4, h / 2 + 12).lineBetween(8, h / 2, -4, h / 2 + 12);
+  const bx = Math.max(w / 2 + 6, Math.min(1280 - w / 2 - 6, x * U)), c = scene.add.container(bx, (y - (opt.h || 62)) * U, [g, t]).setDepth(9700).setScale(0.3);
+  scene.tweens.add({ targets: c, scale: 1, duration: 220, ease: 'Back.Out' });
+  scene.tweens.add({ targets: c, alpha: 0, y: c.y - 16, delay: 1900, duration: 300, onComplete: () => c.destroy() });
+  if (opt.voice) sfx('place', opt.voice);
+  return true;
 }
 function updateDino(d, dt) {
   if (d.type === 'compy') { updateCompy(d, dt); d.rig.update(dt); d.rig.container.scaleX = d.sc * d.popX; d.rig.container.scaleY = d.sc * d.popY; syncGear(d, dt); return; }
@@ -1424,7 +1560,7 @@ function strike(d) {
   let t = d.target;
   if (!t || !targetable(t) || Math.hypot(t.x - d.x, t.y - d.y) > st.range + 10) t = pickTarget(d, inRange(d, st.range));
   if (d.type === 'stego') {
-    const hits = inRange(d, st.range); ring(d.x, d.y, st.range, 0x7fd0a8);
+    const hits = inRange(d, st.range); ring(d.x, d.y, st.range, 0x7fd0a8); fxDust(d.x, d.y + 6, 4, 0x9fd0b8);
     for (const e of hits) { damage(e, st.dmg, { strip: true }); if (!NOKB(e)) e.s = back(e, 15); if (d.level >= 3) { e.slow = 2; e.slowF = 0.7; } }
     if (hits.length) sfx('thud'); return;
   }
@@ -1435,6 +1571,7 @@ function strike(d) {
     sfx('claw'); return;
   }
   if (d.type === 'trex') {
+    fxBite(t.x, t.y);
     if (t.hp <= 40 && !t.def.boss) { damage(t, 9999); popText(t.x, t.y - 40, 'GULP!', '#fffaf0', 28); d.cd += 0.5; sfx('chomp'); return; }
     const crit = Math.random() < 0.25, m = crit ? (d.level >= 2 ? 2.5 : 2) : 1;
     damage(t, st.dmg * m); sfx('chomp');
@@ -1445,7 +1582,7 @@ function strike(d) {
     const kb = d.level >= 2 ? 70 : 40, list = [t];
     if (d.level >= 3) list.push(...G.enemies.filter((e) => targetable(e) && canHit(d, e) && e !== t && Math.hypot(e.x - t.x, e.y - t.y) < 60).slice(0, 2));
     list.forEach((e, i) => { damage(e, i ? st.dmg / 2 : st.dmg); if (!e.gone && !NOKB(e)) { e.s = back(e, kb); e.stun = Math.max(e.stun, 0.6); } });
-    star(t.x, t.y - 20); sfx('thud'); return;
+    star(t.x, t.y - 20); fxDust(t.x, t.y, 5); sfx('thud'); return;
   }
   if (d.type === 'trike') {
     const dx = t.x - d.x, dy = t.y - d.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
@@ -1462,7 +1599,7 @@ function strike(d) {
   if (d.type === 'brachio') {
     const hits = inRange(d, st.aoe, t.x, t.y);
     for (const e of hits) { damage(e, st.dmg); e.slow = 2; e.slowF = 0.6; }
-    ring(t.x, t.y, st.aoe, 0xd9c9a3); burst(t.x, t.y, 0xd9c9a3, 8); scene.cameras.main.shake(220, 0.01); sfx('boom'); return;
+    ring(t.x, t.y, st.aoe, 0xd9c9a3); burst(t.x, t.y, 0xd9c9a3, 8); fxDust(t.x, t.y, 9); fxDust(d.x, d.y + 6, 5); scene.cameras.main.shake(220, 0.01); sfx('boom'); return;
   }
   if (d.type === 'ptera') {
     damage(t, st.dmg); sfx('screech');
@@ -1522,7 +1659,7 @@ function updateShot(s, dt) {
   const tx = s.t.x, ty = s.t.y - 14, dx = tx - s.x, dy = ty - s.y, L = Math.hypot(dx, dy), v = 420 * dt;
   if (L <= v) {
     if (s.t.type === 'antilop' && Math.random() < 0.3) popText(tx, ty - 20, 'ıska', '#fff', 20);
-    else { damage(s.t, s.dmg); if (s.bleed) s.t.bleed = 3; }
+    else { const tt = s.t; damage(tt, s.dmg); if (s.bleed) tt.bleed = 3; if (Math.random() < 0.5) fxSlash(tt.x, tt.y, 0xfff3d0); }
     s.img.destroy(); s.done = true; return;
   }
   s.x += (dx / L) * v; s.y += (dy / L) * v;
@@ -1617,7 +1754,10 @@ function render(rdt) {
     const c = e.rig.container, hop = e.hop > 0 ? Math.sin((e.hop / e.hopLen) * Math.PI) * 18 : 0, fly = LV.space && inWater(e), wet = inWater(e) && !LV.space;
     if (fly && e.def.raft) { const f = 0.8 + 0.4 * Math.random(); bg.fillStyle(0xffa030, 0.95).fillTriangle(e.x * U - 18, e.y * U - 4, e.x * U + 18, e.y * U - 4, e.x * U, e.y * U + 50 * f).fillStyle(0xfff2a0).fillTriangle(e.x * U - 9, e.y * U - 4, e.x * U + 9, e.y * U - 4, e.x * U, e.y * U + 26 * f); }
     const bob = wet ? Math.sin(scene.time.now / 260 + e.s * 0.1) * 2 : 0;
-    c.setPosition(e.x * U, e.y * U - hop * U + bob * U).setDepth(e.y * U);
+    const walking = !e.def.raft && !wet && e.stun <= 0 && !e.wait && e.s >= e.route.lead, ph = scene.time.now / 95 + e.s * 0.3;
+    const step = walking ? Math.abs(Math.sin(ph)) * 1.6 : 0;
+    c.setPosition(e.x * U, e.y * U - hop * U + bob * U - step * U).setDepth(e.y * U);
+    c.rotation = e.def.raft ? 0 : walking ? Math.sin(ph) * 0.07 : e.blockBy && e.wait ? Math.sin(scene.time.now / 55) * 0.09 : 0;
     if (wet) { // su yüzeyi: hayvanların alt gövdesini örter, salların çevresinde köpük
       const ww = e.def.raft ? (e.def.raft > 1 ? 260 : 150) : ESCALE[e.type] * 190;
       if (!e.def.raft) bg.fillStyle(0x3fb0d8, 0.92).fillEllipse(e.x * U, e.y * U + 4, ww, ww * 0.3);
