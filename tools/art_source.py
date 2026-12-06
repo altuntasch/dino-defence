@@ -125,6 +125,30 @@ DINOS["compy"] = svg(
         '<path d="M178 138 L182 150 L186 140 L190 150 L192 138 Z" fill="#f2e6c8" stroke-width="3"/>'),
 )
 
+DINOS["maia"] = svg(
+    g("tail", '<path d="M76 140 C48 134 22 126 4 110 C18 140 44 160 80 166 Z" fill="#4fa38a"/>'
+        '<path d="M24 126 L32 142 M42 132 L48 148 M60 138 L64 154" fill="none" stroke="#2f6f5c" stroke-width="5"/>')
+    + g("leg_back", '<path d="M86 164 L80 200 L72 222 L104 222 L102 202 L110 168 Z" fill="#3d8a72"/>')
+    + g("body", '<ellipse cx="114" cy="150" rx="50" ry="34" transform="rotate(-8 114 150)" fill="#4fa38a"/>'
+        '<ellipse cx="122" cy="170" rx="34" ry="10" fill="#f2e6c0" stroke="none"/>'
+        f'<ellipse cx="104" cy="128" rx="26" ry="8" {HL}/>'
+        '<path d="M86 126 L90 142 M104 120 L106 136 M122 118 L122 132" fill="none" stroke="#2f6f5c" stroke-width="6"/>'
+        '<path d="M126 122 Q140 138 132 164 L120 160 Q126 140 116 126 Z" fill="#d0342c"/>'
+        '<path d="M120 160 L112 178 L124 172 L130 182 L132 164 Z" fill="#d0342c"/>')
+    + g("leg_front", '<ellipse cx="126" cy="172" rx="20" ry="22" fill="#4fa38a"/>'
+        '<path d="M128 186 L122 206 L114 222 L146 222 L140 206 L144 188 Z" fill="#4fa38a"/>')
+    + g("neck", '<path d="M146 136 Q160 110 172 100 L190 112 Q174 128 162 156 Z" fill="#4fa38a"/>'
+        '<path d="M140 132 Q156 122 168 104" fill="none" stroke="#d0342c" stroke-width="9"/>')
+    + g("arm", '<path d="M152 156 Q170 158 176 170 L168 174 Q162 166 150 166 Z" fill="#4fa38a"/>')
+    + g("head", '<path d="M170 72 Q178 56 192 60 Q186 70 188 82 Z" fill="#f0c040"/>'
+        '<path d="M166 96 Q170 70 198 70 Q222 72 232 88 L248 92 Q252 104 238 108 L200 112 Q170 112 166 96 Z" fill="#4fa38a"/>'
+        '<path d="M222 98 L248 98" fill="none" stroke-width="3.5"/>'
+        '<path d="M232 88 Q244 84 250 92" fill="none" stroke="#2f6f5c" stroke-width="3"/>'
+        f'<ellipse cx="190" cy="78" rx="12" ry="5" {HL}/>'
+        + eye(198, 86, 9, 2, 0, "M186 74 L210 78", iris="#5a3a1a")
+        + '<path d="M184 80 L180 74 M190 77 L188 70 M196 76 L196 69" fill="none" stroke-width="2.5"/>'),
+)
+
 _plates = [(64, 124, 30, "#e06c3c"), (90, 108, 42, "#f0a04a"), (118, 102, 50, "#e06c3c"),
            (146, 106, 42, "#f0a04a"), (172, 118, 30, "#e06c3c")]
 DINOS["stego"] = svg(
