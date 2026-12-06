@@ -1259,7 +1259,8 @@ let heroBtnSig = '';
 function updateHeroBtn() {
   const h = G.hero, b = $('b-hero'); if (!h || !b) return;
   const sig = h.dead ? 'd' + Math.ceil(h.t) : 'a' + Math.round(h.hp / h.max * 10) + h.sel + h.lv; if (sig === heroBtnSig) return; heroBtnSig = sig;
-  b.innerHTML = `<img alt="" src="${ASSETS.thumbs.dino_maia}"><span class="hb"><span style="width:${h.dead ? 0 : Math.round(h.hp / h.max * 100)}%"></span></span>${h.dead ? `<span class="cd">${Math.ceil(h.t)}</span>` : ''}`;
+  if (!b.querySelector('.hb')) b.innerHTML = `<img alt="" src="${ASSETS.thumbs.dino_maia}"><span class="hb"><span></span></span>`; // bir kez kurulur
+  b.querySelector('.hb > span').style.width = (h.dead ? 0 : Math.round(h.hp / h.max * 100)) + '%'; setCd(b, h.dead ? Math.ceil(h.t) : '');
   b.classList.toggle('hot', !!h.sel);
 }
 function heroTap(x, y) { // true: dokunuş kahramanla ilgiliydi
@@ -1958,6 +1959,10 @@ function wavePreview(n) { // sıradaki dalganın içeriği (sade simgeler)
   el.innerHTML = tt('Sıradaki:') + [...cnt].map(([t, k]) => { const d = ENEM[t], im = d.raft ? `<span class="em">${t === 'roket' ? '🚀' : '⛵'}</span>` : `<img alt="" src="${ASSETS.thumbs['enemy_' + (d.sprite || t)]}">`;
     return `<span class="wi" title="${esc(d.ad || t)}">${d.boss ? '<span class="bo">👑</span>' : ''}${im}<small>×${k}</small></span>`; }).join('');
 }
+function setCd(b, v) { // bekleme sayacı katmanı: bir kez kurulur, yalnız yazısı değişir
+  let cd = b.querySelector(':scope > .cd'); if (!cd) { cd = document.createElement('span'); cd.className = 'cd'; b.appendChild(cd); }
+  v = String(v); if (cd.textContent !== v) cd.textContent = v; cd.style.display = v ? '' : 'none';
+}
 function updateUI() {
   const n = nextWave(), cur = G.waves.filter((w) => w.started).length;
   const m = Math.floor(G.time / 60), s = Math.floor(G.time % 60);
@@ -1965,9 +1970,8 @@ function updateUI() {
   if (sig === lastUI) return; lastUI = sig;
   $('v-eggs').textContent = G.eggs; $('v-amber').textContent = G.amber; $('v-wave').textContent = `${cur}/5`;
   $('v-time').textContent = `${m}:${String(s).padStart(2, '0')}`; $('b-speed').textContent = G.speed + '×';
-  for (const [id, t, label] of [['b-meteor', G.meteorT, '<i>☄️</i>Meteor'], ['b-roar', G.roarT, '<i>📣</i>' + tt('Kükreme')]]) {
-    $(id).innerHTML = label + (t > 0 ? `<span class="cd">${Math.ceil(t)}</span>` : ''); $(id).classList.toggle('hot', id === 'b-meteor' && G.aiming);
-  }
+  // Düğmenin içi baştan yazılmaz: dokunurken öğe değişirse tarayıcı tıklamayı yok sayar (düğmeler "tıklanmıyor" olurdu)
+  for (const [id, t] of [['b-meteor', G.meteorT], ['b-roar', G.roarT]]) { const b = $(id); setCd(b, t > 0 ? Math.ceil(t) : ''); b.classList.toggle('hot', id === 'b-meteor' && G.aiming); }
   const nb = $('next'); wavePreview(n);
   if (!n) nb.style.display = 'none';
   else { nb.style.display = ''; const gap = Math.ceil(n.start - G.time); nb.textContent = tt(cur === 0 ? `Dalgayı başlat ▶` : `Sonraki dalga ▶ +${Math.max(0, gap) * 2} 🟠`); }
