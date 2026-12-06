@@ -3,27 +3,29 @@
 Amaç: oyunun kısa, komik ve dokunmatik yapısını koruyarak eksik kalan oynanış derinliğini, "his" kalitesini ve
 YouTube Playables uyumluluğunu eklemek. Mevcut 10 bölümün zorluğu değişmez; yeni birimler denge ölçümüyle eklenir.
 
-## Faz A — Oynanış
+## Faz A — Oynanış (uygulandı)
 | # | İş | Ayrıntı |
 |---|---|---|
 | A1 | **Yolu kesen birim: Kompsognatus Sürüsü** | Kara slotuna kurulan bir "in". 3 küçük kompi (Sv3: 4) yoldaki toplanma noktasına koşar, gelen hayvanı durdurup dövüşür. Ölen kompi 8 sn sonra inden yeniden çıkar. Toplanma noktası paneldeki "📍 Toplanma" düğmesiyle yolda başka bir noktaya taşınır. Uçan, yüzen ve zıplayanlar durdurulamaz; bosslar durdurulur ama kompileri hızla yener. Dallanma yok, yalnız 3 seviye. |
 | A2 | **Kahraman: Anne Dino** | Her bölümde yuvanın yanında başlar. Kahramana dokun → haritada bir yere dokun → oraya yürür. Yakındaki hayvanları ısırır, yolu keser. Yenilirse 15 sn sonra yuvada doğar. Bölüm içinde vuruş yaptıkça 3 seviyeye kadar güçlenir. |
 | A3 | **Sade arayüz eklemeleri** | • Gelecek dalga önizlemesi (düşman simgeleri ve sayıları) · • Dalgayı erken çağırma bonusu (kalan saniye başına kehribar) · • Yeni düşman çıkınca küçük tanıtım kartı (resim + tek cümle) · • Dino panelinde menzil ve istatistikler zaten var, korunur. |
 
-## Faz B — His (animasyon, müzik, replik)
+## Faz B — His (animasyon, müzik, replik) (uygulandı)
 | # | İş | Ayrıntı |
 |---|---|---|
 | B1 | **Animasyon** | Düşmanlara: yürürken zıplama ve yan yatma, vurulunca geri tepme, ölümde dönerek uçma + tüy/yün parçacıkları. Dinolara: göz kırpma ve etrafa bakınma, saldırı izleri (pençe çizgisi, ısırık izi, toz), Brachio adımında yer çatlağı. |
 | B2 | **Müzik** | Sentezlenmiş, döngülü, bölüm temasına göre (orman, şehir, ada, saray, kumsal, dağ, şato, uzay). Dalga sırasında davul katmanı, bossta gerilim katmanı. Ses düğmesi müziği de kapatır. |
 | B3 | **Tek tük replik** | Yerleştirmede, seviye atlamada ve boss gelince kısa konuşma balonu ("Av vakti!", "Yumurtalarıma dokunma!") + kısa ses. Aynı replik art arda çıkmaz, sık çıkmaz. |
 
-## Faz C — YouTube Playables uyumu
+## Faz C — YouTube Playables uyumu (uygulandı)
 | # | İş | Ayrıntı |
 |---|---|---|
 | C1 | Motoru dosyaya gömme | Phaser artık CDN'den değil, dist/index.html içinden yüklenir (dış istek yok, çevrimdışı da çalışır). |
 | C2 | Playables SDK köprüsü | SDK varsa: ilk kare / oyun hazır bildirimi, duraklat/devam, ses aç/kapat, kayıt SDK üzerinden. SDK yoksa (GitHub Pages) oyun bugünkü gibi çalışır. |
 | C3 | Dikey ekran | Telefon dik tutulunca harita ekrana sığdırılır, üst/alt boşluğa arayüz yerleşir; "telefonu çevir" zorunluluğu kalkar. |
 | C4 | İngilizce | Arayüz, bölüm adları, ipuçları ve replikler için TR/EN dil seçimi (cihaz diline göre varsayılan). |
+
+Yayın adımı: YouTube Playables geliştirici portalına başvuru (davetle), `dist-playables/index.html` paketinin portal test aracında denenmesi, mağaza görselleri ve açıklama.
 
 ## Sonra
 - **4. seviye iki dallı yükseltme:** 3. seviyeden sonra dino iki uzmanlıktan birini seçer (ör. T-Rex → *Tiran*: tek hedefe dev ısırık, ya da *Sürü Lideri*: çevresindeki dinoları hızlandırır). Şimdilik yok; oyuncu istediğinde eklenecek.

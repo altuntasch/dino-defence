@@ -101,7 +101,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lv b{font-size:1.15em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv small{font-size:.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
 .lv .st{float:none;display:block;font-size:.9em}
-#b-fs2{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
+#b-fs2,#b-lang{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
 .fsnote{font-size:.62em;margin:.4em 0 0;opacity:.75}
 .stars{font-size:2.6em;letter-spacing:.1em;line-height:1.1}
 .off{filter:grayscale(1) brightness(1.6);opacity:.35}
@@ -155,7 +155,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
     <h1>🦖 Dino Defence</h1>
     <h2>Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.</h2>
     <div class="levels" id="levels"></div>
-    <button class="btn" id="b-fs2">⛶ Tam ekran</button>
+    <div class="endbtns"><button class="btn" id="b-fs2">⛶ Tam ekran</button><button class="btn" id="b-lang">🌐 English</button></div>
     <p class="fsnote" id="fsnote">Prototip: tüm leveller açık.</p>
   </div></div>
   <div class="ov" id="ov-pause"><div class="panel"><h1>Duraklatıldı</h1><p></p>
@@ -413,6 +413,187 @@ const INTRO = {
   ayinek: 'AY İNEĞİ! Düşük yerçekiminde 5 sn\'de bir 70 birim hoplar. Pachy ve Stego burada daha uzağa iter!',
   manda: 'BOĞAZ MANDASI yüzerek geliyor! Suda Mosasaurus, karada Triceratops ile karşıla!',
 };
+// İngilizce metinler: anahtar Türkçe metnin kendisi. Oyun EN modunda veri nesnelerini ve ekrana giden metinleri bununla çevirir.
+// Yeni bir Türkçe metin eklenirse buraya karşılığı da eklenmeli; karşılığı olmayan metin Türkçe kalır.
+const EN_DICT = {
+  "Dondurmalar": "Ice creams",
+  // ---- arayüz (HTML)
+  "Yumurtalar": "Eggs", "Kehribar": "Amber", "Dalga": "Wave", "Oyun hızı": "Game speed", "Tam ekran": "Fullscreen",
+  "Sesi aç/kapat": "Sound on/off", "Duraklat": "Pause", "Meteor Yağmuru": "Meteor Shower", "Anne Dino Kükremesi": "Mother Dino Roar",
+  "Anne Dino (kahraman)": "Mother Dino (hero)", "Kükreme": "Roar", "Dalgayı başlat ▶": "Start wave ▶", "Boş yuvaya dokun": "Tap an empty nest",
+  "Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.": "The farm animals are after the eggs! Tap the nests by the road to place dinos.",
+  "⛶ Tam ekran": "⛶ Fullscreen", "Prototip: tüm leveller açık.": "Prototype: all levels unlocked.", "Duraklatıldı": "Paused",
+  "Devam ▶": "Resume ▶", "Baştan başla": "Restart", "Level seçimi": "Level select", "Tekrar oyna ↻": "Play again ↻", "Sonraki level ▶": "Next level ▶",
+  "Dino Defence yatay oynanır.": "Dino Defence is played in landscape.", "Telefonunu çevir.": "Rotate your phone.", "Kapat": "Close",
+  "Telefonu yan çevirip ekrana dokununca tam ekrana geçer.": "Turn your phone sideways and tap to go fullscreen.",
+  "iPhone: Paylaş ⬆️ → Ana Ekrana Ekle ile tam ekran oynanır.": "iPhone: Share ⬆️ → Add to Home Screen to play fullscreen.",
+  "iPhone'da tam ekran: Paylaş ⬆️ → Ana Ekrana Ekle, sonra simgeden aç.": "Fullscreen on iPhone: Share ⬆️ → Add to Home Screen, then open from the icon.",
+  "Bu tarayıcı tam ekranı desteklemiyor.": "This browser doesn't support fullscreen.",
+  "Sıradaki:": "Next:", "Tekrar dokun: koy": "Tap again: place", "En üst seviye ✓": "Max level ✓", "📍 Toplanma": "📍 Rally", "Sonraki: ": "Next: ",
+  "Suya yalnız Mosasaurus konur": "Only Mosasaurus goes in water", "Yuva kurtarıldı!": "Nest saved!", "Yumurtalar çalındı…": "The eggs were stolen…",
+  "İlk": "First", "En güçlü": "Strongest", "En hızlı": "Fastest", "En yakın": "Closest",
+  // ---- bölümler
+  "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
+  "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
+  "Volkan Adası": "Volcano Island", "Deniz saldırısı, gelgit, volkan": "Sea raid, tide, volcano", "Kaptan Bizon!": "Captain Bison!",
+  "Ankara": "Ankara", "Anıtkabir, Atakule, Kızılay, ayaz": "Anıtkabir, Atakule, Kızılay, frost", "Dev Tiftik!": "Giant Angora!", "Atakule seyir terası": "Atakule viewing deck",
+  "İstanbul": "Istanbul", "Boğaz, köprü, vapur, simit": "Bosphorus, bridge, ferries, simit", "Galata Kulesi": "Galata Tower", "Boğaz Mandası!": "Bosphorus Buffalo!",
+  "Beylerbeyi Sarayı": "Beylerbeyi Palace", "Harem, Havuzlu ve Mavi Salon, Has Ahır, tablolar": "Harem, Pool and Blue Halls, Royal Stables, paintings",
+  "Harem": "Harem", "Mabeyn": "Mabeyn", "Havuzlu Salon havuzu": "Pool Hall pool", "Harem deniz köşkü": "Harem sea pavilion", "Selamlık deniz köşkü": "Selamlık sea pavilion",
+  "Mermer Köşk": "Marble Pavilion", "Mavi Salon eyvanı": "Blue Hall balcony", "Sultan Koçu!": "Sultan's Ram!",
+  "Güneş Koyu": "Sunny Bay", "Kumsal, cankurtaran, büyük dalgalar": "Beach, lifeguards, big waves", "Cankurtaran kulesi": "Lifeguard tower", "Dev Lastik Ördek!": "Giant Rubber Duck!",
+  "Karlı Zirve": "Snowy Peak", "Dağ patikası, teleferik, çığ, tipi": "Mountain trail, cable car, avalanche, blizzard", "Yayla": "Meadow", "Kayalık": "Crag", "Dağ Yakı!": "Mountain Yak!",
+  "Krallık Şatosu": "Kingdom Castle", "Köy, hendek, asma köprü, mancınık": "Village, moat, drawbridge, catapult", "Turnuva alanı": "Tournament ground",
+  "Şato kulesi": "Castle tower", "Kara Şövalye!": "Black Knight!",
+  "Titan · Satürn": "Titan · Saturn", "Uzay üssü, roketler, solucan deliği, düşük yerçekimi": "Space base, rockets, wormhole, low gravity",
+  "Metan gölü": "Methane lake", "Yaşam modülü": "Habitat module", "Güneş paneli": "Solar panel", "Krater": "Crater", "Ay İneği!": "Moon Cow!",
+  "Kuleye": "Towers", "Kayalığa": "Crags", "Uçuruma": "Cliffs", "Modüle": "Modules", "Çatıya": "Roofs",
+  "Hazırlık: ilk dalga 10 sn sonra. İstersen hemen başlat ▶": "Get ready: first wave in 10 s. Or start it now ▶",
+  "Yeni: çatılara Pteranodon, parka Brachiosaurus! 🚦 Trafik ışıklarına dokun, hayvanları durdur.": "New: Pteranodon on roofs, Brachiosaurus in the park! 🚦 Tap the traffic lights to stop the animals.",
+  "Yeni: su yuvalarına Mosasaurus! 🌊 60. sn gelgit kum yolu açar, 🌋 90. sn volkan patlar.": "New: Mosasaurus in water nests! 🌊 At 60 s the tide opens a sand path, 🌋 at 90 s the volcano erupts.",
+  "Ankara! Atakule'nin terasına Pteranodon koy (menzil ×1,4). 🚇 Ankaray ve 🚦 Kızılay ışıkları burada da var; 60. sn ayaz bastırır.": "Ankara! Put a Pteranodon on the Atakule deck (range ×1.4). 🚇 The Ankaray metro and 🚦 Kızılay lights are here too; frost sets in at 60 s.",
+  "İstanbul! 🚧 Köprü bariyerine dokun: köprüdekiler 4 sn durur. Galata Kulesi'ne Pteranodon, Boğaz'a Mosasaurus koy; simitçiye dokun!": "Istanbul! 🚧 Tap the bridge barrier: animals on the bridge stop for 4 s. Pteranodon on Galata Tower, Mosasaurus in the Bosphorus; tap the simit seller!",
+  "Beylerbeyi Sarayı! Havuzun üstündeki Mavi Salon eyvanına Pteranodon, deniz suyuyla dolu havuza Mosasaurus koy. 🚪 Kapılara ve 🐎 Has Ahır'a dokun!": "Beylerbeyi Palace! Pteranodon on the Blue Hall balcony above the pool, Mosasaurus in the seawater pool. 🚪 Tap the doors and 🐎 the Royal Stables!",
+  "Güneş Koyu! 🚩 Cankurtaran bayraklarına dokun: kıyıdakiler 3 sn durur. Kulelere Pteranodon, denize Mosasaurus; 🍦 dondurmacıya dokun!": "Sunny Bay! 🚩 Tap the lifeguard flags: animals on the shore stop for 3 s. Pteranodon on the towers, Mosasaurus in the sea; 🍦 tap the ice-cream stand!",
+  "Karlı Zirve! 🏔️ Kenardaki kar saçaklarına dokun: çığ patikadaki hayvanları ezer ve geri iter. 🚡 Teleferikle kestirme yapanlara dikkat!": "Snowy Peak! 🏔️ Tap the snow ledges at the edges: the avalanche crushes and pushes back animals on the trail. 🚡 Watch out for the cable-car shortcut!",
+  "Krallık Şatosu! 🌉 Asma köprüye dokun: köprü kalkar, hayvanlar 5 sn bekler. 🪨 Mancınığa dokun: en kalabalık sürüye kaya atar! Kulelere Pteranodon, hendeğe Mosasaurus.": "Kingdom Castle! 🌉 Tap the drawbridge: it rises and animals wait 5 s. 🪨 Tap the catapult: it hurls a rock at the biggest herd! Pteranodon on the towers, Mosasaurus in the moat.",
+  "Titan, Satürn'ün ayı! 🚀 Roketleri inmeden Raptor/Pteranodon ile düşür. 🌀 Yerçekimi jeneratörlerine dokun; metan göllerine Mosasaurus!": "Titan, Saturn's moon! 🚀 Shoot rockets down with Raptor/Pteranodon before they land. 🌀 Tap the gravity generators; Mosasaurus in the methane lakes!",
+  "🪜 Merdivenlerde hayvanlar %40 yavaşlar: basamakların yanındaki yuvalar çok verimli!": "🪜 Animals are 40% slower on stairs: nests next to the steps are very effective!",
+  "🖼️ Harem ve Mabeyn'deki Boğaz tablolarına dokun: yakındaki hayvanlar 3 sn hayran kalıp durur!": "🖼️ Tap the Bosphorus paintings in the Harem and Mabeyn: nearby animals stop to admire them for 3 s!",
+  "🏖️ Kuru kumda hayvanlar %40 yavaşlar: iskele yolunun kum kısmı en iyi av yeri!": "🏖️ Animals are 40% slower on dry sand: the sandy part of the pier path is the best hunting ground!",
+  "🧊 Buzlu yokuşlarda (dik patikalar) hayvanlar %40 yavaşlar.": "🧊 Animals are 40% slower on icy slopes (vertical trails).",
+  "🪐 Düşük yerçekimi: Pachy, Stego, Pteranodon ve Kükreme hayvanları 1,5 kat uzağa iter!": "🪐 Low gravity: Pachy, Stego, Pteranodon and the Roar push animals 1.5× farther!",
+  "Bazı hayvanlar metroya girdi! Tünel çıkışına (M) dikkat.": "Some animals took the metro! Watch the tunnel exit (M).",
+  "Bazı hayvanlar teleferiğe bindi! Üst istasyona dikkat.": "Some animals took the cable car! Watch the top station.",
+  "Bazı hayvanlar solucan deliğine girdi! Çıkış girdabına dikkat.": "Some animals entered the wormhole! Watch the exit vortex.",
+  "Teleferik!": "Cable car!", "Metro!": "Metro!", "IŞINLANDI!": "TELEPORTED!",
+  "🌙 Gece çöktü": "🌙 Night has fallen", "✨ Avizeler yandı": "✨ The chandeliers are lit",
+  "Bohemya kristali avizeler yandı: saray içindeki dinolar %25 hızlı saldırır!": "The Bohemian crystal chandeliers are lit: dinos inside the palace attack 25% faster!",
+  "❄️ Ankara ayazı!": "❄️ Ankara frost!", "❄️ Tipi başladı!": "❄️ Blizzard!",
+  "Kar yağıyor: hayvanlar %20 yavaş. Tiftik keçileri ayaza alışık!": "It's snowing: animals are 20% slower. Angora goats don't mind the cold!",
+  "Tipi: hayvanlar %20 yavaş. Dağ keçileri ve yaklar kara alışık!": "Blizzard: animals are 20% slower. Mountain goats and yaks are used to snow!",
+  // ---- bölüm sonu ipuçları
+  "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!": "Try Stegosaurus against sheep and T-Rex against roosters!",
+  "Danalara Triceratops, antiloplara Pteranodon dene; trafik ışıklarını unutma!": "Try Triceratops on calves and Pteranodon on antelopes; don't forget the traffic lights!",
+  "Salları denizde Mosasaurus ile batır; bizonlara Triceratops ile zırh kır!": "Sink the rafts at sea with Mosasaurus; break bison armor with Triceratops!",
+  "Tiftik keçilerini Stegosaurus ile kırp, hemen ardından vur; Atakule'ye Pteranodon koy!": "Shear Angora goats with Stegosaurus, then hit them right away; put a Pteranodon on Atakule!",
+  "Vapurları Boğaz'da batır, köprü bariyerini kalabalığa sakla; simitleri unutma!": "Sink the ferries in the Bosphorus, save the bridge barrier for crowds; don't forget the simits!",
+  "Havuzlu Salon'a Mosasaurus koy, kayıkları deniz kapısında batır; kapıları ve Has Ahır'ın atlarını kullan!": "Put a Mosasaurus in the Pool Hall, sink the boats at the sea gate; use the doors and the Royal Stables' horses!",
+  "Deniz bisikletlerini denizde Mosasaurus ile batır; cankurtaran bayraklarını kıyıya yanaşanlara sakla!": "Sink the pedal boats with Mosasaurus; save the lifeguard flags for animals reaching the shore!",
+  "Teleferikten inenlere dikkat; çığı kalabalık patikaya sal, yakın yününü Stegosaurus ile kırp!": "Watch the cable-car riders; drop avalanches on crowded trails, shear the yak with Stegosaurus!",
+  "Asma köprüyü kalabalığa sakla, mancınığı sürülere at; şövalye danaların zırhını Triceratops ile kır!": "Save the drawbridge for crowds, fire the catapult at herds; break the knight calves' armor with Triceratops!",
+  "Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!": "Shoot rockets down with Raptor and Pteranodon before they land; in low gravity Pachy and Stego push farther!",
+  // ---- oyun içi mesajlar
+  "Dalga temizlendi! +25 🟠": "Wave cleared! +25 🟠", "🌊 Gelgit geliyor! Batıda kum yolu açılacak.": "🌊 The tide is coming! A sand path will open in the west.",
+  "🌊 Gelgit! Kum yolu açıldı": "🌊 Tide! The sand path is open", "🌋 VOLKAN PATLADI!": "🌋 THE VOLCANO ERUPTED!", "🌊 Büyük dalga!": "🌊 Big wave!",
+  "🏔️ ÇIĞ DÜŞTÜ!": "🏔️ AVALANCHE!", "ANNE DİNO KÜKREDİ!": "MOTHER DINO ROARS!", "DEPREM!": "EARTHQUAKE!", "🐎 Has Ahır'ın atları salındı!": "🐎 The Royal Stables' horses are loose!",
+  "Bahçede hayvan yoktu… atlar boşuna koştu!": "No animals in the garden… the horses ran for nothing!", "Mancınığın menzilinde hayvan yok": "No animals in catapult range",
+  "Mosasaurus başka bir su yuvasına yüzdü.": "Mosasaurus swam to another water nest.", "Bu yuva lavla kızgın! Birkaç saniye bekle.": "This nest is hot with lava! Wait a few seconds.",
+  "★ Büyük yuva açıldı: buradaki dino 2× menzil kazanır!": "★ Big nest unlocked: a dino here gets 2× range!", "Yeterli kehribar yok": "Not enough amber",
+  "📍 Yolda, inin menzili içinde bir yere dokun": "📍 Tap a spot on the road within the den's range", "Menzilde yol yok": "No road in range",
+  "Meteorun düşeceği yere dokun": "Tap where the meteor should land", "Anne Dino: haritada gideceği yere dokun": "Mother Dino: tap where she should go",
+  "Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.": "Mother Dino is hurt! She'll heal at the nest and return in 15 s.",
+  "🦕 Kahramanın Anne Dino! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.": "🦕 Your hero is Mother Dino! Tap her (or her button at the bottom left), then tap where she should go.",
+  "Atlar": "The horses", "Köprü bariyeri": "Bridge barrier", "Saray kapısı": "Palace door", "Tablo": "Painting", "Trafik ışığı": "Traffic light",
+  "Cankurtaran bayrağı": "Lifeguard flag", "Asma köprü": "Drawbridge", "Çığ": "Avalanche", "Mancınık": "Catapult", "Yerçekimi jeneratörü": "Gravity generator",
+  "KÖPRÜ KAPALI!": "BRIDGE CLOSED!", "KAPI KAPANDI!": "DOOR SHUT!", "HAYRAN KALDILAR!": "THEY'RE AMAZED!", "DUR!": "STOP!", "DÜDÜK!": "WHISTLE!",
+  "KÖPRÜ KALKTI!": "BRIDGE UP!", "ÇIĞ!": "AVALANCHE!", "ATEŞ!": "FIRE!", "YERÇEKİMİ!": "GRAVITY!",
+  "İZDİHAM!": "STAMPEDE!", "♪ Ü-ÜRÜ-Üüü!": "♪ COCK-A-DOODLE-DOO!", "VAAK!": "QUACK!", "KIRP!": "SHEAR!", "KABARDI!": "PUFFED UP!", "YİİHAA!": "YEE-HAW!",
+  "DÜŞTÜ!": "SHOT DOWN!", "BATTI!": "SUNK!", "İNİŞ!": "LANDED!", "ROOOAR!": "ROOOAR!", "HÜCUM!": "CHARGE!", "GULP!": "GULP!", "CHOMP!": "CHOMP!",
+  "ZIRH KIRILDI": "ARMOR BROKEN", "KALDIR-AT!": "YOINK!", "HAM!": "NOM!", "GİRDAP!": "WHIRLPOOL!", "ıska": "miss", "TOS!": "HEADBUTT!", "HÖRR!": "GRUNT!",
+  "HOPLA!": "BOING!", "YAVRULARIMA DOKUNMA!": "HANDS OFF MY BABIES!",
+  // ---- replikler
+  "Hızlıyım, avlanıyorum!": "I'm fast, I'm hunting!", "Pençelerim hazır!": "Claws ready!", "Acıktım!": "I'm hungry!", "Büyük ısırık geliyor!": "Big bite coming!",
+  "Dikenlerime dikkat!": "Mind my spikes!", "Kuyruğum sallanıyor!": "Tail's swinging!", "Kafam sağlam!": "Hard head!", "Toslamaya hazırım!": "Ready to headbutt!",
+  "Boynuzlar hazır!": "Horns ready!", "Zırhını kırarım!": "I'll crack that armor!", "Yukarıdan her şey görünüyor.": "I can see everything from up here.",
+  "Yer sarsılacak!": "The ground will shake!", "Gökyüzü benim!": "The sky is mine!", "Tepeden dalıyorum!": "Diving in!", "Su benim bölgem!": "The water is my turf!",
+  "Derinlerden geliyorum!": "Rising from the deep!", "Sürü, toplanın!": "Pack, assemble!", "Kimse geçemez!": "None shall pass!",
+  "Güçlendim!": "Power up!", "Daha büyük, daha güçlü!": "Bigger and stronger!", "Bunu hissettim!": "I felt that!",
+  "Geliyorum yavrularım!": "Coming, my babies!", "Yumurtalarıma dokunma!": "Hands off my eggs!", "Annenize sorun!": "Ask your mother!",
+  "Hayır! Yumurtam!": "No! My egg!", "Bir daha olmayacak!": "Never again!", "O da ne öyle?!": "What is THAT?!", "Dev bir şey geliyor!": "Something huge is coming!",
+  "Hep birlikte!": "All together!", "Gıdak!": "Cluck!", "Ü-ürü-üüü!": "Cock-a-doodle-doo!", "Mee!": "Baa!", "Meee!": "Baaa!", "Mööö!": "Moo!",
+  "Vak vak!": "Quack quack!", "Glu glu!": "Gobble gobble!", "Hörrr!": "Grrrunt!", "Hop!": "Hop!",
+  // ---- düşman tanıtımları
+  "Tavuklar ilk darbede ileri sıçrar. Raptor ile erkenden karşıla!": "Chickens jump forward on the first hit. Meet them early with Raptors!",
+  "Horoz ötünce yakındaki tavuklar hızlanır. Önce onu avla!": "When the rooster crows, nearby chickens speed up. Hunt it first!",
+  "Hindi canı yarıya inince kabarır: 3 sn boyunca %40 daha az hasar alır.": "At half health the turkey puffs up: it takes 40% less damage for 3 s.",
+  "Koyunun yünü 120 hasarı emer. Stegosaurus yünü tek vuruşta kırpar!": "A sheep's wool absorbs 120 damage. Stegosaurus shears it in one hit!",
+  "Kuzular çok sevimli: yakınındaki dinolar %15 daha yavaş saldırır!": "Lambs are so cute that nearby dinos attack 15% slower!",
+  "Dana zırhlı ve itilemez. Triceratops boynuzuyla zırhını kırar!": "Calves are armored and can't be pushed. Triceratops horns break their armor!",
+  "Antiloplar çok hızlı, sıçrar ve tırnakların %30'undan kaçar. Pteranodon ile avla!": "Antelopes are very fast, leap, and dodge 30% of claws. Hunt them with Pteranodon!",
+  "DEV HOROZ geldi! Her 3 saniyede tavuk çağırıyor.": "GIANT ROOSTER! It calls chickens every 3 seconds.",
+  "RODEO DANA! Canı yarıya inince sırtındaki kovboy kuzu atlar!": "RODEO CALF! At half health the cowboy lamb jumps off its back!",
+  "Korsan ördekler denizden gelir! Sudaki hayvanlara yalnız Raptor, Pteranodon ve Mosasaurus yetişir.": "Pirate ducks come by sea! Only Raptor, Pteranodon and Mosasaurus can reach animals in water.",
+  "Sal geliyor! Kıyıya varırsa 4 yolcu indirir. Denizde batırırsan yolcular yüzerek yavaşlar.": "A raft is coming! If it lands it drops 4 passengers. Sink it at sea and they swim slowly.",
+  "BİZON! Çok zırhlı; 8 saniyede bir izdihamla hızlanır. Triceratops ile zırhını kır!": "BISON! Heavily armored; it stampedes every 8 seconds. Break its armor with Triceratops!",
+  "FERİBOT yanaşıyor! İçinde Kaptan Bizon var. İskeleye ulaşmadan batır!": "A FERRY is coming in with Captain Bison aboard! Sink it before it docks!",
+  "KAPTAN BİZON karaya çıktı! Her şeyini ona yönelt!": "CAPTAIN BISON has landed! Throw everything at him!",
+  "Tiftik keçisi! Yünü 150 hasarı emer ve vurulmazsa yeniden uzar. Ayazdan da etkilenmez. Stegosaurus ile kırp!": "Angora goat! Its wool absorbs 150 damage and regrows if left alone. Frost doesn't slow it. Shear it with Stegosaurus!",
+  "DEV TİFTİK KEÇİSİ! Kocaman yünü hızla geri uzuyor: Stegosaurus ile kırp, hemen ardından vur!": "GIANT ANGORA GOAT! Its huge fleece regrows fast: shear it with Stegosaurus and hit it right after!",
+  "Vapur yanaşıyor! Üsküdar iskelesine varırsa 4 yolcu iner. Boğazda Mosasaurus ile batır!": "A ferry is coming! If it reaches Üsküdar pier, 4 passengers get off. Sink it in the Bosphorus with Mosasaurus!",
+  "Saltanat kayığı deniz kapısına yanaşıyor! Rıhtıma varırsa 4 yolcu iner. Mosasaurus ile batır!": "A royal caique is heading for the sea gate! If it docks, 4 passengers get off. Sink it with Mosasaurus!",
+  "SULTAN KOÇU saraya giriyor! 240 yünlü, zırhlı; 8 sn'de bir TOS atıp koşar. Stego ile kırp, Trike ile zırhını kır!": "The SULTAN'S RAM storms the palace! 240 wool, armored; it headbutts and charges every 8 s. Shear with Stego, crack its armor with Trike!",
+  "DEV LASTİK ÖRDEK! Denizden geliyor ve 5 sn'de bir yavru ördek çağırıyor. Mosasaurus ile karşıla!": "GIANT RUBBER DUCK! It comes by sea and calls ducklings every 5 s. Meet it with Mosasaurus!",
+  "Dağ keçileri sarp yamaçta 6 sn'de bir 50 birim sıçrar ve kardan etkilenmez!": "Mountain goats leap 50 units every 6 s on steep slopes and ignore the snow!",
+  "DAĞ YAKI! 300 yünü hızla uzar, zırhlı ve kara alışık. Stegosaurus ile kırp, Triceratops ile zırhını kır!": "MOUNTAIN YAK! 300 fast-regrowing wool, armored and used to snow. Shear with Stegosaurus, crack its armor with Triceratops!",
+  "Şövalye danalar: zırh 4, neredeyse delinmez ve itilemez! Triceratops ile zırhını kır.": "Knight calves: armor 4, nearly impenetrable and can't be pushed! Break their armor with Triceratops.",
+  "KARA ŞÖVALYE BOĞA! Zırh 6, ara ara hücuma kalkar. Triceratops + T-Rex ile karşıla, asma köprüyü kaldır!": "BLACK KNIGHT BULL! Armor 6, charges now and then. Meet it with Triceratops + T-Rex and raise the drawbridge!",
+  "Deniz bisikleti yanaşıyor! Kıyıya varırsa 2 yolcu iner. Denizde Mosasaurus ile batır!": "A pedal boat is coming! If it lands, 2 passengers get off. Sink it with Mosasaurus!",
+  "Kargo roketi iniyor! Piste inerse 3 yolcu çıkar. Havadayken yalnız Raptor ve Pteranodon yetişir!": "A cargo rocket is landing! If it touches down, 3 passengers get out. In the air only Raptor and Pteranodon can reach it!",
+  "AY İNEĞİ! Düşük yerçekiminde 5 sn'de bir 70 birim hoplar. Pachy ve Stego burada daha uzağa iter!": "MOON COW! In low gravity it hops 70 units every 5 s. Pachy and Stego push farther here!",
+  "BOĞAZ MANDASI yüzerek geliyor! Suda Mosasaurus, karada Triceratops ile karşıla!": "The BOSPHORUS BUFFALO swims in! Meet it with Mosasaurus in water and Triceratops on land!",
+  // ---- düşmanlar
+  "Tavuk": "Chicken", "Horoz": "Rooster", "Hindi": "Turkey", "Koyun": "Sheep", "Kuzu": "Lamb", "Dana": "Calf", "Antilop": "Antelope", "Bizon": "Bison",
+  "Korsan Ördek": "Pirate Duck", "Sal (4 yolcu)": "Raft (4 riders)", "Dev Horoz": "Giant Rooster", "Rodeo Dana": "Rodeo Calf", "Kaptan Bizon": "Captain Bison",
+  "Tiftik Keçisi": "Angora Goat", "Dev Tiftik Keçisi": "Giant Angora Goat", "Vapur": "Ferry", "Boğaz Mandası": "Bosphorus Buffalo", "Saltanat Kayığı": "Royal Caique",
+  "Sultan Koçu": "Sultan's Ram", "Feribot": "Car Ferry", "Dev Lastik Ördek": "Giant Rubber Duck", "Deniz Bisikleti": "Pedal Boat", "Dağ Keçisi": "Mountain Goat",
+  "Dağ Yakı": "Mountain Yak", "Şövalye Dana": "Knight Calf", "Kara Şövalye Boğa": "Black Knight Bull", "Kargo Roketi": "Cargo Rocket", "Ay İneği": "Moon Cow",
+  "Kanat Çırpma: ilk vuruşta 40px ileri sıçrar; sürüyle (10-20) gelir": "Flap: jumps 40px forward on the first hit; comes in flocks (10-20)",
+  "Ötüş: 5 sn'de bir 100px içindeki tavuklara +30% hız (3 sn)": "Crow: every 5 s, chickens within 100px get +30% speed (3 s)",
+  "Kabarma: %50 canın altında 3 sn %40 hasar azaltma (1 kez)": "Puff: below 50% health, 40% less damage for 3 s (once)",
+  "Yün Kalkanı: ilk 120 hasarı emer; Stegosaurus tek vuruşta kırpar": "Wool Shield: absorbs the first 120 damage; Stegosaurus shears it in one hit",
+  "Sevimlilik: 60px içindeki dinoların saldırı hızı -%15; 6'lı sürü": "Cuteness: dinos within 60px attack 15% slower; herds of 6",
+  "Sağlam: geri itme bağışıklığı; zırh 3": "Sturdy: immune to knockback; armor 3",
+  "Sıçrama: mermilerden %30 kaçınır; 7 sn'de bir 40 birim sıçrar": "Leap: dodges 30% of projectiles; leaps 40 units every 7 s",
+  "İzdiham: 8 sn'de bir 2 sn hız 90; sersemletme süresi yarıya iner": "Stampede: every 8 s, speed 90 for 2 s; stuns last half as long",
+  "Deniz şeridinde yüzer; sadece Mosasaurus/Pteranodon/Raptor vurabilir": "Swims in the sea lane; only Mosasaurus/Pteranodon/Raptor can hit it",
+  "Kıyıya varınca 4 koyun/kuzu indirir; batarsa yolcular ıslak (-%30 hız) yüzer": "Drops 4 sheep/lambs on landing; if sunk, the riders swim wet (-30% speed)",
+  // ---- dinolar
+  "Hızlı menzilli (tırnak fırlatır)": "Fast ranged (throws claws)", "Hızlı tek hedef; ucuz erken savunma": "Fast single target; cheap early defense",
+  "Çift Pençe: 2 tırnak": "Double Claw: 2 claws", "Kanatma: 3 sn boyunca 4 hasar/sn": "Bleed: 4 damage/s for 3 s",
+  "Ağır yakın dövüş (ısırır)": "Heavy melee (bites)", "%25 kritik ısırık; küçükleri tek lokmada yer": "25% critical bite; swallows small ones whole",
+  "Kemik Kıran: kritik x2.5": "Bone Crusher: critical x2.5", "Kükreme: 8 sn'de bir 90px alanda 1 sn sersemletme": "Roar: every 8 s, 1 s stun in a 90px area",
+  "360° alan hasarı (dikenli kuyruk)": "360° area damage (spiked tail)", "Geri itme; koyun yün kalkanını tek vuruşta kırpar": "Knockback; shears a sheep's wool shield in one hit",
+  "Geniş Savuruş: +25% menzil": "Wide Swing: +25% range", "Diken Halısı: yere diken bırakır, %30 yavaşlatma": "Spike Carpet: leaves spikes, 30% slow",
+  "Pachycephalosaurus": "Pachycephalosaurus", "Kontrol (kafa atar, toslar)": "Control (headbutts)",
+  "Hedefi yol üzerinde 40px geri fırlatır + 0.6 sn sersemletme": "Knocks the target 40px back along the road + 0.6 s stun",
+  "Demir Kafa: 70px geri itme": "Iron Head: 70px knockback", "Domino: 3 düşmana zincirlenir": "Domino: chains to 3 enemies",
+  "Delici hat saldırısı (boynuz)": "Piercing line attack (horns)", "Hattaki herkesi deler; zırhı 4 sn -3 düşürür (Bizon/Dana sayacı)": "Pierces everyone in a line; -3 armor for 4 s (Bison/Calf counter)",
+  "Kırık Kalkan: zırh -5": "Broken Shield: armor -5", "Hücum: 12 sn'de bir yol boyunca koşar": "Charge: runs along the road every 12 s",
+  "Dev alan hasarı (tepeden ezer)": "Huge area damage (stomps from above)", "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; sadece 2x2 büyük slot": "80px area; tremor slows 40% for 2 s; big 2x2 nest only",
+  "Ağır Adım: alan 110px": "Heavy Step: area 110px", "Deprem: 20 sn'de bir tüm haritaya 25 hasar": "Earthquake: 25 damage to the whole map every 20 s",
+  "Hava birimi (yukarıdan dalış)": "Air unit (dives from above)", "Çatı/uçurum slotu; hızlı düşmanlara öncelik": "Roof/cliff nest; prioritizes fast enemies",
+  "Kaldır-At: küçük düşmanı kapıp yolun başına bırakır": "Yoink: grabs a small enemy and drops it back at the start", "Sürü: 2. pteranodon": "Flock: a 2nd pteranodon",
+  "Deniz canavarı (sudan atlayıp ısırır)": "Sea monster (leaps out and bites)", "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır": "Water nest only; swallows sea units with ≤60 HP in one bite, sinks a raft in 2 bites",
+  "Derin Dalış: menzil 200": "Deep Dive: range 200", "Girdap: deniz şeridini 3 sn %60 yavaşlatır": "Whirlpool: slows the sea lane 60% for 3 s",
+  "Kompsognatus Sürüsü": "Compsognathus Pack", "Yolu keser (küçük sürü)": "Blocks the road (small pack)",
+  "İnden 3 kompi çıkar, yolda hayvanları durdurup dövüşür; ölen kompi 8 sn'de yeniden doğar. 📍 ile toplanma noktasını taşı.": "3 compies come out of the den, stop animals on the road and fight; a fallen compy respawns in 8 s. Move the rally point with 📍.",
+  "Güçlü Sürü: kompi canı ve hasarı +%50": "Strong Pack: compy health and damage +50%", "Kalabalık Sürü: 4. kompi, hızlı yeniden doğma": "Big Pack: a 4th compy, faster respawn",
+  "Anne Dino": "Mother Dino", "Kahraman (Maiasaura): dokun ve yürüt": "Hero (Maiasaura): tap and move",
+  "Her bölümde yuvanın yanında başlar; dokunup haritada bir yere dokununca oraya yürür, hayvanları durdurup ısırır. Yenilirse 15 sn sonra yuvada doğar.": "Starts next to the nest in every level; tap her, then tap the map and she walks there, stopping and biting animals. If defeated, she returns to the nest after 15 s.",
+  "Güçlü Anne: can ve hasar +%35": "Strong Mother: health and damage +35%", "Koruyucu Anne: can ve hasar +%35, kükreme": "Guardian Mother: health and damage +35%, roar",
+};
+// Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
+const EN_PAT = [
+  [/^Dalga (\d+)\/5 · (.+)$/, (m, a, b) => `Wave ${a}/5 · ${tt(b)}`], [/^Dalga (\d+)\/5$/, (m, a) => `Wave ${a}/5`],
+  [/^(.+) düştü!$/, (m, a) => `${tt(a)} defeated!`], [/^(.+) (\d+) sn sonra hazır$/, (m, a, b) => `${tt(a)} ready in ${b} s`],
+  [/^Simitler (\d+) sn sonra fırından çıkar$/, (m, a) => `Simits out of the oven in ${a} s`], [/^Meyveler (\d+) sn sonra olgunlaşır$/, (m, a) => `Fruit ripens in ${a} s`],
+  [/^Erken çağrı \+(\d+) 🟠$/, (m, a) => `Early call +${a} 🟠`], [/^Ağacı kaldırmak için (\d+) 🟠 gerekli$/, (m, a) => `Clearing the tree costs ${a} 🟠`],
+  [/^Su çekildi: Mosasaurus için \+(\d+) 🟠 iade\.$/, (m, a) => `The water receded: +${a} 🟠 refunded for Mosasaurus.`],
+  [/^Sonraki dalga ▶ \+(\d+) 🟠$/, (m, a) => `Next wave ▶ +${a} 🟠`], [/^SEVİYE (\d+)!$/, (m, a) => `LEVEL ${a}!`], [/^ANNE DİNO SV (\d+)!$/, (m, a) => `MOTHER DINO LV ${a}!`],
+  [/^(.+)!$/, (m, a) => (EN_DICT[a] ? EN_DICT[a] + '!' : m)], // yükseltme adı + "!"
+];
+
 const MODES = { ilk: 'İlk', guclu: 'En güçlü', hizli: 'En hızlı', yakin: 'En yakın' };
 const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2));
 
@@ -808,6 +989,22 @@ if (YT) {
   } catch (e) {}
 }
 const best = { get(id) { return +store.get('dd:l' + id) || 0; }, set(id, v) { store.set('dd:l' + id, v); } };
+// ---- dil: kayıtlı seçim > Playables/cihaz dili; EN'de veri nesneleri yerinde çevrilir
+let LANG = 'tr';
+function tt(s) { if (LANG !== 'en' || typeof s !== 'string') return s; if (s in EN_DICT) return EN_DICT[s];
+  for (const [re, f] of EN_PAT) { const m = s.match(re); if (m) { const r = f(...m); if (r !== s) return r; } } return s; }
+function xlate(o, seen) { if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
+  for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === 'string') { if (v in EN_DICT) o[k] = EN_DICT[v]; } else xlate(v, seen); } }
+function xlateDom(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { const k = n.nodeValue.trim(); if (k && k in EN_DICT) n.nodeValue = n.nodeValue.replace(k, EN_DICT[k]); }
+  for (const el of root.querySelectorAll('[aria-label],[title]')) for (const a of ['aria-label', 'title']) { const v = el.getAttribute(a); if (v && v in EN_DICT) el.setAttribute(a, EN_DICT[v]); }
+}
+function setLang(l) {
+  if (l !== 'en' || LANG === 'en') return; LANG = 'en'; document.documentElement.lang = 'en';
+  const seen = new Set(); for (const o of [DINOS, ENEM, INTRO, LEVELS, TK, LINES, MODES]) xlate(o, seen);
+  xlateDom(document.body); $('b-lang').textContent = '🌐 Türkçe';
+}
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 
 // ===================================================================== Phaser sahnesi
@@ -1538,7 +1735,7 @@ function say(x, y, list, opt = {}) {
   const now = G.time; if (!opt.force && now < sayT) return false;
   const pool = Array.isArray(list) ? list : [list]; let txt = pool[Math.floor(Math.random() * pool.length)];
   if (txt === lastLine && pool.length > 1) txt = pool[(pool.indexOf(txt) + 1) % pool.length];
-  lastLine = txt; sayT = now + (opt.gap || 9);
+  lastLine = txt; sayT = now + (opt.gap || 9); txt = tt(txt);
   const t = scene.add.text(0, 0, txt, { fontFamily: 'Baloo 2, sans-serif', fontSize: '24px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0.5);
   const w = t.width + 26, h = t.height + 10, g = scene.add.graphics();
   g.fillStyle(0xfffaf0, 1).lineStyle(4, 0x2a1a12, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 14).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
@@ -1979,6 +2176,7 @@ function line(x1, y1, x2, y2, col) {
   scene.tweens.addCounter({ from: 0, to: 1, duration: 300, onUpdate: (tw) => { const k = tw.getValue(); g.clear().lineStyle(14 * (1 - k) + 2, col, 1 - k).lineBetween(x1 * U, y1 * U, (x1 + (x2 - x1) * Math.min(1, k * 2)) * U, (y1 + (y2 - y1) * Math.min(1, k * 2)) * U); }, onComplete: () => g.destroy() });
 }
 function popText(x, y, t, col, size) {
+  t = tt(t);
   const o = scene.add.text(x * U, y * U, t, TXT(size * 1.5, col)).setOrigin(0.5).setDepth(9800);
   scene.tweens.add({ targets: o, y: '-=50', alpha: 0, duration: 900, ease: 'Cubic.Out', onComplete: () => o.destroy() });
 }
@@ -2030,15 +2228,15 @@ function openSheet() {
   if (!s.dino) {
     const list = LV.dinos.filter((k) => fits(s, k));
     sh.innerHTML = list.map((k) => { const d = DINOS[k];
-      return `<button class="btn card ${G.pick === k ? 'sel' : ''} ${G.amber < d.maliyet ? 'no' : ''}" data-d="${k}"><img alt="" src="${ASSETS.thumbs['dino_' + k]}"><b>${esc(k === 'pachy' ? 'Pachy' : d.ad)}</b><span class="c">🟠 ${d.maliyet}</span>${G.pick === k ? '<span>Tekrar dokun: koy</span>' : `<span>${esc(d.rol.split('(')[0])}</span>`}</button>`; }).join('')
-      + (s.kind === 'roof' || s.kind === 'water' ? `<span style="align-self:center;font-size:.7em;max-width:8em;line-height:1.1">${s.kind === 'water' ? 'Suya yalnız Mosasaurus konur' : s.name ? `${s.name}: yalnız uçan dino; menzil ×${String(s.rangeMul).replace('.', ',')}` : (LV.roofName || 'Çatıya') + ' yalnız uçan dino konur'}</span>` : '')
+      return `<button class="btn card ${G.pick === k ? 'sel' : ''} ${G.amber < d.maliyet ? 'no' : ''}" data-d="${k}"><img alt="" src="${ASSETS.thumbs['dino_' + k]}"><b>${esc(k === 'pachy' ? 'Pachy' : d.ad)}</b><span class="c">🟠 ${d.maliyet}</span>${G.pick === k ? `<span>${tt('Tekrar dokun: koy')}</span>` : `<span>${esc(d.rol.split('(')[0])}</span>`}</button>`; }).join('')
+      + (s.kind === 'roof' || s.kind === 'water' ? `<span style="align-self:center;font-size:.7em;max-width:8em;line-height:1.1">${s.kind === 'water' ? tt('Suya yalnız Mosasaurus konur') : LANG === 'en' ? (s.name ? `${s.name}: flying dinos only; range ×${s.rangeMul}` : 'Flying dinos only') : s.name ? `${s.name}: yalnız uçan dino; menzil ×${String(s.rangeMul).replace('.', ',')}` : (LV.roofName || 'Çatıya') + ' yalnız uçan dino konur'}</span>` : '')
       + '<button class="btn" data-close aria-label="Kapat">✕</button>';
   } else {
     const d = s.dino, def = DINOS[d.type], st = dstats(d), can = d.level < 3, cost = can ? upCost(d.type, d.level) : 0;
-    sh.innerHTML = `<img alt="" class="thumb" src="${ASSETS.thumbs['dino_' + d.type]}"><div class="info"><h3>${esc(def.ad)} · Sv ${d.level} <small style="font-weight:600">⚔ ${Math.round(st.dmg)} · ⏱ ${st.rate}s · 🎯 ${Math.round(st.range)}${s.rangeMul > 1 ? ` (★ ${String(s.rangeMul).replace('.', ',')}×)` : ''}</small></h3>
-      <div class="row">${can ? `<button class="btn hot" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ ${esc(def.yukseltme[d.level - 1].split(':')[0])} · 🟠 ${cost}</button>` : '<span class="btn" disabled>En üst seviye ✓</span>'}
-      ${d.type === 'compy' ? '<button class="btn" data-rally>📍 Toplanma</button>' : `<button class="btn" data-mode>🎯 ${MODES[d.mode]}</button>`}<button class="btn" data-sell>Sat +${Math.round(d.spent * 0.7)}</button><button class="btn" data-close aria-label="Kapat">✕</button></div>
-      ${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span> · ` : ''}<span style="opacity:.8">${can ? 'Sonraki: ' + esc(def.yukseltme[d.level - 1]) : esc(def.ozel)}</span></div>`;
+    sh.innerHTML = `<img alt="" class="thumb" src="${ASSETS.thumbs['dino_' + d.type]}"><div class="info"><h3>${esc(def.ad)} · ${LANG === 'en' ? 'Lv' : 'Sv'} ${d.level} <small style="font-weight:600">⚔ ${Math.round(st.dmg)} · ⏱ ${st.rate}s · 🎯 ${Math.round(st.range)}${s.rangeMul > 1 ? ` (★ ${String(s.rangeMul).replace('.', ',')}×)` : ''}</small></h3>
+      <div class="row">${can ? `<button class="btn hot" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ ${esc(def.yukseltme[d.level - 1].split(':')[0])} · 🟠 ${cost}</button>` : `<span class="btn" disabled>${tt('En üst seviye ✓')}</span>`}
+      ${d.type === 'compy' ? `<button class="btn" data-rally>${tt('📍 Toplanma')}</button>` : `<button class="btn" data-mode>🎯 ${MODES[d.mode]}</button>`}<button class="btn" data-sell>${LANG === 'en' ? 'Sell' : 'Sat'} +${Math.round(d.spent * 0.7)}</button><button class="btn" data-close aria-label="Kapat">✕</button></div>
+      ${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span> · ` : ''}<span style="opacity:.8">${can ? tt('Sonraki: ') + esc(def.yukseltme[d.level - 1]) : esc(def.ozel)}</span></div>`;
   }
 }
 function closeSheet() { if (!G) return; G.sel = null; G.pick = null; $('sheet').classList.remove('open'); if (scene && scene.slotG) drawSlots(); }
@@ -2100,7 +2298,7 @@ let wpSig = null;
 function wavePreview(n) { // sıradaki dalganın içeriği (sade simgeler)
   const el = $('wprev'); if (wpSig === n) return; wpSig = n; if (!n) { el.innerHTML = ''; return; }
   const cnt = new Map(); for (const [type, , k] of n.groups) cnt.set(type, (cnt.get(type) || 0) + k);
-  el.innerHTML = 'Sıradaki:' + [...cnt].map(([t, k]) => { const d = ENEM[t], im = d.raft ? `<span class="em">${t === 'roket' ? '🚀' : '⛵'}</span>` : `<img alt="" src="${ASSETS.thumbs['enemy_' + (d.sprite || t)]}">`;
+  el.innerHTML = tt('Sıradaki:') + [...cnt].map(([t, k]) => { const d = ENEM[t], im = d.raft ? `<span class="em">${t === 'roket' ? '🚀' : '⛵'}</span>` : `<img alt="" src="${ASSETS.thumbs['enemy_' + (d.sprite || t)]}">`;
     return `<span class="wi" title="${esc(d.ad || t)}">${d.boss ? '<span class="bo">👑</span>' : ''}${im}<small>×${k}</small></span>`; }).join('');
 }
 function updateUI() {
@@ -2110,18 +2308,18 @@ function updateUI() {
   if (sig === lastUI) return; lastUI = sig;
   $('v-eggs').textContent = G.eggs; $('v-amber').textContent = G.amber; $('v-wave').textContent = `${cur}/5`;
   $('v-time').textContent = `${m}:${String(s).padStart(2, '0')}`; $('b-speed').textContent = G.speed + '×';
-  for (const [id, t, label] of [['b-meteor', G.meteorT, '<i>☄️</i>Meteor'], ['b-roar', G.roarT, '<i>📣</i>Kükreme']]) {
+  for (const [id, t, label] of [['b-meteor', G.meteorT, '<i>☄️</i>Meteor'], ['b-roar', G.roarT, '<i>📣</i>' + tt('Kükreme')]]) {
     $(id).innerHTML = label + (t > 0 ? `<span class="cd">${Math.ceil(t)}</span>` : ''); $(id).classList.toggle('hot', id === 'b-meteor' && G.aiming);
   }
   const nb = $('next'); wavePreview(n);
   if (!n) nb.style.display = 'none';
-  else { nb.style.display = ''; const gap = Math.ceil(n.start - G.time); nb.textContent = cur === 0 ? `Dalgayı başlat ▶` : `Sonraki dalga ▶ +${Math.max(0, gap) * 2} 🟠`; }
+  else { nb.style.display = ''; const gap = Math.ceil(n.start - G.time); nb.textContent = tt(cur === 0 ? `Dalgayı başlat ▶` : `Sonraki dalga ▶ +${Math.max(0, gap) * 2} 🟠`); }
   if (G.sel && !G.sel.dino) $('sheet').querySelectorAll('.card').forEach((c) => c.classList.toggle('no', G.amber < DINOS[c.dataset.d].maliyet));
   if (G.sel && G.sel.dino) { const up = $('sheet').querySelector('[data-up]'); if (up) up.disabled = G.amber < upCost(G.sel.dino.type, G.sel.dino.level); }
 }
 let toastT;
-function toast(msg, ms = 2400, img) { const t = $('toast'); if (img) t.innerHTML = `<img alt="" class="ti" src="${img}">${esc(msg)}`; else t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
-function banner(msg) { const b = $('banner'); b.textContent = msg; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
+function toast(msg, ms = 2400, img) { const t = $('toast'); msg = tt(msg); if (img) t.innerHTML = `<img alt="" class="ti" src="${img}">${esc(msg)}`; else t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function banner(msg) { const b = $('banner'); b.textContent = tt(msg); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 function showHint() {
   if (!G || G.placed) return; const h = $('hint'), k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1, s = LV.slots[LV.hintSlot];
   h.style.left = (s[0] * U + OFFX()) * MAPK + 'px'; h.style.top = MAPY + s[1] * U * MAPK + 'px'; h.style.display = 'block';
@@ -2133,10 +2331,11 @@ function finish(win) {
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (stars > best.get(LV.id)) best.set(LV.id, stars);
   if (YT) try { YT.engagement.sendScore({ value: totalStars() }).catch(() => {}); } catch (e) {}
-  $('end-title').textContent = win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…';
+  $('end-title').textContent = tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
+  const EN = LANG === 'en', clock = `${Math.floor(G.time / 60)}:${String(Math.floor(G.time % 60)).padStart(2, '0')}`;
   $('end-stars').innerHTML = [1, 2, 3].map((i) => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('');
-  $('end-text').textContent = win ? `${G.eggs}/20 yumurta kurtarıldı · ${G.kills} hayvan geri püskürtüldü · ${Math.floor(G.time / 60)}:${String(Math.floor(G.time % 60)).padStart(2, '0')}`
-    : `${G.kills} hayvan geri püskürtüldü. ` + ({ 1: "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!", 2: 'Danalara Triceratops, antiloplara Pteranodon dene; trafik ışıklarını unutma!',
+  $('end-text').textContent = win ? (EN ? `${G.eggs}/20 eggs saved · ${G.kills} animals driven off · ${clock}` : `${G.eggs}/20 yumurta kurtarıldı · ${G.kills} hayvan geri püskürtüldü · ${clock}`)
+    : (EN ? `${G.kills} animals driven off. ` : `${G.kills} hayvan geri püskürtüldü. `) + tt(({ 1: "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!", 2: 'Danalara Triceratops, antiloplara Pteranodon dene; trafik ışıklarını unutma!',
       3: 'Salları denizde Mosasaurus ile batır; bizonlara Triceratops ile zırh kır!',
       4: 'Tiftik keçilerini Stegosaurus ile kırp, hemen ardından vur; Atakule\'ye Pteranodon koy!',
       5: 'Vapurları Boğaz\'da batır, köprü bariyerini kalabalığa sakla; simitleri unutma!',
@@ -2144,7 +2343,7 @@ function finish(win) {
       7: 'Deniz bisikletlerini denizde Mosasaurus ile batır; cankurtaran bayraklarını kıyıya yanaşanlara sakla!',
       8: 'Teleferikten inenlere dikkat; çığı kalabalık patikaya sal, yakın yününü Stegosaurus ile kırp!',
       9: 'Asma köprüyü kalabalığa sakla, mancınığı sürülere at; şövalye danaların zırhını Triceratops ile kır!',
-      10: 'Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!' })[LV.id];
+      10: 'Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!' })[LV.id]);
   $('b-nextlv').style.display = win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
   setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak');
 }
@@ -2203,7 +2402,7 @@ const FS = {
     if (YT) { $('b-fs').style.display = $('b-fs2').style.display = 'none'; $('fsnote').textContent = ''; return; } // Playables kendi tam ekranını yönetir
     const on = this.on(); $('b-fs').style.display = on && !(document.fullscreenElement || document.webkitFullscreenElement) ? 'none' : '';
     $('b-fs2').style.display = on ? 'none' : '';
-    $('fsnote').textContent = on ? 'Prototip: tüm leveller açık.' : this.can() ? 'Telefonu yan çevirip ekrana dokununca tam ekrana geçer.' : 'iPhone: Paylaş ⬆️ → Ana Ekrana Ekle ile tam ekran oynanır.';
+    $('fsnote').textContent = tt(on ? 'Prototip: tüm leveller açık.' : this.can() ? 'Telefonu yan çevirip ekrana dokununca tam ekrana geçer.' : 'iPhone: Paylaş ⬆️ → Ana Ekrana Ekle ile tam ekran oynanır.');
   },
 };
 $('b-fs').onclick = $('b-fs2').onclick = (ev) => { ev.stopPropagation(); FS.toggle(); };
@@ -2212,9 +2411,12 @@ const landscape = () => matchMedia('(orientation: landscape)').matches;
 addEventListener('pointerup', () => { if (!fsAsked && FS.can() && !FS.on() && matchMedia('(pointer: coarse)').matches && landscape()) { fsAsked = true; FS.enter(); } }, true);
 addEventListener('orientationchange', () => { fsAsked = false; });
 for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { FS.ui(); setTimeout(fit, 120); });
+$('b-lang').onclick = () => { store.set('dd-lang', LANG === 'en' ? 'tr' : 'en'); setTimeout(() => location.reload(), 400); };
+const langPick = () => store.get('dd-lang') || (YT ? YT.system.getLanguage().catch(() => 'tr') : navigator.language || 'tr');
+if (!YT) setLang(/^tr/i.test(langPick()) ? 'tr' : 'en');
 FS.ui();
 renderLevels();
-store.ready.then(renderLevels); // Playables kaydı gelince yıldızları yenile
+store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await langPick()) ? 'tr' : 'en'); FS.ui(); renderLevels(); }); // Playables kaydı ve dili gelince yenile
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });

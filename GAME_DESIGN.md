@@ -718,6 +718,15 @@ Mosasaurus yeniden çizildi: dikdörtgen deniz kutusu yerine köpüklü bir su h
 
 ---
 
+### 10.x Müzik ve replikler (uygulandı)
+- **Müzik:** dosya yok; her bölümün kendi gamı (majör, minör, dorian, hicaz, lidyen) ve çalgısı (marimba, steel drum, arp, flüt, pizzicato, bando, synth) ile sentezlenen döngü. Dalga sırasında davul katmanı, boss gelince gerilim nabzı. Ses düğmesi, duraklatma ve bölüm sonu müziği susturur.
+- **Replikler:** yerleştirme, seviye atlama, kahraman seçimi, yumurta kaybı ve boss girişinde kısa konuşma balonu; en az 9 sn arayla, aynısı art arda çıkmaz.
+
+### 10.y Dil ve platformlar (uygulandı)
+- Türkçe + İngilizce (`src/game/lang-en.js`); cihaz ya da YouTube dili Türkçe değilse İngilizce açılır, menüden değiştirilir.
+- Dik ekran desteklenir: harita tam genişlikte ortada, arayüz üstte ve altta.
+- YouTube Playables paketi `dist-playables/index.html`: SDK ile yaşam döngüsü, ses, kayıt ve skor (toplam yıldız).
+
 ## 11. Teknoloji Mimarisi
 
 ### 11.1 Yığın (Stack)
