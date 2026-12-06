@@ -665,17 +665,18 @@ const LEVELS = [
       { start: 72, groups: [['antilop', 'B', 3, 3, 0], ['dana', 'A', 2, 5, 1, { metro: 0.5 }], ['tiftik', 'A', 4, 2.4, 3], ['bizon', 'B', 1, 0, 8]] },
       { start: 97, name: 'Dev Tiftik!', groups: [['tiftik', 'A', 4, 2, 0], ['kuzu', 'B', 6, 0.9, 1], ['dana', 'B', 2, 5, 4], ['antilop', 'A', 3, 2.5, 6], ['devkeci', 'A', 1, 0, 12]] },
     ] },
-  { id: 5, name: 'İstanbul', sub: 'Boğaz, köprü, vapur, simit', bg: 'level5_bg', start: 500, hpMul: 0.82, fruitKind: 'simit',
+  { id: 5, name: 'İstanbul', sub: 'Boğaz, köprü, vapur, simit', bg: 'level5_bg', start: 500, hpMul: 0.66, fruitKind: 'simit', upg: 'strong',
     routes: {
       A: 'M650 236 H420 V110 H210 V220 H130 V285 H190',
       B: { d: 'M-10 170 H120 V110 H210', join: 'A' },
       V: { d: 'M318 372 V256 C318 244 330 238 374 238 L420 236', join: 'A', land: [374, 238] },
       D: { d: 'M330 -10 V200 C330 220 310 236 290 240 L250 236 L212 224', join: 'A', land: [290, 240] },
     },
-    slots: [[165, 150], [170, 250], [80, 205], [255, 268], [450, 78], [470, 190], [560, 200], [580, 276],
-      [250, 150, 'roof', { rangeMul: 1.4, name: 'Galata Kulesi' }], [470, 280, 'big'], [354, 44, 'water'], [362, 170, 'water'], [360, 270, 'water']],
-    nest: { x: 190, y: 285 }, hintSlot: 5, fruits: [{ x: 40, y: 215 }, { x: 200, y: 330 }],
-    dinos: ['raptor', 'compy', 'trex', 'stego', 'pachy', 'trike', 'brachio', 'ptera', 'mosa'],
+    // deneme: az ama anlamlı yuva (kavşak, yuva önü, sol giriş, köprü başı, park, sağ giriş, Galata, Boğaz, alt park), 5 dino, güçlü yükseltme
+    slots: [[165, 150], [170, 250], [80, 205], [255, 268], [470, 190], [560, 200],
+      [250, 150, 'roof', { rangeMul: 1.4, name: 'Galata Kulesi' }], [362, 170, 'water'], [470, 280]],
+    nest: { x: 190, y: 285 }, hintSlot: 4, fruits: [{ x: 40, y: 215 }, { x: 200, y: 330 }],
+    dinos: ['raptor', 'stego', 'trike', 'ptera', 'mosa'],
     traffic: [{ x: 330, y: 110, ix: 340, iy: 136, r: 46, kind: 'barrier' }, { x: 210, y: 110, ix: 194, iy: 92 }],
     startTip: 'İstanbul! 🚧 Köprü bariyerine dokun: köprüdekiler 4 sn durur. Galata Kulesi\'ne Pteranodon, Boğaz\'a Mosasaurus koy; simitçiye dokun!',
     waves: [
@@ -1305,13 +1306,19 @@ function canHit(d, e) { // deniz katmanı: sudakilere yalnız raptor, pteranodon
 }
 
 // ---- dinolar
-function dstats(d) {
-  const def = DINOS[d.type], m = 1 + 0.15 * (d.level - 1);
+// Yükseltme güçleri. 'old': eski bölümler (+%15 hasar/seviye). 'strong': yükseltme yeni dino almaktan kârlı olsun diye
+// (Sv2: hasar ×1,5, %12 hızlı, menzil +%10 · Sv3: hasar ×2,2, %22 hızlı, menzil +%20 · kompi canı 70/120/175, hasarı 7/12/18; Raptor yalnız menzil kazanır)
+const UPG = { old: { dmg: [1, 1.15, 1.3], rate: [1, 1, 1], range: [1, 1, 1] },
+  strong: { dmg: [1, 1.5, 2.2], rate: [1, 0.88, 0.78], range: [1, 1.1, 1.2], chp: [70, 120, 175], cdmg: [7, 12, 18] } };
+const upg = () => UPG[LV.upg || 'old'];
+function dstats(d, lv = d.level) {
+  const def = DINOS[d.type], i = lv - 1, u = d.type === 'raptor' && LV.upg ? { ...UPG.old, range: upg().range } : upg(); // Raptor'un Çift Pençe'si zaten hasarı ikiye katlar
   let range = def.menzil * d.slot.rangeMul;
-  if (d.type === 'stego' && d.level >= 2) range *= 1.25;
-  if (d.type === 'mosa' && d.level >= 2) range = 200 * d.slot.rangeMul;
-  return { dmg: def.hasar * m, rate: def.atisAraligi, range, aoe: d.type === 'brachio' ? (d.level >= 2 ? 110 : 80) : 0 };
+  if (d.type === 'stego' && lv >= 2) range *= 1.25;
+  if (d.type === 'mosa' && lv >= 2) range = 200 * d.slot.rangeMul;
+  return { dmg: def.hasar * u.dmg[i], rate: +(def.atisAraligi * u.rate[i]).toFixed(2), range: range * u.range[i], aoe: d.type === 'brachio' ? (lv >= 2 ? 110 : 80) : 0 };
 }
+const compyHp = (lv) => (upg().chp || COMPY.hp)[lv - 1], compyDmg = (lv) => (upg().cdmg || COMPY.dmg)[lv - 1];
 function inRange(d, r, x = d.x, y = d.y) { return G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - x, e.y - y) <= r); }
 function pickTarget(d, list) {
   if (!list.length) return null;
@@ -1494,7 +1501,7 @@ function compySpawn(d, u) {
   u.hurt = (amt) => hurtUnit(d, u, amt);
   if (!u.rig) { u.rig = new DinoRig.PhaserRig(scene, d.x * U, d.y * U, RIGDATA.dino_compy, tex('dino_compy'), ATL.dino_compy, 0.2).play('idle'); u.rig.rig.time = Math.random();
     u.rig.on('complete', (n) => { if (n === 'attack') u.rig.play(u.moving ? 'walk' : 'idle', true); }); }
-  u.x = d.x; u.y = d.y + 4; u.hp = u.max = COMPY.hp[d.level - 1]; u.dead = false; u.target = null; u.cd = 0.3; u.face = 1; u.moving = false;
+  u.x = d.x; u.y = d.y + 4; u.hp = u.max = compyHp(d.level); u.dead = false; u.target = null; u.cd = 0.3; u.face = 1; u.moving = false;
   u.rig.container.setVisible(true).setAlpha(0); scene.tweens.add({ targets: u.rig.container, alpha: 1, duration: 250 });
 }
 function initCompy(d) {
@@ -1502,7 +1509,7 @@ function initCompy(d) {
   for (let i = 0; i < COMPY.n[0]; i++) { const u = { i }; d.units.push(u); compySpawn(d, u); }
 }
 function compyLevel(d) {
-  for (const u of d.units) if (!u.dead) { u.max = COMPY.hp[d.level - 1]; u.hp = u.max; }
+  for (const u of d.units) if (!u.dead) { u.max = compyHp(d.level); u.hp = u.max; }
   while (d.units.length < COMPY.n[d.level - 1]) { const u = { i: d.units.length }; d.units.push(u); compySpawn(d, u); }
 }
 const blockable = (e) => targetable(e) && !inWater(e) && !e.def.raft && !e.def.boat && !(e.hop > 0) && e.tunnel <= 0;
@@ -1526,7 +1533,7 @@ function updateCompy(d, dt) {
     u.moving = moving;
     if (e && Math.hypot(e.x - u.x, e.y - u.y) < 16) {
       u.face = e.x > u.x ? 1 : -1; u.cd -= dt;
-      if (u.cd <= 0) { u.cd = COMPY.rate; damage(e, COMPY.dmg[d.level - 1]); u.rig.play('attack', false); if (Math.random() < 0.4) fxSlash(e.x, e.y); if (Math.random() < 0.35) sfx('claw'); }
+      if (u.cd <= 0) { u.cd = COMPY.rate; damage(e, compyDmg(d.level)); u.rig.play('attack', false); if (Math.random() < 0.4) fxSlash(e.x, e.y); if (Math.random() < 0.35) sfx('claw'); }
     }
     const c = u.rig.container; u.rig.update(dt); c.setPosition(u.x * U, u.y * U).setDepth(u.y * U); c.scaleX = sc * u.face; c.scaleY = sc;
     if (u.hp < u.max) { const w = 26; g.fillStyle(0x2a1a12, 1).fillRect(u.x * U - w / 2 - 2, (u.y - 30) * U - 2, w + 4, 9).fillStyle(0x7cd04a, 1).fillRect(u.x * U - w / 2, (u.y - 30) * U, w * u.hp / u.max, 5); }
@@ -2238,8 +2245,13 @@ function openSheet() {
     sh.innerHTML = `<img alt="" class="thumb" src="${ASSETS.thumbs['dino_' + d.type]}"><div class="info"><h3>${esc(def.ad)} · ${LANG === 'en' ? 'Lv' : 'Sv'} ${d.level} <small style="font-weight:600">⚔ ${Math.round(st.dmg)} · ⏱ ${st.rate}s · 🎯 ${Math.round(st.range)}${s.rangeMul > 1 ? ` (★ ${String(s.rangeMul).replace('.', ',')}×)` : ''}</small></h3>
       <div class="row">${can ? `<button class="btn hot" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ ${esc(def.yukseltme[d.level - 1].split(':')[0])} · 🟠 ${cost}</button>` : `<span class="btn" disabled>${tt('En üst seviye ✓')}</span>`}
       ${d.type === 'compy' ? `<button class="btn" data-rally>${tt('📍 Toplanma')}</button>` : `<button class="btn" data-mode>🎯 ${MODES[d.mode]}</button>`}<button class="btn" data-sell>${LANG === 'en' ? 'Sell' : 'Sat'} +${Math.round(d.spent * 0.7)}</button><button class="btn" data-close aria-label="Kapat">✕</button></div>
-      ${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span> · ` : ''}<span style="opacity:.8">${can ? tt('Sonraki: ') + esc(def.yukseltme[d.level - 1]) : esc(def.ozel)}</span></div>`;
+      <div>${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span><br>` : ''}<span style="opacity:.8">${can ? tt('Sonraki: ') + esc(def.yukseltme[d.level - 1]) : esc(def.ozel)}</span>${can ? `<br><b style="color:#2f7d2a">⬆ ${nextGain(d)}</b>` : ''}</div></div>`;
   }
+}
+function nextGain(d) { // yükseltmenin sayısal kazancı: "⚔ 8→12 · ⏱ 0,6→0,53 sn"
+  if (d.type === 'compy') return `❤ ${compyHp(d.level)}→${compyHp(d.level + 1)} · ⚔ ${Math.round(compyDmg(d.level))}→${Math.round(compyDmg(d.level + 1))}`;
+  const a = dstats(d), b = dstats(d, d.level + 1);
+  return `⚔ ${Math.round(a.dmg)}→${Math.round(b.dmg)}` + (b.rate < a.rate ? ` · ⏱ ${a.rate}→${b.rate}s` : '') + (Math.round(b.range) > Math.round(a.range) ? ` · 🎯 ${Math.round(a.range)}→${Math.round(b.range)}` : '');
 }
 function closeSheet() { if (!G) return; G.sel = null; G.pick = null; $('sheet').classList.remove('open'); if (scene && scene.slotG) drawSlots(); }
 $('sheet').addEventListener('click', (ev) => {

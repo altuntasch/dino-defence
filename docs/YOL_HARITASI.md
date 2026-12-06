@@ -34,3 +34,11 @@ Yayın adımı: YouTube Playables geliştirici portalına başvuru (davetle), `d
 ## Denge kuralı
 Her fazdan sonra otomatik oyuncu ile tüm bölümler ölçülür: dino koymayan kaybeder, akıllı oyuncu kazanır.
 Yeni birimler eski stratejilerin sonucunu değiştirmez.
+
+## Deneme: İstanbul'da sade bölüm + değerli yükseltme
+- 9 yuva (6 kara, Galata Kulesi, 1 su, alt park), 5 dino: Raptor, Stego, Triceratops, Pteranodon, Mosasaurus.
+- Güçlü yükseltme (`upg: 'strong'`): Sv2 hasar ×1,5, %12 hızlı, menzil +%10; Sv3 hasar ×2,2, %22 hızlı, menzil +%20.
+  Raptor yalnız menzil kazanır (Çift Pençe zaten hasarı ikiye katlar). Panel yükseltmenin kazancını sayıyla gösterir.
+- Düşman canı 0,82 → 0,66 (yuva azaldığı için). Ölçüm (yumurta/20): dino koymayan kaybeder · yalnız raptor 14 ·
+  geniş yerleşim 8–15 · **az dino + yükseltme 16** (eskiden bu strateji 0 ile kaybediyordu).
+- Beğenilirse aynı yaklaşım diğer bölümlere uygulanacak.
