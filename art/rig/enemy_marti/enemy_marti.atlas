@@ -1,0 +1,17 @@
+enemy_marti.png
+size:1024,234
+filter:Linear,Linear
+shadow
+bounds:700,0,180,64
+wing_back
+bounds:186,0,200,176
+tail
+bounds:882,0,96,60
+body
+bounds:388,0,172,108
+legs
+bounds:0,190,60,44
+wing_front
+bounds:0,0,184,188
+head
+bounds:562,0,136,84

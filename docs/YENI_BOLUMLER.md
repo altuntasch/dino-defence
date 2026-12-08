@@ -3,7 +3,13 @@
 > **Durum (ilk paket uygulandı):** uçan hayvan katmanı; Spinosaurus (amfibi) ve Dilophosaurus (zehir, uçaksavar);
 > deve, tilki (gizlenen yumurta hırsızı), kartal (uçan hırsız), güvercin, Feluka, Gondol, Firavun Keçisi, Karnaval Boğası;
 > **11 Piramitler** (kum fırtınası, piramit içi gizli geçit, Nil) ve **12 Venedik** (kanallar, kalkan köprüler, yükselen su, uçanlar).
-> Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · yükseltmeli): Piramitler 0·7·19·9, Venedik 0·8·14·20.
+> Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · yükseltmeli): Piramitler 0·1–4·14·14–15, Venedik 0·8·14·20.
+>
+> **Paket 2 uygulandı:** 13 Balon Vadisi (balonlar havadan kuzu indirir, peri bacası yuvaları), 14 Fener Limanı (taksiler, martılar kehribar çalar,
+> liman feribotu), 15 Yağmur Ormanı (sağanak, nehirden kapibaralar), 16 Kuzey Buzulu (gayzerler, kar fırtınası, ren geyikleri);
+> Parasaurolophus (boru sesi aurası), Ankylosaurus (yavaşlatan zırhlı duvar), Therizinosaurus (çoklu pençe), Carnotaurus (hızlılara karşı, hücum);
+> bosslar Dev Balon Koç, Borsa Boğası (hızı inip çıkar), Orman Mandası (iyileşir), Misk Öküzü.
+> Ölçüm: Balon Vadisi 0·9·10–13·20, Fener Limanı 0·0·14·9, Yağmur Ormanı 0·10·16·14, Kuzey Buzulu 0·10·16·0.
 
 1. Perde: 10 bölüm (Türkiye + Londra + fantastik/uzay). 2. Perde: dünyadan ünlü yerler ve özgün fantastik diyarlar.
 3. Perde (21–30) sonra tasarlanacak; toplam 30 bölüm.

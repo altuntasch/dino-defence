@@ -152,5 +152,38 @@
     "yumurtaKaybi": 1,
     "katman": "hava",
     "ozel": "Uçan sürü: yalnız Raptor, Pteranodon ve Dilophosaurus yetişir"
+  },
+  "marti": {
+    "ad": "Martı",
+    "tier": 3,
+    "can": 60,
+    "hiz": 48,
+    "zirh": 0,
+    "odul": 10,
+    "yumurtaKaybi": 0,
+    "katman": "hava",
+    "ozel": "Uçar; yuvaya varınca 30 kehribar kapıp geri uçar, vurulursa kehribar geri gelir"
+  },
+  "kapibara": {
+    "ad": "Kapibara",
+    "tier": 4,
+    "can": 180,
+    "hiz": 40,
+    "zirh": 0,
+    "odul": 14,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Çok sevimli: yakınındaki dinolar %15 yavaş saldırır; yüzebilir"
+  },
+  "rengeyigi": {
+    "ad": "Ren Geyiği",
+    "tier": 6,
+    "can": 200,
+    "hiz": 70,
+    "zirh": 1,
+    "odul": 18,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Çok hızlı sürü; kardan etkilenmez"
   }
 }

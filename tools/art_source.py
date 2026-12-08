@@ -571,6 +571,123 @@ ENEMIES["guvercin"] = svg(
     shadow=(140, 236, 40),
 )
 
+# --------------------------------------------------------------------------- 2. PERDE paket 2
+DINOS["para"] = svg(
+    g("tail", '<path d="M84 140 C52 142 26 128 6 104 C28 120 54 124 86 122 Z" fill="#5f9a92"/>')
+    + g("leg_back", '<path d="M96 162 L90 210 L74 218 Q68 226 80 228 L106 226 L110 166 Z" fill="#4a7f78"/>')
+    + g("body", '<ellipse cx="120" cy="140" rx="52" ry="34" fill="#6fa8a0"/>'
+        '<ellipse cx="126" cy="160" rx="32" ry="11" fill="#e8e2c8" stroke="none"/>'
+        '<path d="M96 116 L104 132 M114 110 L120 128 M132 108 L136 124" fill="none" stroke="#e8742a" stroke-width="6"/>'
+        f'<ellipse cx="104" cy="122" rx="22" ry="7" {HL}/>')
+    + g("leg_front", '<ellipse cx="122" cy="164" rx="20" ry="24" fill="#5f9a92"/>'
+        '<path d="M124 180 L120 214 L106 222 L142 222 L136 214 L138 182 Z" fill="#5f9a92"/>')
+    + g("arm", '<path d="M160 136 Q178 140 182 156 L174 160 Q168 150 156 148 Z" fill="#5f9a92"/>')
+    + g("neck", '<path d="M150 128 Q164 104 176 92 L194 104 Q180 118 166 142 Z" fill="#6fa8a0"/>')
+    + g("head", '<path d="M178 84 Q150 52 104 38 L102 48 Q144 62 170 98 Z" fill="#e8742a"/>'
+        '<path d="M150 64 L156 54 M130 54 L134 44" fill="none" stroke="#8a3b12" stroke-width="4"/>'
+        '<path d="M170 90 Q182 74 204 78 L238 92 Q240 104 226 104 L190 108 Q172 104 170 90 Z" fill="#6fa8a0"/>'
+        '<path d="M206 100 Q222 102 236 98" fill="none" stroke="#3a5f5a" stroke-width="4"/>'
+        + eye(194, 88, 6, 2, 0, "M184 80 L204 82"))
+    + g("fx", '<path d="M70 30 q8 -10 16 0 M58 52 q6 -8 12 0" fill="none" stroke="#e8742a" stroke-width="4" opacity=".7"/>'),
+)
+
+DINOS["ankylo"] = svg(
+    g("tail", '<path d="M76 168 C56 168 42 162 32 154" fill="none" stroke="#2a1a12" stroke-width="16"/>'
+        '<path d="M76 168 C56 168 42 162 32 154" fill="none" stroke="#a0845a" stroke-width="9"/>'
+        '<ellipse cx="28" cy="150" rx="17" ry="13" fill="#7a6040"/><path d="M18 144 L24 150 M34 140 L36 148 M38 156 L30 154" fill="none" stroke="#e8dcc0" stroke-width="3"/>')
+    + g("leg_back", '<path d="M86 178 L82 214 L102 214 L104 180 Z" fill="#7a6040"/>')
+    + g("body", '<path d="M62 170 Q70 106 130 104 Q190 104 204 170 Z" fill="#a0845a"/>'
+        + "".join(f'<ellipse cx="{x}" cy="{y}" rx="12" ry="8" fill="#7a6040"/>' for x, y in [(90, 140), (118, 124), (146, 124), (174, 140), (104, 156), (160, 156), (132, 150)])
+        + "".join(f'<path d="M{x-6} {y} L{x} {y-16} L{x+6} {y} Z" fill="#efe4c8"/>' for x, y in [(80, 120), (106, 108), (134, 104), (162, 110), (188, 126)])
+        + '<path d="M62 170 H204" fill="none" stroke-width="5"/>')
+    + g("leg_front", '<path d="M160 176 L158 214 L180 214 L180 176 Z" fill="#7a6040"/>')
+    + g("head", '<path d="M196 150 Q204 126 226 130 Q246 136 244 156 Q236 170 214 168 Z" fill="#a0845a"/>'
+        '<path d="M206 132 L200 120 L214 128 M232 134 L240 122 L240 138" fill="#efe4c8" stroke-width="3"/>'
+        '<path d="M232 160 L246 158" fill="none" stroke-width="4"/>'
+        + eye(222, 146, 6, 2, 0, "M212 138 L230 140")),
+    shadow=(128, 222, 100),
+)
+
+DINOS["theri"] = svg(
+    g("tail", '<path d="M80 150 C56 154 34 146 18 128 C36 138 56 138 82 134 Z" fill="#c98a5a"/>'
+        '<path d="M30 134 L18 120 M44 140 L34 126" fill="none" stroke="#8a5a2a" stroke-width="4"/>')
+    + g("leg_back", '<path d="M96 176 L92 214 L76 220 L110 222 L112 180 Z" fill="#a8703e"/>')
+    + g("body", '<ellipse cx="120" cy="148" rx="46" ry="40" fill="#c98a5a"/>'
+        '<ellipse cx="126" cy="166" rx="30" ry="16" fill="#f2d8b0" stroke="none"/>'
+        '<path d="M92 112 l6 -10 M106 108 l4 -12 M122 106 l2 -12 M138 108 l0 -12" fill="none" stroke="#8a5a2a" stroke-width="5"/>'
+        f'<ellipse cx="104" cy="128" rx="18" ry="7" {HL}/>')
+    + g("leg_front", '<path d="M128 182 L126 216 L112 222 L148 222 L142 214 L144 184 Z" fill="#a8703e"/>')
+    + g("neck", '<path d="M142 122 Q152 86 160 62 L178 66 Q168 96 160 130 Z" fill="#c98a5a"/>')
+    + g("head", '<path d="M156 58 Q164 40 186 44 L206 56 Q204 66 188 68 L168 70 Q154 68 156 58 Z" fill="#c98a5a"/>'
+        '<path d="M160 44 l-4 -12 M168 42 l0 -12" fill="none" stroke="#8a5a2a" stroke-width="4"/>'
+        + eye(176, 54, 5, 2, 0, "M168 46 L184 48"))
+    + g("arm", '<path d="M150 136 Q170 140 176 152 L170 158 Q162 150 148 150 Z" fill="#c98a5a"/>'
+        '<path d="M170 152 Q206 150 222 176 Q200 166 176 160 Z M172 158 Q204 166 212 196 Q194 178 172 166 Z M170 162 Q196 180 196 210 Q182 188 168 170 Z" fill="#f2e6c8"/>'),
+)
+
+DINOS["carno"] = svg(
+    g("tail", '<path d="M80 142 C48 142 24 126 6 100 C28 118 54 124 84 124 Z" fill="#b8463a"/>')
+    + g("leg_back", '<path d="M96 164 L88 208 L70 216 Q64 224 76 226 L106 224 L110 168 Z" fill="#8f3428"/>')
+    + g("body", '<ellipse cx="120" cy="140" rx="54" ry="34" fill="#b8463a"/>'
+        '<ellipse cx="126" cy="160" rx="34" ry="11" fill="#f0c8a0" stroke="none"/>'
+        + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#8f3428" stroke="none"/>' for x, y in [(96, 124), (112, 116), (128, 114), (144, 118), (104, 136), (124, 130), (142, 132)])
+        + f'<ellipse cx="104" cy="120" rx="20" ry="6" {HL}/>')
+    + g("leg_front", '<ellipse cx="118" cy="164" rx="22" ry="26" fill="#b8463a"/>'
+        '<path d="M120 182 L124 214 L106 220 Q100 228 112 229 L146 228 Q150 220 138 217 L136 184 Z" fill="#b8463a"/>')
+    + g("arm", '<path d="M162 140 Q172 144 174 152 L168 154 Q166 148 160 148 Z" fill="#b8463a"/>')
+    + g("head", '<path d="M156 118 Q154 80 186 76 Q220 74 230 96 L228 112 L162 120 Z" fill="#b8463a"/>'
+        '<path d="M176 80 Q164 56 182 52 Q186 66 188 78 Z M200 78 Q206 54 224 60 Q214 70 208 80 Z" fill="#f2e6c8"/>'
+        '<path d="M162 114 L228 110 L222 128 Q192 138 166 128 Z" fill="#7a1e1a"/>'
+        + teeth([(176, 114), (192, 113), (208, 112)], size=6)
+        + g("jaw", '<path d="M164 126 Q194 140 224 128 L226 134 Q196 152 168 142 Z" fill="#b8463a"/>')
+        + eye(194, 94, 7, 2, 0, "M182 84 L206 90")),
+)
+
+ENEMIES["marti"] = svg(
+    g("wing_back", '<path d="M130 128 L50 70 Q58 104 40 128 Q86 124 120 148 Z" fill="#c8ccd4"/>'
+        '<path d="M50 70 L64 92" fill="none" stroke="#2a1a12" stroke-width="6"/>')
+    + g("tail", '<path d="M172 146 L208 150 L204 166 L170 160 Z" fill="#fffaf0"/>')
+    + g("body", '<ellipse cx="140" cy="148" rx="38" ry="22" fill="#fffaf0"/>'
+        f'<ellipse cx="136" cy="138" rx="18" ry="6" {HL}/>')
+    + g("legs", '<path d="M130 168 L128 180 M146 168 L148 180" fill="none" stroke="#f2b233" stroke-width="5"/>')
+    + g("wing_front", '<path d="M140 132 L210 70 Q204 106 222 128 Q180 132 150 154 Z" fill="#d8dce4"/>'
+        '<path d="M210 70 L198 90" fill="none" stroke="#2a1a12" stroke-width="6"/>')
+    + g("head", '<path d="M116 146 Q110 122 94 120 Q76 122 78 138 Q88 152 112 152 Z" fill="#fffaf0"/>'
+        '<path d="M80 132 L58 138 L80 142 Z" fill="#f2b233"/><circle cx="66" cy="139" r="2.5" fill="#d0342c" stroke="none"/>'
+        + eye(92, 130, 5, -2, 0, "M84 122 L100 124")),
+    shadow=(140, 236, 40),
+)
+
+ENEMIES["kapibara"] = svg(
+    g("leg_back", '<path d="M164 176 L162 214 L182 214 L180 176 Z" fill="#7a5232"/>')
+    + g("body", '<path d="M78 160 Q80 108 140 106 Q198 106 204 156 Q204 186 160 188 L110 188 Q78 186 78 160 Z" fill="#a8764a"/>'
+        f'<ellipse cx="140" cy="124" rx="34" ry="9" {HL}/>')
+    + g("leg_front", '<path d="M96 178 L94 214 L114 214 L112 178 Z" fill="#7a5232"/>')
+    + g("head", '<path d="M104 104 L100 94 L112 98 Z" fill="#7a5232"/>'
+        '<path d="M110 150 Q112 108 84 104 Q56 104 48 124 Q46 146 64 154 Z" fill="#a8764a"/>'
+        '<path d="M50 126 Q48 140 58 144" fill="none" stroke="#5a3a20" stroke-width="5"/>'
+        '<circle cx="54" cy="124" r="3" fill="#2a1a12" stroke="none"/>'
+        + eye(78, 118, 5, -2, 0)),
+    shadow=(140, 222, 80),
+)
+
+ENEMIES["rengeyigi"] = svg(
+    g("leg_back", '<path d="M168 150 L170 218 M186 150 L192 218" fill="none" stroke="#6e4a2e" stroke-width="10"/>')
+    + g("tail", '<path d="M196 118 Q210 116 208 128 Q200 132 194 128 Z" fill="#fffaf0"/>')
+    + g("body", '<ellipse cx="146" cy="130" rx="56" ry="30" fill="#8a5a3a"/>'
+        '<path d="M100 140 Q146 160 190 140 Q174 158 146 160 Q114 158 100 140 Z" fill="#e8dcc0" stroke="none"/>'
+        f'<ellipse cx="140" cy="112" rx="26" ry="7" {HL}/>')
+    + g("leg_front", '<path d="M110 150 L106 218 M126 152 L124 218" fill="none" stroke="#6e4a2e" stroke-width="10"/>')
+    + g("neck", '<path d="M104 126 Q90 100 82 84 L100 78 Q108 100 122 116 Z" fill="#8a5a3a"/>'
+        '<path d="M98 112 Q90 118 96 128" fill="none" stroke="#e8dcc0" stroke-width="7"/>')
+    + g("head", '<path d="M84 64 Q70 30 46 24 M84 64 Q66 46 52 50 M84 62 Q96 26 120 14 M86 60 Q104 40 118 44 M66 40 L58 30 M104 32 L112 22" fill="none" stroke="#e8d0a0" stroke-width="7"/>'
+        '<path d="M84 64 Q70 30 46 24 M84 62 Q96 26 120 14" fill="none" stroke="#2a1a12" stroke-width="2" opacity=".5"/>'
+        '<path d="M60 76 Q76 62 96 70 Q100 88 82 96 L56 98 Q42 92 46 82 Z" fill="#8a5a3a"/>'
+        '<circle cx="48" cy="86" r="5" fill="#d0342c" stroke-width="2"/>'
+        + eye(74, 78, 6, -2, 0, "M64 70 L84 72")),
+    shadow=(146, 226, 84),
+)
+
 PROPS = {}
 PROPS["in"] = svg(
     g("den", '<path d="M24 214 Q30 140 84 112 Q128 92 172 112 Q226 138 232 214 Z" fill="#9a8a74"/>'

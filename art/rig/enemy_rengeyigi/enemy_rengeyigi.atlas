@@ -1,0 +1,17 @@
+enemy_rengeyigi.png
+size:1024,236
+filter:Linear,Linear
+shadow
+bounds:656,0,356,64
+leg_back
+bounds:176,0,68,156
+tail
+bounds:0,190,50,46
+body
+bounds:308,0,244,140
+leg_front
+bounds:246,0,60,156
+neck
+bounds:554,0,100,120
+head
+bounds:0,0,174,188

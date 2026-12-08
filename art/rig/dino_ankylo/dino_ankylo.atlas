@@ -1,0 +1,15 @@
+dino_ankylo.png
+size:1024,250
+filter:Linear,Linear
+shadow
+bounds:0,186,420,64
+tail
+bounds:560,0,150,82
+leg_back
+bounds:494,0,64,92
+body
+bounds:0,0,304,184
+leg_front
+bounds:428,0,64,96
+head
+bounds:306,0,120,118

@@ -1,0 +1,13 @@
+enemy_kapibara.png
+size:1024,184
+filter:Linear,Linear
+shadow
+bounds:550,0,340,64
+leg_back
+bounds:426,0,60,96
+body
+bounds:0,0,272,184
+leg_front
+bounds:488,0,60,92
+head
+bounds:274,0,150,140

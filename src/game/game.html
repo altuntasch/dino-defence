@@ -305,9 +305,18 @@ ENEM.guvercin.fly = true;
 ENEM.firavun = { ad: 'Firavun Keçisi', can: 1600, hiz: 26, zirh: 3, odul: 250, yumurtaKaybi: 6, sprite: 'koyun', tint: 0xf0c75e, boss: true, wool: 300, bless: true };
 ENEM.karnaval = { ad: 'Karnaval Boğası', can: 1700, hiz: 26, zirh: 4, odul: 260, yumurtaKaybi: 6, sprite: 'bizon', tint: 0xc08aff, boss: true, stampede: true, rushTxt: 'KARNAVAL!', mask: true };
 ENEM.feluka = { ad: 'Feluka', can: 480, hiz: 26, zirh: 1, odul: 35, yumurtaKaybi: 0, raft: 1, boat: 'kayik', swim: true, passengers: ['deve', 'kuzu'] };
+ENEM.marti.fly = true; ENEM.marti.amberThief = 30;
+ENEM.kapibara.swim = true; ENEM.kapibara.cute = true;
+ENEM.rengeyigi.snowProof = true;
+ENEM.balon = { ad: 'Sıcak Hava Balonu', can: 300, hiz: 26, zirh: 0, odul: 25, yumurtaKaybi: 0, raft: 1, boat: 'balon', fly: true, passengers: ['kuzu', 'kuzu'] };
+ENEM.liman = { ad: 'Liman Feribotu', can: 700, hiz: 24, zirh: 2, odul: 45, yumurtaKaybi: 0, raft: 1.3, swim: true, passengers: ['kuzu', 'dana', 'kuzu'] };
+ENEM.balonkoc = { ad: 'Dev Balon Koç', can: 1500, hiz: 26, zirh: 3, odul: 250, yumurtaKaybi: 6, sprite: 'koyun', tint: 0xff9ac8, boss: true, wool: 260, jumper: 7, jumpLen: 60, jumpTxt: 'UÇ!' };
+ENEM.borsa = { ad: 'Borsa Boğası', can: 1700, hiz: 26, zirh: 4, odul: 260, yumurtaKaybi: 6, sprite: 'bizon', tint: 0x9ae07a, boss: true, market: true };
+ENEM.ormanmanda = { ad: 'Orman Mandası', can: 1800, hiz: 24, zirh: 4, odul: 260, yumurtaKaybi: 6, sprite: 'bizon', tint: 0x6a9a5a, boss: true, swim: true, heal: 14 };
+ENEM.misk = { ad: 'Misk Öküzü', can: 1600, hiz: 24, zirh: 5, odul: 260, yumurtaKaybi: 6, sprite: 'bizon', tint: 0xd8c8a8, boss: true, wool: 320, regen: 25, snowProof: true, stampede: true, rushTxt: 'HÖRR!' };
 ENEM.gondol = { ad: 'Gondol', can: 420, hiz: 30, zirh: 1, odul: 32, yumurtaKaybi: 0, raft: 1, boat: 'gondol', swim: true, passengers: ['kuzu', 'kuzu', 'kuzu'] };
-const ESCALE = { deve: 0.5, tilki: 0.38, kartal: 0.44, guvercin: 0.3, firavun: 0.7, karnaval: 0.7, feluka: 1, gondol: 1, tavuk: 0.32, horoz: 0.36, hindi: 0.42, koyun: 0.42, kuzu: 0.32, dana: 0.46, antilop: 0.4, bizon: 0.58, ordek: 0.34, sal: 1, feribot: 1, devhoroz: 0.64, rodeo: 0.66, kaptan: 0.7, tiftik: 0.42, devkeci: 0.68, vapur: 0.8, manda: 0.66, kayik: 1, koc: 0.68, devordek: 0.72, dagkeci: 0.4, yak: 0.66, sovalye: 0.48, karasovalye: 0.68, roket: 1, ayinek: 0.66, pedalo: 1 };
-const DSCALE = { spino: 0.46, dilo: 0.36, compy: 0.3, raptor: 0.36, trex: 0.43, stego: 0.42, pachy: 0.4, trike: 0.42, brachio: 0.5, ptera: 0.36, mosa: 0.44 };
+const ESCALE = { marti: 0.32, kapibara: 0.42, rengeyigi: 0.44, balon: 1, liman: 1, balonkoc: 0.7, borsa: 0.7, ormanmanda: 0.7, misk: 0.7, deve: 0.5, tilki: 0.38, kartal: 0.44, guvercin: 0.3, firavun: 0.7, karnaval: 0.7, feluka: 1, gondol: 1, tavuk: 0.32, horoz: 0.36, hindi: 0.42, koyun: 0.42, kuzu: 0.32, dana: 0.46, antilop: 0.4, bizon: 0.58, ordek: 0.34, sal: 1, feribot: 1, devhoroz: 0.64, rodeo: 0.66, kaptan: 0.7, tiftik: 0.42, devkeci: 0.68, vapur: 0.8, manda: 0.66, kayik: 1, koc: 0.68, devordek: 0.72, dagkeci: 0.4, yak: 0.66, sovalye: 0.48, karasovalye: 0.68, roket: 1, ayinek: 0.66, pedalo: 1 };
+const DSCALE = { para: 0.4, ankylo: 0.42, theri: 0.42, carno: 0.42, spino: 0.46, dilo: 0.36, compy: 0.3, raptor: 0.36, trex: 0.43, stego: 0.42, pachy: 0.4, trike: 0.42, brachio: 0.5, ptera: 0.36, mosa: 0.44 };
 const NOKB = (e) => e.def.boss || e.type === 'dana' || e.type === 'bizon' || e.type === 'sovalye';
 const SMALL = (e) => (e.type === 'tavuk' || e.type === 'kuzu' || e.type === 'ordek') && !e.def.boss;
 const INTRO = {
@@ -346,6 +355,15 @@ const INTRO = {
   guvercin: 'Güvercin sürüsü! Yoldan değil, uçarak düz gelir; yalnız Raptor, Pteranodon ve Dilophosaurus yetişir.',
   kartal: 'KARTAL! Uçarak gelir, 1 yumurta kapıp geri uçar; vurursan yumurta geri gelir!',
   gondol: 'Gondol kanaldan geliyor! Meydana yanaşırsa yolcular iner. Mosasaurus ve Spinosaurus batırır!',
+  balon: 'Sıcak hava balonları! Havadan gelir, inince 2 kuzu bırakır. Raptor, Pteranodon ve Dilophosaurus patlatır!',
+  balonkoc: 'DEV BALON KOÇ! Yünlü ve zırhlı; 7 sn\'de bir balonla ileri süzülür. Stego ile kırp!',
+  marti: 'MARTI! Uçarak gelir, yuvadan 30 kehribar kapıp kaçar. Vurursan kehribar geri gelir!',
+  liman: 'Liman feribotu yanaşıyor! İskeleye varırsa yolcular iner. Spinosaurus ile batır!',
+  borsa: 'BORSA BOĞASI! Hızı sürekli inip çıkar: bir yavaşlar, bir fırlar. Ankylosaurus ile yavaşlat!',
+  kapibara: 'Kapibaralar çok sevimli: yakınındaki dinolar %15 yavaş saldırır. Nehirde yüzebilirler!',
+  ormanmanda: 'ORMAN MANDASI! Vurulmadığında yaralarını sarar. Durmadan vur, Therizinosaurus ile kanat!',
+  rengeyigi: 'Ren geyikleri çok hızlı ve kara alışık! Carnotaurus hızlılara 2 kat vurur.',
+  misk: 'MİSK ÖKÜZÜ! Kalın yünü hızla uzar, zırhlı ve hücum eder. Stego ile kırp, Trike ile zırh kır!',
   karnaval: 'KARNAVAL BOĞASI! 9 sn\'de bir maske takıp kısa süre görünmez olur ve hücum eder. Triceratops ile zırhını kır!',
 };
 /*__LANG__*/
@@ -595,6 +613,81 @@ const LEVELS = [
       { start: 56, groups: [['kartal', 'F1', 2, 4, 0], ['dana', 'B', 2, 5, 1], ['gondol', 'G', 1, 0, 4], ['kuzu', 'A', 6, 1, 4], ['guvercin', 'F3', 8, 0.6, 6]] },
       { start: 76, groups: [['bizon', 'B', 1, 0, 0], ['gondol', 'G', 2, 7, 0], ['kartal', 'F2', 3, 3, 2], ['tilki', 'A', 3, 2.5, 3], ['antilop', 'B', 3, 2.5, 6]] },
       { start: 97, name: 'Karnaval Boğası!', groups: [['karnaval', 'A', 1, 0, 8], ['guvercin', 'F1', 10, 0.5, 0], ['kartal', 'F3', 2, 4, 3], ['gondol', 'G', 1, 0, 4], ['kuzu', 'B', 6, 1, 2], ['dana', 'A', 2, 5, 6]] },
+    ] },
+  { id: 13, name: 'Balon Vadisi', sub: 'Peri bacaları, sıcak hava balonları, bağlar', bg: 'level13_bg', start: 600, hpMul: 0.55,
+    routes: {
+      A: 'M-10 120 H120 V230 H260 V170 H380 V250 H520 V200 H560',
+      B: 'M300 -10 V100 H380 V170',
+      BL1: { d: 'M-10 40 C120 10 200 80 255 168', join: 'A', land: [250, 160] },
+      BL2: { d: 'M650 340 C580 340 530 310 520 252', join: 'A', land: [520, 262] },
+    },
+    slots: [[190, 170, 'land', { rangeMul: 1.3, name: 'Peri bacası' }], [180, 290], [330, 140], [320, 220], [450, 210, 'land', { rangeMul: 1.3, name: 'Peri bacası' }], [450, 300], [560, 150], [70, 180], [600, 250],
+      [240, 62, 'roof', { rangeMul: 1.3, name: 'Kaya kulesi' }]],
+    nest: { x: 585, y: 195 }, hintSlot: 0,
+    dinos: ['raptor', 'trex', 'para', 'stego', 'trike', 'ptera', 'dilo'],
+    startTip: 'Balon Vadisi! 🎈 Balonlar havadan gelip kuzu indirir: Dilophosaurus, Raptor ve Pteranodon patlatır. Peri bacası yuvaları menzil kazandırır!',
+    waves: [
+      { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 6, 1, 2], ['balon', 'BL1', 1, 0, 4]] },
+      { start: 34, groups: [['koyun', 'A', 4, 2, 0], ['balon', 'BL2', 2, 5, 1], ['dana', 'B', 2, 5, 3], ['kuzu', 'A', 6, 1, 6]] },
+      { start: 56, groups: [['dana', 'A', 2, 5, 0], ['balon', 'BL1', 2, 4, 2], ['koyun', 'B', 4, 2, 3], ['balon', 'BL2', 1, 0, 6], ['tavuk', 'A', 8, 0.7, 6]] },
+      { start: 76, groups: [['bizon', 'A', 1, 0, 0], ['balon', 'BL1', 2, 4, 1], ['balon', 'BL2', 2, 4, 3], ['dana', 'B', 3, 4, 4], ['koyun', 'A', 4, 2, 6]] },
+      { start: 97, name: 'Dev Balon Koç!', groups: [['balonkoc', 'A', 1, 0, 8], ['balon', 'BL1', 2, 3, 0], ['balon', 'BL2', 2, 3, 2], ['kuzu', 'B', 6, 1, 2], ['dana', 'A', 2, 5, 5]] },
+    ] },
+  { id: 14, name: 'Fener Limanı', sub: 'Gökdelenler, taksiler, meşaleli heykel, liman', bg: 'level14_bg', start: 620, hpMul: 0.55,
+    routes: {
+      A: 'M-10 80 H200 V200 H360 V120 H480 V250 H560',
+      B: 'M260 372 V300 H360 V200',
+      W: { d: 'M-10 336 C90 336 180 332 240 324 L258 318', join: 'B', land: [252, 320] },
+      F1: 'M640 -10 C540 70 660 170 586 248', F2: 'M-10 20 C170 70 420 30 578 242',
+    },
+    slots: [[120, 140], [260, 150], [300, 250], [420, 170], [420, 300], [540, 190], [560, 300], [150, 300, 'water'], [420, 60, 'roof', { rangeMul: 1.2, name: 'Gökdelen' }],
+      [70, 300, 'roof', { rangeMul: 1.5, name: 'Meşale' }]],
+    nest: { x: 590, y: 250 }, hintSlot: 0,
+    dinos: ['raptor', 'trex', 'ankylo', 'trike', 'ptera', 'dilo', 'spino'],
+    traffic: [{ x: 200, y: 200, ix: 200, iy: 170, r: 34, kind: 'taxi' }, { x: 480, y: 250, ix: 452, iy: 226, r: 34, kind: 'taxi' }],
+    startTip: 'Fener Limanı! 🚕 Taksilere dokun: kornaya basıp kavşağı tıkar. Martılar kehribar çalar, kaçmadan düşür! Ankylosaurus yanından geçenleri yavaşlatır.',
+    waves: [
+      { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 6, 1, 2], ['marti', 'F1', 3, 1.5, 4]] },
+      { start: 34, groups: [['liman', 'W', 1, 0, 0], ['antilop', 'A', 3, 2.5, 2], ['marti', 'F2', 4, 1.2, 3], ['dana', 'B', 2, 5, 5]] },
+      { start: 56, groups: [['kuzu', 'A', 6, 1, 0], ['dana', 'A', 2, 5, 3], ['marti', 'F1', 4, 1.2, 2], ['liman', 'W', 1, 0, 5], ['antilop', 'B', 3, 2.5, 6]] },
+      { start: 76, groups: [['bizon', 'A', 1, 0, 0], ['marti', 'F2', 5, 1, 2], ['dana', 'B', 3, 4, 3], ['liman', 'W', 1, 0, 6], ['kuzu', 'A', 6, 1, 6]] },
+      { start: 97, name: 'Borsa Boğası!', groups: [['borsa', 'A', 1, 0, 8], ['marti', 'F1', 5, 1, 0], ['antilop', 'B', 4, 2, 2], ['dana', 'A', 2, 5, 4], ['liman', 'W', 1, 0, 5]] },
+    ] },
+  { id: 15, name: 'Yağmur Ormanı', sub: 'Sağanak, nehir, kapibaralar', bg: 'level15_bg', start: 600, hpMul: 0.55,
+    routes: {
+      A: 'M-10 300 H140 V200 H260 V280 H400 V180 H520 V100 H580',
+      B: 'M200 -10 V90 H320 V180 H400',
+      R: { d: 'M650 320 C560 320 480 280 470 200 L470 186', join: 'A', land: [470, 206] },
+    },
+    slots: [[80, 250], [200, 250], [260, 140], [330, 240], [450, 130], [580, 160], [330, 330], [450, 240], [520, 300, 'water'], [130, 120, 'roof', { rangeMul: 1.3, name: 'Ağaç tepesi' }]],
+    nest: { x: 590, y: 100 }, hintSlot: 0,
+    dinos: ['raptor', 'trex', 'theri', 'para', 'trike', 'ptera', 'spino'],
+    storm: { t: [42, 90], dur: 9, kind: 'rain', mul: 0.8 },
+    startTip: 'Yağmur Ormanı! 🌧️ Sağanak menzilleri kısaltır. Kapibaralar nehirden de gelir; Therizinosaurus pençeleriyle sürüleri keser!',
+    waves: [
+      { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kapibara', 'R', 3, 1.5, 2], ['kuzu', 'B', 6, 1, 3]] },
+      { start: 34, groups: [['koyun', 'A', 4, 2, 0], ['kapibara', 'R', 4, 1.2, 1], ['antilop', 'B', 3, 2.5, 3], ['kuzu', 'A', 6, 1, 6]] },
+      { start: 56, groups: [['dana', 'A', 2, 5, 0], ['kapibara', 'B', 5, 1, 1], ['koyun', 'B', 4, 2, 4], ['kapibara', 'R', 4, 1.2, 5]] },
+      { start: 76, groups: [['bizon', 'A', 1, 0, 0], ['kapibara', 'R', 6, 1, 1], ['antilop', 'B', 4, 2, 3], ['koyun', 'A', 5, 1.6, 5]] },
+      { start: 97, name: 'Orman Mandası!', groups: [['ormanmanda', 'R', 1, 0, 6], ['kapibara', 'A', 6, 1, 0], ['dana', 'B', 2, 5, 2], ['koyun', 'A', 4, 2, 4], ['kuzu', 'B', 6, 1, 6]] },
+    ] },
+  { id: 16, name: 'Kuzey Buzulu', sub: 'Gayzerler, kuzey ışıkları, ren geyikleri', bg: 'level16_bg', start: 600, hpMul: 0.55, snow: 50,
+    snowBanner: '❄️ Kar fırtınası!', snowTip: 'Kar fırtınası: hayvanlar %20 yavaş. Ren geyikleri ve misk öküzü kara alışık!',
+    routes: {
+      A: 'M650 300 H520 V200 H400 V300 H260 V200 H140 V120 H80',
+      B: 'M330 -10 V120 H260 V200',
+    },
+    slots: [[580, 250], [460, 250], [330, 240], [200, 260], [200, 140], [330, 160], [80, 190], [460, 140], [610, 150, 'roof', { rangeMul: 1.3, name: 'Buz kayalığı' }]],
+    nest: { x: 60, y: 110 }, hintSlot: 0,
+    dinos: ['raptor', 'trex', 'carno', 'stego', 'trike', 'ankylo', 'ptera'],
+    geysers: [{ x: 330, y: 300, every: 7, first: 20 }, { x: 140, y: 160, every: 9, first: 26 }],
+    startTip: 'Kuzey Buzulu! ♨️ Gayzerler fışkırınca üstündeki hayvanları geri fırlatır. Ren geyikleri çok hızlı: Carnotaurus hızlılara 2 kat vurur!',
+    waves: [
+      { start: 12, groups: [['rengeyigi', 'A', 4, 1.5, 0], ['kuzu', 'B', 6, 1, 2], ['tavuk', 'A', 6, 0.8, 4]] },
+      { start: 34, groups: [['koyun', 'A', 4, 2, 0], ['rengeyigi', 'B', 5, 1.2, 2], ['tiftik', 'A', 3, 2.5, 4]] },
+      { start: 56, groups: [['dana', 'A', 2, 5, 0], ['rengeyigi', 'A', 6, 1, 2], ['koyun', 'B', 4, 2, 4], ['kuzu', 'A', 6, 1, 6]] },
+      { start: 76, groups: [['bizon', 'B', 1, 0, 0], ['rengeyigi', 'A', 6, 1, 1], ['tiftik', 'B', 4, 2, 3], ['dana', 'A', 2, 5, 5]] },
+      { start: 97, name: 'Misk Öküzü!', groups: [['misk', 'A', 1, 0, 8], ['rengeyigi', 'B', 8, 0.8, 0], ['koyun', 'A', 5, 1.5, 3], ['dana', 'B', 2, 5, 5]] },
     ] },
 ];
 for (const L of LEVELS) if (L.keep) { // yalnız seçili yuvalar kalır; ipucu yuvası yeni sıraya taşınır
@@ -971,7 +1064,9 @@ function step(dt) {
   G.traffic.forEach((t) => { t.red = Math.max(0, t.red - dt); t.cd = Math.max(0, t.cd - dt); });
   G.stableCd = Math.max(0, G.stableCd - dt);
   if (LV.night && !G.night && G.time >= LV.night) startNight();
-  if (LV.storm) { G.stormT = Math.max(0, (G.stormT || 0) - dt); for (const t0 of LV.storm.t) if (!G.seen['storm' + t0] && G.time >= t0) { G.seen['storm' + t0] = true; G.stormT = LV.storm.dur; banner('🌪️ Kum fırtınası!'); toast('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } }
+  if (LV.storm) { G.stormT = Math.max(0, (G.stormT || 0) - dt); for (const t0 of LV.storm.t) if (!G.seen['storm' + t0] && G.time >= t0) { G.seen['storm' + t0] = true; G.stormT = LV.storm.dur;
+    if (LV.storm.kind === 'rain') { banner('🌧️ Sağanak!'); toast('Sağanak: dinoların menzili kısa süre %20 düşük.', 3000); sfx('splash'); } else { banner('🌪️ Kum fırtınası!'); toast('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } } }
+  if (LV.geysers) for (const [i, gz] of LV.geysers.entries()) { const k = 'gz' + i; G[k] = (G[k] ?? gz.first) - dt; if (G[k] <= 0) { G[k] = gz.every; geyser(gz); } }
   if (LV.flood && !G.flood && G.time >= LV.flood.t) { G.flood = true; banner('🌊 Sular yükseldi!'); toast('Sular yükseldi: karadaki hayvanlar %15 yavaş, gondollar hızlı geliyor!', 3500); sfx('splash'); if (scene.floodR) scene.tweens.add({ targets: scene.floodR, fillAlpha: 0.14, duration: 2000 }); }
   if (LV.snow && !G.snow && G.time >= LV.snow) startSnow();
   if (LV.tips) for (const tp of LV.tips) if (!G.seen['tip' + tp.t] && G.time >= tp.t) { G.seen['tip' + tp.t] = true; toast(tp.msg, 4200); }
@@ -988,6 +1083,7 @@ function step(dt) {
   while (G.queue.length && G.queue[0].t <= G.time) { const q = G.queue.shift(); const e = spawn(q.type, q.route, q.wave, 0); if (q.metro) e.metro = true; }
   for (const e of G.enemies) updateEnemy(e, dt);
   G.leaders = G.dinos.filter((d) => d.type === 'trex' && d.level >= 4 && d.spec === 'b'); // Sürü Lideri
+  G.paras = G.dinos.filter((d) => d.type === 'para'); // Parasaurolophus boru sesi
   for (const d of G.dinos) updateDino(d, dt);
   updateHero(dt);
   for (const s of G.shots) updateShot(s, dt);
@@ -1038,10 +1134,14 @@ function updateEnemy(e, dt) {
   if (e.bleed > 0) { e.bleed -= dt; damage(e, 4 * dt, { bleed: true }); if (e.gone) return; }
   if (e.poison > 0) { e.poison -= dt; damage(e, e.pdps * dt, { bleed: true }); if (e.gone) return; } // Dilophosaurus zehri
   for (const k of ['dr', 'buff', 'slow', 'hop', 'flash', 'shred', 'vuln', 'blessT', 'maskT']) e[k] = Math.max(0, (e[k] || 0) - dt);
+  if (e.def.heal) { e.hitT += dt; if (e.hitT > 2 && e.hp < e.max) e.hp = Math.min(e.max, e.hp + e.def.heal * dt); } // Orman Mandası yaralarını sarar
+  if (e.def.market) { const k = 0.5 + 0.5 * Math.sin(G.time * 1.3); e.mk = 0.45 + 1.15 * k; // Borsa Boğası: hızı inip çıkar
+    if (k > 0.97 && !e.mkUp) { e.mkUp = 1; popText(e.x, e.y - 70, '📈', '#9ae07a', 30); } else if (k < 0.03 && e.mkUp) { e.mkUp = 0; popText(e.x, e.y - 70, '📉', '#ff8070', 30); } }
   if (e.def.bless) { e.blessCd = (e.blessCd ?? 4) - dt; if (e.blessCd <= 0) { e.blessCd = 6; let n = 0; for (const o of G.enemies) if (!o.gone && Math.hypot(o.x - e.x, o.y - e.y) < 90) { o.blessT = 3; n++; } ring(e.x, e.y, 90, 0xf0c75e); if (n > 1) popText(e.x, e.y - 70, 'KUTSAMA!', '#f0c75e', 24); } }
   if (e.def.mask && e.s >= e.route.lead) { e.maskCd = (e.maskCd ?? 6) - dt; if (e.maskCd <= 0) { e.maskCd = 9; e.maskT = 1.6; popText(e.x, e.y - 70, 'MASKE!', '#c08aff', 26); burst(e.x, e.y - 20, 0xc08aff, 8); } }
   if (e.back && e.s <= e.route.lead + 2) { // hırsız yumurtalarla kaçtı
-    e.gone = true; G.waves[e.wave].alive--; e.rig.container.destroy(); toast(LANG === 'en' ? `${e.def.ad} escaped with ${e.carry} 🥚!` : `${e.def.ad} ${e.carry} yumurtayla kaçtı! 🥚`, 2400); return;
+    e.gone = true; G.waves[e.wave].alive--; e.rig.container.destroy();
+    toast(e.carryAmber ? (LANG === 'en' ? `${e.def.ad} escaped with ${e.carryAmber} 🟠!` : `${e.def.ad} ${e.carryAmber} kehribarla kaçtı!`) : (LANG === 'en' ? `${e.def.ad} escaped with ${e.carry} 🥚!` : `${e.def.ad} ${e.carry} yumurtayla kaçtı! 🥚`), 2400); return;
   }
   if (e.def.regen) { e.hitT += dt; if (e.hitT > 2 && e.shield < e.woolMax) e.shield = Math.min(e.woolMax, e.shield + e.def.regen * dt); } // tiftik yeniden uzar
   if (e.tunnel > 0) {
@@ -1055,7 +1155,7 @@ function updateEnemy(e, dt) {
   if (e.def.stampede && e.stun <= 0) { e.stampede -= dt; if (e.stampede <= 0) { e.stampede = 8; e.rush = 2; popText(e.x, e.y - 60, e.def.rushTxt || 'İZDİHAM!', '#ff8a3a', 24); scene.cameras.main.shake(200, 0.004); } }
   if (e.stun > 0) e.stun -= dt * (e.def.stampede ? 2 : 1);
   else if (e.s < e.route.lead) e.s += Math.max(e.speed, 40) * 3 * dt;
-  else if (!e.wait) e.s += (e.back ? -1.2 : 1) * (G.flood && !e.def.fly && !e.def.swim && !inWater(e) ? 0.85 : 1) * (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
+  else if (!e.wait) e.s += (e.back ? -1.2 : 1) * (e.def.market ? e.mk || 1 : 1) * (G.flood && !e.def.fly && !e.def.swim && !inWater(e) ? 0.85 : 1) * (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
   if (e.def.raft && e.s >= e.route.waterS) return unload(e);
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
     e.metroDone = true; e.tunnel = LV.metro.time; e.rig.container.setVisible(false); ring(e.x, e.y, 20, 0x2b5fd9);
@@ -1081,7 +1181,7 @@ function updateEnemy(e, dt) {
     if (e.jump <= 0) { e.jump = jp; e.s += (e.def.jumpLen || 40) * (e.type === 'antilop' ? 1 : LV.kb || 1); e.hop = e.hopLen = 0.45 * (LV.kb || 1); if (e.def.jumpTxt) popText(e.x, e.y - 70, e.def.jumpTxt, '#dfe6ff', 26); }
   }
   const p = posAt(e.route, e.s); e.x = p.x; e.y = p.y; if (Math.abs(p.dx) > 0.05) e.face = (p.dx > 0 ? -1 : 1) * (e.back ? -1 : 1);
-  if (e.s >= e.route.len - 4) { if (e.def.thief) steal(e); else leak(e); }
+  if (e.s >= e.route.len - 4) { if (e.def.thief) steal(e); else if (e.def.amberThief) stealAmber(e); else leak(e); }
 }
 function damage(e, amt, src = {}) {
   if (e.gone) return 0;
@@ -1104,11 +1204,12 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.3, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.25 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.3, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.25, 13: 1.27, 15: 1.05, 16: 0.95 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
   e.gone = true; G.kills++; G.amber += gain; G.waves[e.wave].alive--;
+  if (e.carryAmber) { G.amber += e.carryAmber; popText(e.x, e.y - 76, `+${e.carryAmber} 🟠`, '#ffd34a', 28); e.carryAmber = 0; }
   if (e.carry) { G.eggs += e.carry; popText(e.x, e.y - 60, `+${e.carry} 🥚`, '#7cd04a', 30); const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor(G.eggs <= 8 ? '#ff8070' : '#fffaf0'); e.carry = 0; }
   if (e.def.cargo) e.def.cargo.forEach((t, i) => { const c = spawn(t, e.rt, e.wave, Math.max(e.route.lead, e.s - 6 - i * 10)); G.waves[e.wave].total++; c.hop = c.hopLen = 0.5; c.stun = 0.9; });
   poof(e.x, e.y); popText(e.x, e.y - 30, `+${gain} 🟠`, '#ffd34a', 24); sfx('coin');
@@ -1116,13 +1217,14 @@ function kill(e) {
   if (e.def.boss) { sfx('boom'); scene.cameras.main.shake(300, 0.01); banner(`${e.def.ad} düştü!`); }
   if (e.def.raft) {
     if (LV.space) { sfx('boom'); ring(e.x, e.y, 34, 0xff8a3a); burst(e.x, e.y, 0xff8a3a, 10); popText(e.x, e.y - 50, 'DÜŞTÜ!', '#ffb070', 28); }
+    else if (e.def.boat === 'balon') { sfx('boom'); ring(e.x, e.y - 30, 30, 0xffd34a); burst(e.x, e.y - 30, 0xe04a3a, 10); popText(e.x, e.y - 70, 'PATLADI!', '#ffd34a', 28); }
     else { sfx('splash'); ring(e.x, e.y, 30, 0xbfe9f7); popText(e.x, e.y - 50, 'BATTI!', '#bfe9f7', 28); }
     e.def.passengers.forEach((p, i) => { const c = spawn(p, e.rt, e.wave, back0(e, i * 9)); G.waves[e.wave].total++; c.stun = 0.6; });
   }
 }
 function unload(e) { // sal kıyıya vardı: yolcular iner
   e.gone = true; G.waves[e.wave].alive--; const L = e.route.waterS;
-  if (LV.space) { ring(e.x, e.y, 30, 0xffd34a); sfx('thud'); popText(e.x, e.y - 50, 'İNİŞ!', '#ffd34a', 24); } else { ring(e.x, e.y, 26, 0xbfe9f7); sfx('splash'); }
+  if (LV.space || e.def.boat === 'balon') { ring(e.x, e.y, 30, 0xffd34a); sfx('thud'); popText(e.x, e.y - 50, 'İNİŞ!', '#ffd34a', 24); } else { ring(e.x, e.y, 26, 0xbfe9f7); sfx('splash'); }
   e.def.passengers.forEach((p, i) => { const c = spawn(p, e.rt, e.wave, L + 4 + i * 10); G.waves[e.wave].total++; c.hop = c.hopLen = 0.4; });
   scene.tweens.add({ targets: e.rig.container, alpha: 0, duration: 600, onComplete: () => e.rig.container.destroy() });
 }
@@ -1147,6 +1249,16 @@ function makeRaft(def) { // sal / feribot: grafik + güvertede yolcu
     g.lineStyle(5, 0x2a1a12).lineBetween(-40, -26, -40, -78).lineBetween(30, -26, 30, -78);
     g.fillStyle(0xf0c040).beginPath(); g.moveTo(-52, -78); g.lineTo(42, -78); g.lineTo(34, -92); g.lineTo(-44, -92); g.closePath(); g.fillPath(); g.strokePath();
     g.fillStyle(0xffffff).lineStyle(4, 0x2a1a12).fillCircle(54, -6, 14).strokeCircle(54, -6, 14); g.lineStyle(3, 0x2a1a12).lineBetween(42, -6, 66, -6).lineBetween(54, -18, 54, 6);
+  } else if (def.boat === 'balon') { // sıcak hava balonu: çizgili zarf, ipler, sepet
+    g.lineStyle(3, 0x2a1a12).lineBetween(-22, -40, -14, -4).lineBetween(22, -40, 14, -4);
+    g.fillStyle(0xe04a3a).lineStyle(5, 0x2a1a12).fillCircle(0, -86, 52).strokeCircle(0, -86, 52);
+    g.fillStyle(0xf2c040); for (const k of [-1, 1]) { g.beginPath(); g.moveTo(0, -138); g.lineTo(k * 30, -86); g.lineTo(0, -34); g.lineTo(k * 12, -86); g.closePath(); g.fillPath(); }
+    g.lineStyle(5, 0x2a1a12).strokeCircle(0, -86, 52); g.fillStyle(0xffffff, 0.35).fillCircle(-18, -106, 12);
+    g.fillStyle(0x8a5a2a).lineStyle(4, 0x2a1a12).fillRect(-18, -6, 36, 22).strokeRect(-18, -6, 36, 22);
+    c.add(g);
+    const pk3 = 'enemy_' + (ENEM[def.passengers[0]].sprite || def.passengers[0]);
+    const pr3 = new DinoRig.PhaserRig(scene, 0, -2, RIGDATA[pk3], tex(pk3), ATL[pk3], 0.2).play('idle'); c.add(pr3.container);
+    return { container: c, images: [], rig: { speed: 1, time: 0 }, update(dt) { pr3.update(dt); }, play() { return this; } };
   } else if (def.boat === 'gondol') { // gondol: ince siyah gövde, kıvrık uçlar, kırmızı minder, kürekçi
     g.fillStyle(0x1f1a18).lineStyle(6, 0x2a1a12).beginPath(); g.moveTo(-96, -24); g.lineTo(-80, -4); g.lineTo(80, -4); g.lineTo(100, -30); g.lineTo(92, 6); g.lineTo(-84, 8); g.closePath(); g.fillPath(); g.strokePath();
     g.fillStyle(0xc0392b).lineStyle(4, 0x2a1a12).fillRoundedRect(-20, -18, 44, 16, 5).strokeRoundedRect(-20, -18, 44, 16, 5);
@@ -1178,7 +1290,19 @@ function makeRaft(def) { // sal / feribot: grafik + güvertede yolcu
   c.add(pr.container);
   return { container: c, images: pr.images, rig: { speed: 1, time: 0 }, update(dt) { pr.update(dt); }, play() { return this; } };
 }
+function geyser(gz) { // gayzer: üstündeki hayvanları geri fırlatır
+  const g = scene.add.graphics().setPosition(gz.x * U, gz.y * U).setDepth(gz.y * U + 50); g.fillStyle(0xe8f6ff, 0.9).fillEllipse(0, -60, 34, 130).fillStyle(0xbfe3f5, 0.8).fillEllipse(0, -40, 20, 80);
+  g.scaleY = 0.2; scene.tweens.add({ targets: g, scaleY: 1, duration: 180, yoyo: true, hold: 500, onComplete: () => g.destroy() });
+  burst(gz.x, gz.y - 20, 0xe8f6ff, 10); ring(gz.x, gz.y, 34, 0xbfe3f5); sfx('splash');
+  let n = 0; for (const e of G.enemies) if (targetable(e) && !e.def.fly && Math.hypot(e.x - gz.x, e.y - gz.y) < 34) { n++; if (!e.def.boss) { e.s = back(e, 45); e.hop = e.hopLen = 0.5; } e.stun = Math.max(e.stun, 0.5); damage(e, 20); }
+  if (n) popText(gz.x, gz.y - 70, 'GAYZER!', '#bfe3f5', 24);
+}
 function hurtFlash() { const v = $('vig'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); } // yumurta kaybı: ekran kenarı kırmızı parlar
+function stealAmber(e) { // martı: kehribar kapar
+  if (e.back) return; const n = Math.min(G.amber, e.def.amberThief); G.amber -= n; e.carryAmber = n; e.back = true; sfx('leak');
+  popText(LV.nest.x, LV.nest.y - 50, `-${n} 🟠 ${e.def.ad}`, '#ffb070', 28); updateUI();
+  toast(LANG === 'en' ? `${e.def.ad} grabbed ${n} 🟠! Shoot it down before it escapes!` : `${e.def.ad} ${n} kehribar kaptı! Kaçmadan düşür!`, 2400);
+}
 function steal(e) { // hırsız yuvaya vardı: yumurta kapıp geri kaçar
   if (e.back) return; const n = Math.min(G.eggs, e.def.thief); G.eggs -= n; e.carry = n; e.back = true; sfx('leak');
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
@@ -1225,6 +1349,10 @@ const SPEC = {
   pachy: { a: { ad: 'Demir Boynuz', d: 'Sersemletme 1,5 sn; tosladığı hayvanın zırhı kalıcı -2 (en çok -6).' }, b: { ad: 'Bovling', d: 'Fırlattığı hayvan çevresindeki 6 hayvanı da devirir.' } },
   brachio: { a: { ad: 'Uzun Boyun', d: 'Menzil 260; sudakilere ve havadakilere de yetişir.' }, b: { ad: 'Dev Gölge', d: 'Ezme alanı 140; sarsıntı 3 sn %60 yavaşlatır.' } },
   compy: { a: { ad: 'Zırhlı Sürü', d: 'Kompi canı 280, aldıkları hasar -%30.' }, b: { ad: 'Zehirli Dişler', d: 'Isırık 3 sn zehirler ve yavaşlatır; ölen kompi 4 sn\'de döner.' } },
+  para: { a: { ad: 'Savaş Borusu', d: 'Yakındaki dinolar %40 hızlı saldırır.' }, b: { ad: 'Ninni', d: '7 sn\'de bir menzildeki hayvanları 1,2 sn uyutur.' } },
+  ankylo: { a: { ad: 'Kale Duvarı', d: '5 sn\'de bir yanındaki hayvanları tamamen durdurur.' }, b: { ad: 'Deprem Topuzu', d: 'Topuz, hedefin çevresindeki herkese vurur.' } },
+  theri: { a: { ad: 'Yolucu', d: 'Pençe hasarı 1,6 kat; yünü ve zırhı (-2) yolar.' }, b: { ad: 'Kasırga Pençe', d: 'Aynı anda 6 hayvanı keser.' } },
+  carno: { a: { ad: 'Boynuz Darbesi', d: 'Hızlılara 3,5 kat hasar ve 1 sn sersemletme.' }, b: { ad: 'Kızgın Boğa', d: 'Hücum 5 sn\'de bir.' } },
   spino: { a: { ad: 'Nehir Kralı', d: 'Sudakilere 3 kat hasar; 120 cana kadar deniz hayvanını yutar.' }, b: { ad: 'Fırtına Yelkeni', d: 'Yelken gösterisi 5 sn\'de bir; çevresindekileri daha uzağa kaçırır.' } },
   dilo: { a: { ad: 'Ölümcül Zehir', d: 'Zehir saniyede 16; zehirli hayvanın zırhı -2.' }, b: { ad: 'Zehir Bulutu', d: '6 sn\'de bir hedefin çevresine zehir bulutu.' } },
   mosa: { a: { ad: 'Leviathan', d: '150 cana kadar deniz hayvanını tek ısırıkta yutar; bosslara 2 kat hasar.' }, b: { ad: 'Gelgit Dalgası', d: '10 sn\'de bir dalga: sudakileri geri iter ve yavaşlatır, kıyıdakileri yavaşlatır.' } },
@@ -1232,7 +1360,7 @@ const SPEC = {
 const SPECCOL = { a: 0xff8a2a, b: 0xa070ff };
 const specCost = (t) => DINOS[t].maliyet * 2;
 const canSpec = (d) => LV.spec !== false && d.level === 3 && SPEC[d.type];
-const SPECICON = { spino: { a: '👑', b: '⛵' }, dilo: { a: '☠️', b: '☁️' }, trex: { a: '👑', b: '📣' }, pachy: { a: '⛑️', b: '🎳' }, brachio: { a: '🦒', b: '🌑' }, compy: { a: '🛡️', b: '🧪' }, raptor: { a: '🎯', b: '👥' }, stego: { a: '🌵', b: '🌪️' }, trike: { a: '💥', b: '🐂' }, ptera: { a: '🎯', b: '🌬️' }, mosa: { a: '👑', b: '🌊' } };
+const SPECICON = { para: { a: '📯', b: '💤' }, ankylo: { a: '🧱', b: '💥' }, theri: { a: '✂️', b: '🌪️' }, carno: { a: '🐂', b: '🔥' }, spino: { a: '👑', b: '⛵' }, dilo: { a: '☠️', b: '☁️' }, trex: { a: '👑', b: '📣' }, pachy: { a: '⛑️', b: '🎳' }, brachio: { a: '🦒', b: '🌑' }, compy: { a: '🛡️', b: '🧪' }, raptor: { a: '🎯', b: '👥' }, stego: { a: '🌵', b: '🌪️' }, trike: { a: '💥', b: '🐂' }, ptera: { a: '🎯', b: '🌬️' }, mosa: { a: '👑', b: '🌊' } };
 function specVisual(d) { // Raptor Çetesi: yanında ikinci raptor
   if (d.type === 'raptor' && d.spec === 'b' && !d.buddy) {
     const b = new DinoRig.PhaserRig(scene, (d.x - 22) * U, (d.fy + 6) * U, RIGDATA.dino_raptor, tex('dino_raptor'), ATL.dino_raptor, d.sc * 0.8).play('idle');
@@ -1248,7 +1376,7 @@ function dstats(d, lv = d.level) {
   if (d.type === 'mosa' && lv >= 2) range = 200 * d.slot.rangeMul;
   const sp = lv >= 4 ? d.spec : '', rr = d.type === 'raptor' && sp === 'a' ? 1.25 : 1, rt = 1;
   if (d.type === 'brachio' && sp === 'a') range = 260 * d.slot.rangeMul / u.range[i]; // Uzun Boyun
-  return { dmg: def.hasar * u.dmg[i], rate: +(def.atisAraligi * u.rate[i] * rt).toFixed(2), range: range * u.range[i] * rr * (G && G.stormT > 0 ? 0.75 : 1), aoe: d.type === 'brachio' ? (sp === 'b' ? 140 : lv >= 2 ? 110 : 80) : 0 };
+  return { dmg: def.hasar * u.dmg[i], rate: +(def.atisAraligi * u.rate[i] * rt).toFixed(2), range: range * u.range[i] * rr * (G && G.stormT > 0 ? LV.storm.mul || 0.75 : 1), aoe: d.type === 'brachio' ? (sp === 'b' ? 140 : lv >= 2 ? 110 : 80) : 0 };
 }
 const compyHp = (lv, sp) => lv >= 4 ? (sp === 'a' ? 280 : 190) : (upg().chp || COMPY.hp)[lv - 1], compyDmg = (lv) => lv >= 4 ? 20 : (upg().cdmg || COMPY.dmg)[lv - 1];
 function inRange(d, r, x = d.x, y = d.y) { return G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - x, e.y - y) <= r); }
@@ -1274,7 +1402,7 @@ function place(slot, type) {
   const rk = type === 'compy' ? 'prop_in' : 'dino_' + type;
   const rig = new DinoRig.PhaserRig(scene, slot.x * U, fy * U, RIGDATA[rk], tex(rk), ATL[rk], sc).play('idle');
   rig.rig.time = Math.random();
-  const d = { type, slot, x: slot.x, y: slot.y, fy, sc, level: 1, cd: 0.3, rig, busy: false, target: null, mode: { trex: 'guclu', ptera: 'hizli', trike: 'guclu' }[type] || 'ilk',
+  const d = { type, slot, x: slot.x, y: slot.y, fy, sc, level: 1, cd: 0.3, rig, busy: false, target: null, mode: { trex: 'guclu', ptera: 'hizli', trike: 'guclu', carno: 'hizli', ankylo: 'guclu' }[type] || 'ilk',
     spent: def.maliyet, roar: 8, charge: 12, quake: 20, aww: 0, face: 1, sc0: sc, gear: [], popX: 1, popY: 1, deco: null, buddy: null };
   rig.on('hit', () => strike(d));
   rig.on('complete', (n) => { if (n === 'attack') { d.busy = false; d.rig.play('idle', true); } });
@@ -1684,7 +1812,8 @@ setInterval(musicTick, 100);
 const LINES = {
   raptor: ['Hızlıyım, avlanıyorum!', 'Pençelerim hazır!'], trex: ['Acıktım!', 'Büyük ısırık geliyor!'], stego: ['Dikenlerime dikkat!', 'Kuyruğum sallanıyor!'],
   pachy: ['Kafam sağlam!', 'Toslamaya hazırım!'], trike: ['Boynuzlar hazır!', 'Zırhını kırarım!'], brachio: ['Yukarıdan her şey görünüyor.', 'Yer sarsılacak!'],
-  spino: ['Nehir benim!', 'Yelkenimi gör!'], dilo: ['Tısss!', 'Zehrim hazır!'],
+  spino: ['Nehir benim!', 'Yelkenimi gör!'], para: ['Düüüt!', 'Herkes hızlansın!'], ankylo: ['Buradan geçemezsin!', 'Zırhım sağlam!'],
+  theri: ['Pençelerim keskin!', 'Kim yün istedi?'], carno: ['Hücuuum!', 'Boynuzlar hazır!'], dilo: ['Tısss!', 'Zehrim hazır!'],
   ptera: ['Gökyüzü benim!', 'Tepeden dalıyorum!'], mosa: ['Su benim bölgem!', 'Derinlerden geliyorum!'], compy: ['Sürü, toplanın!', 'Kimse geçemez!'],
   up: ['Güçlendim!', 'Daha büyük, daha güçlü!', 'Bunu hissettim!'],
   hero: ['Geliyorum yavrularım!', 'Yumurtalarıma dokunma!', 'Annenize sorun!'], heroHit: ['Hayır! Yumurtam!', 'Bir daha olmayacak!'],
@@ -1709,8 +1838,8 @@ function say(x, y, list, opt = {}) {
 }
 function updateDino(d, dt) {
   if (d.type === 'compy') { updateCompy(d, dt); d.rig.update(dt); d.rig.container.scaleX = d.sc * d.popX; d.rig.container.scaleY = d.sc * d.popY; syncGear(d, dt); return; }
-  const cute = G.enemies.some((e) => e.type === 'kuzu' && targetable(e) && Math.hypot(e.x - d.x, e.y - d.y) < 60);
-  d.cd -= dt * (cute ? 0.85 : 1) * (G.night && d.slot.indoor ? 1.25 : 1) * (G.leaders && G.leaders.some((o) => o !== d && Math.hypot(o.x - d.x, o.y - d.y) < 110) ? 1.2 : 1);
+  const cute = G.enemies.some((e) => (e.type === 'kuzu' || e.def.cute) && targetable(e) && Math.hypot(e.x - d.x, e.y - d.y) < 60);
+  d.cd -= dt * (cute ? 0.85 : 1) * (G.night && d.slot.indoor ? 1.25 : 1) * (G.leaders && G.leaders.some((o) => o !== d && Math.hypot(o.x - d.x, o.y - d.y) < 110) ? 1.2 : 1) * paraBoost(d);
   if (cute) { d.aww -= dt; if (d.aww <= 0) { d.aww = 1.6; popText(d.x, d.y - 60, '♥', '#ff8aa8', 26); } }
   if (d.type === 'trex' && d.level >= 3) {
     d.roar -= dt;
@@ -1723,6 +1852,12 @@ function updateDino(d, dt) {
       ring(d.x, d.y, dstats(d).range, 0xe0a050); if (bull) { fxDust(d.x, d.y, 10); scene.cameras.main.shake(200, 0.006); } popText(d.x, d.y - 70, 'HÜCUM!', '#ffd34a', 30); sfx('thud'); }
   }
   if (d.level >= 4 && d.spec === 'b') specTimers(d, dt);
+  if (d.type === 'para' || d.type === 'ankylo') auras(d, dt);
+  if (d.type === 'ankylo' && d.level >= 4 && d.spec === 'a') { d.wall = (d.wall ?? 3) - dt; if (d.wall <= 0) { const near = G.enemies.filter((e) => targetable(e) && !e.def.fly && Math.hypot(e.x - d.x, e.y - d.y) < 58);
+    if (near.length) { d.wall = 5; near.forEach((e) => { e.stun = Math.max(e.stun, e.def.boss ? 0.4 : 0.9); }); ring(d.x, d.y, 58, 0xc8a878); popText(d.x, d.y - 60, 'DUVAR!', '#f2e6c8', 24); sfx('thud'); } } }
+  if (d.type === 'carno' && d.level >= 3) { d.charge2 = (d.charge2 ?? 4) - dt; const st = dstats(d), near = inRange(d, st.range);
+    if (d.charge2 <= 0 && near.length) { d.charge2 = d.level >= 4 && d.spec === 'b' ? 5 : 9; for (const e of near) { damage(e, 90); if (!e.gone && !e.def.boss) e.s = back(e, 40); }
+      ring(d.x, d.y, st.range, 0xb8463a); fxDust(d.x, d.y, 8); popText(d.x, d.y - 70, 'HÜCUM!', '#ff8a5a', 28); sfx('thud'); d.rig.play('attack', false); } }
   if (d.type === 'spino' && d.level >= 3) { // Yelken Gösterisi: çevresindekileri geri kaçırır
     d.sail = (d.sail ?? 4) - dt; const near = inRange(d, dstats(d).range), big = d.level >= 4 && d.spec === 'b';
     if (d.sail <= 0 && near.length) { d.sail = big ? 5 : 9; for (const e of near) if (!e.def.boss) { e.s = back(e, big ? 50 : 30); e.slow = 2; e.slowF = 0.7; }
@@ -1743,7 +1878,7 @@ function updateDino(d, dt) {
       d.busy = true; d.target = t; d.cd = st.rate; d.face = t.x < d.x ? -1 : 1; d.rig.play('attack', false);
       if (d.type === 'ptera') { d.dive = { k: 0, x: t.x, y: t.y - 10, dur: 0.7, frac: 1, arc: 0 }; if (d.buddy) d.buddy.play('attack', false); }
       if (d.type === 'mosa') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.9, frac: 0.7, arc: 40 };
-      if (d.type === 'trex' || d.type === 'spino') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.5, frac: 0.3, arc: 5 }; // ısırmak için öne atılır
+      if (d.type === 'trex' || d.type === 'spino' || d.type === 'carno') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.5, frac: 0.3, arc: 5 }; // ısırmak için öne atılır
       if (d.type === 'brachio') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.7, frac: 0.1, arc: 10 }; // ağır gövde öne yüklenir
     }
   }
@@ -1756,6 +1891,18 @@ function updateDino(d, dt) {
   d.rig.container.scaleX = d.sc * d.face * d.popX; d.rig.container.scaleY = d.sc * d.popY;
   syncGear(d, dt);
 }
+function paraBoost(d) { // yakındaki Parasaurolophus'un boru sesi dinoları hızlandırır
+  let b = 1; if (!G.paras) return b;
+  for (const p of G.paras) if (p !== d && Math.hypot(p.x - d.x, p.y - d.y) < (p.level >= 3 ? 150 : 125)) b = Math.max(b, p.level >= 4 && p.spec === 'a' ? 1.4 : p.level >= 2 ? 1.3 : 1.2);
+  return b;
+}
+function auraSlow(e, t, f) { if (e.slow > 0) e.slowF = Math.min(e.slowF, f); else e.slowF = f; e.slow = Math.max(e.slow, t); }
+function auras(d, dt) { // Parasaurolophus ve Ankylosaurus: sürekli yavaşlatma alanı
+  d.auraT = (d.auraT || 0) - dt; if (d.auraT > 0) return; d.auraT = 0.3;
+  if (d.type === 'para') { const f = d.level >= 3 ? 0.65 : 0.8; for (const e of inRange(d, dstats(d).range)) if (!e.def.boss) auraSlow(e, 0.5, f); }
+  if (d.type === 'ankylo') { const f = d.level >= 3 ? 0.4 : 0.55, r = 58;
+    for (const e of G.enemies) if (targetable(e) && !e.def.fly && Math.hypot(e.x - d.x, e.y - d.y) < r && (!e.def.boss || d.level >= 3)) auraSlow(e, 0.5, e.def.boss ? 0.7 : f); }
+}
 function specTimers(d, dt) { // B dallarının bekleme süreli yetenekleri
   d.sk = (d.sk || 0) - dt; if (d.sk > 0) return;
   const st = dstats(d), near = inRange(d, st.range);
@@ -1767,6 +1914,8 @@ function specTimers(d, dt) { // B dallarının bekleme süreli yetenekleri
     d.sk = 6; ring(d.x, d.y, st.range, 0xd8f0ff); ring(d.x, d.y, st.range * 0.6, 0xd8f0ff);
     for (const e of near) { if (!e.def.boss) e.s = back(e, 35); if (e.def.raft) { e.slow = 3; e.slowF = 0.5; } }
     popText(d.x, d.y - 60, 'RÜZGÂR!', '#d8f0ff', 26); sfx('whoosh');
+  } else if (d.type === 'para' && near.length) { // Ninni
+    d.sk = 7; for (const e of near) e.stun = Math.max(e.stun, e.def.boss ? 0.5 : 1.2); ring(d.x, d.y, st.range, 0xc8b0ff); popText(d.x, d.y - 60, 'NİNNİ 💤', '#c8b0ff', 24);
   } else if (d.type === 'dilo' && near.length) { // Zehir Bulutu
     d.sk = 6; const t = near.reduce((p, q) => (G.enemies.filter((o) => Math.hypot(o.x - q.x, o.y - q.y) < 50).length > G.enemies.filter((o) => Math.hypot(o.x - p.x, o.y - p.y) < 50).length ? q : p));
     for (const e of G.enemies) if (targetable(e) && Math.hypot(e.x - t.x, e.y - t.y) < 55) { e.poison = 3; e.pdps = Math.max(e.pdps || 0, 10); }
@@ -1842,6 +1991,25 @@ function strike(d) {
     damage(t, st.dmg * m); sfx('chomp'); if (!t.gone && !NOKB(t)) t.s = back(t, 10);
     if (crit) { popText(t.x, t.y - 46, 'CHOMP!', '#ff6a4a', 34); scene.cameras.main.shake(90, 0.004); }
     return;
+  }
+  if (d.type === 'para') { // boru sesi: hafif hasar + nota halkası
+    damage(t, st.dmg); ring(d.x, d.y - 20, 30, 0xe8742a); popText(d.x + 10, d.y - 70, '♪', '#ffd34a', 26); sfx('whistle'); return;
+  }
+  if (d.type === 'ankylo') { // topuz kuyruk: sersemletir, zırhlılara ek hasar
+    const list = sp === 'b' ? G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < 45) : [t];
+    for (const e of list) { damage(e, st.dmg * (e.armor >= 3 ? 1.5 : 1)); if (!e.gone) e.stun = Math.max(e.stun, (d.level >= 2 ? 1.2 : 0.8) * (e.def.boss ? 0.4 : 1)); }
+    star(t.x, t.y - 20); fxDust(t.x, t.y, 6); if (sp === 'b') ring(t.x, t.y, 45, 0xc8a878); sfx('thud'); return;
+  }
+  if (d.type === 'theri') { // dev pençeler: hedef + çevresindekiler
+    const n = sp === 'b' ? 6 : d.level >= 2 ? 4 : 3;
+    const list = [t, ...G.enemies.filter((e) => e !== t && targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < 45).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))].slice(0, n);
+    for (const e of list) { damage(e, st.dmg * (sp === 'a' ? 1.6 : 1), { strip: true }); if (e.gone) continue; if (d.level >= 3) e.bleed = 3; if (sp === 'a') e.perm = Math.min(6, (e.perm || 0) + 2); fxSlash(e.x, e.y, 0xf2e6c8); }
+    sfx('claw'); return;
+  }
+  if (d.type === 'carno') { // boynuz: hızlılara katlı hasar
+    fxBite(t.x, t.y); const fast = t.speed >= 60;
+    damage(t, st.dmg * (fast ? (sp === 'a' ? 3.5 : d.level >= 2 ? 2.5 : 2) : 1)); if (!t.gone && fast && sp === 'a') t.stun = Math.max(t.stun, 1);
+    if (!t.gone && !NOKB(t)) t.s = back(t, 14); sfx('thud'); return;
   }
   if (d.type === 'spino') { // amfibi ısırık: sudakilere fazladan hasar
     fxBite(t.x, t.y); const wet = inWater(t) || !!t.def.raft;
@@ -1972,8 +2140,8 @@ function roar() {
   updateUI();
 }
 const TK = { barrier: ['Köprü bariyeri', 4, 18, 'KÖPRÜ KAPALI!'], door: ['Saray kapısı', 4, 16, 'KAPI KAPANDI!'], painting: ['Tablo', 3, 20, 'HAYRAN KALDILAR!'], light: ['Trafik ışığı', 3, 15, 'DUR!'],
-  whistle: ['Cankurtaran bayrağı', 3, 16, 'DÜDÜK!'], bridge: ['Asma köprü', 5, 20, 'KÖPRÜ KALKTI!'], avalanche: ['Çığ', 0, 24, 'ÇIĞ!'], catapult: ['Mancınık', 0, 16, 'ATEŞ!'], grav: ['Yerçekimi jeneratörü', 0, 18, 'YERÇEKİMİ!'] };
-const TSND = { door: 'thud', whistle: 'whistle', bridge: 'chain', light: 'light', barrier: 'light', painting: 'up' };
+  whistle: ['Cankurtaran bayrağı', 3, 16, 'DÜDÜK!'], taxi: ['Taksi', 3, 15, 'KORNA!'], bridge: ['Asma köprü', 5, 20, 'KÖPRÜ KALKTI!'], avalanche: ['Çığ', 0, 24, 'ÇIĞ!'], catapult: ['Mancınık', 0, 16, 'ATEŞ!'], grav: ['Yerçekimi jeneratörü', 0, 18, 'YERÇEKİMİ!'] };
+const TSND = { taxi: 'light', door: 'thud', whistle: 'whistle', bridge: 'chain', light: 'light', barrier: 'light', painting: 'up' };
 function avalanche(t) { // çığ: kar saçağı kopar, bölgedeki hayvanları ezer ve geri iter
   const [zx, zy, zr] = t.zone; sfx('avalanche'); scene.cameras.main.shake(700, 0.009); banner('🏔️ ÇIĞ DÜŞTÜ!');
   for (let i = 0; i < 18; i++) {
@@ -2040,7 +2208,7 @@ function render(rdt) {
   }
   for (const e of G.enemies) {
     if (e.tunnel > 0) continue;
-    const c = e.rig.container, hop = e.hop > 0 ? Math.sin((e.hop / e.hopLen) * Math.PI) * 18 : 0, fly = LV.space && inWater(e), wet = inWater(e) && !LV.space;
+    const c = e.rig.container, hop = e.hop > 0 ? Math.sin((e.hop / e.hopLen) * Math.PI) * 18 : 0, fly = LV.space && inWater(e), wet = inWater(e) && !LV.space && !e.def.fly;
     if (fly && e.def.raft) { const f = 0.8 + 0.4 * Math.random(); bg.fillStyle(0xffa030, 0.95).fillTriangle(e.x * U - 18, e.y * U - 4, e.x * U + 18, e.y * U - 4, e.x * U, e.y * U + 50 * f).fillStyle(0xfff2a0).fillTriangle(e.x * U - 9, e.y * U - 4, e.x * U + 9, e.y * U - 4, e.x * U, e.y * U + 26 * f); }
     const bob = wet ? Math.sin(scene.time.now / 260 + e.s * 0.1) * 2 : 0;
     const walking = !e.def.raft && !e.def.fly && !wet && e.stun <= 0 && !e.wait && e.s >= e.route.lead, ph = scene.time.now / 95 + e.s * 0.3;
@@ -2048,6 +2216,7 @@ function render(rdt) {
     c.setPosition(e.x * U, e.y * U - hop * U + bob * U - step * U).setDepth(e.y * U);
     if (e.def.fly) { c.setPosition(e.x * U, (e.y - 30) * U + Math.sin(scene.time.now / 170 + e.s) * 6).setDepth(9100); bg.fillStyle(0x000000, 0.2).fillEllipse(e.x * U, e.y * U + 6, 56, 16); } // uçan: havada + gölge
     c.setAlpha(e.maskT > 0 ? 0.35 : 1); // maske
+    if (e.carryAmber) bg.fillStyle(0xffa030).lineStyle(4, 0x2a1a12).fillCircle(e.x * U, (e.y - 74) * U, 11).strokeCircle(e.x * U, (e.y - 74) * U, 11); // kaçırılan kehribar
     if (e.carry) { const ey = (e.y - (e.def.fly ? 78 : 58)) * U + Math.sin(scene.time.now / 120) * 4; // kaçırılan yumurta: büyük, kırmızı halkalı
       bg.lineStyle(5, 0xff4a3a, 0.9).strokeCircle(e.x * U, ey, 22).fillStyle(0xfffaf0).lineStyle(4, 0x2a1a12).fillEllipse(e.x * U, ey, 22, 28).strokeEllipse(e.x * U, ey, 22, 28); }
     c.rotation = e.def.raft ? 0 : walking ? Math.sin(ph) * 0.07 : e.blockBy && e.wait ? Math.sin(scene.time.now / 55) * 0.09 : 0;
@@ -2072,8 +2241,11 @@ function render(rdt) {
   }
   for (const d of G.dinos) d.rig.container.setDepth(d.type === 'ptera' ? 8700 : (d.y + 8) * U);
   if (scene.stormG) { const g = scene.stormG; g.clear(); if (G.stormT > 0) { // kum fırtınası
-    const a = Math.min(1, G.stormT, LV.storm.dur - G.stormT) * 0.32; g.fillStyle(0xe0b070, a).fillRect(-MARG * U, 0, WMAX, H);
-    g.lineStyle(3, 0xfff0c8, a * 1.6); for (let k = 0; k < 46; k++) { const y = (k * 53) % H, x = ((k * 137 + scene.time.now * 0.6) % (WMAX + 200)) - MARG * U - 100; g.lineBetween(x, y, x + 70, y + 6); } } }
+    const a = Math.min(1, G.stormT, LV.storm.dur - G.stormT) * 0.32;
+    if (LV.storm.kind === 'rain') { g.fillStyle(0x2a4a6a, a * 0.6).fillRect(-MARG * U, 0, WMAX, H); g.lineStyle(3, 0xbfe3f5, a * 2);
+      for (let k = 0; k < 90; k++) { const x = ((k * 97) % (WMAX + 100)) - MARG * U - 50 + ((scene.time.now * 0.15) % 40), y = ((k * 61 + scene.time.now * 1.3) % (H + 60)) - 30; g.lineBetween(x, y, x - 8, y + 34); }
+    } else { g.fillStyle(0xe0b070, a).fillRect(-MARG * U, 0, WMAX, H);
+      g.lineStyle(3, 0xfff0c8, a * 1.6); for (let k = 0; k < 46; k++) { const y = (k * 53) % H, x = ((k * 137 + scene.time.now * 0.6) % (WMAX + 200)) - MARG * U - 100; g.lineBetween(x, y, x + 70, y + 6); } } } }
   if (G.snow && scene.snowG) { // kar taneleri
     const sg = scene.snowG; sg.clear().fillStyle(0xffffff, 0.9);
     for (const f of scene.flakes) { f.y += f.v * rdt; f.p += rdt; if (f.y > H) { f.y = -5; f.x = -MARG * U + Math.random() * WMAX; } sg.fillCircle(f.x + Math.sin(f.p) * 8, f.y, f.r); }
@@ -2166,6 +2338,14 @@ function drawProps() {
       if (on) g.fillStyle(0xffffff, 0.5 + 0.4 * p).fillCircle(x - 5, y - 17, 5);
       if (on) g.lineStyle(3, 0xb07aff, 0.25 + 0.25 * p).strokeEllipse(t.x * U, t.y * U, t.r * U * 2, t.r * U * 1.1);
       cdRing(42); continue;
+    }
+    if (t.kind === 'taxi') { // sarı taksi: dokununca kornaya basıp yolu tıkar
+      g.fillStyle(0x000000, 0.2).fillEllipse(x + 4, y + 18, 70, 14);
+      g.fillStyle(0xf2c040).lineStyle(5, 0x2a1a12).fillRoundedRect(x - 32, y - 14, 64, 30, 8).strokeRoundedRect(x - 32, y - 14, 64, 30, 8);
+      g.fillStyle(0x8fb4d8).fillRect(x - 18, y - 10, 36, 10); g.fillStyle(0x2a1a12).fillRect(x - 8, y - 24, 16, 9).fillStyle(0xfffaf0).fillRect(x - 6, y - 22, 12, 5);
+      g.fillStyle(0x2a1a12).fillCircle(x - 20, y + 16, 6).fillCircle(x + 20, y + 16, 6);
+      if (t.red > 0) { const k = (scene.time.now / 300) % 1; g.lineStyle(4, 0xffd34a, 1 - k).strokeCircle(x, y, 30 + 30 * k); g.lineStyle(5, 0xff4a3a, 0.8).strokeCircle(t.x * U, t.y * U, (t.r || 32) * U); }
+      cdRing(44); continue;
     }
     if (t.kind === 'barrier') { // köprü bariyeri: kırmızı-beyaz kol
       g.fillStyle(0x2a2a2e).lineStyle(4, 0x2a1a12).fillRoundedRect(x - 34, y - 6, 16, 26, 4).strokeRoundedRect(x - 34, y - 6, 16, 26, 4);
@@ -2397,7 +2577,7 @@ function updateGuides(dt) {
   }
 }
 // ---- düşman bilgi kartı
-const COUNTER = { deve: ['trex', 'trike', 'spino'], tilki: ['raptor', 'ptera', 'spino'], kartal: ['dilo', 'raptor', 'ptera'], guvercin: ['dilo', 'raptor', 'ptera'], firavun: ['stego', 'trike'], karnaval: ['trike', 'trex'], feluka: ['spino', 'mosa'], gondol: ['mosa', 'spino'], tavuk: ['raptor', 'compy'], horoz: ['raptor', 'trex'], hindi: ['trex', 'raptor'], koyun: ['stego'], kuzu: ['stego', 'brachio', 'compy'], dana: ['trike'],
+const COUNTER = { balon: ['dilo', 'raptor', 'ptera'], balonkoc: ['stego', 'trike'], marti: ['dilo', 'raptor', 'ptera'], liman: ['spino', 'mosa'], borsa: ['ankylo', 'trike'], kapibara: ['theri', 'raptor'], ormanmanda: ['theri', 'trike'], rengeyigi: ['carno', 'ankylo'], misk: ['stego', 'trike'], deve: ['trex', 'trike', 'spino'], tilki: ['raptor', 'ptera', 'spino'], kartal: ['dilo', 'raptor', 'ptera'], guvercin: ['dilo', 'raptor', 'ptera'], firavun: ['stego', 'trike'], karnaval: ['trike', 'trex'], feluka: ['spino', 'mosa'], gondol: ['mosa', 'spino'], tavuk: ['raptor', 'compy'], horoz: ['raptor', 'trex'], hindi: ['trex', 'raptor'], koyun: ['stego'], kuzu: ['stego', 'brachio', 'compy'], dana: ['trike'],
   antilop: ['ptera', 'raptor'], bizon: ['trike', 'trex'], ordek: ['mosa', 'raptor', 'ptera'], sal: ['mosa'], feribot: ['mosa'], kaptan: ['trike', 'trex'], devhoroz: ['trex'],
   rodeo: ['trike', 'trex'], tiftik: ['stego'], devkeci: ['stego', 'trike'], vapur: ['mosa'], manda: ['mosa', 'trike'], kayik: ['mosa'], koc: ['stego', 'trike'],
   devordek: ['mosa'], pedalo: ['mosa'], dagkeci: ['ptera', 'raptor'], yak: ['stego', 'trike'], sovalye: ['trike'], karasovalye: ['trike', 'trex'], roket: ['raptor', 'ptera'], ayinek: ['pachy', 'trike'] };
@@ -2570,7 +2750,11 @@ function finish(win) {
       9: 'Asma köprüyü kalabalığa sakla, mancınığı sürülere at; şövalye danaların zırhını Triceratops ile kır!',
       10: 'Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!',
       11: 'Felukaları Nil\'de Spinosaurus ile batır; tilkileri kaçmadan yakala, Firavun Keçisi\'nin yününü Stego ile kırp!',
-      12: 'Güvercinlere Dilophosaurus ve Raptor koy; köprüleri kalabalığa sakla, gondolları kanalda batır!' })[LV.id] || '');
+      12: 'Güvercinlere Dilophosaurus ve Raptor koy; köprüleri kalabalığa sakla, gondolları kanalda batır!',
+      13: 'Balonları inmeden Dilophosaurus ile patlat; Parasaurolophus\'u dinoların ortasına koy, peri bacalarını kullan!',
+      14: 'Martıları düşür, taksileri kalabalığa sakla; Ankylosaurus\'u kavşağa koy, feribotu Spinosaurus ile batır!',
+      15: 'Kapibara sürülerine Therizinosaurus koy; sağanakta menzil kısalır, nehri Spinosaurus ile tut!',
+      16: 'Ren geyiklerine Carnotaurus koy, gayzerlerin önüne dinolar diz; Misk Öküzü\'nün yününü Stego ile kırp!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
   setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak');
 }

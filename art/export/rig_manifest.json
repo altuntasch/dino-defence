@@ -1,4 +1,11 @@
 {
+  "dino_ankylo": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "dino_brachio": [
     "tail",
     "leg_back",
@@ -7,6 +14,15 @@
     "head",
     "leg_front",
     "fx"
+  ],
+  "dino_carno": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "arm",
+    "head",
+    "jaw"
   ],
   "dino_compy": [
     "tail",
@@ -55,6 +71,16 @@
     "head",
     "fx"
   ],
+  "dino_para": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "arm",
+    "neck",
+    "head",
+    "fx"
+  ],
   "dino_ptera": [
     "wing_back",
     "wing_front",
@@ -92,6 +118,15 @@
     "body",
     "leg_front",
     "head"
+  ],
+  "dino_theri": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "neck",
+    "head",
+    "arm"
   ],
   "dino_trex": [
     "tail",
@@ -164,6 +199,12 @@
     "arm",
     "head"
   ],
+  "enemy_kapibara": [
+    "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "enemy_kartal": [
     "wing_back",
     "tail",
@@ -182,10 +223,26 @@
     "body",
     "head"
   ],
+  "enemy_marti": [
+    "wing_back",
+    "tail",
+    "body",
+    "legs",
+    "wing_front",
+    "head"
+  ],
   "enemy_ordek": [
     "body",
     "head",
     "fx"
+  ],
+  "enemy_rengeyigi": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "neck",
+    "head"
   ],
   "enemy_tavuk": [
     "legs",
