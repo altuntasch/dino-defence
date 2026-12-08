@@ -11,6 +11,7 @@ _stability, _privacydata, _trustsafety, _monetization). Bazı ayrıntılar üç�
 - Gelir: reklam tabanlı, pilot aşamada; yüzdeler kamuya açık değil.
 
 ## Kurallar ve bizim durumumuz
+Sahte SDK ile denendi (Aralık 2026): sıra loadData → firstFrameReady → gameReady; onPause oyunu durdurur; kayıtta dil yok; dışarıya tek istek SDK'nın kendisi.
 | Kural | Durum |
 |---|---|
 | SDK oyun kodundan önce yüklenir | ✓ `dist-playables` başında `<script src="https://www.youtube.com/game_api/v1">` |
@@ -23,6 +24,10 @@ _stability, _privacydata, _trustsafety, _monetization). Bazı ayrıntılar üç�
 | İlk paket < 30 MiB (tercihen < 15 MiB), toplam < 250 MiB | ✓ 7,1 MB tek dosya |
 | Her en-boy oranında oynanır, otomatik yeniden boyutlanır | ✓ yatay + dik düzen |
 | Skor (`sendScore`) | ✓ yıldız + sonsuz dalga toplamı |
+| Dil `getLanguage()` ile; buluta kaydedilmez | ✓ Playables'ta dil düğmesi gizli, dil her açılışta YouTube'dan |
+| Hata bildirimi `health.logError()` (önerilen) | ✓ yakalanmamış hata ve reddedilen sözlerde |
+| Test aracı (test suite) | ⏳ Portal erişimi gelince `dist-playables/index.html` ile denenecek |
+| Reklam (`ads`) | — kullanılmıyor (isteğe bağlı) |
 | İçerik güvenliği (şiddet, gerçek marka/yer adları) | Kontrol edilecek: gerçek yer adları ve tabelalar (Atakule, Galata vb.) — bkz. TELIF_NOTU.md |
 | Kahramanlık / Sonsuz "Yakında" | Kapalı düğmeler sorun değil; skor tablosu için Sonsuz açılırsa daha iyi |
 

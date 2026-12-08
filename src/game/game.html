@@ -1013,6 +1013,8 @@ store.ready = YT ? YT.game.loadData().then((s) => { try { store.d = JSON.parse(s
 let sysAudio = true; // platformun ses ayarı
 const quiet = () => muted || !sysAudio;
 if (YT) {
+  addEventListener('error', (ev) => { try { YT.health.logError(); } catch (e) {} }); // hataları YouTube'a bildir
+  addEventListener('unhandledrejection', () => { try { YT.health.logError(); } catch (e) {} });
   try { sysAudio = YT.system.isAudioEnabled(); YT.system.onAudioEnabledChange((on) => { sysAudio = on; }); } catch (e) {}
   try {
     YT.system.onPause(() => { if (typeof pause === 'function') pause(true); if (AC) AC.suspend().catch(() => {}); });
@@ -3113,8 +3115,9 @@ const landscape = () => matchMedia('(orientation: landscape)').matches;
 addEventListener('pointerup', () => { if (!fsAsked && FS.can() && !FS.on() && matchMedia('(pointer: coarse)').matches && landscape()) { fsAsked = true; FS.enter(); } }, true);
 addEventListener('orientationchange', () => { fsAsked = false; });
 for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { FS.ui(); setTimeout(fit, 120); });
+if (YT) $('b-lang').style.display = 'none'; // Playables'ta dil YouTube ayarından gelir
 $('b-lang').onclick = () => { store.set('dd-lang', LANG === 'en' ? 'tr' : 'en'); setTimeout(() => location.reload(), 400); };
-const langPick = () => store.get('dd-lang') || (YT ? YT.system.getLanguage().catch(() => 'tr') : navigator.language || 'tr');
+const langPick = () => YT ? YT.system.getLanguage().catch(() => 'tr') : store.get('dd-lang') || navigator.language || 'tr'; // Playables: dil her açılışta YouTube'dan alınır, buluta kaydedilmez (kural)
 if (!YT) setLang(/^tr/i.test(langPick()) ? 'tr' : 'en');
 FS.ui();
 if (document.fonts) document.fonts.load('800 30px "Baloo 2"').catch(() => {}); // haritadaki yazılar ilk karede de doğru yazı tipiyle çizilsin
