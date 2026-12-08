@@ -292,5 +292,24 @@
       "Hücum: 9 sn'de bir menzildeki herkese 90 hasar ve geri itme"
     ],
     "level": 16
+  },
+  "quetz": {
+    "ad": "Quetzalcoatlus",
+    "rol": "Dev uçan (kapıp götürür)",
+    "maliyet": 170,
+    "hasar": 30,
+    "atisAraligi": 1.5,
+    "menzil": 170,
+    "hedef": [
+      "kara",
+      "hava"
+    ],
+    "slot": "cati",
+    "ozel": "Hayvanı kapıp yolun gerisine taşır (bosslar hariç); uçanlara 2 kat hasar",
+    "yukseltme": [
+      "Uzun Kanat: daha uzağa taşır, uçanlara 2,5 kat",
+      "Çifte Kapış: 2 hayvanı birden kapar"
+    ],
+    "level": 18
   }
 }

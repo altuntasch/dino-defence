@@ -10,6 +10,16 @@
 > Parasaurolophus (boru sesi aurası), Ankylosaurus (yavaşlatan zırhlı duvar), Therizinosaurus (çoklu pençe), Carnotaurus (hızlılara karşı, hücum);
 > bosslar Dev Balon Koç, Borsa Boğası (hızı inip çıkar), Orman Mandası (iyileşir), Misk Öküzü.
 > Ölçüm: Balon Vadisi 0·9·10–13·20, Fener Limanı 0·0·14·9, Yağmur Ormanı 0·10·16·14, Kuzey Buzulu 0·10·16·0.
+>
+> **Paket 3 uygulandı (2. Perde tamam):** 17 Mantar Ormanı (dokunulan zıplatan mantarlar, dinoları uyutan sporlar), 18 Yüzen Adalar (bulut yuvaları,
+> rüzgâr hayvanları geri savurur, uçan keçiler), 19 Kristal Mağaralar (karanlık, menzil veren ışık kristalleri, yeraltı nehrinde sallar, yarasalar),
+> 20 Ateş Dağı Demirhanesi (maden arabaları, lav kenarı yuvaları %20 hızlı, demir miğferli öküzler, iki aşamalı final bossu);
+> **Quetzalcoatlus** (dev uçan: hayvanı kapıp yolun gerisine taşır, uçanlara 2 kat); uykucu domuz, uçan keçi, yarasa, demir miğferli öküz;
+> bosslar Dev Yaban Domuzu, Bulut Koçu, Kristal Kabuklu Kaplumbağa, Ocak Bekçisi Bizon.
+> **Düzeltme:** 11, 13, 14, 15, 16. bölümlerde ikinci yol ana yola bağlanmıyordu; o yoldan gelen hayvanlar haritanın ortasında "sızıp" yumurta götürüyordu
+> (Piramitler'deki "yumurta kendi kendine gidiyor" şikâyeti). Artık yollar ana yola bağlanır; bu bölümlerin can ayarı yeniden yapıldı.
+> Ölçüm (yeni yollarla): Piramitler 0·4–5·16–20·14–16, Venedik 0·8·14·20, Balon Vadisi 0·3·18·19, Fener Limanı 0·10·20·16, Yağmur Ormanı 0·14·10–12·10–16,
+> Kuzey Buzulu 0·14·20·16, Mantar Ormanı 0·5·16·20, Yüzen Adalar 0·10·20·20, Kristal Mağaralar 0·5·14·12, Ateş Dağı 0·0·20·20.
 
 1. Perde: 10 bölüm (Türkiye + Londra + fantastik/uzay). 2. Perde: dünyadan ünlü yerler ve özgün fantastik diyarlar.
 3. Perde (21–30) sonra tasarlanacak; toplam 30 bölüm.

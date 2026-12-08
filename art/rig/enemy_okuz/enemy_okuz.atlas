@@ -1,0 +1,15 @@
+enemy_okuz.png
+size:1024,292
+filter:Linear,Linear
+shadow
+bounds:0,228,356,64
+leg_back
+bounds:526,0,104,124
+tail
+bounds:468,0,56,144
+body
+bounds:178,0,288,186
+leg_front
+bounds:632,0,104,116
+head
+bounds:0,0,176,226

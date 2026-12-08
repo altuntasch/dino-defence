@@ -200,9 +200,29 @@
         "h": 128
       }
     },
-    "dino_raptor": {
+    "dino_quetz": {
       "frame": {
         "x": 512,
+        "y": 128,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "dino_raptor": {
+      "frame": {
+        "x": 640,
         "y": 128,
         "w": 128,
         "h": 128
@@ -222,8 +242,8 @@
     },
     "dino_spino": {
       "frame": {
-        "x": 640,
-        "y": 128,
+        "x": 0,
+        "y": 256,
         "w": 128,
         "h": 128
       },
@@ -242,7 +262,7 @@
     },
     "dino_stego": {
       "frame": {
-        "x": 0,
+        "x": 128,
         "y": 256,
         "w": 128,
         "h": 128
@@ -262,7 +282,7 @@
     },
     "dino_theri": {
       "frame": {
-        "x": 128,
+        "x": 256,
         "y": 256,
         "w": 128,
         "h": 128
@@ -282,7 +302,7 @@
     },
     "dino_trex": {
       "frame": {
-        "x": 256,
+        "x": 384,
         "y": 256,
         "w": 128,
         "h": 128
@@ -302,7 +322,7 @@
     },
     "dino_trike": {
       "frame": {
-        "x": 384,
+        "x": 512,
         "y": 256,
         "w": 128,
         "h": 128
@@ -322,7 +342,7 @@
     },
     "enemy_antilop": {
       "frame": {
-        "x": 512,
+        "x": 640,
         "y": 256,
         "w": 128,
         "h": 128
@@ -342,8 +362,8 @@
     },
     "enemy_bizon": {
       "frame": {
-        "x": 640,
-        "y": 256,
+        "x": 0,
+        "y": 384,
         "w": 128,
         "h": 128
       },
@@ -362,7 +382,7 @@
     },
     "enemy_dana": {
       "frame": {
-        "x": 0,
+        "x": 128,
         "y": 384,
         "w": 128,
         "h": 128
@@ -382,7 +402,27 @@
     },
     "enemy_deve": {
       "frame": {
-        "x": 128,
+        "x": 256,
+        "y": 384,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_domuz": {
+      "frame": {
+        "x": 384,
         "y": 384,
         "w": 128,
         "h": 128
@@ -402,7 +442,7 @@
     },
     "enemy_guvercin": {
       "frame": {
-        "x": 256,
+        "x": 512,
         "y": 384,
         "w": 128,
         "h": 128
@@ -422,7 +462,7 @@
     },
     "enemy_hindi": {
       "frame": {
-        "x": 384,
+        "x": 640,
         "y": 384,
         "w": 128,
         "h": 128
@@ -442,8 +482,8 @@
     },
     "enemy_horoz": {
       "frame": {
-        "x": 512,
-        "y": 384,
+        "x": 0,
+        "y": 512,
         "w": 128,
         "h": 128
       },
@@ -462,8 +502,28 @@
     },
     "enemy_kapibara": {
       "frame": {
-        "x": 640,
-        "y": 384,
+        "x": 128,
+        "y": 512,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_kaplumbaga": {
+      "frame": {
+        "x": 256,
+        "y": 512,
         "w": 128,
         "h": 128
       },
@@ -482,7 +542,7 @@
     },
     "enemy_kartal": {
       "frame": {
-        "x": 0,
+        "x": 384,
         "y": 512,
         "w": 128,
         "h": 128
@@ -502,7 +562,7 @@
     },
     "enemy_koyun": {
       "frame": {
-        "x": 128,
+        "x": 512,
         "y": 512,
         "w": 128,
         "h": 128
@@ -522,7 +582,7 @@
     },
     "enemy_kuzu": {
       "frame": {
-        "x": 256,
+        "x": 640,
         "y": 512,
         "w": 128,
         "h": 128
@@ -542,66 +602,6 @@
     },
     "enemy_marti": {
       "frame": {
-        "x": 384,
-        "y": 512,
-        "w": 128,
-        "h": 128
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 128,
-        "h": 128
-      },
-      "sourceSize": {
-        "w": 128,
-        "h": 128
-      }
-    },
-    "enemy_ordek": {
-      "frame": {
-        "x": 512,
-        "y": 512,
-        "w": 128,
-        "h": 128
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 128,
-        "h": 128
-      },
-      "sourceSize": {
-        "w": 128,
-        "h": 128
-      }
-    },
-    "enemy_rengeyigi": {
-      "frame": {
-        "x": 640,
-        "y": 512,
-        "w": 128,
-        "h": 128
-      },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": {
-        "x": 0,
-        "y": 0,
-        "w": 128,
-        "h": 128
-      },
-      "sourceSize": {
-        "w": 128,
-        "h": 128
-      }
-    },
-    "enemy_tavuk": {
-      "frame": {
         "x": 0,
         "y": 640,
         "w": 128,
@@ -620,7 +620,7 @@
         "h": 128
       }
     },
-    "enemy_tilki": {
+    "enemy_okuz": {
       "frame": {
         "x": 128,
         "y": 640,
@@ -640,7 +640,7 @@
         "h": 128
       }
     },
-    "prop_in": {
+    "enemy_ordek": {
       "frame": {
         "x": 256,
         "y": 640,
@@ -660,10 +660,130 @@
         "h": 128
       }
     },
-    "prop_yuva": {
+    "enemy_rengeyigi": {
       "frame": {
         "x": 384,
         "y": 640,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_tavuk": {
+      "frame": {
+        "x": 512,
+        "y": 640,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_tilki": {
+      "frame": {
+        "x": 640,
+        "y": 640,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_ucankeci": {
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "enemy_yarasa": {
+      "frame": {
+        "x": 128,
+        "y": 768,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "prop_in": {
+      "frame": {
+        "x": 256,
+        "y": 768,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "prop_yuva": {
+      "frame": {
+        "x": 384,
+        "y": 768,
         "w": 128,
         "h": 128
       },
@@ -687,7 +807,7 @@
     "format": "RGBA8888",
     "size": {
       "w": 768,
-      "h": 768
+      "h": 896
     },
     "scale": "1"
   }

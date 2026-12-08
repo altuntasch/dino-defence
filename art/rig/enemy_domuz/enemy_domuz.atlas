@@ -1,0 +1,15 @@
+enemy_domuz.png
+size:1024,250
+filter:Linear,Linear
+shadow
+bounds:654,0,340,64
+leg_back
+bounds:442,0,108,104
+tail
+bounds:0,194,52,56
+body
+bounds:172,0,268,180
+leg_front
+bounds:552,0,100,100
+head
+bounds:0,0,170,192

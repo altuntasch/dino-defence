@@ -185,5 +185,60 @@
     "yumurtaKaybi": 2,
     "katman": "kara",
     "ozel": "Çok hızlı sürü; kardan etkilenmez"
+  },
+  "domuz": {
+    "ad": "Uykucu Domuz",
+    "tier": 4,
+    "can": 260,
+    "hiz": 34,
+    "zirh": 1,
+    "odul": 16,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Ara ara yolda uyur: uyurken kalın yağı hasarı %50 azaltır; uyanınca koşar"
+  },
+  "yarasa": {
+    "ad": "Yarasa",
+    "tier": 2,
+    "can": 50,
+    "hiz": 52,
+    "zirh": 0,
+    "odul": 6,
+    "yumurtaKaybi": 1,
+    "katman": "hava",
+    "ozel": "Uçan sürü: karanlıkta yalnız uçanlara yetişen dinolar vurur"
+  },
+  "okuz": {
+    "ad": "Demir Miğferli Öküz",
+    "tier": 7,
+    "can": 520,
+    "hiz": 28,
+    "zirh": 6,
+    "odul": 45,
+    "yumurtaKaybi": 3,
+    "katman": "kara",
+    "ozel": "Zırh 6, itilemez; canı yarıya inince miğferi düşer (zırh 2)"
+  },
+  "ucankeci": {
+    "ad": "Uçan Keçi",
+    "tier": 4,
+    "can": 120,
+    "hiz": 44,
+    "zirh": 1,
+    "odul": 12,
+    "yumurtaKaybi": 2,
+    "katman": "hava",
+    "ozel": "Kanatlı keçi: düz uçarak gelir"
+  },
+  "kaplumbaga": {
+    "ad": "Kristal Kabuklu Kaplumbağa",
+    "tier": 9,
+    "can": 1800,
+    "hiz": 18,
+    "zirh": 5,
+    "odul": 280,
+    "yumurtaKaybi": 6,
+    "katman": "kara",
+    "ozel": "Kristal kabuk 500 hasarı emer; kırılınca kaplumbağa sersemler"
   }
 }

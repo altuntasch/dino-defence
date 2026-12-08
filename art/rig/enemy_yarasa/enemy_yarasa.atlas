@@ -1,0 +1,15 @@
+enemy_yarasa.png
+size:1024,156
+filter:Linear,Linear
+shadow
+bounds:628,0,156,64
+wing_back
+bounds:0,0,208,156
+legs
+bounds:786,0,56,44
+body
+bounds:518,0,108,120
+wing_front
+bounds:210,0,208,156
+head
+bounds:420,0,96,140

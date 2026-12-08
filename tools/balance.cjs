@@ -4,7 +4,7 @@
 //   smartup: 5 dinodan sonra önce yükselt · SPEC: 3. seviyedeki dinoya 4. seviye uzmanlığı al (spec olan bölümlerde)
 // Kural: dino koymayan kaybeder, akıllı oyuncu kazanır; yeni birimler eski stratejilerin sonucunu bozmamalı.
 const {chromium}=require('playwright');const LVL=+process.env.LVL||2;const fs=require('fs');
-const COST={para:110,ankylo:130,theri:140,carno:130,spino:150,dilo:100,compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
+const COST={quetz:170,para:110,ankylo:130,theri:140,carno:130,spino:150,dilo:100,compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
 const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=0;const COST=${JSON.stringify(COST)};
  const R=(xs)=>xs.map(i=>[i,'raptor']);
  const PL={
@@ -23,6 +23,10 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
   14:{raptors:R([3,2,5,1,0,4,6]),mixed:[[3,'dilo'],[2,'ankylo'],[5,'raptor'],[7,'spino'],[1,'raptor'],[8,'ptera'],[4,'trike'],[6,'dilo'],[0,'raptor'],[9,'ptera']]},
   15:{raptors:R([3,1,4,7,2,0,5,6]),mixed:[[3,'theri'],[1,'raptor'],[8,'spino'],[7,'raptor'],[4,'para'],[2,'raptor'],[9,'ptera'],[5,'trike'],[0,'trex'],[6,'theri']]},
   16:{raptors:R([1,2,3,4,5,0,6,7]),mixed:[[1,'carno'],[2,'raptor'],[0,'ankylo'],[3,'stego'],[5,'raptor'],[4,'carno'],[8,'ptera'],[6,'trex'],[7,'trike']]},
+  17:{raptors:R([1,4,6,5,0,3,7]),mixed:[[1,'raptor'],[4,'theri'],[6,'raptor'],[5,'trike'],[0,'stego'],[8,'ptera'],[3,'para'],[7,'trex'],[2,'raptor']]},
+  18:{raptors:R([2,4,6,5,1,0,3]),mixed:[[2,'raptor'],[4,'raptor'],[10,'quetz'],[6,'dilo'],[5,'trike'],[9,'quetz'],[1,'stego'],[0,'raptor'],[3,'trex'],[7,'ptera']]},
+  19:{raptors:R([0,1,3,2,5,4,7]),mixed:[[0,'raptor'],[1,'dilo'],[3,'raptor'],[8,'spino'],[9,'quetz'],[2,'trike'],[5,'dilo'],[4,'stego'],[7,'trex'],[6,'raptor']]},
+  20:{raptors:R([3,4,1,5,2,0,6]),mixed:[[3,'raptor'],[4,'trike'],[1,'raptor'],[5,'carno'],[8,'quetz'],[2,'ankylo'],[0,'trex'],[6,'stego'],[7,'raptor']]},
   10:{raptors:R([1,5,2,6,4,0,3]),mixed:[[1,'raptor'],[5,'raptor'],[2,'trike'],[7,'ptera'],[6,'stego'],[4,'raptor'],[8,'ptera'],[9,'brachio'],[0,'raptor'],[3,'pachy']]},
  }[${LVL}];
  PL.none=[]; PL.smart=PL.smartup=PL.mixedup=PL.mixed;

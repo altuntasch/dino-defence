@@ -1,0 +1,15 @@
+enemy_kaplumbaga.png
+size:1024,402
+filter:Linear,Linear
+shadow
+bounds:624,0,388,64
+leg_back
+bounds:488,0,64,84
+tail
+bounds:0,350,64,52
+body
+bounds:0,0,328,348
+leg_front
+bounds:554,0,68,76
+head
+bounds:330,0,156,132

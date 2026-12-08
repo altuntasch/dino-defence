@@ -90,6 +90,15 @@
     "head",
     "fx"
   ],
+  "dino_quetz": [
+    "wing_back",
+    "wing_front",
+    "legs",
+    "body",
+    "neck",
+    "head",
+    "fx"
+  ],
   "dino_raptor": [
     "tail",
     "leg_back",
@@ -177,6 +186,13 @@
     "neck",
     "head"
   ],
+  "enemy_domuz": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "enemy_guvercin": [
     "wing_back",
     "tail",
@@ -201,6 +217,13 @@
   ],
   "enemy_kapibara": [
     "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
+  "enemy_kaplumbaga": [
+    "leg_back",
+    "tail",
     "body",
     "leg_front",
     "head"
@@ -231,6 +254,13 @@
     "wing_front",
     "head"
   ],
+  "enemy_okuz": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "enemy_ordek": [
     "body",
     "head",
@@ -256,6 +286,22 @@
     "leg_back",
     "body",
     "leg_front",
+    "head"
+  ],
+  "enemy_ucankeci": [
+    "wing_back",
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "wing_front",
+    "head"
+  ],
+  "enemy_yarasa": [
+    "wing_back",
+    "legs",
+    "body",
+    "wing_front",
     "head"
   ],
   "prop_in": [
