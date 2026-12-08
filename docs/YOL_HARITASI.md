@@ -60,15 +60,15 @@ güçlü yükseltme ve 4. seviye uzmanlık (9 dinonun hepsinde iki dal).
 | Bölüm | Dinolar | Yuva |
 |---|---|---|
 | 1 Orman | Raptor, Kompi, T-Rex, Stego | 9 |
-| 2 Londra | Raptor, Pachy, Stego, Trike, Brachio, Ptera | 9 |
-| 3 Volkan Adası | Raptor, Kompi, Trike, Ptera, Mosa | 10 |
+| 2 Londra | Raptor, T-Rex, Pachy, Stego, Trike, Brachio, Ptera | 9 |
+| 3 Volkan Adası | Raptor, T-Rex, Kompi, Trike, Ptera, Mosa | 10 |
 | 4 Ankara | Raptor, T-Rex, Stego, Trike, Ptera | 9 |
-| 5 İstanbul | Raptor, Stego, Trike, Ptera, Mosa | 9 |
-| 6 Beylerbeyi | Raptor, Stego, Pachy, Trike, Ptera, Mosa | 10 |
-| 7 Güneş Koyu | Raptor, Stego, Trike, Brachio, Ptera, Mosa | 10 |
-| 8 Karlı Zirve | Raptor, Kompi, Stego, Pachy, Trike, Brachio | 9 |
+| 5 İstanbul | Raptor, T-Rex, Stego, Trike, Ptera, Mosa | 9 |
+| 6 Beylerbeyi | Raptor, T-Rex, Stego, Pachy, Trike, Ptera, Mosa | 10 |
+| 7 Güneş Koyu | Raptor, T-Rex, Stego, Trike, Brachio, Ptera, Mosa | 10 |
+| 8 Karlı Zirve | Raptor, T-Rex, Kompi, Stego, Pachy, Trike, Brachio | 9 |
 | 9 Krallık Şatosu | Raptor, Stego, T-Rex, Trike, Ptera, Mosa | 10 |
-| 10 Titan | Raptor, Stego, Pachy, Trike, Ptera, Brachio | 10 |
+| 10 Titan | Raptor, T-Rex, Stego, Pachy, Trike, Ptera, Brachio | 10 |
 
 Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · az dino + yükseltme + uzmanlık):
 L1 0·12·18·16 · L2 0·12·15·18 · L3 0·14·14·20 · L4 0·0·16·16 · L5 0·14·16·13 · L6 0·10·14·20 · L7 0·10·17·19 ·
@@ -79,3 +79,5 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - T-Rex hedefe atılıp ısırır; canı azalmış küçükleri yakalayıp sallar ve geri fırlatır. Stego kuyruğunu görünür yayla savurur, her 3. savuruşta 3 diken fırlatır.
   Brachio'nun ezmesi çatlak ve şok dalgası bırakır, dibine sokulana kuyruk kamçısı atar. Denge ölçümünde fark rastgelelik sınırında.
 - 3D / daha zengin görsel için yol: [`GORSEL_YOL.md`](GORSEL_YOL.md).
+
+- T-Rex oyunun simge dinosu olduğu için her bölümde var (sonradan eklendi).
