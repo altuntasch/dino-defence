@@ -478,7 +478,9 @@ const EN_DICT = {
   "Yükleniyor…": "Loading…",
   "Veritabanına ulaşılamadı.": "Couldn't reach the database.",
   "Henüz geri bildirim yok.": "No feedback yet.",
-  "Okunamadı.": "Couldn't read it."
+  "Okunamadı.": "Couldn't read it.",
+  "Geri bildirim henüz kurulmadı.": "Feedback isn't set up yet.",
+  "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

@@ -2853,6 +2853,9 @@ $('b-nextlv').onclick = () => startLevel(LV.id + 1);
 $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; document.body.classList.add('menu'); renderLevels(); $('ov-intro').classList.add('open'); };
 // ===================================================================== geri bildirim (Claude sayfasının veritabanına yazılır; Playables sürümünde kapalı)
 const FB_ON = true;
+// Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
+const FB_URL = '';
+const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
 const BUILD = '__BUILD__';
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = 'hata', fbShot = '', fbWasPaused = false, fbFromPause = false;
@@ -2877,12 +2880,21 @@ async function fbSend() {
   const text = $('fb-text').value.trim(), name = $('fb-name').value.trim(), msg = $('fb-msg');
   if (!text && fbCat !== 'sevdim') { msg.textContent = tt('Birkaç kelime yazar mısın?'); return; }
   $('b-fb-send').disabled = true; msg.textContent = tt('Gönderiliyor…'); store.set('dd-fbname', name);
+  const item = { t: Date.now(), cat: fbCat, text: text.slice(0, 600), name: name.slice(0, 40), img: $('fb-useimg').checked ? fbShot : '', ...fbContext() };
+  if (!FB_CLAUDE) {
+    if (!FB_URL) { msg.textContent = tt('Geri bildirim henüz kurulmadı.'); $('b-fb-send').disabled = false; return; }
+    try { // no-cors: yanıt okunamaz; ağ hatası yoksa ulaştı sayılır
+      await fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
+      msg.textContent = tt('Teşekkürler! Geri bildirimin ulaştı. 🦖'); sfx('coin'); setTimeout(fbClose, 1400);
+    } catch (e) { msg.textContent = tt('Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?'); $('b-fb-send').disabled = false; }
+    return;
+  }
   const db = await cap('db'), user = await cap('user');
   if (!db || !user) { msg.textContent = tt('Gönderilemedi: geri bildirim yalnız Claude bağlantısından açınca çalışır (oturum açık olmalı).'); $('b-fb-send').disabled = false; return; }
   try {
     const id = await user.id(), ref = db.doc('fb/' + id), snap = await ref.get(); // önce oku, sonra ekle (aynı kişinin önceki bildirimleri korunur)
     const items = snap.exists ? [...(snap.data().items || [])] : [];
-    items.push({ t: Date.now(), cat: fbCat, text: text.slice(0, 600), name: name.slice(0, 40), img: $('fb-useimg').checked ? fbShot : '', ...fbContext() });
+    items.push(item);
     while (items.length > 15) items.shift(); // belge boyutu sınırı: kişi başı son 15 bildirim
     await ref.set({ items, updated: Date.now() });
     msg.textContent = tt('Teşekkürler! Geri bildirimin ulaştı. 🦖'); sfx('coin'); setTimeout(fbClose, 1400);
@@ -2912,7 +2924,7 @@ if (FB_ON && !YT) {
   $('b-fb-t').onclick = fbOpen; $('b-fb-p').onclick = () => { $('ov-pause').classList.remove('open'); fbFromPause = true; fbOpen(); };
   $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend; $('b-fbl-close').onclick = () => $('ov-fbl').classList.remove('open'); $('b-fb-list').onclick = fbList;
   $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x === b)); });
-  cap('user').then(async (u) => { if (u && (await u.isOwner().catch(() => false))) $('b-fb-list').style.display = ''; });
+  if (FB_CLAUDE) cap('user').then(async (u) => { if (u && (await u.isOwner().catch(() => false))) $('b-fb-list').style.display = ''; });
 } else { $('b-fb-t').style.display = 'none'; $('b-fb-p').style.display = 'none'; }
 function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
