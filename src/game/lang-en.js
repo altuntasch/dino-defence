@@ -56,6 +56,8 @@ const EN_DICT = {
   "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
   "Kazandığın bölümler: hayvanlar %20 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 20% stronger and 2 extra waves. Win to earn 🛡️.",
   "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
+  "En iyi deneyim için telefonu yatay tut": "Best played with your phone sideways",
+  "✓ Alındı": "✓ Owned",
   // ---- 2. Perde
   "Piramitler": "Pyramids", "Çöl, Nil, gizli geçit, kum fırtınası": "Desert, Nile, secret passage, sandstorm", "Piramit tepesi": "Pyramid top",
   "Venedik": "Venice", "Kanallar, gondollar, kalkan köprüler, güvercinler": "Canals, gondolas, lifting bridges, pigeons", "Çan kulesi": "Bell tower",

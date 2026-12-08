@@ -103,3 +103,8 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - Önemli düzeltme: tükürük, Stego dikenleri, T-Rex'in yakala-fırlat hamlesi, Kuyruk Fırtınası, çığ, büyük dalga ve **meteor** gerçek saatle
   çalışıyordu (duraklatma ve 2× hızla uyumsuz; denge botunda hiç uygulanmıyordu). Hepsi oyun zamanına geçti; bölümler yeniden ölçüldü:
   dino yok her yerde 0; yalnız raptor 2–13; akıllı oyuncu 9–20; yükseltmeli 6–20. Ankara, İstanbul, Şato ve Titan'da düşman canı ayarlandı.
+
+## Cila (Aralık 2026)
+- Yükseltme kutlaması (ışık sütunu, kıvılcım, beyaz parlama, yazılar, replik) yalnız ilk 3 yükseltmede ve 4. seviyede; sonrası kısa büyüme + küçük halka.
+- Açılışta "En iyi deneyim için telefonu yatay tut" notu (dik ekranda sarı rozet).
+- Yeni SVG logo (DINO / DEFENCE, pençe izleri, çatlak yumurta); Dino Kampı gece gökyüzü temalı: büyük yıldız sayacı, ilerleme çubuğu, simgeli kartlar, "Alındı" kurdelesi.
