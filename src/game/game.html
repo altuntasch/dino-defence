@@ -104,6 +104,20 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lv small{font-size:.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
 .lv .st{float:none;display:block;font-size:.9em}
 #sheet .spec.a{background:#ffe2c2;border-color:#b0561a}#sheet .spec.b{background:#e8dcff;border-color:#5a3aa0}#sheet .spec.sel{outline:calc(var(--k)*5px) solid #ffd34a}
+#b-camp{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
+.lv.locked img{filter:grayscale(1) brightness(.75)}.lv.locked{opacity:.75;position:relative}.lv.locked b::before{content:"🔒 "}
+.perks{display:flex;flex-wrap:wrap;gap:calc(var(--k)*14px);justify-content:center;margin:calc(var(--k)*14px) 0}
+.perk{display:flex;flex-direction:column;align-items:center;width:calc(var(--k)*230px);min-width:110px;padding:calc(var(--k)*12px);border-radius:calc(var(--k)*18px);
+ border:calc(var(--k)*4px) solid var(--ink);background:#fff7e2;font-size:.9em;line-height:1.15;gap:.25em;box-sizing:border-box}
+.perk.own{background:#e2f5d0}.perk.no{opacity:.55}.perk b{font-size:1.15em}.perk .i{font-size:2.2em;line-height:1}.perk img{height:calc(var(--k)*90px);min-height:44px;width:auto;transform:scaleX(-1)}
+.perk .c{font-weight:800;color:#b07a10}
+#einfo{position:absolute;left:50%;top:calc(var(--k)*110px);transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*14px);padding:calc(var(--k)*8px) calc(var(--k)*20px);font-size:.8em;line-height:1.15;z-index:3;pointer-events:none}
+#einfo.show{display:flex}#einfo .th{height:calc(var(--k)*76px);transform:scaleX(-1)}#einfo .hp{display:block;width:calc(var(--k)*200px);height:calc(var(--k)*12px);background:#2a1a12;border-radius:6px;overflow:hidden;margin:.2em 0}
+#einfo .hp i{display:block;height:100%;background:#7cd04a}#einfo .ct img{height:calc(var(--k)*44px);vertical-align:middle;transform:scaleX(-1)}#einfo small{opacity:.85}
+#tut{position:absolute;left:0;top:0;display:none;pointer-events:none;z-index:4}
+#tut .hand{position:absolute;left:0;top:0;font-size:calc(var(--k)*70px);transform:translate(-30%,0);animation:tap 0.9s ease-in-out infinite;filter:drop-shadow(0 3px 0 #2a1a12)}
+#tut .tl{position:absolute;left:0;top:calc(var(--k)*80px);transform:translateX(-50%);white-space:nowrap;padding:calc(var(--k)*6px) calc(var(--k)*16px);font-size:.85em}
+@keyframes tap{0%,100%{transform:translate(-30%,0)}50%{transform:translate(-30%,calc(var(--k)*-16px))}}
 #b-fs2,#b-lang{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
 .fsnote{font-size:.62em;margin:.4em 0 0;opacity:.75}
 .stars{font-size:2.6em;letter-spacing:.1em;line-height:1.1}
@@ -159,14 +173,20 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <div id="toast" class="pill"></div>
     <div id="banner"></div>
     <div id="hint" class="pill">Boş yuvaya dokun</div>
+    <div id="einfo" class="pill"></div>
+    <div id="tut"><span class="hand">👆</span><span class="pill tl"></span></div>
   </div>
   <div class="ov open" id="ov-intro"><div class="panel">
     <h1>🦖 Dino Defence</h1>
     <h2>Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.</h2>
     <div class="levels" id="levels"></div>
-    <div class="endbtns"><button class="btn" id="b-fs2">⛶ Tam ekran</button><button class="btn" id="b-lang">🌐 English</button></div>
-    <p class="fsnote" id="fsnote">Prototip: tüm leveller açık.</p>
+    <div class="endbtns"><button class="btn hot" id="b-camp">⭐ Dino Kampı</button><button class="btn" id="b-fs2">⛶ Tam ekran</button><button class="btn" id="b-lang">🌐 English</button></div>
+    <p class="fsnote" id="fsnote"></p>
   </div></div>
+  <div class="ov" id="ov-camp"><div class="panel"><h1>⭐ Dino Kampı</h1><p id="camp-sub" style="margin:.3em 0;font-weight:800;color:#7a5a2a"></p><div class="perks" id="perks"></div>
+    <div class="endbtns"><button class="btn" id="b-camp-reset">Sıfırla</button><button class="btn hot" id="b-camp-close">Tamam</button></div></div></div>
+  <div class="ov" id="ov-newdino"><div class="panel"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
+    <div class="endbtns"><button class="btn hot" id="b-newdino">Hadi başlayalım ▶</button></div></div></div>
   <div class="ov" id="ov-pause"><div class="panel"><h1>Duraklatıldı</h1><p></p>
     <div class="endbtns"><button class="btn hot" id="b-resume">Devam ▶</button><button class="btn" id="b-restart2">Baştan başla</button><button class="btn" id="b-menu2">Level seçimi</button></div></div></div>
   <div class="ov" id="ov-end"><div class="panel"><h1 id="end-title"></h1><div class="stars" id="end-stars"></div><p id="end-text"></p>
@@ -245,7 +265,7 @@ const INTRO = {
 };
 /*__LANG__*/
 const MODES = { ilk: 'İlk', guclu: 'En güçlü', hizli: 'En hızlı', yakin: 'En yakın' };
-const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2));
+const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2) * (hasPerk('train') ? 0.9 : 1));
 
 const LEVELS = [
   { id: 1, name: 'Balta Girmemiş Orman', sub: 'Öğretici · iki patika, nehir köprüsü', bg: 'level1_bg', start: 250, hpMul: 1,
@@ -266,7 +286,7 @@ const LEVELS = [
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 165], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
     nest: { x: 612, y: 326 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'pachy', 'stego', 'trike', 'brachio', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'trex', 'stego', 'trike', 'brachio', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 340, y: 102, ix: 357, iy: 84 }, { x: 460, y: 212, ix: 478, iy: 196 }],
     metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3, tube: true },
     startTip: 'Yeni: çatılara Pteranodon, parka Brachiosaurus! 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
@@ -660,6 +680,24 @@ function setLang(l) {
   const seen = new Set(); for (const o of [DINOS, ENEM, INTRO, LEVELS, TK, LINES, MODES]) xlate(o, seen);
   xlateDom(document.body); $('b-lang').textContent = '🌐 Türkçe';
 }
+// ---- ilerleme: bölümler sırayla açılır (adres çubuğuna ?tum=1 hepsini açar), yıldızla Dino Kampı güçlendirmeleri
+const ALLOPEN = /[?&]tum=1/.test(location.search);
+const unlocked = (id) => ALLOPEN || id === 1 || best.get(id - 1) > 0;
+const PERKS = [
+  { k: 'amber', i: '🟠', ad: 'Kehribar Kesesi', d: 'Her bölüme +40 kehribarla başla.', c: 3 },
+  { k: 'meteor', i: '☄️', ad: 'Büyük Meteor', d: 'Meteor %30 daha güçlü, 5 sn daha erken hazır.', c: 4 },
+  { k: 'roar', i: '📣', ad: 'Güçlü Ses Telleri', d: 'Kükreme 10 sn daha erken hazır.', c: 3 },
+  { k: 'hero', i: '🦕', ad: 'Güçlü Anne', d: 'Anne Dino\'nun canı +%25.', c: 3 },
+  { k: 'train', i: '🎓', ad: 'Usta Eğitmen', d: 'Yükseltmeler %10 ucuz.', c: 5 },
+];
+const perks = () => new Set((store.get('dd-perks') || '').split(',').filter(Boolean));
+const hasPerk = (k) => perks().has(k);
+const starsLeft = () => totalStars() - PERKS.filter((p) => perks().has(p.k)).reduce((a, p) => a + p.c, 0);
+function renderCamp() {
+  const own = perks(), left = starsLeft();
+  $('camp-sub').textContent = (LANG === 'en' ? `Stars to spend: ${left} ⭐ (earn more by winning levels)` : `Harcanabilir yıldız: ${left} ⭐ (bölüm kazandıkça artar)`);
+  $('perks').innerHTML = PERKS.map((p) => `<button class="btn perk ${own.has(p.k) ? 'own' : left < p.c ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b><span>${esc(tt(p.d))}</span><span class="c">${own.has(p.k) ? '✓' : p.c + ' ⭐'}</span></button>`).join('');
+}
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 
 // ===================================================================== Phaser sahnesi
@@ -766,6 +804,7 @@ class Play extends Phaser.Scene {
 
 // ===================================================================== simülasyon
 function step(dt) {
+  if (G.hold) return; // öğretici: ilk dino konana kadar zaman durur
   G.time += dt;
   G.meteorT = Math.max(0, G.meteorT - dt); G.roarT = Math.max(0, G.roarT - dt);
   G.fruits.forEach((f) => { if (f.t > 0) { f.t -= dt; if (f.t <= 0) drawFruits(); } });
@@ -1277,7 +1316,7 @@ function heroHome() {
 }
 function initHero() {
   const home = heroHome();
-  const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0], max: HERO.hp[0], dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
+  const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), max: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
   h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.3).play('idle');
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
   h.g = scene.add.graphics().setDepth(9060);
@@ -1290,7 +1329,7 @@ function heroDown() {
   h.rig.container.setVisible(false); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
 }
 function heroLevel() {
-  const h = G.hero; h.lv++; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1]; h.hp = Math.max(h.hp, h.max * k);
+  const h = G.hero; h.lv++; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (hasPerk('hero') ? 1.25 : 1); h.hp = Math.max(h.hp, h.max * k);
   sfx('up'); setTimeout(() => sfx('roar', 0.5), 150); ring(h.x, h.y, 50, 0xffd34a);
   popText(h.x, h.y - 80, 'ANNE DİNO SV ' + h.lv + '!', '#ffd34a', 28);
 }
@@ -1686,16 +1725,16 @@ function updateShot(s, dt) {
 
 // ---- yetenekler ve çevre
 function castMeteor(x, y) {
-  G.aiming = false; scene.aimG.clear(); G.meteorT = 35; updateUI();
+  G.aiming = false; scene.aimG.clear(); G.meteorT = hasPerk('meteor') ? 30 : 35; updateUI();
   const r = scene.add.image((x - 80) * U, (y - 160) * U, 'rock').setDepth(9500).setScale(1.4);
   scene.tweens.add({ targets: r, x: x * U, y: y * U, duration: 550, ease: 'Quad.In', onComplete: () => {
     r.destroy(); scene.cameras.main.shake(250, 0.012); sfx('boom'); ring(x, y, 45, 0xff8a3a); ring(x, y, 30, 0xffd34a); burst(x, y, 0xff8a3a, 12);
-    for (const e of [...G.enemies]) if (targetable(e) && Math.hypot(e.x - x, e.y - y) < 45) damage(e, 150);
+    for (const e of [...G.enemies]) if (targetable(e) && Math.hypot(e.x - x, e.y - y) < 45) damage(e, hasPerk('meteor') ? 195 : 150);
   } });
 }
 function roar() {
   if (G.roarT > 0 || !G.running) return;
-  G.roarT = 50; sfx('roar'); scene.cameras.main.shake(400, 0.008);
+  G.roarT = hasPerk('roar') ? 40 : 50; sfx('roar'); scene.cameras.main.shake(400, 0.008);
   ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('ANNE DİNO KÜKREDİ!');
   for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = back(e, 30); }
   updateUI();
@@ -1990,6 +2029,11 @@ function onTap(p) {
   if (!G.running || G.paused || G.over) return;
   const x = p.worldX / U, y = p.worldY / U;
   if (G.aiming) return castMeteor(x, y);
+  if (!G.rallyPick && !(G.hero && G.hero.sel)) { // düşmana dokun: bilgi kartı (yuva ya da Anne Dino daha yakınsa onlar seçilir)
+    let ed = 22, en = null; for (const e of G.enemies) { if (!targetable(e)) continue; const k = Math.hypot(x - e.x, y - (e.y - 10)); if (k < ed) { ed = k; en = e; } }
+    const sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y))), h = G.hero, hd = h && !h.dead ? Math.hypot(x - h.x, y - (h.y - 14)) : 1e9;
+    if (en && sd > ed && hd > ed) { enemyInfo(en); return; }
+  }
   if (heroTap(x, y)) return;
   if (G.rallyPick) { const d = G.rallyPick, p = rallyNear(d, x, y); G.rallyPick = null; scene.rangeG.clear(); if (!p) return toast('Menzilde yol yok'); d.rally = { x: p.x, y: p.y }; d.units.forEach(freeUnit); ring(p.x, p.y, 18, 0x7cc05a); popText(p.x, p.y - 30, '📍', '#fffaf0', 26); sfx('whistle'); return; }
   if (LV.log && !G.logCleared && Math.hypot(x - LV.log.x, y - LV.log.y) < 40) return clearLog();
@@ -2086,6 +2130,48 @@ function updateGuides(dt) {
     mk.rg.clear().fillStyle(a.water ? 0x2b6fa8 : 0xb0561a, 0.85).lineStyle(4, 0x2a1a12, 1).fillCircle(0, 0, 26).strokeCircle(0, 0, 26).lineStyle(4, col, 0.9).strokeCircle(0, 0, 34);
   }
 }
+// ---- düşman bilgi kartı
+const COUNTER = { tavuk: ['raptor', 'compy'], horoz: ['raptor', 'trex'], hindi: ['trex', 'raptor'], koyun: ['stego'], kuzu: ['stego', 'brachio', 'compy'], dana: ['trike'],
+  antilop: ['ptera', 'raptor'], bizon: ['trike', 'trex'], ordek: ['mosa', 'raptor', 'ptera'], sal: ['mosa'], feribot: ['mosa'], kaptan: ['trike', 'trex'], devhoroz: ['trex'],
+  rodeo: ['trike', 'trex'], tiftik: ['stego'], devkeci: ['stego', 'trike'], vapur: ['mosa'], manda: ['mosa', 'trike'], kayik: ['mosa'], koc: ['stego', 'trike'],
+  devordek: ['mosa'], pedalo: ['mosa'], dagkeci: ['ptera', 'raptor'], yak: ['stego', 'trike'], sovalye: ['trike'], karasovalye: ['trike', 'trex'], roket: ['raptor', 'ptera'], ayinek: ['pachy', 'trike'] };
+let einfoT = 0, einfoE = null;
+function enemyInfo(e) {
+  einfoE = e; einfoT = performance.now(); ring(e.x, e.y - 6, 20, 0xffd34a);
+  const d = e.def, key = 'enemy_' + (d.sprite || e.type), img = d.raft ? '' : `<img alt="" class="th" src="${ASSETS.thumbs[key]}">`;
+  const ct = (COUNTER[e.type] || ['raptor']).filter((t) => LV.dinos.includes(t)); const EN = LANG === 'en';
+  const stats = [`⚔ ${EN ? 'armor' : 'zırh'} ${e.armor}`, e.woolMax ? `🧶 ${EN ? 'wool' : 'yün'} ${Math.round(e.shield)}` : '', `👟 ${e.speed}`, `🥚 -${d.yumurtaKaybi}`].filter(Boolean).join(' · ');
+  $('einfo').innerHTML = `${img}<div><b>${d.boss ? '👑 ' : ''}${esc(d.ad)}</b> <small>${Math.ceil(e.hp)}/${e.max}</small><span class="hp"><i style="width:${Math.max(0, e.hp / e.max * 100)}%"></i></span><small>${stats}</small>
+    ${ct.length ? `<div class="ct">${EN ? 'Good against it:' : 'İyi gelir:'} ${ct.map((t) => `<img alt="" title="${esc(DINOS[t].ad)}" src="${ASSETS.thumbs['dino_' + t]}">`).join('')}</div>` : ''}</div>`;
+  $('einfo').classList.add('show');
+}
+setInterval(() => { // kart açıkken canı günceller; 4 sn sonra ya da hayvan gidince kapanır
+  if (!einfoE) return; const e = einfoE, el = $('einfo');
+  if (e.gone || performance.now() - einfoT > 4000) { el.classList.remove('show'); einfoE = null; return; }
+  const bar = el.querySelector('.hp i'), sm = el.querySelector('small'); if (bar) bar.style.width = Math.max(0, e.hp / e.max * 100) + '%'; if (sm) sm.textContent = `${Math.ceil(Math.max(0, e.hp))}/${e.max}`;
+}, 200);
+addEventListener('pointerdown', () => { if (einfoE && performance.now() - einfoT > 300) { $('einfo').classList.remove('show'); einfoE = null; } }, true);
+// ---- ilk bölüm öğreticisi: parmak işaretiyle adım adım (bir kez)
+let tutI = null;
+function tutStart() {
+  if (store.get('dd-tut') === 'done' || LV.id !== 1 || tutI) return;
+  G.hold = true; hideHint(); let st = 0, d0 = null;
+  const show = (x, y, txt) => { const t = $('tut'); t.style.display = 'block'; t.style.left = x + 'px'; t.style.top = y + 'px'; t.querySelector('.tl').textContent = tt(txt); };
+  const atMap = (mx, my) => [(mx * U + OFFX()) * MAPK, MAPY + my * U * MAPK];
+  const atEl = (el) => { const r = el.getBoundingClientRect(), b = $('stage').getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height * 0.55]; };
+  tutI = setInterval(() => {
+    if (!G || LV.id !== 1 || G.over || !G.running) { clearInterval(tutI); tutI = null; $('tut').style.display = 'none'; return; }
+    const s0 = G.slots[LV.hintSlot], card = $('sheet').querySelector('[data-d="raptor"]');
+    if (st === 0) { if (G.dinos.length) st = 3; else if (card) st = 1; else show(...atMap(s0.x, s0.y), 'Boş yuvaya dokun'); }
+    if (st === 1) { if (!card) st = 0; else if (G.pick === 'raptor') st = 2; else show(...atEl(card), 'Raptor\'u seç'); }
+    if (st === 2) { if (G.dinos.length) st = 3; else if (!card) st = 0; else show(...atEl(card), 'Tekrar dokun: koy'); }
+    if (st === 3) { G.hold = false; if (G.waves[0].started) { st = 4; $('tut').style.display = 'none'; } else show(...atEl($('next')), 'Dalgayı başlat'); }
+    if (st === 4 && G.waves[0].cleared) { d0 = G.dinos[0]; st = d0 ? 5 : 7; }
+    if (st === 5) { if (!d0 || !G.dinos.includes(d0)) st = 7; else if ($('sheet').querySelector('[data-up]')) st = 6; else show(...atMap(d0.x, d0.y - 10), 'Dinoya dokun'); }
+    if (st === 6) { const up = $('sheet').querySelector('[data-up]'); if (d0.level >= 2) st = 7; else if (!up) st = 5; else show(...atEl(up), 'Yükselt: daha güçlü!'); }
+    if (st === 7) { clearInterval(tutI); tutI = null; $('tut').style.display = 'none'; store.set('dd-tut', 'done'); toast('Harika! Artık hazırsın. Yumurtaları koru! 🥚', 3000); }
+  }, 200);
+}
 function nextWave() { return G.waves.find((w) => !w.started); }
 $('next').onclick = () => {
   if (!G.running || G.paused) return;
@@ -2111,10 +2197,26 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 
 function renderLevels() {
   $('levels').innerHTML = LEVELS.map((L) => { const b = best.get(L.id);
-    return `<button class="btn lv" data-lv="${L.id}"><img alt="" src="${ASSETS.bgs[L.bg]}"><div><span class="st">${[1, 2, 3].map((i) => `<span class="${i <= b ? '' : 'off'}">⭐</span>`).join('')}</span>
+    return `<button class="btn lv ${unlocked(L.id) ? '' : 'locked'}" data-lv="${L.id}"><img alt="" src="${ASSETS.bgs[L.bg]}"><div><span class="st">${[1, 2, 3].map((i) => `<span class="${i <= b ? '' : 'off'}">⭐</span>`).join('')}</span>
       <b>${L.id} · ${esc(L.name)}</b><small>${esc(L.sub)}</small></div></button>`; }).join('');
 }
-$('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (b) startLevel(+b.dataset.lv); });
+$('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
+  if (!unlocked(id)) { const pv = LEVELS.find((l) => l.id === id - 1); $('fsnote').textContent = LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`; return; }
+  startLevel(id); });
+$('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
+$('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
+$('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
+$('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), own = perks();
+  if (own.has(p.k) || starsLeft() < p.c) return; own.add(p.k); store.set('dd-perks', [...own].join(',')); sfx('up'); renderCamp(); });
+// yeni dino tanıtımı: bu bölümde ilk kez görülen dinolar
+function newDinoCard() {
+  const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
+  if (!fresh.length) return false;
+  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t]; return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)}</b><span>${esc(d.rol)}</span><span style="opacity:.8">${esc(d.ozel)}</span><span class="c">🟠 ${d.maliyet}</span></div>`; }).join('');
+  fresh.forEach((t) => seen.add(t)); store.set('dd-seen-dinos', [...seen].join(','));
+  G.paused = true; $('ov-newdino').classList.add('open'); return true;
+}
+$('b-newdino').onclick = () => { $('ov-newdino').classList.remove('open'); G.paused = false; if (LV.id === 1 && typeof tutStart === 'function') tutStart(); };
 function startLevel(id) {
   unlockAudio();
   LV = LEVELS.find((l) => l.id === id) || LEVELS[0]; ROUTES = buildRoutes(LV);
@@ -2122,7 +2224,8 @@ function startLevel(id) {
   ['ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open'));
   if (G) closeSheet();
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
-  setTimeout(() => { updateUI(); showHint(); toast(LV.startTip, 4200); }, 50);
+  if (hasPerk('amber')) G.amber += 40;
+  setTimeout(() => { updateUI(); showHint(); toast(LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
 }
 
 let lastUI = '';

@@ -81,3 +81,12 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - 3D / daha zengin görsel için yol: [`GORSEL_YOL.md`](GORSEL_YOL.md).
 
 - T-Rex oyunun simge dinosu olduğu için her bölümde var (sonradan eklendi).
+
+## İlerleme ve anlaşılırlık (Aralık 2026)
+- Bölümler sırayla açılır (önceki bölümü kazanmak gerekir; adrese `?tum=1` eklenince hepsi açık).
+- Yeni dino kartı: bir dino ilk kez görüldüğünde bölüm başında tanıtılır. Tanıtım sırası: Orman (Raptor, T-Rex, Stego, Kompi) →
+  Londra (Trike, Ptera, Brachio) → Volkan Adası (Mosasaurus) → Beylerbeyi (Pachy). Pachy Londra'dan çıkarıldı (akıllı oyuncu 15 → 18).
+- Dino Kampı: toplam yıldızla kalıcı güçlendirmeler (Kehribar Kesesi 3⭐, Büyük Meteor 4⭐, Güçlü Ses Telleri 3⭐, Güçlü Anne 3⭐, Usta Eğitmen 5⭐); sıfırlanabilir.
+- Düşmana dokun: can, zırh, yün, hız, kaçarsa götüreceği yumurta ve o bölümde ona iyi gelen dinolar.
+- İlk bölümde parmakla öğretici (yuvaya dokun → Raptor'u seç → tekrar dokun → dalgayı başlat → dinoya dokun → yükselt); öğretici bitene kadar zaman durur, bir kez gösterilir.
+- 2. Perde fikirleri: [`YENI_BOLUMLER.md`](YENI_BOLUMLER.md).

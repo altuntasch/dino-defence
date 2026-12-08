@@ -9,7 +9,7 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
  const R=(xs)=>xs.map(i=>[i,'raptor']);
  const PL={
   1:{raptors:R([4,7,6,3,2,5,1,0]),mixed:[[4,'raptor'],[7,'raptor'],[3,'stego'],[6,'raptor'],[2,'compy'],[5,'trex'],[1,'raptor'],[0,'raptor']]},
-  2:{raptors:R([3,2,1,4,0,5]),mixed:[[3,'raptor'],[2,'raptor'],[8,'brachio'],[6,'ptera'],[1,'trike'],[4,'stego'],[5,'pachy'],[0,'raptor'],[7,'ptera']]},
+  2:{raptors:R([3,2,1,4,0,5]),mixed:[[3,'raptor'],[2,'raptor'],[8,'brachio'],[6,'ptera'],[1,'trike'],[4,'stego'],[5,'raptor'],[0,'raptor'],[7,'ptera']]},
   3:{raptors:R([1,2,3,0,4,6]),mixed:[[1,'raptor'],[2,'raptor'],[9,'mosa'],[6,'trike'],[7,'mosa'],[3,'compy'],[5,'ptera'],[0,'raptor'],[4,'raptor'],[8,'mosa']]},
   4:{raptors:R([1,2,3,4,0,5]),mixed:[[1,'raptor'],[2,'raptor'],[8,'trike'],[7,'ptera'],[3,'stego'],[0,'raptor'],[4,'trex'],[6,'ptera'],[5,'raptor']]},
   5:{raptors:R([0,1,4,3,2,5,8]),mixed:[[0,'raptor'],[1,'raptor'],[7,'mosa'],[6,'ptera'],[3,'stego'],[4,'raptor'],[8,'trike'],[2,'raptor'],[5,'raptor']]},
@@ -46,7 +46,7 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
   const res=[];
   for(let r=0;r<(+process.env.RUNS||2);r++){const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
    
-   await p.goto(process.env.FILE||('file://'+require('path').resolve(__dirname,'..','dist','index.html')));await p.waitForTimeout(800);await p.evaluate((l)=>__dd.startLevel(l),LVL);await p.waitForTimeout(200);
+   await p.goto(process.env.FILE||('file://'+require('path').resolve(__dirname,'..','dist','index.html')));await p.evaluate(()=>{localStorage.setItem('dd-tut','done');localStorage.setItem('dd-seen-dinos','raptor,compy,trex,stego,pachy,trike,brachio,ptera,mosa');});await p.waitForTimeout(800);await p.evaluate((l)=>__dd.startLevel(l),LVL);await p.waitForTimeout(200);
    const out=await p.evaluate(`(${BOT})(${JSON.stringify(s)})`);if(errs.length)out.errs=errs;res.push(out);await p.close();}
   console.log(JSON.stringify(s),'\n  '+res.map(r=>JSON.stringify(r)).join('\n  '));}
  await b.close();})();

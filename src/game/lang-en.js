@@ -41,6 +41,15 @@ const EN_DICT = {
   "Zehirli Dişler": "Venom Fangs", "Isırık 3 sn zehirler ve yavaşlatır; ölen kompi 4 sn'de döner.": "Bites poison and slow for 3 s; a fallen compy returns in 4 s.",
   "TİRAN!": "TYRANT!", "STRIKE!": "STRIKE!",
   "YAKALADI!": "GOTCHA!", "KAMÇI!": "WHIP!",
+  // ---- ilerleme
+  "⭐ Dino Kampı": "⭐ Dino Camp", "Dino Kampı": "Dino Camp", "Sıfırla": "Reset", "Tamam": "OK", "Yeni dino!": "New dino!", "Hadi başlayalım ▶": "Let's go ▶",
+  "Kehribar Kesesi": "Amber Pouch", "Her bölüme +40 kehribarla başla.": "Start every level with +40 amber.",
+  "Büyük Meteor": "Big Meteor", "Meteor %30 daha güçlü, 5 sn daha erken hazır.": "Meteor is 30% stronger and ready 5 s sooner.",
+  "Güçlü Ses Telleri": "Mighty Lungs", "Kükreme 10 sn daha erken hazır.": "Roar is ready 10 s sooner.",
+  "Güçlü Anne": "Strong Mother", "Anne Dino'nun canı +%25.": "Mother Dino has +25% health.",
+  "Usta Eğitmen": "Master Trainer", "Yükseltmeler %10 ucuz.": "Upgrades are 10% cheaper.",
+  "Raptor'u seç": "Pick the Raptor", "Dalgayı başlat": "Start the wave", "Dinoya dokun": "Tap your dino", "Yükselt: daha güçlü!": "Upgrade: stronger!",
+  "Harika! Artık hazırsın. Yumurtaları koru! 🥚": "Great! You're ready. Protect the eggs! 🥚",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
