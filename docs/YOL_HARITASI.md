@@ -42,3 +42,7 @@ Yeni birimler eski stratejilerin sonucunu değiştirmez.
 - Düşman canı 0,82 → 0,66 (yuva azaldığı için). Ölçüm (yumurta/20): dino koymayan kaybeder · yalnız raptor 14 ·
   geniş yerleşim 8–15 · **az dino + yükseltme 16** (eskiden bu strateji 0 ile kaybediyordu).
 - Beğenilirse aynı yaklaşım diğer bölümlere uygulanacak.
+- **4. seviye uzmanlık (İstanbul'da deneme):** 3. seviyedeki dino iki daldan birini seçer; fiyat = kurulum ×2.
+  A (turuncu) tek hedef/boss, B (mor) kalabalık/kontrol. Ayrıntı: [`SEVIYE4_PLANI.md`](SEVIYE4_PLANI.md).
+  Ölçüm: uzmanlıksız 16 · B dalları 16 · A dalları 20 (Keskin Göz zırhlı bizonu deliyor; A dalının amacı bu).
+- Denge aracı artık repoda: `tools/balance.cjs`.
