@@ -82,7 +82,7 @@ const EN_DICT = {
   "Asma köprüyü kalabalığa sakla, mancınığı sürülere at; şövalye danaların zırhını Triceratops ile kır!": "Save the drawbridge for crowds, fire the catapult at herds; break the knight calves' armor with Triceratops!",
   "Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!": "Shoot rockets down with Raptor and Pteranodon before they land; in low gravity Pachy and Stego push farther!",
   // ---- oyun içi mesajlar
-  "Dalga temizlendi! +25 🟠": "Wave cleared! +25 🟠", "🌊 Gelgit geliyor! Batıda kum yolu açılacak.": "🌊 The tide is coming! A sand path will open in the west.",
+  "Dalga temizlendi! +40 🟠": "Wave cleared! +40 🟠", "🌊 Gelgit geliyor! Batıda kum yolu açılacak.": "🌊 The tide is coming! A sand path will open in the west.",
   "🌊 Gelgit! Kum yolu açıldı": "🌊 Tide! The sand path is open", "🌋 VOLKAN PATLADI!": "🌋 THE VOLCANO ERUPTED!", "🌊 Büyük dalga!": "🌊 Big wave!",
   "🏔️ ÇIĞ DÜŞTÜ!": "🏔️ AVALANCHE!", "ANNE DİNO KÜKREDİ!": "MOTHER DINO ROARS!", "DEPREM!": "EARTHQUAKE!", "🐎 Has Ahır'ın atları salındı!": "🐎 The Royal Stables' horses are loose!",
   "Bahçede hayvan yoktu… atlar boşuna koştu!": "No animals in the garden… the horses ran for nothing!", "Mancınığın menzilinde hayvan yok": "No animals in catapult range",

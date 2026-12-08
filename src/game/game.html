@@ -766,7 +766,7 @@ function step(dt) {
   for (const s of G.shots) updateShot(s, dt);
   G.shots = G.shots.filter((s) => !s.done);
   G.enemies = G.enemies.filter((e) => !e.gone);
-  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 25; toast('Dalga temizlendi! +25 🟠'); sfx('coin'); }
+  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 40; toast('Dalga temizlendi! +40 🟠'); sfx('coin'); }
   if (G.eggs <= 0) return finish(false);
   if (G.waves.every((w) => w.cleared)) finish(true);
 }
@@ -790,7 +790,7 @@ function spawn(type, rt, wave, s) {
   const def = ENEM[type], sprite = def.sprite || type, key = 'enemy_' + sprite;
   const rig = def.raft ? makeRaft(def) : new DinoRig.PhaserRig(scene, -100, -100, RIGDATA[key], tex(key), ATL[key], ESCALE[type]).play('walk');
   rig.rig.time = Math.random() * 0.5;
-  const hp = Math.round(def.can * LV.hpMul * (globalThis.__heroAdj || HADJ[LV.id] || 1));
+  const hp = Math.round(def.can * LV.hpMul * (globalThis.__heroAdj || HADJ[LV.id] || 1) * (globalThis.__hpk || HPK_())); // HPK: kehribar artışını dengeler
   const e = { type, def, rig, route: ROUTES[rt], rt, s, hp, max: hp, armor: def.zirh, shield: def.wool || 0, woolMax: def.wool || 0, hitT: 0, speed: def.hiz,
     stun: 0, slow: 0, slowF: 1, buff: 0, dr: 0, shred: 0, shredAmt: 0, puffed: false, hopped: false, hop: 0, hopLen: 0.35, bleed: 0, wait: false,
     crow: 2 + Math.random() * 3, summon: 3, jump: 3 + Math.random() * 3, rider: type === 'rodeo', rush: 0, stampede: 4 + Math.random() * 4, tunnel: 0, metroDone: false, flash: 0, wave, x: -50, y: -50, face: -1 };
@@ -869,9 +869,13 @@ function damage(e, amt, src = {}) {
   if (e.hp <= 0) kill(e);
   return amt;
 }
+const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
+const HPKL = { 2: 1.3, 3: 1, 5: 1.13, 10: 1 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
-  e.gone = true; G.kills++; G.amber += e.def.odul; G.waves[e.wave].alive--;
-  poof(e.x, e.y); popText(e.x, e.y - 30, `+${e.def.odul} 🟠`, '#ffd34a', 24); sfx('coin');
+  const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
+  e.gone = true; G.kills++; G.amber += gain; G.waves[e.wave].alive--;
+  poof(e.x, e.y); popText(e.x, e.y - 30, `+${gain} 🟠`, '#ffd34a', 24); sfx('coin');
   if (e.def.raft) e.rig.container.destroy(); else deathAnim(e);
   if (e.def.boss) { sfx('boom'); scene.cameras.main.shake(300, 0.01); banner(`${e.def.ad} düştü!`); }
   if (e.def.raft) {
@@ -1915,7 +1919,7 @@ function onTap(p) {
   if (LV.stable && Math.hypot(x - LV.stable.x, y - LV.stable.y) < 34) return stableTap();
   for (const f of G.fruits) if (Math.hypot(x - f.x, y - f.y) < 26) {
     if (f.t > 0) return toast(LV.fruitKind === 'simit' ? `Simitler ${Math.ceil(f.t)} sn sonra fırından çıkar` : LV.fruitKind === 'dondurma' ? `Dondurmalar ${Math.ceil(f.t)} sn sonra hazır` : `Meyveler ${Math.ceil(f.t)} sn sonra olgunlaşır`);
-    f.t = 60; G.amber += 10; popText(f.x, f.y - 30, '+10 🟠', '#ffd34a', 26); sfx('coin'); drawFruits(); updateUI(); return;
+    f.t = 60; G.amber += 15; popText(f.x, f.y - 30, '+15 🟠', '#ffd34a', 26); sfx('coin'); drawFruits(); updateUI(); return;
   }
   let hit = null, bd = 30;
   for (const s of G.slots) { const dd = Math.hypot(x - s.x, y - s.y); if (!s.locked && dd < bd) { bd = dd; hit = s; } }

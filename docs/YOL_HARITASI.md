@@ -46,3 +46,9 @@ Yeni birimler eski stratejilerin sonucunu değiştirmez.
   A (turuncu) tek hedef/boss, B (mor) kalabalık/kontrol. Ayrıntı: [`SEVIYE4_PLANI.md`](SEVIYE4_PLANI.md).
   Ölçüm: uzmanlıksız 16 · B dalları 16 · A dalları 20 (Keskin Göz zırhlı bizonu deliyor; A dalının amacı bu).
 - Denge aracı artık repoda: `tools/balance.cjs`.
+
+## Ekonomi ayarı (Aralık 2026)
+- Hayvan ödülü ×1,3, dalga temizleme bonusu 25 → 40, meyve/simit/dondurma 10 → 15: pahalı dinolar ve yükseltmeler daha erken alınır.
+- Zorluk korunsun diye düşman canı bölüm bazında artırıldı (`HPKL`): varsayılan ×1,15; Londra ×1,3, İstanbul ×1,13; Volkan Adası ve Titan ×1 (sal/roket canı zaten yüksek).
+- Akıllı oyuncu (yumurta/20) eski → yeni: Londra 16 → 8–16 · Volkan 6–14 → 14 · Ankara 20 → 18–20 · İstanbul 14–16 → 14–18 · Beylerbeyi 16 → 16 ·
+  Güneş Koyu 15 → 17 · Zirve 13 → 16 · Şato 20 → 20 · Titan 14 → 16–17. Dino koymayan her bölümde kaybeder; öğretici bölüm biraz kolaylaştı (yalnız raptor 8 → 12).
