@@ -106,6 +106,9 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lv b{font-size:1.15em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv small{font-size:.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
 .lv .st{float:none;display:block;font-size:.9em}
+#sheet .traits{display:flex;flex-wrap:wrap;gap:calc(var(--k)*5px)}#sheet .traits span{background:#fff4dc;border:calc(var(--k)*2.5px) solid #2a1a12;border-radius:calc(var(--k)*10px);padding:calc(var(--k)*2px) calc(var(--k)*8px);font-weight:800;font-size:.95em}#sheet .traits .sp.a{background:#ffe2c2}#sheet .traits .sp.b{background:#e8dcff}
+body:not(.portrait) #sheet .row.specrow{flex-wrap:nowrap}#sheet .specrow .btn:not(.speccard){min-width:0;white-space:normal;padding-left:calc(var(--k)*12px);padding-right:calc(var(--k)*12px)}
+#sheet .speccard{white-space:normal;min-width:calc(var(--k)*200px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:calc(var(--k)*250px);gap:calc(var(--k)*3px);padding:calc(var(--k)*8px) calc(var(--k)*12px);line-height:1.1}#sheet .speccard i{font-style:normal;font-size:.8em;font-weight:800;opacity:.75}#sheet .speccard span{font-size:.8em;font-weight:600}#sheet .speccard em{font-style:normal;font-weight:800;align-self:flex-end}
 #sheet .spec.a{background:#ffe2c2;border-color:#b0561a}#sheet .spec.b{background:#e8dcff;border-color:#5a3aa0}#sheet .spec.sel{outline:calc(var(--k)*5px) solid #ffd34a}
 .landnote{margin:0;color:var(--cream);font-weight:800;font-size:max(10px,calc(var(--k)*19px));white-space:nowrap;text-shadow:0 2px 0 #2a1a12;opacity:.9}
 .landnote .rot{display:inline-block;animation:rot 2.4s ease-in-out infinite}
@@ -389,6 +392,17 @@ const INTRO = {
   karnaval: 'KARNAVAL BOĞASI! 9 sn\'de bir maske takıp kısa süre görünmez olur ve hücum eder.',
 };
 /*__LANG__*/
+// dino özellik etiketleri: bilgi kartında önde görünür (hangi işe yarar)
+const TRAITS = {
+  raptor: ['🏹 Uzaktan', '⚡ Hızlı atış', '🕊️ Uçanlara da', '🌊 Suya da'], trex: ['💥 Güçlü ısırık', '🎯 Tek hedef', '📣 Kükreme: sersemletir'],
+  stego: ['🌀 Çevresine alan', '✂️ Yün kırpar', '↩️ Geri iter'], pachy: ['💫 Sersemletir', '↩️ Geri fırlatır'], trike: ['🔱 Hattı deler', '🛡️ Zırh kırar'],
+  brachio: ['🌀 Geniş alan', '🐌 Yavaşlatır', '🏔️ Büyük yuva'], ptera: ['🏹 Uzaktan', '🕊️ Uçanlara', '🌊 Suya', '🏠 Çatıya'],
+  mosa: ['🌊 Su yuvası', '⛵ Tekne batırır', '💦 Yola su sıçratır', '🐌 Yavaşlatır'], compy: ['🚧 Yolu keser', '♻️ Yeniden doğar'],
+  spino: ['🌊 Kara + su', '⛵ Tekne batırır'], dilo: ['🕊️ Uçanlara 2,5×', '☠️ Zehir'], para: ['📯 Dinoları hızlandırır', '🐌 Yavaşlatır'],
+  ankylo: ['🐌 Yavaşlatır', '💫 Sersemletir', '🛡️ Zırhlılara'], theri: ['👥 3 hedef birden', '✂️ Yün yolar'], carno: ['⚡ Hızlılara 2×', '↩️ Hücum'],
+  quetz: ['🕊️ Uçanlara 2×', '🪂 Kapıp geri taşır', '🏠 Çatıya'],
+};
+const SPECTAG = { a: '🎯 Tek hedef · Boss', b: '👥 Kalabalık · Kontrol' };
 const MODES = { ilk: 'İlk', guclu: 'En güçlü', hizli: 'En hızlı', yakin: 'En yakın' };
 const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2) * (hasPerk('train') ? 0.9 : 1));
 
@@ -1449,12 +1463,13 @@ const back = (e, d) => Math.max(Math.min(e.s, e.route.lead), e.s - d * (LV.kb ||
 const back0 = (e, d) => Math.max(e.route.lead, e.s - d);
 const targetable = (e) => !e.gone && e.tunnel <= 0 && e.s >= e.route.lead && !(e.maskT > 0); // maskeli boss kısa süre vurulamaz
 const inWater = (e) => e.route.waterS > 0 && e.s < e.route.waterS;
+const mosaWet = (d, e) => d.slot.pool || inWater(e) || !!e.def.raft || e.route.coast || (e.route.waterS > 0 && e.s < e.route.waterS + 60);
 function canHit(d, e) { // deniz katmanı: sudakilere yalnız raptor, pteranodon, mosasaurus yetişir
   if (d.type === 'brachio' && d.level >= 4 && d.spec === 'a') return true; // Uzun Boyun: suya ve havaya yetişir
   if (e.def.fly) return d.type === 'raptor' || FLYD(d.type) || d.type === 'dilo'; // uçanlar
   if (d.type === 'spino') return true; // amfibi: kara ve su
   if (LV.space && inWater(e)) return d.type === 'raptor' || FLYD(d.type); // uzay: havadaki roket
-  if (d.type === 'mosa') return d.slot.pool || inWater(e) || e.route.coast || (e.route.waterS > 0 && e.s < e.route.waterS + 60);
+  if (d.type === 'mosa') return true; // sudakileri ısırır, karadakilere su sıçratır (mosaWet)
   if (inWater(e)) return d.type === 'raptor' || FLYD(d.type);
   return true;
 }
@@ -2002,12 +2017,12 @@ function updateDino(d, dt) {
     if (d.quake <= 0 && G.enemies.length) { d.quake = 20; for (const e of [...G.enemies]) if (targetable(e)) damage(e, 25); scene.cameras.main.shake(500, 0.012); banner('DEPREM!'); sfx('boom'); }
   }
   if (!d.busy && d.cd <= 0) {
-    const st = dstats(d), t = pickTarget(d, inRange(d, st.range));
+    const st = dstats(d), cand = inRange(d, st.range), wet = d.type === 'mosa' ? cand.filter((e) => mosaWet(d, e)) : null, t = pickTarget(d, wet && wet.length ? wet : cand);
     if (t) {
       d.busy = true; d.target = t; d.cd = st.rate; d.face = t.x < d.x ? -1 : 1; d.rig.play('attack', false);
       if (d.type === 'ptera') { d.dive = { k: 0, x: t.x, y: t.y - 10, dur: 0.7, frac: 1, arc: 0 }; if (d.buddy) d.buddy.play('attack', false); }
       if (d.type === 'quetz') d.dive = { k: 0, x: t.x, y: t.y - 14, dur: 0.8, frac: 1, arc: 10 };
-      if (d.type === 'mosa') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.9, frac: 0.7, arc: 40 };
+      if (d.type === 'mosa') d.dive = mosaWet(d, t) ? { k: 0, x: t.x, y: t.y, dur: 0.9, frac: 0.7, arc: 40 } : { k: 0, x: t.x, y: t.y, dur: 0.7, frac: 0.12, arc: 24 };
       if (d.type === 'trex' || d.type === 'spino' || d.type === 'carno') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.5, frac: 0.3, arc: 5 }; // ısırmak için öne atılır
       if (d.type === 'brachio') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.7, frac: 0.1, arc: 10 }; // ağır gövde öne yüklenir
     }
@@ -2193,6 +2208,15 @@ function strike(d) {
     damage(t, st.dmg * (sp === 'a' ? 2 : 1)); sfx('screech'); if (sp === 'a') fxSlash(t.x, t.y, 0xff8a2a);
     if (d.level >= 2 && !t.gone && SMALL(t)) { t.s = back(t, 150); t.stun = 0.5; t.hop = t.hopLen = 0.5; popText(t.x, t.y - 50, 'KALDIR-AT!', '#ffd34a', 22); }
     if (d.level >= 3) { const o = pickTarget(d, inRange(d, st.range).filter((e) => e !== t)); if (o) { damage(o, st.dmg); star(o.x, o.y - 20); } }
+    return;
+  }
+  if (d.type === 'mosa' && !mosaWet(d, t)) { // karadakilere su sıçratma: yarı hasar + yavaşlatma, küçük alan
+    sfx('splash'); const r = d.level >= 2 ? 50 : 40;
+    for (let k = 1; k <= 5; k++) { const f = k / 6, c = scene.add.circle((d.x + (t.x - d.x) * f) * U, (d.y + (t.y - d.y) * f - Math.sin(f * Math.PI) * 30) * U, 7, 0xbfe9f7).setStrokeStyle(3, 0x2a1a12).setDepth(8650);
+      scene.tweens.add({ targets: c, alpha: 0, scale: 1.6, delay: k * 30, duration: 380, onComplete: () => c.destroy() }); }
+    ring(t.x, t.y, r, 0x7fd0f5); burst(t.x, t.y, 0xbfe9f7, 8);
+    for (const e of inRange(d, 9999).filter((e) => !e.def.fly && Math.hypot(e.x - t.x, e.y - t.y) < r)) { damage(e, st.dmg * 0.5); if (!e.gone) { e.slow = Math.max(e.slow, 2); e.slowF = Math.min(e.slowF || 1, d.level >= 3 ? 0.5 : 0.65); } }
+    if (!G.seen.mosaSplash) { G.seen.mosaSplash = true; popText(t.x, t.y - 50, 'ŞLAP!', '#bfe9f7', 26); }
     return;
   }
   if (d.type === 'mosa') {
@@ -2647,18 +2671,19 @@ function openSheet() {
       + '<button class="btn" data-close aria-label="Kapat">✕</button>';
   } else {
     const d = s.dino, def = DINOS[d.type], st = dstats(d), can = d.level < 3, cost = can ? upCost(d.type, d.level) : 0;
-    sh.innerHTML = `<img alt="" class="thumb" src="${ASSETS.thumbs['dino_' + d.type]}"><div class="info"><h3>${esc(def.ad)} · ${LANG === 'en' ? 'Lv' : 'Sv'} ${d.level} <small style="font-weight:600">⚔ ${Math.round(st.dmg)} · ⏱ ${st.rate}s · 🎯 ${Math.round(st.range)}${s.rangeMul > 1 ? ` (★ ${String(s.rangeMul).replace('.', ',')}×)` : ''}</small></h3>
-      <div class="row">${can ? `<button class="btn hot" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ ${esc(def.yukseltme[d.level - 1].split(':')[0])} · 🟠 ${cost}</button>`
-        : canSpec(d) ? ['a', 'b'].map((k) => `<button class="btn spec ${k} ${G.specPick === k ? 'sel' : ''}" data-spec="${k}" ${G.amber < specCost(d.type) ? 'disabled' : ''}>${SPECICON[d.type][k]} ${esc(tt(SPEC[d.type][k].ad))} · 🟠 ${specCost(d.type)}</button>`).join('')
+    sh.innerHTML = `<img alt="" class="thumb" src="${ASSETS.thumbs['dino_' + d.type]}"><div class="info"><h3>${esc(def.ad)} · ${LANG === 'en' ? 'Lv' : 'Sv'} ${d.level} <small style="font-weight:600">⚔ ${Math.round(st.dmg)} · ⏱ ${st.rate}s · 📏 ${Math.round(st.range)}${s.rangeMul > 1 ? ` (★ ${String(s.rangeMul).replace('.', ',')}×)` : ''}</small></h3>
+      <div class="traits">${(TRAITS[d.type] || []).map((x) => `<span>${esc(tt(x))}</span>`).join('')}${d.level >= 4 ? `<span class="sp ${d.spec}">${SPECICON[d.type][d.spec]} ${esc(tt(SPEC[d.type][d.spec].ad))}</span>` : ''}</div>
+      <div class="row ${canSpec(d) ? 'specrow' : ''}">${can ? `<button class="btn hot" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ ${esc(def.yukseltme[d.level - 1].split(':')[0])} · 🟠 ${cost}</button>`
+        : canSpec(d) ? ['a', 'b'].map((k) => `<button class="btn spec speccard ${k} ${G.specPick === k ? 'sel' : ''}" data-spec="${k}" ${G.amber < specCost(d.type) ? 'disabled' : ''}><b>${SPECICON[d.type][k]} ${esc(tt(SPEC[d.type][k].ad))}</b><i>${tt(SPECTAG[k])}</i><span>${esc(tt(SPEC[d.type][k].d))}</span><em>${G.specPick === k ? tt('Tekrar dokun: al') : '🟠 ' + specCost(d.type)}</em></button>`).join('')
         : d.level >= 4 ? `<span class="btn spec ${d.spec}" disabled>${SPECICON[d.type][d.spec]} ${esc(tt(SPEC[d.type][d.spec].ad))} ✓</span>` : `<span class="btn" disabled>${tt('En üst seviye ✓')}</span>`}
-      ${d.type === 'compy' ? `<button class="btn" data-rally>${tt('📍 Toplanma')}</button>` : `<button class="btn" data-mode>🎯 ${MODES[d.mode]}</button>`}<button class="btn" data-sell>${LANG === 'en' ? 'Sell' : 'Sat'} +${Math.round(d.spent * 0.7)}</button><button class="btn" data-close aria-label="Kapat">✕</button></div>
-      <div>${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span><br>` : ''}<span style="opacity:.8">${can ? tt('Sonraki: ') + esc(def.yukseltme[d.level - 1]) : canSpec(d) ? (G.specPick ? `<b>${esc(tt(SPEC[d.type][G.specPick].ad))}:</b> ${esc(tt(SPEC[d.type][G.specPick].d))} <b>${tt('Tekrar dokun: al')}</b>` : tt('4. seviye: iki uzmanlıktan birini seç (seçim kalıcı)')) : d.level >= 4 ? esc(tt(SPEC[d.type][d.spec].d)) : esc(def.ozel)}</span>${can ? `<br><b style="color:#2f7d2a">⬆ ${nextGain(d)}</b>` : ''}</div></div>`;
+      ${d.type === 'compy' ? `<button class="btn" data-rally>${tt('📍 Toplanma')}</button>` : ''}<button class="btn" data-sell>${LANG === 'en' ? 'Sell' : 'Sat'} +${Math.round(d.spent * 0.7)}</button><button class="btn" data-close aria-label="Kapat">✕</button></div>
+      <div>${d.level > 1 ? `<span style="color:#b07a10;font-weight:800">✓ ${def.yukseltme.slice(0, d.level - 1).map((x) => esc(x.split(':')[0])).join(' · ')}</span><br>` : ''}<span style="opacity:.8">${can ? tt('Sonraki: ') + esc(def.yukseltme[d.level - 1]) : canSpec(d) ? `<b>${tt('4. seviye: iki yoldan birini seç. Seçim kalıcıdır.')}</b>` : d.level >= 4 ? esc(tt(SPEC[d.type][d.spec].d)) : esc(def.ozel)}</span>${can ? `<br><b style="color:#2f7d2a">⬆ ${nextGain(d)}</b>` : ''}</div></div>`;
   }
 }
 function nextGain(d) { // yükseltmenin sayısal kazancı: "⚔ 8→12 · ⏱ 0,6→0,53 sn"
   if (d.type === 'compy') return `❤ ${compyHp(d.level)}→${compyHp(d.level + 1)} · ⚔ ${Math.round(compyDmg(d.level))}→${Math.round(compyDmg(d.level + 1))}`;
   const a = dstats(d), b = dstats(d, d.level + 1);
-  return `⚔ ${Math.round(a.dmg)}→${Math.round(b.dmg)}` + (b.rate < a.rate ? ` · ⏱ ${a.rate}→${b.rate}s` : '') + (Math.round(b.range) > Math.round(a.range) ? ` · 🎯 ${Math.round(a.range)}→${Math.round(b.range)}` : '');
+  return `⚔ ${Math.round(a.dmg)}→${Math.round(b.dmg)}` + (b.rate < a.rate ? ` · ⏱ ${a.rate}→${b.rate}s` : '') + (Math.round(b.range) > Math.round(a.range) ? ` · 📏 ${Math.round(a.range)}→${Math.round(b.range)}` : '');
 }
 function closeSheet() { if (!G) return; G.sel = null; G.pick = null; G.specPick = null; $('sheet').classList.remove('open'); if (scene && scene.slotG) drawSlots(); }
 $('sheet').addEventListener('click', (ev) => {

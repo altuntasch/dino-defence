@@ -140,7 +140,7 @@
       "kiyi"
     ],
     "slot": "su",
-    "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır",
+    "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır; karadakilere yola kadar su sıçratır (yarı hasar + yavaşlatma)",
     "yukseltme": [
       "Derin Dalış: menzil 200",
       "Girdap: deniz şeridini 3 sn %60 yavaşlatır"
