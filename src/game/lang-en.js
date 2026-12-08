@@ -50,6 +50,12 @@ const EN_DICT = {
   "Usta Eğitmen": "Master Trainer", "Yükseltmeler %10 ucuz.": "Upgrades are 10% cheaper.",
   "Raptor'u seç": "Pick the Raptor", "Dalgayı başlat": "Start the wave", "Dinoya dokun": "Tap your dino", "Yükselt: daha güçlü!": "Upgrade: stronger!",
   "Harika! Artık hazırsın. Yumurtaları koru! 🥚": "Great! You're ready. Protect the eggs! 🥚",
+  // ---- menü ve modlar
+  "⭐ Kamp": "⭐ Camp",
+  "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
+  "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
+  "Kazandığın bölümler: hayvanlar %20 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 20% stronger and 2 extra waves. Win to earn 🛡️.",
+  "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",

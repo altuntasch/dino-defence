@@ -103,7 +103,18 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lv small{font-size:.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:.85}
 .lv .st{float:none;display:block;font-size:.9em}
 #sheet .spec.a{background:#ffe2c2;border-color:#b0561a}#sheet .spec.b{background:#e8dcff;border-color:#5a3aa0}#sheet .spec.sel{outline:calc(var(--k)*5px) solid #ffd34a}
-#b-camp{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
+#ov-title{background:linear-gradient(90deg,#1c2a18f0 0,#1c2a18c0 34%,#1c2a1830 58%,transparent 75%);place-items:center start;padding-left:calc(var(--k)*70px)}
+.tpanel{display:flex;flex-direction:column;align-items:stretch;gap:max(5px,calc(var(--k)*14px));width:max(190px,calc(var(--k)*430px));text-align:center}
+.logo{margin:0;font-size:max(34px,calc(var(--k)*104px));line-height:.86;color:#ffd34a;letter-spacing:.02em;font-weight:800;
+ text-shadow:0 calc(var(--k)*7px) 0 #2a1a12,calc(var(--k)*4px) 0 0 #2a1a12,calc(var(--k)*-4px) 0 0 #2a1a12,0 calc(var(--k)*-4px) 0 #2a1a12,0 calc(var(--k)*14px) calc(var(--k)*20px) #0008}
+.tag{margin:0 0 calc(var(--k)*6px);color:var(--cream);font-weight:800;font-size:max(11px,calc(var(--k)*24px));text-shadow:0 2px 0 #2a1a12}
+.tpanel .big{font-size:max(15px,calc(var(--k)*36px));min-height:max(34px,calc(var(--k)*86px));justify-content:center}
+.trow{display:flex;gap:calc(var(--k)*10px);justify-content:center}.trow .btn{flex:1;min-width:0;font-size:max(11px,calc(var(--k)*22px));min-height:max(28px,calc(var(--k)*62px));padding:0 .4em}
+.lvhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.lvhead .btn{justify-self:start;min-width:0;font-size:.9em;min-height:max(26px,calc(var(--k)*58px))}
+.lv .badge{font-weight:800;color:#b07a10}
+.portrait #ov-title{place-items:stretch center;padding:calc(var(--k)*50px) 0;background:linear-gradient(0deg,#1c2a18e0 0,#1c2a1880 30%,transparent 50%)}
+.portrait .tpanel{height:100%;box-sizing:border-box}.portrait .logo{margin-bottom:auto}
+body.menu #ui{visibility:hidden}
 .lv.locked img{filter:grayscale(1) brightness(.75)}.lv.locked{opacity:.75;position:relative}.lv.locked b::before{content:"🔒 "}
 .perks{display:flex;flex-wrap:wrap;gap:calc(var(--k)*14px);justify-content:center;margin:calc(var(--k)*14px) 0}
 .perk{display:flex;flex-direction:column;align-items:center;width:calc(var(--k)*230px);min-width:110px;padding:calc(var(--k)*12px);border-radius:calc(var(--k)*18px);
@@ -143,7 +154,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}
 </style>
 </head>
-<body>
+<body class="menu">
 <div id="stage">
   <div id="game"></div>
   <div id="vig"></div>
@@ -175,12 +186,20 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <div id="einfo" class="pill"></div>
     <div id="tut"><span class="hand">👆</span><span class="pill tl"></span></div>
   </div>
-  <div class="ov open" id="ov-intro"><div class="panel">
-    <h1>🦖 Dino Defence</h1>
-    <h2>Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.</h2>
-    <div class="levels" id="levels"></div>
-    <div class="endbtns"><button class="btn hot" id="b-camp">⭐ Dino Kampı</button><button class="btn" id="b-fs2">⛶ Tam ekran</button><button class="btn" id="b-lang">🌐 English</button></div>
+  <div class="ov open" id="ov-title"><div class="tpanel">
+    <h1 class="logo">DINO<br>DEFENCE</h1>
+    <p class="tag">Çiftlik hayvanları yumurtalara göz dikti!</p>
+    <button class="btn hot big" data-mode="story">▶ Hikâye</button>
+    <button class="btn big" data-mode="hero">🛡️ Kahramanlık</button>
+    <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
+    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button></div>
     <p class="fsnote" id="fsnote"></p>
+  </div></div>
+  <div class="ov" id="ov-intro"><div class="panel">
+    <div class="lvhead"><button class="btn" id="b-back">← Menü</button><h1 id="lv-title">Hikâye</h1><span></span></div>
+    <h2 id="lv-note">Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.</h2>
+    <div class="levels" id="levels"></div>
+    <p class="fsnote" id="lvnote"></p>
   </div></div>
   <div class="ov" id="ov-camp"><div class="panel"><h1>⭐ Dino Kampı</h1><p id="camp-sub" style="margin:.3em 0;font-weight:800;color:#7a5a2a"></p><div class="perks" id="perks"></div>
     <div class="endbtns"><button class="btn" id="b-camp-reset">Sıfırla</button><button class="btn hot" id="b-camp-close">Tamam</button></div></div></div>
@@ -493,6 +512,12 @@ const EN_DICT = {
   "Usta Eğitmen": "Master Trainer", "Yükseltmeler %10 ucuz.": "Upgrades are 10% cheaper.",
   "Raptor'u seç": "Pick the Raptor", "Dalgayı başlat": "Start the wave", "Dinoya dokun": "Tap your dino", "Yükselt: daha güçlü!": "Upgrade: stronger!",
   "Harika! Artık hazırsın. Yumurtaları koru! 🥚": "Great! You're ready. Protect the eggs! 🥚",
+  // ---- menü ve modlar
+  "⭐ Kamp": "⭐ Camp",
+  "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
+  "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
+  "Kazandığın bölümler: hayvanlar %20 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 20% stronger and 2 extra waves. Win to earn 🛡️.",
+  "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
@@ -1029,7 +1054,7 @@ let G, scene, LV = LEVELS[0], ROUTES = buildRoutes(LV);
 function freshState() {
   const m = LV.metro;
   return { amber: LV.start, eggs: 20, time: 0, speed: 1, running: false, paused: false, over: false,
-    waves: LV.waves.map((w) => ({ ...w, started: false, spawned: 0, total: w.groups.reduce((n, g) => n + g[2], 0), alive: 0, cleared: false })),
+    waves: buildWaves(),
     queue: [], enemies: [], dinos: [], shots: [],
     slots: LV.slots.map(([x, y, kind = 'land', o = {}]) => ({ x, y, kind, name: o.name, locked: !!o.locked, rangeMul: o.rangeMul || 1, tide: !!o.tide, pool: !!o.pool, indoor: !!o.indoor, hot: 0, dino: null })),
     sel: null, pick: null, aiming: false, meteorT: 0, roarT: 0, logCleared: false, fruits: (LV.fruits || []).map((f) => ({ ...f, t: 0 })),
@@ -1074,6 +1099,29 @@ function setLang(l) {
 // ---- ilerleme: bölümler sırayla açılır (adres çubuğuna ?tum=1 hepsini açar), yıldızla Dino Kampı güçlendirmeleri
 const ALLOPEN = /[?&]tum=1/.test(location.search);
 const unlocked = (id) => ALLOPEN || id === 1 || best.get(id - 1) > 0;
+// ---- oyun modları: Hikâye (10 bölüm), Kahramanlık (güçlü hayvanlar + 2 ek dalga), Sonsuz (bitmeyen dalgalar, skor)
+let MODE = 'story';
+const MODEINFO = { story: ['Hikâye', 'Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.'],
+  hero: ['Kahramanlık', 'Kazandığın bölümler: hayvanlar %20 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.'],
+  endless: ['Sonsuz', 'Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?'] };
+const modeOpen = (id) => MODE === 'story' ? unlocked(id) : ALLOPEN || best.get(id) > 0;
+const heroDone = (id) => store.get('dd:h' + id) === '1';
+const endlessBest = (id) => +store.get('dd:e' + id) || 0;
+const playScore = () => totalStars() + LEVELS.reduce((a, l) => a + endlessBest(l.id), 0); // Playables skoru: yıldız + sonsuz modda dayanılan dalgalar
+const modeHp = (wave) => MODE === 'hero' ? 1.2 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) : 1;
+const mkWave = (w) => ({ ...w, started: false, spawned: 0, total: w.groups.reduce((n, g) => n + g[2], 0), alive: 0, cleared: false });
+const scaleWave = (w, start, k, name) => ({ start, name, groups: w.groups.map((g) => { const c = [...g]; c[2] = Math.max(1, Math.round(g[2] * k)); return c; }) });
+function buildWaves() {
+  const w = LV.waves.map((x) => ({ ...x })), last = LV.waves[4];
+  if (MODE === 'hero') w.push(scaleWave(LV.waves[3], last.start + 26, 1.4), scaleWave(last, last.start + 52, 1.3, LV.waves[4].name));
+  return w.map(mkWave);
+}
+function endlessMore() { // sonsuz mod: sıradaki dalgaları üret
+  while (G.waves.filter((w) => !w.started).length < 2) {
+    const i = G.waves.length, boss = i % 5 === 4, base = boss ? LV.waves[4] : LV.waves[i % 4], prev = G.waves[i - 1];
+    G.waves.push(mkWave(scaleWave(base, prev.start + 26, 1 + 0.12 * (i - 4), boss ? base.name : undefined)));
+  }
+}
 const PERKS = [
   { k: 'amber', i: '🟠', ad: 'Kehribar Kesesi', d: 'Her bölüme +40 kehribarla başla.', c: 3 },
   { k: 'meteor', i: '☄️', ad: 'Büyük Meteor', d: 'Meteor %30 daha güçlü, 5 sn daha erken hazır.', c: 4 },
@@ -1172,13 +1220,16 @@ class Play extends Phaser.Scene {
       this.tweens.add({ targets: [glow, rg], scaleX: 1.12, scaleY: 1.12, alpha: { from: 1, to: 0.55 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
       const up = LV.nest.y < 110; // yuva üst kenara yakınsa etiket sağda, ok solda (yana bakar)
       const tag = this.add.text(nx + (up ? 130 : 0), ny + (up ? 0 : -80), '🥚 ' + G.eggs, TXT(36, '#fffaf0')).setOrigin(0.5).setDepth(9600);
-      this.nestFx = { glow, rg, tag };
+      this.nestFx = { glow, rg, tag }; if (!G.running) tag.setVisible(false);
+      if (G.running) {
       const arrow = this.add.container(up ? nx - 120 : nx, up ? ny : ny - 156).setDepth(9650);
       const at = this.add.text(up ? -110 : Math.max(160, Math.min(1120, nx)) - nx, up ? 0 : -34, tt('Yumurtaları koru!'), TXT(30, '#ffd34a')).setOrigin(up ? 1 : 0.5, 0.5);
       const ag = this.add.graphics(); ag.fillStyle(0xffd34a, 1).lineStyle(5, 0x2a1a12, 1); if (up) ag.setRotation(-Math.PI / 2).setPosition(-26, 0);
       ag.fillTriangle(-20, 0, 20, 0, 0, 26).strokeTriangle(-20, 0, 20, 0, 0, 26);
       arrow.add([ag, at]); this.tweens.add({ targets: arrow, [up ? 'x' : 'y']: (up ? arrow.x : arrow.y) + 14, duration: 420, yoyo: true, repeat: 6, ease: 'Sine.InOut', onComplete: () => this.tweens.add({ targets: arrow, alpha: 0, duration: 300, onComplete: () => arrow.destroy() }) });
+      }
     }
+    this.menu = G.running ? null : menuShow(this); // başlangıç menüsünün arka planı
     this.input.removeAllListeners();
     this.input.on('pointerdown', onTap);
     this.input.on('pointermove', (p) => { if (G.aiming) drawAim(p.worldX / U, p.worldY / U); });
@@ -1186,6 +1237,7 @@ class Play extends Phaser.Scene {
   }
   update(time, delta) {
     this.nest.update(delta / 1000);
+    if (this.menu) this.menu(delta / 1000);
     if (!G.running || G.paused || G.over) return;
     let dt = Math.min(delta, 50) / 1000 * G.speed;
     while (dt > 0) { const s = Math.min(dt, 1 / 60); step(s); dt -= s; }
@@ -1224,7 +1276,8 @@ function step(dt) {
   G.enemies = G.enemies.filter((e) => !e.gone);
   for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 40; toast('Dalga temizlendi! +40 🟠'); sfx('coin'); }
   if (G.eggs <= 0) return finish(false);
-  if (G.waves.every((w) => w.cleared)) finish(true);
+  if (MODE === 'endless') endlessMore();
+  else if (G.waves.every((w) => w.cleared)) finish(true);
 }
 function startNight() {
   G.night = true; banner(LV.nightBanner || '🌙 Gece çöktü'); if (LV.nightTip) toast(LV.nightTip, 3800);
@@ -1240,13 +1293,13 @@ function startWave(i) {
   for (const [type, rt, n, every, delay, opt = {}] of w.groups) for (let k = 0; k < n; k++)
     G.queue.push({ t: G.time + delay + k * every, type, route: rt, wave: i, metro: opt.metro ? Math.random() < opt.metro : false });
   G.queue.sort((p, q) => p.t - q.t);
-  banner(w.name ? `Dalga ${i + 1}/5 · ${w.name}` : `Dalga ${i + 1}/5`); sfx('wave', !!w.name); hideHint();
+  const of = MODE === 'endless' ? '' : '/' + G.waves.length; banner(w.name ? `Dalga ${i + 1}${of} · ${w.name}` : `Dalga ${i + 1}${of}`); sfx('wave', !!w.name); hideHint();
 }
 function spawn(type, rt, wave, s) {
   const def = ENEM[type], sprite = def.sprite || type, key = 'enemy_' + sprite;
   const rig = def.raft ? makeRaft(def) : new DinoRig.PhaserRig(scene, -100, -100, RIGDATA[key], tex(key), ATL[key], ESCALE[type]).play('walk');
   rig.rig.time = Math.random() * 0.5;
-  const hp = Math.round(def.can * LV.hpMul * (globalThis.__heroAdj || HADJ[LV.id] || 1) * (globalThis.__hpk || HPK_())); // HPK: kehribar artışını dengeler
+  const hp = Math.round(def.can * LV.hpMul * (globalThis.__heroAdj || HADJ[LV.id] || 1) * (globalThis.__hpk || HPK_()) * modeHp(wave)); // HPK: kehribar artışını dengeler
   const e = { type, def, rig, route: ROUTES[rt], rt, s, hp, max: hp, armor: def.zirh, shield: def.wool || 0, woolMax: def.wool || 0, hitT: 0, speed: def.hiz,
     stun: 0, slow: 0, slowF: 1, buff: 0, dr: 0, shred: 0, shredAmt: 0, puffed: false, hopped: false, hop: 0, hopLen: 0.35, bleed: 0, wait: false,
     crow: 2 + Math.random() * 3, summon: 3, jump: 3 + Math.random() * 3, rider: type === 'rodeo', rush: 0, stampede: 4 + Math.random() * 4, tunnel: 0, metroDone: false, flash: 0, wave, x: -50, y: -50, face: -1 };
@@ -2494,6 +2547,33 @@ $('sheet').addEventListener('click', (ev) => {
   if (b.hasAttribute('data-sell')) { G.amber += Math.round(d.spent * 0.7); killGear(d); d.rig.container.destroy(); G.dinos = G.dinos.filter((q) => q !== d); G.sel.dino = null; poof(d.x, d.y); sfx('coin'); closeSheet(); }
   updateUI();
 });
+// ---- başlangıç menüsü sahnesi: kükreyen T-Rex, üstüne koşan hayvanları savurur
+function menuShow(S) {
+  if (S.slotG) S.slotG.setVisible(false); if (S.logTag) S.logTag.setVisible(false);
+  const X = OFFX(), tx = W * 0.6, ty = 600;
+  const sh = S.add.graphics().setDepth(ty - 1); sh.fillStyle(0x000000, 0.25).fillEllipse(tx, ty + 6, 300, 60);
+  const rex = new DinoRig.PhaserRig(S, tx, ty, RIGDATA.dino_trex, tex('dino_trex'), ATL.dino_trex, 1.05).play('idle');
+  rex.container.setDepth(ty); rex.on('complete', (n) => { if (n === 'attack') rex.play('idle', true); });
+  const KINDS = ['tavuk', 'koyun', 'dana', 'kuzu', 'hindi', 'bizon', 'horoz', 'antilop'], mobs = [];
+  let t = 0, next = 0.3, roarT = 4;
+  return (dt) => {
+    t += dt; next -= dt; roarT -= dt; rex.update(dt);
+    if (roarT <= 0) { roarT = 7 + Math.random() * 4; rex.play('attack', false); S.cameras.main.shake(200, 0.004); }
+    if (next <= 0 && mobs.length < 7) {
+      next = 0.7 + Math.random() * 0.9; const k = KINDS[Math.floor(Math.random() * KINDS.length)], key = 'enemy_' + k, sc = ESCALE[k] * 1.5;
+      const y = ty - 30 + Math.random() * 80, r = new DinoRig.PhaserRig(S, W + X + 80, y, RIGDATA[key], tex(key), ATL[key], sc).play('walk');
+      r.container.setDepth(y).setScale(sc, sc); mobs.push({ r, x: W + X + 80, y, v: 140 + Math.random() * 90, fly: 0, sc });
+    }
+    for (const m of mobs) {
+      m.r.update(dt);
+      if (m.fly) { m.fly += dt; m.x += m.vx * dt; m.y += m.vy * dt; m.vy += 1400 * dt; m.r.container.angle += m.spin * dt; m.r.container.setAlpha(Math.max(0, 1 - m.fly / 1.4)); }
+      else { m.x -= m.v * dt; if (m.x < tx + 190) { m.fly = 0.01; m.vx = 300 + Math.random() * 300; m.vy = -900 - Math.random() * 300; m.spin = 500 + Math.random() * 500; rex.play('attack', false);
+        fxBite(m.x / U, m.y / U - 20); if (Math.random() < 0.5) popText(m.x / U, m.y / U - 60, ['CHOMP!', 'GULP!', 'ROOOAR!'][Math.floor(Math.random() * 3)], '#ffd34a', 30); } }
+      m.r.container.setPosition(m.x, m.y);
+    }
+    for (const m of mobs.filter((q) => q.fly > 1.4)) { m.r.container.destroy(); mobs.splice(mobs.indexOf(m), 1); }
+  };
+}
 // ---- yol göstergesi: dalga öncesi akan oklar; grup gelmeden 3 sn önce girişte uyarı (sudan gelenler de habersiz çıkmasın)
 const WATERY = (type) => { const d = ENEM[type]; return !!(d && (d.swim || d.raft)); };
 function updateGuides(dt) {
@@ -2582,18 +2662,23 @@ $('b-resume').onclick = () => pause(false);
 $('b-restart2').onclick = () => startLevel(LV.id);
 $('b-again').onclick = () => startLevel(LV.id);
 $('b-nextlv').onclick = () => startLevel(LV.id + 1);
-$('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; renderLevels(); $('ov-intro').classList.add('open'); };
+$('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; document.body.classList.add('menu'); renderLevels(); $('ov-intro').classList.add('open'); };
 function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 
 function renderLevels() {
+  $('lv-title').textContent = tt(MODEINFO[MODE][0]); $('lv-note').textContent = tt(MODEINFO[MODE][1]); $('lvnote').textContent = '';
   $('levels').innerHTML = LEVELS.map((L) => { const b = best.get(L.id);
-    return `<button class="btn lv ${unlocked(L.id) ? '' : 'locked'}" data-lv="${L.id}"><img alt="" src="${ASSETS.bgs[L.bg]}"><div><span class="st">${[1, 2, 3].map((i) => `<span class="${i <= b ? '' : 'off'}">⭐</span>`).join('')}</span>
+    const badge = MODE === 'story' ? [1, 2, 3].map((i) => `<span class="${i <= b ? '' : 'off'}">⭐</span>`).join('')
+      : MODE === 'hero' ? `<span class="badge">${heroDone(L.id) ? '🛡️ ✓' : '🛡️ –'}</span>` : `<span class="badge">♾️ ${endlessBest(L.id) || '–'}</span>`;
+    return `<button class="btn lv ${modeOpen(L.id) ? '' : 'locked'}" data-lv="${L.id}"><img alt="" src="${ASSETS.bgs[L.bg]}"><div><span class="st">${badge}</span>
       <b>${L.id} · ${esc(L.name)}</b><small>${esc(L.sub)}</small></div></button>`; }).join('');
 }
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
-  if (!unlocked(id)) { const pv = LEVELS.find((l) => l.id === id - 1); $('fsnote').textContent = LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`; return; }
+  if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
   startLevel(id); });
+document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
+$('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); };
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
@@ -2612,7 +2697,7 @@ function startLevel(id) {
   unlockAudio();
   LV = LEVELS.find((l) => l.id === id) || LEVELS[0]; ROUTES = buildRoutes(LV);
   document.body.classList.toggle('nest-br', LV.nest.x > 470 && LV.nest.y > 280); document.body.classList.toggle('nest-top', LV.nest.y < 120);
-  ['ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open'));
+  ['ov-title', 'ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open')); document.body.classList.remove('menu');
   if (G) closeSheet();
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
   if (hasPerk('amber')) G.amber += 40;
@@ -2636,7 +2721,7 @@ function updateUI() {
   const m = Math.floor(G.time / 60), s = Math.floor(G.time % 60);
   const sig = [G.eggs, G.amber, cur, m, s, G.speed, Math.ceil(G.meteorT), Math.ceil(G.roarT), G.aiming, n && Math.ceil(n.start - G.time)].join();
   if (sig === lastUI) return; lastUI = sig;
-  $('v-eggs').textContent = G.eggs; $('v-amber').textContent = G.amber; $('v-wave').textContent = `${cur}/5`;
+  $('v-eggs').textContent = G.eggs; $('v-amber').textContent = G.amber; $('v-wave').textContent = MODE === 'endless' ? `${cur} ♾️` : `${cur}/${G.waves.length}`;
   $('v-time').textContent = `${m}:${String(s).padStart(2, '0')}`; $('b-speed').textContent = G.speed + '×';
   // Düğmenin içi baştan yazılmaz: dokunurken öğe değişirse tarayıcı tıklamayı yok sayar (düğmeler "tıklanmıyor" olurdu)
   for (const [id, t] of [['b-meteor', G.meteorT], ['b-roar', G.roarT]]) { const b = $(id); setCd(b, t > 0 ? Math.ceil(t) : ''); b.classList.toggle('hot', id === 'b-meteor' && G.aiming); }
@@ -2665,10 +2750,19 @@ function hideHint() { $('hint').style.display = 'none'; }
 function finish(win) {
   if (G.over) return; G.over = true; closeSheet();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
-  if (stars > best.get(LV.id)) best.set(LV.id, stars);
-  if (YT) try { YT.engagement.sendScore({ value: totalStars() }).catch(() => {}); } catch (e) {}
-  $('end-title').textContent = tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
+  if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
+  if (MODE === 'hero' && win) store.set('dd:h' + LV.id, '1');
   const EN = LANG === 'en', clock = `${Math.floor(G.time / 60)}:${String(Math.floor(G.time % 60)).padStart(2, '0')}`;
+  if (MODE === 'endless') { // sonsuz mod: skor ekranı
+    const n = G.waves.filter((w) => w.cleared).length, old = endlessBest(LV.id); if (n > old) store.set('dd:e' + LV.id, n);
+    if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
+    $('end-title').textContent = EN ? `♾️ You held ${n} waves!` : `♾️ ${n} dalga dayandın!`;
+    $('end-stars').innerHTML = n > old && old > 0 ? '🏆' : '';
+    $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} waves · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
+    $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); return;
+  }
+  if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
+  $('end-title').textContent = MODE === 'hero' && win ? (EN ? '🛡️ Heroic victory!' : '🛡️ Kahramanlık zaferi!') : tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
   $('end-stars').innerHTML = [1, 2, 3].map((i) => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('');
   $('end-text').textContent = win ? (EN ? `${G.eggs}/20 eggs saved · ${G.kills} animals driven off · ${clock}` : `${G.eggs}/20 yumurta kurtarıldı · ${G.kills} hayvan geri püskürtüldü · ${clock}`)
     : (EN ? `${G.kills} animals driven off. ` : `${G.kills} hayvan geri püskürtüldü. `) + tt(({ 1: "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!", 2: 'Danalara Triceratops, antiloplara Pteranodon dene; trafik ışıklarını unutma!',
@@ -2680,7 +2774,7 @@ function finish(win) {
       8: 'Teleferikten inenlere dikkat; çığı kalabalık patikaya sal, yakın yününü Stegosaurus ile kırp!',
       9: 'Asma köprüyü kalabalığa sakla, mancınığı sürülere at; şövalye danaların zırhını Triceratops ile kır!',
       10: 'Roketleri inmeden Raptor ve Pteranodon ile düşür; düşük yerçekiminde Pachy ve Stego daha uzağa iter!' })[LV.id]);
-  $('b-nextlv').style.display = win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
+  $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
   setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak');
 }
 

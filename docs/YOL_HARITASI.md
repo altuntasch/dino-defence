@@ -90,3 +90,10 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - Düşmana dokun: can, zırh, yün, hız, kaçarsa götüreceği yumurta ve o bölümde ona iyi gelen dinolar.
 - İlk bölümde parmakla öğretici (yuvaya dokun → Raptor'u seç → tekrar dokun → dalgayı başlat → dinoya dokun → yükselt); öğretici bitene kadar zaman durur, bir kez gösterilir.
 - 2. Perde fikirleri: [`YENI_BOLUMLER.md`](YENI_BOLUMLER.md).
+
+## Başlangıç menüsü ve modlar (Aralık 2026)
+- Açılışta hareketli menü: kükreyen T-Rex, üstüne koşan hayvanları havaya savurur. Düğmeler: Hikâye, Kahramanlık, Sonsuz, Kamp, tam ekran, dil.
+- **Kahramanlık:** Hikâye'de kazanılan bölümler; hayvanlar %20 güçlü, 2 ek dalga (7 dalga); zafer 🛡️ olarak kaydedilir.
+- **Sonsuz:** Hikâye'de kazanılan haritalar; dalgalar bitmez (her dalga %10 daha güçlü, her 5. dalgada boss); en iyi dalga sayısı kaydedilir.
+- Playables skoru = toplam yıldız + haritalardaki en iyi sonsuz dalga sayılarının toplamı.
+- Yer adları ve telif: [`TELIF_NOTU.md`](TELIF_NOTU.md).

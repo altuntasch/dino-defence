@@ -9,6 +9,11 @@ Her bölüm: 1 yeni mekanik + 1–2 yeni hayvan + kendi bossu; 5–6 dino, 9–1
 | **Piramitler** (Mısır) | Kum fırtınası: birkaç saniye menziller kısalır. Piramit içindeki gizli geçit (tünel kısa yol). Nil'de feluka tekneleri. Dokunulan obelisk güneş ışını yansıtır. | Deve kervanı (dayanıklı, yavaş, yük düşürür) · Boss: Firavun Keçisi |
 | **Venedik** | Kanallar: bölümün yarısı su yolu. Köprüler kalkar. "Yüksek su": sular yükselince bazı kara yolları kanala döner. Gondol tekneleri. | Güvercin sürüsü (uçan, yalnız Ptera/Raptor yetişir) · Boss: Karnaval Maskeli Boğa |
 
+| **Balon Vadisi** (peri bacalı bir vadiden esinli; gerçek adı kullanılmaz) | Sıcak hava balonlarından hayvanlar iner (roket/teleferik gibi); peri bacası kayalarına oyulmuş yuvalar menzil kazanır; isteğe bağlı karlı ya da güneşli. | Balon taşıyan kuzular · Boss: Dev Balon Koç |
+| **Fener Limanı** (büyük bir liman şehrinden esinli) | Meşale tutan dev heykel adası, sarı taksiler (trafik), asma köprü, metro; gökdelen çatılarında Ptera yuvaları. | Taksi kapan güvercinler · Boss: Borsa Boğası |
+
+Not: gerçek şehir ve yer adları yerine kurmaca adlar; ikonik ama eski ve kamuya ait yapılar stilize çizilir (bkz. [`TELIF_NOTU.md`](TELIF_NOTU.md)).
+
 ## Özgün fantastik diyarlar
 Ejder, cüce, peri, büyü kristali gibi genel fantastik motifler kimsenin malı değildir. Başka oyunların **isimleri, karakterleri, harita adları ve çizim stili kopyalanmaz**; her diyar kendi adı ve görünüşüyle tasarlanır.
 
