@@ -54,7 +54,7 @@ const EN_DICT = {
   "⭐ Kamp": "⭐ Camp",
   "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
   "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
-  "Kazandığın bölümler: hayvanlar %20 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 20% stronger and 2 extra waves. Win to earn 🛡️.",
+  "Kazandığın bölümler: hayvanlar %10 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 10% stronger and 2 extra waves. Win to earn 🛡️.",
   "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
   "En iyi deneyim için telefonu yatay tut": "Best played with your phone sideways",
   "✓ Alındı": "✓ Owned",
@@ -331,7 +331,9 @@ const EN_DICT = {
   "İyi gelir:": "Good against it:",
   "Şunlara karşı iyi:": "Good against:",
   "Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.": "This mode is coming soon! Play Story mode for now.",
-  "Yakında": "Soon"
+  "Yakında": "Soon",
+  "Danalara T-Rex, antiloplara Pteranodon dene; trafik ışıklarını unutma!": "Try T-Rex against calves and Pteranodon against antelopes; don't forget the traffic lights!",
+  "Salları denizde Mosasaurus ile batır; zırhlı bizonlara T-Rex'in güçlü ısırığını kullan!": "Sink the rafts at sea with Mosasaurus; use T-Rex's strong bite on armored bison!"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

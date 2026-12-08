@@ -881,7 +881,9 @@ const EN_DICT = {
   "İyi gelir:": "Good against it:",
   "Şunlara karşı iyi:": "Good against:",
   "Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.": "This mode is coming soon! Play Story mode for now.",
-  "Yakında": "Soon"
+  "Yakında": "Soon",
+  "Danalara T-Rex, antiloplara Pteranodon dene; trafik ışıklarını unutma!": "Try T-Rex against calves and Pteranodon against antelopes; don't forget the traffic lights!",
+  "Salları denizde Mosasaurus ile batır; zırhlı bizonlara T-Rex'in güçlü ısırığını kullan!": "Sink the rafts at sea with Mosasaurus; use T-Rex's strong bite on armored bison!"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
@@ -1437,7 +1439,7 @@ const modeOpen = (id) => MODE === 'story' ? unlocked(id) : ALLOPEN || best.get(i
 const heroDone = (id) => store.get('dd:h' + id) === '1';
 const endlessBest = (id) => +store.get('dd:e' + id) || 0;
 const playScore = () => totalStars() + LEVELS.reduce((a, l) => a + endlessBest(l.id), 0); // Playables skoru: yıldız + sonsuz modda dayanılan dalgalar
-const modeHp = (wave) => MODE === 'hero' ? 1.2 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) : 1;
+const modeHp = (wave) => MODE === 'hero' ? 1.1 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) : 1;
 const mkWave = (w) => ({ ...w, started: false, spawned: 0, total: w.groups.reduce((n, g) => n + g[2], 0), alive: 0, cleared: false });
 const scaleWave = (w, start, k, name) => ({ start, name, groups: w.groups.map((g) => { const c = [...g]; c[2] = Math.max(1, Math.round(g[2] * k)); return c; }) });
 function buildWaves() {
@@ -3184,7 +3186,7 @@ function renderLevels() {
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
   if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
   startLevel(id); });
-document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon')) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
+document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon') && !ALLOPEN) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); };
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
@@ -3255,7 +3257,7 @@ function showHint() {
 function hideHint() { $('hint').style.display = 'none'; }
 
 function finish(win) {
-  if (G.over) return; G.over = true; closeSheet();
+  if (G.over) return; G.over = true; closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
   if (MODE === 'hero' && win) store.set('dd:h' + LV.id, '1');
@@ -3263,17 +3265,17 @@ function finish(win) {
   if (MODE === 'endless') { // sonsuz mod: skor ekranı
     const n = G.waves.filter((w) => w.cleared).length, old = endlessBest(LV.id); if (n > old) store.set('dd:e' + LV.id, n);
     if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
-    $('end-title').textContent = EN ? `♾️ You held ${n} waves!` : `♾️ ${n} dalga dayandın!`;
+    $('end-title').textContent = EN ? `♾️ You held ${n} wave${n === 1 ? '' : 's'}!` : `♾️ ${n} dalga dayandın!`;
     $('end-stars').innerHTML = n > old && old > 0 ? '🏆' : '';
-    $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} waves · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
+    $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} wave${Math.max(n, old) === 1 ? '' : 's'} · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
     $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); return;
   }
   if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
   $('end-title').textContent = MODE === 'hero' && win ? (EN ? '🛡️ Heroic victory!' : '🛡️ Kahramanlık zaferi!') : tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
-  $('end-stars').innerHTML = [1, 2, 3].map((i) => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('');
+  $('end-stars').innerHTML = MODE === 'hero' ? `<span class="${win ? '' : 'off'}">🛡️</span>` : [1, 2, 3].map((i) => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('');
   $('end-text').textContent = win ? (EN ? `${G.eggs}/20 eggs saved · ${G.kills} animals driven off · ${clock}` : `${G.eggs}/20 yumurta kurtarıldı · ${G.kills} hayvan geri püskürtüldü · ${clock}`)
-    : (EN ? `${G.kills} animals driven off. ` : `${G.kills} hayvan geri püskürtüldü. `) + tt(({ 1: "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!", 2: 'Danalara Triceratops, antiloplara Pteranodon dene; trafik ışıklarını unutma!',
-      3: 'Salları denizde Mosasaurus ile batır; bizonlara Triceratops ile zırh kır!',
+    : (EN ? `${G.kills} animals driven off. ` : `${G.kills} hayvan geri püskürtüldü. `) + tt(({ 1: "Stegosaurus'u koyunlara, T-Rex'i horozlara karşı dene!", 2: 'Danalara T-Rex, antiloplara Pteranodon dene; trafik ışıklarını unutma!',
+      3: 'Salları denizde Mosasaurus ile batır; zırhlı bizonlara T-Rex\'in güçlü ısırığını kullan!',
       4: 'Tiftik keçilerini Stegosaurus ile kırp, hemen ardından vur; Atakule\'ye Pteranodon koy!',
       5: 'Vapurları Boğaz\'da batır, köprü bariyerini kalabalığa sakla; simitleri unutma!',
       6: 'Havuzlu Salon\'a Mosasaurus koy, kayıkları deniz kapısında batır; kapıları ve Has Ahır\'ın atlarını kullan!',
@@ -3364,7 +3366,7 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
-window.__dd = { get G() { return G; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
+window.__dd = { get G() { return G; }, setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
 </body>

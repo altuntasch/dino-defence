@@ -1,5 +1,5 @@
 // Denge ölçümü: otomatik oyuncu bir bölümü farklı stratejilerle oynar, kurtarılan yumurtayı yazar.
-// Kullanım: LVL=5 RUNS=2 S=none,raptors,mixed,smart,smartup [SPEC=a|b|mix] node tools/balance.cjs
+// Kullanım: [MODE=hero|endless] [TMAX=sn] LVL=5 RUNS=2 S=none,raptors,mixed,smart,smartup [SPEC=a|b|mix] node tools/balance.cjs
 //   none: dino yok (kaybetmeli) · raptors: yalnız raptor · mixed: plan sırasıyla yerleştir · smart: + meteor/kükreme/tuzaklar
 //   smartup: 5 dinodan sonra önce yükselt · SPEC: 3. seviyedeki dinoya 4. seviye uzmanlığı al (spec olan bölümlerde)
 // Kural: dino koymayan kaybeder, akıllı oyuncu kazanır; yeni birimler eski stratejilerin sonucunu bozmamalı.
@@ -27,7 +27,7 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
  }[${LVL}];
  PL.none=[]; PL.smart=PL.smartup=PL.mixedup=PL.mixed;
  const plan=PL[strategy.plan];
- for(let i=0;i<60*240&&!G.over;i++){acc+=1/60;
+ for(let i=0;i<60*(+(${JSON.stringify(process.env.TMAX||'240')}))&&!G.over;i++){acc+=1/60;
   if(acc>0.5){acc=0;
    const UP=strategy.plan.endsWith('up')&&G.dinos.length>=5, upOne=()=>{const c=G.dinos.filter(d=>d.level<3).sort((a,b)=>a.level-b.level)[0];if(!c)return false;D.upgrade(G.slots.findIndex(s=>s.dino===c));return true;};
    const SP=${JSON.stringify(process.env.SPEC||'')};
@@ -46,13 +46,13 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
    if(strategy.early&&G.enemies.length===0&&G.waves.some(w=>!w.started)&&G.time>12)document.getElementById('next').click();
   }
   D.step(1/60);}
- return {win:G.over&&G.eggs>0,eggs:G.eggs,time:+G.time.toFixed(1),kills:G.kills,dinos:G.dinos.map(d=>d.type.slice(0,2)+d.level).join(' '),amber:G.amber,leaks:(G.leaks||[]).join(' ')};}`;
+ return {win:G.over&&G.eggs>0,eggs:G.eggs,time:+G.time.toFixed(1),kills:G.kills,dinos:G.dinos.map(d=>d.type.slice(0,2)+d.level).join(' '),amber:G.amber,leaks:(G.leaks||[]).slice(-6).join(' '),waves:G.waves.filter(w=>w.cleared).length+'/'+G.waves.length};}`;
 (async()=>{const b=await chromium.launch();
  for(const s of (process.env.S||'none,raptors,mixed,smart').split(',').map(p=>({plan:p}))){
   const res=[];
   for(let r=0;r<(+process.env.RUNS||2);r++){const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
    
-   await p.goto(process.env.FILE||('file://'+require('path').resolve(__dirname,'..','dist','index.html')));await p.evaluate(()=>{localStorage.setItem('dd-tut','done');localStorage.setItem('dd-seen-dinos','raptor,compy,trex,stego,pachy,trike,brachio,ptera,mosa');});await p.waitForTimeout(800);await p.evaluate((l)=>__dd.startLevel(l),LVL);await p.waitForTimeout(200);
+   await p.goto(process.env.FILE||('file://'+require('path').resolve(__dirname,'..','dist','index.html')));await p.evaluate(()=>{localStorage.setItem('dd-tut','done');localStorage.setItem('dd-seen-dinos','raptor,compy,trex,stego,pachy,trike,brachio,ptera,mosa');});await p.waitForTimeout(800);await p.evaluate(([l,m])=>{if(m)__dd.setMode(m);__dd.startLevel(l);},[LVL,process.env.MODE||'']);await p.waitForTimeout(200);
    const out=await p.evaluate(`(${BOT})(${JSON.stringify(s)})`);if(errs.length)out.errs=errs;res.push(out);await p.close();}
   console.log(JSON.stringify(s),'\n  '+res.map(r=>JSON.stringify(r)).join('\n  '));}
  await b.close();})();
