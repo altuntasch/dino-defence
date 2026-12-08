@@ -30,6 +30,7 @@ const EN_DICT = {
   "Gelgit Dalgası": "Tidal Wave", "10 sn'de bir dalga: sudakileri geri iter ve yavaşlatır, kıyıdakileri yavaşlatır.": "Every 10 s a wave pushes back and slows animals in water and slows those on shore.",
   "Tekrar dokun: al": "Tap again: buy", "4. seviye: iki uzmanlıktan birini seç (seçim kalıcı)": "Level 4: pick one of two specializations (permanent)",
   "İSABET!": "BULLSEYE!", "FIRTINA!": "STORM!", "RÜZGÂR!": "GUST!", "DALGA!": "WAVE!",
+  "Yumurtaları koru!": "Protect the eggs!",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",

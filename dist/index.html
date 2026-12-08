@@ -75,7 +75,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .info .btn{min-height:calc(var(--k)*72px);font-size:1em;white-space:nowrap}
 #toast{position:absolute;left:50%;top:calc(var(--k)*120px);transform:translateX(-50%);padding:calc(var(--k)*10px) calc(var(--k)*26px);max-width:70%;text-align:center;
  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;line-height:1.15}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(calc(var(--k)*6px))}
+#toast.show{pointer-events:auto;cursor:pointer;opacity:1;transform:translateX(-50%) translateY(calc(var(--k)*6px))}
 #banner{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:3em;font-weight:800;color:var(--cream);pointer-events:none;
  -webkit-text-stroke:calc(var(--k)*3px) var(--ink);paint-order:stroke;text-shadow:0 calc(var(--k)*6px) 0 var(--ink);opacity:0}
 #banner.go{animation:banner 1.6s ease-out}
@@ -117,6 +117,10 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .portrait #top .sp{display:none}
 .portrait #abil{bottom:calc(var(--k)*24px)}
 .portrait #next{bottom:calc(var(--k)*24px)}
+/* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
+body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
+body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
+body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
 .portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
 .portrait #toast{max-width:92%;top:calc(var(--k)*200px)}
@@ -449,6 +453,7 @@ const EN_DICT = {
   "Gelgit Dalgası": "Tidal Wave", "10 sn'de bir dalga: sudakileri geri iter ve yavaşlatır, kıyıdakileri yavaşlatır.": "Every 10 s a wave pushes back and slows animals in water and slows those on shore.",
   "Tekrar dokun: al": "Tap again: buy", "4. seviye: iki uzmanlıktan birini seç (seçim kalıcı)": "Level 4: pick one of two specializations (permanent)",
   "İSABET!": "BULLSEYE!", "FIRTINA!": "STORM!", "RÜZGÂR!": "GUST!", "DALGA!": "WAVE!",
+  "Yumurtaları koru!": "Protect the eggs!",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
@@ -1030,7 +1035,7 @@ const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 const RIGDATA = {}, ATL = {};
 for (const [k, c] of Object.entries(ASSETS.chars)) { RIGDATA[k] = DinoRig.parse(c.json); ATL[k] = DinoRig.parseAtlas(c.atlas); }
 const tex = (k) => 'c_' + k;
-const TXT = (size, col = '#fffaf0') => ({ fontFamily: 'Baloo 2, sans-serif', fontSize: `${size}px`, fontStyle: '800', color: col, stroke: '#2a1a12', strokeThickness: 7 });
+const TXT = (size, col = '#fffaf0') => ({ fontFamily: '"Baloo 2", sans-serif', fontSize: `${size}px`, fontStyle: '800', color: col, stroke: '#2a1a12', strokeThickness: 7 });
 
 class Play extends Phaser.Scene {
   constructor() { super('play'); }
@@ -1096,6 +1101,22 @@ class Play extends Phaser.Scene {
     }
     this.nest = new DinoRig.PhaserRig(this, LV.nest.x * U, LV.nest.y * U, RIGDATA.prop_yuva, tex('prop_yuva'), ATL.prop_yuva, 0.42).play('idle');
     this.nest.container.setDepth(LV.nest.y * U);
+    { // yuva işareti: altında nabız gibi atan halka, üstünde yumurta sayısı; bölüm başında "koru" oku
+      const nx = LV.nest.x * U, ny = LV.nest.y * U;
+      const glow = this.add.graphics().setPosition(nx, ny + 6).setDepth(ny - 2).setBlendMode(Phaser.BlendModes.ADD);
+      glow.fillStyle(0xffd34a, 0.35).fillEllipse(0, 0, 150, 56).fillStyle(0xffe8a0, 0.3).fillEllipse(0, 0, 96, 34);
+      const rg = this.add.graphics().setPosition(nx, ny + 6).setDepth(ny - 1);
+      rg.lineStyle(8, 0x2a1a12, 0.5).strokeEllipse(0, 0, 160, 60).lineStyle(5, 0xffd34a, 1).strokeEllipse(0, 0, 160, 60);
+      this.tweens.add({ targets: [glow, rg], scaleX: 1.12, scaleY: 1.12, alpha: { from: 1, to: 0.55 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      const up = LV.nest.y < 110; // yuva üst kenara yakınsa etiket sağda, ok solda (yana bakar)
+      const tag = this.add.text(nx + (up ? 130 : 0), ny + (up ? 0 : -80), '🥚 ' + G.eggs, TXT(36, '#fffaf0')).setOrigin(0.5).setDepth(9600);
+      this.nestFx = { glow, rg, tag };
+      const arrow = this.add.container(up ? nx - 120 : nx, up ? ny : ny - 156).setDepth(9650);
+      const at = this.add.text(up ? -110 : Math.max(160, Math.min(1120, nx)) - nx, up ? 0 : -34, tt('Yumurtaları koru!'), TXT(30, '#ffd34a')).setOrigin(up ? 1 : 0.5, 0.5);
+      const ag = this.add.graphics(); ag.fillStyle(0xffd34a, 1).lineStyle(5, 0x2a1a12, 1); if (up) ag.setRotation(-Math.PI / 2).setPosition(-26, 0);
+      ag.fillTriangle(-20, 0, 20, 0, 0, 26).strokeTriangle(-20, 0, 20, 0, 0, 26);
+      arrow.add([ag, at]); this.tweens.add({ targets: arrow, [up ? 'x' : 'y']: (up ? arrow.x : arrow.y) + 14, duration: 420, yoyo: true, repeat: 6, ease: 'Sine.InOut', onComplete: () => this.tweens.add({ targets: arrow, alpha: 0, duration: 300, onComplete: () => arrow.destroy() }) });
+    }
     this.input.removeAllListeners();
     this.input.on('pointerdown', onTap);
     this.input.on('pointermove', (p) => { if (G.aiming) drawAim(p.worldX / U, p.worldY / U); });
@@ -1313,6 +1334,8 @@ function leak(e) {
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
   popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚`, '#ff8070', 30);
   scene.tweens.add({ targets: scene.nest.container, x: '+=6', yoyo: true, repeat: 3, duration: 40 });
+  const f = scene.nestFx; if (f) { f.tag.setText('🥚 ' + G.eggs).setColor(G.eggs <= 8 ? '#ff8070' : '#fffaf0'); ring(LV.nest.x, LV.nest.y + 3, 70, 0xff4a3a);
+    scene.tweens.add({ targets: f.tag, scale: { from: 1.5, to: 1 }, duration: 350, ease: 'Back.Out' }); }
   const h = G.hero; if (h && !h.dead && Math.random() < 0.4) say(h.x, h.y, LINES.heroHit, { h: 66, gap: 12 });
 }
 const back = (e, d) => Math.max(Math.min(e.s, e.route.lead), e.s - d * (LV.kb || 1)); // geri itme: harita kenarında durur
@@ -1796,7 +1819,7 @@ function say(x, y, list, opt = {}) {
   const pool = Array.isArray(list) ? list : [list]; let txt = pool[Math.floor(Math.random() * pool.length)];
   if (txt === lastLine && pool.length > 1) txt = pool[(pool.indexOf(txt) + 1) % pool.length];
   lastLine = txt; sayT = now + (opt.gap || 9); txt = tt(txt);
-  const t = scene.add.text(0, 0, txt, { fontFamily: 'Baloo 2, sans-serif', fontSize: '24px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0.5);
+  const t = scene.add.text(0, 0, txt, { fontFamily: '"Baloo 2", sans-serif', fontSize: '24px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0.5);
   const w = t.width + 26, h = t.height + 10, g = scene.add.graphics();
   g.fillStyle(0xfffaf0, 1).lineStyle(4, 0x2a1a12, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 14).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
   g.fillTriangle(-8, h / 2 - 2, 8, h / 2 - 2, -4, h / 2 + 12).lineBetween(-8, h / 2, -4, h / 2 + 12).lineBetween(8, h / 2, -4, h / 2 + 12);
@@ -2384,6 +2407,7 @@ $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[da
 function startLevel(id) {
   unlockAudio();
   LV = LEVELS.find((l) => l.id === id) || LEVELS[0]; ROUTES = buildRoutes(LV);
+  document.body.classList.toggle('nest-br', LV.nest.x > 470 && LV.nest.y > 280); document.body.classList.toggle('nest-top', LV.nest.y < 120);
   ['ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open'));
   if (G) closeSheet();
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
@@ -2419,7 +2443,13 @@ function updateUI() {
     $('sheet').querySelectorAll('[data-spec]').forEach((x) => { x.disabled = G.amber < specCost(G.sel.dino.type); }); }
 }
 let toastT;
-function toast(msg, ms = 2400, img) { const t = $('toast'); msg = tt(msg); if (img) t.innerHTML = `<img alt="" class="ti" src="${img}">${esc(msg)}`; else t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+let toastAt = 0;
+function toast(msg, ms = 2400, img) { const t = $('toast'); msg = tt(msg); if (img) t.innerHTML = `<img alt="" class="ti" src="${img}">${esc(msg)}`; else t.textContent = msg;
+  ms = Math.min(ms, 1400 + 30 * msg.length, 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
+  t.classList.add('show'); toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(hideToast, ms); }
+function hideToast() { clearTimeout(toastT); $('toast').classList.remove('show'); }
+$('toast').addEventListener('pointerdown', (ev) => { ev.stopPropagation(); hideToast(); }); // bildirime dokun: kapanır
+addEventListener('pointerdown', () => { if (performance.now() - toastAt > 500) hideToast(); }, true); // ekranda herhangi bir yere dokunmak da kapatır
 function banner(msg) { const b = $('banner'); b.textContent = tt(msg); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); }
 function showHint() {
   if (!G || G.placed) return; const h = $('hint'), k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1, s = LV.slots[LV.hintSlot];
@@ -2516,6 +2546,7 @@ $('b-lang').onclick = () => { store.set('dd-lang', LANG === 'en' ? 'tr' : 'en');
 const langPick = () => store.get('dd-lang') || (YT ? YT.system.getLanguage().catch(() => 'tr') : navigator.language || 'tr');
 if (!YT) setLang(/^tr/i.test(langPick()) ? 'tr' : 'en');
 FS.ui();
+if (document.fonts) document.fonts.load('800 30px "Baloo 2"').catch(() => {}); // haritadaki yazılar ilk karede de doğru yazı tipiyle çizilsin
 renderLevels();
 store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await langPick()) ? 'tr' : 'en'); FS.ui(); renderLevels(); }); // Playables kaydı ve dili gelince yenile
 G = freshState();
