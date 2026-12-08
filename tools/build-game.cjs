@@ -27,7 +27,8 @@ const phaser = fs.readFileSync(V('phaser-3.90.0.min.js'), 'utf8').replace(/<\/sc
 const font = (f, range) => `@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600 800;font-display:swap;src:url(${b64(V(f), 'font/woff2')}) format('woff2');unicode-range:${range}}`;
 const fonts = font('baloo2-latin-ext.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF')
   + font('baloo2-latin.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
-const html = tpl.replace('/*__DINORIG__*/', () => fs.readFileSync(path.join(ROOT, 'src', 'anim', 'dinorig.js'), 'utf8'))
+const html = tpl.replace("'__BUILD__'", () => JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ')))
+  .replace('/*__DINORIG__*/', () => fs.readFileSync(path.join(ROOT, 'src', 'anim', 'dinorig.js'), 'utf8'))
   .replace('/*__LANG__*/', () => fs.readFileSync(path.join(ROOT, 'src', 'game', 'lang-en.js'), 'utf8'))
   .replace('/*__ASSETS__*/', () => 'const ASSETS = ' + JSON.stringify(assets).replace(/</g, '\\u003c') + ';')
   .replace(/<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/phaser@[^"]+"><\/script>/, () => `<script>${phaser}</script>`)
@@ -53,7 +54,7 @@ self.addEventListener('fetch', (e) => {
 });
 `);
 // YouTube Playables paketi: SDK betiği ilk sırada; manifest/servis çalışanı yok
-const pl = html.replace('<head>', '<head>\n<script src="https://www.youtube.com/game_api/v1"></script>')
+const pl = html.replace('const FB_ON = true;', 'const FB_ON = false;').replace('<head>', '<head>\n<script src="https://www.youtube.com/game_api/v1"></script>')
   .replace(/<link rel="manifest"[^>]*>\s*/, '').replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
 fs.mkdirSync(path.join(ROOT, 'dist-playables'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist-playables', 'index.html'), pl);

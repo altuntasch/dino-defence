@@ -117,6 +117,14 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 @keyframes rot{0%,30%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .portrait .landnote{background:#ffd34a;color:#2a1a12;text-shadow:none;border:3px solid #2a1a12;border-radius:12px;padding:.35em .6em;opacity:1}
 #soonnote{min-height:1.2em;font-size:.8em;font-weight:800;color:#ffd34a;text-align:center;opacity:0;transition:opacity .2s}#soonnote.show{opacity:1;animation:soonfade 3s forwards}@keyframes soonfade{80%{opacity:1}100%{opacity:0}}
+.trow .fbb{flex:none;min-width:calc(var(--k)*70px)}
+.fbp{max-width:calc(var(--k)*900px)!important}.fbrow{display:flex;gap:calc(var(--k)*14px);align-items:flex-start;text-align:left}
+.fbshot{flex:none;width:calc(var(--k)*300px);display:flex;flex-direction:column;gap:6px;font-size:.75em}.fbshot img{width:100%;border:3px solid #2a1a12;border-radius:10px;background:#ccc;min-height:40px}
+.fbform{flex:1;display:flex;flex-direction:column;gap:calc(var(--k)*8px)}.fbcat{display:flex;flex-wrap:wrap;gap:6px}.fbcat .btn{font-size:.8em;min-height:0;padding:.3em .7em}.fbcat .btn.sel{background:#ffd34a}
+#fb-text,#fb-name{font:inherit;color:#2a1a12;font-size:.85em;border:3px solid #2a1a12;border-radius:10px;padding:.4em .6em;background:#fffaf0;width:100%;box-sizing:border-box;resize:none}
+#fb-msg{min-height:1.2em;font-weight:800;margin:.4em 0}.fbl{max-width:calc(var(--k)*1000px)!important;max-height:90vh;display:flex;flex-direction:column}#fbl-list{overflow:auto;text-align:left;font-size:.75em;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.fbi{display:flex;gap:10px;background:#fff4dc;border:3px solid #2a1a12;border-radius:10px;padding:6px}.fbi img{width:150px;flex:none;border-radius:6px;border:2px solid #2a1a12;cursor:zoom-in}.fbi img.big{width:min(70vw,640px)}.fbi b{display:block}.fbi small{opacity:.7;display:block}
+.portrait .fbrow{flex-direction:column}.portrait .fbshot{width:100%}
 .btn.soon{opacity:.62;filter:saturate(.5);position:relative}.soonb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#f2b630;color:#3a2600;font-size:.62em;font-weight:800;vertical-align:middle;letter-spacing:.3px}
 #ov-title{background:linear-gradient(90deg,#1c2a18f0 0,#1c2a18c0 34%,#1c2a1830 58%,transparent 75%);place-items:center start;padding-left:calc(var(--k)*70px)}
 .tpanel{display:flex;flex-direction:column;align-items:stretch;gap:max(4px,calc(var(--k)*10px));width:max(190px,calc(var(--k)*430px));text-align:center}
@@ -249,7 +257,8 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <button class="btn big soon" data-mode="hero" aria-disabled="true">🛡️ Kahramanlık <span class="soonb">Yakında</span></button>
     <button class="btn big soon" data-mode="endless" aria-disabled="true">♾️ Sonsuz <span class="soonb">Yakında</span></button>
     <div id="soonnote"></div>
-    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button></div>
+    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button><button class="btn fbb" id="b-fb-t" aria-label="Geri bildirim">💬</button></div>
+    <button class="btn" id="b-fb-list" style="display:none">📋 Geri bildirimler</button>
     <p class="landnote" id="landnote"><span class="rot">📱</span> En iyi deneyim için telefonu yatay tut</p>
     <p class="fsnote" id="fsnote"></p>
   </div></div>
@@ -266,7 +275,14 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
   <div class="ov" id="ov-newdino"><div class="panel"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
     <div class="endbtns"><button class="btn hot" id="b-newdino">Hadi başlayalım ▶</button></div></div></div>
   <div class="ov" id="ov-pause"><div class="panel"><h1>Duraklatıldı</h1><p></p>
-    <div class="endbtns"><button class="btn hot" id="b-resume">Devam ▶</button><button class="btn" id="b-restart2">Baştan başla</button><button class="btn" id="b-menu2">Level seçimi</button></div></div></div>
+    <div class="endbtns"><button class="btn hot" id="b-resume">Devam ▶</button><button class="btn" id="b-restart2">Baştan başla</button><button class="btn" id="b-menu2">Level seçimi</button><button class="btn fbb" id="b-fb-p">💬 Geri bildirim</button></div></div></div>
+  <div class="ov" id="ov-fb"><div class="panel fbp"><h1>💬 Geri bildirim</h1>
+    <div class="fbrow"><div class="fbshot"><img alt="" id="fb-img"><label><input type="checkbox" id="fb-useimg" checked> <span>Ekran görüntüsünü ekle</span></label></div>
+    <div class="fbform"><div class="fbcat" id="fb-cat"><button class="btn sel" data-c="hata">🐞 Hata</button><button class="btn" data-c="denge">⚖️ Zor/Kolay</button><button class="btn" data-c="fikir">💡 Fikir</button><button class="btn" data-c="sevdim">❤️ Beğendim</button></div>
+    <textarea id="fb-text" maxlength="600" rows="3" placeholder="Ne gördün, ne düşünüyorsun?"></textarea>
+    <input id="fb-name" maxlength="40" placeholder="Adın (isteğe bağlı)"></div></div>
+    <p id="fb-msg"></p><div class="endbtns"><button class="btn" id="b-fb-cancel">Vazgeç</button><button class="btn hot" id="b-fb-send">Gönder ✉️</button></div></div></div>
+  <div class="ov" id="ov-fbl"><div class="panel fbl"><h1>📋 Geri bildirimler</h1><div id="fbl-list"></div><div class="endbtns"><button class="btn hot" id="b-fbl-close">Kapat</button></div></div></div>
   <div class="ov" id="ov-end"><div class="panel"><h1 id="end-title"></h1><div class="stars" id="end-stars"></div><p id="end-text"></p>
     <div class="endbtns"><button class="btn" id="b-again">Tekrar oyna ↻</button><button class="btn hot" id="b-nextlv">Sonraki level ▶</button><button class="btn" id="b-menu">Level seçimi</button></div></div></div>
 </div>
@@ -1013,7 +1029,7 @@ function xlate(o, seen) { if (!o || typeof o !== 'object' || seen.has(o)) return
 function xlateDom(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) { const k = n.nodeValue.trim(); if (k && k in EN_DICT) n.nodeValue = n.nodeValue.replace(k, EN_DICT[k]); }
-  for (const el of root.querySelectorAll('[aria-label],[title]')) for (const a of ['aria-label', 'title']) { const v = el.getAttribute(a); if (v && v in EN_DICT) el.setAttribute(a, EN_DICT[v]); }
+  for (const el of root.querySelectorAll('[aria-label],[title],[placeholder]')) for (const a of ['aria-label', 'title', 'placeholder']) { const v = el.getAttribute(a); if (v && v in EN_DICT) el.setAttribute(a, EN_DICT[v]); }
 }
 function setLang(l) {
   if (l !== 'en' || LANG === 'en') return; LANG = 'en'; document.documentElement.lang = 'en';
@@ -2835,6 +2851,69 @@ $('b-restart2').onclick = () => startLevel(LV.id);
 $('b-again').onclick = () => startLevel(LV.id);
 $('b-nextlv').onclick = () => startLevel(LV.id + 1);
 $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; document.body.classList.add('menu'); renderLevels(); $('ov-intro').classList.add('open'); };
+// ===================================================================== geri bildirim (Claude sayfasının veritabanına yazılır; Playables sürümünde kapalı)
+const FB_ON = true;
+const BUILD = '__BUILD__';
+const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
+let fbCat = 'hata', fbShot = '', fbWasPaused = false, fbFromPause = false;
+function fbContext() {
+  const inGame = G && G.running && !G.over && LV;
+  return { level: inGame ? LV.id : null, levelName: inGame ? LV.name : null, mode: MODE, wave: inGame ? G.waves.filter((w) => w.started).length : null,
+    time: inGame ? Math.round(G.time) : null, eggs: inGame ? G.eggs : null, amber: inGame ? G.amber : null,
+    dinos: inGame ? G.dinos.map((d) => d.type + d.level + (d.spec || '')).join(' ') : '', lang: LANG,
+    screen: `${innerWidth}x${innerHeight}`, touch: 'ontouchstart' in window, ua: navigator.userAgent.slice(0, 160), build: BUILD };
+}
+function fbOpen() {
+  if (!FB_ON) return;
+  fbWasPaused = !!(G && G.paused); if (G && G.running && !G.over) G.paused = true;
+  $('fb-msg').textContent = ''; $('fb-text').value = ''; $('fb-name').value = store.get('dd-fbname') || ''; $('b-fb-send').disabled = false;
+  $('fb-img').removeAttribute('src'); fbShot = '';
+  try { game.renderer.snapshot((img) => { const c = document.createElement('canvas'), w = 480, h = Math.round(w * img.height / img.width); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h); fbShot = c.toDataURL('image/jpeg', 0.6); $('fb-img').src = fbShot; }, 'image/png'); } catch (e) {}
+  $('ov-fb').classList.add('open');
+}
+function fbClose() { $('ov-fb').classList.remove('open'); if (fbFromPause) { fbFromPause = false; $('ov-pause').classList.add('open'); } else if (G && !fbWasPaused) G.paused = false; }
+async function fbSend() {
+  const text = $('fb-text').value.trim(), name = $('fb-name').value.trim(), msg = $('fb-msg');
+  if (!text && fbCat !== 'sevdim') { msg.textContent = tt('Birkaç kelime yazar mısın?'); return; }
+  $('b-fb-send').disabled = true; msg.textContent = tt('Gönderiliyor…'); store.set('dd-fbname', name);
+  const db = await cap('db'), user = await cap('user');
+  if (!db || !user) { msg.textContent = tt('Gönderilemedi: geri bildirim yalnız Claude bağlantısından açınca çalışır (oturum açık olmalı).'); $('b-fb-send').disabled = false; return; }
+  try {
+    const id = await user.id(), ref = db.doc('fb/' + id), snap = await ref.get(); // önce oku, sonra ekle (aynı kişinin önceki bildirimleri korunur)
+    const items = snap.exists ? [...(snap.data().items || [])] : [];
+    items.push({ t: Date.now(), cat: fbCat, text: text.slice(0, 600), name: name.slice(0, 40), img: $('fb-useimg').checked ? fbShot : '', ...fbContext() });
+    while (items.length > 15) items.shift(); // belge boyutu sınırı: kişi başı son 15 bildirim
+    await ref.set({ items, updated: Date.now() });
+    msg.textContent = tt('Teşekkürler! Geri bildirimin ulaştı. 🦖'); sfx('coin'); setTimeout(fbClose, 1400);
+  } catch (e) { msg.textContent = tt('Gönderilemedi, birazdan tekrar dener misin?'); $('b-fb-send').disabled = false; }
+}
+async function fbList() { // yalnız oyun sahibi: tüm bildirimler, en yeni üstte
+  const el = $('fbl-list'); el.textContent = tt('Yükleniyor…'); $('ov-fbl').classList.add('open');
+  const db = await cap('db'); if (!db) { el.textContent = tt('Veritabanına ulaşılamadı.'); return; }
+  try {
+    const qs = await db.collection('fb').get(), all = [];
+    for (const d of qs.docs) for (const it of (d.data().items || [])) all.push(it);
+    all.sort((a, b) => b.t - a.t); el.textContent = '';
+    if (!all.length) { el.textContent = tt('Henüz geri bildirim yok.'); return; }
+    const CAT = { hata: '🐞', denge: '⚖️', fikir: '💡', sevdim: '❤️' };
+    for (const it of all) {
+      const row = document.createElement('div'); row.className = 'fbi';
+      if (typeof it.img === 'string' && it.img.startsWith('data:image/jpeg;base64,')) { const im = document.createElement('img'); im.src = it.img; im.onclick = () => im.classList.toggle('big'); row.appendChild(im); }
+      const tx = document.createElement('div'), b = document.createElement('b'), p = document.createElement('span'), sm = document.createElement('small');
+      b.textContent = `${CAT[it.cat] || '💬'} ${it.name || '?'} · ${new Date(it.t).toLocaleString()}`;
+      p.textContent = it.text || '';
+      sm.textContent = [it.level ? `B${it.level} ${it.levelName || ''}` : 'Menü', it.wave != null ? `dalga ${it.wave}` : '', it.time != null ? `${it.time} sn` : '', it.eggs != null ? `🥚${it.eggs}` : '', it.mode, it.screen, it.build].filter(Boolean).join(' · ');
+      tx.append(b, p, sm); row.appendChild(tx); el.appendChild(row);
+    }
+  } catch (e) { el.textContent = tt('Okunamadı.'); }
+}
+if (FB_ON && !YT) {
+  $('b-fb-t').onclick = fbOpen; $('b-fb-p').onclick = () => { $('ov-pause').classList.remove('open'); fbFromPause = true; fbOpen(); };
+  $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend; $('b-fbl-close').onclick = () => $('ov-fbl').classList.remove('open'); $('b-fb-list').onclick = fbList;
+  $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x === b)); });
+  cap('user').then(async (u) => { if (u && (await u.isOwner().catch(() => false))) $('b-fb-list').style.display = ''; });
+} else { $('b-fb-t').style.display = 'none'; $('b-fb-p').style.display = 'none'; }
 function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 

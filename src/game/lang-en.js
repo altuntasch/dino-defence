@@ -456,7 +456,29 @@ const EN_DICT = {
   "ŞLAP!": "SPLASH!",
   "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır; karadakilere yola kadar su sıçratır (yarı hasar + yavaşlatma)": "Water nest only; swallows sea units with ≤60 HP in one bite, sinks a raft in 2 bites; splashes animals on the road (half damage + slow)",
   "👥 Toplu ısırık": "👥 Group bite",
-  "%25 kritik ısırık; küçükleri tek lokmada yer; toplu ısırık: hedefin yanındaki 2-3 hayvana da %60 hasar": "25% critical bite; swallows small ones whole; group bite: also hits 2-3 animals next to the target for 60% damage"
+  "%25 kritik ısırık; küçükleri tek lokmada yer; toplu ısırık: hedefin yanındaki 2-3 hayvana da %60 hasar": "25% critical bite; swallows small ones whole; group bite: also hits 2-3 animals next to the target for 60% damage",
+  // ---- geri bildirim
+  "Geri bildirim": "Feedback",
+  "💬 Geri bildirim": "💬 Feedback",
+  "📋 Geri bildirimler": "📋 Feedback",
+  "Ekran görüntüsünü ekle": "Attach screenshot",
+  "🐞 Hata": "🐞 Bug",
+  "⚖️ Zor/Kolay": "⚖️ Too hard/easy",
+  "💡 Fikir": "💡 Idea",
+  "❤️ Beğendim": "❤️ Loved it",
+  "Ne gördün, ne düşünüyorsun?": "What did you see, what do you think?",
+  "Adın (isteğe bağlı)": "Your name (optional)",
+  "Vazgeç": "Cancel",
+  "Gönder ✉️": "Send ✉️",
+  "Birkaç kelime yazar mısın?": "Could you write a few words?",
+  "Gönderiliyor…": "Sending…",
+  "Gönderilemedi: geri bildirim yalnız Claude bağlantısından açınca çalışır (oturum açık olmalı).": "Couldn't send: feedback works only when the game is opened from its Claude link (signed in).",
+  "Teşekkürler! Geri bildirimin ulaştı. 🦖": "Thanks! Your feedback arrived. 🦖",
+  "Gönderilemedi, birazdan tekrar dener misin?": "Couldn't send, could you try again in a moment?",
+  "Yükleniyor…": "Loading…",
+  "Veritabanına ulaşılamadı.": "Couldn't reach the database.",
+  "Henüz geri bildirim yok.": "No feedback yet.",
+  "Okunamadı.": "Couldn't read it."
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
