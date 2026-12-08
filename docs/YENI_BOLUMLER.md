@@ -1,30 +1,44 @@
-# 2. Perde: yeni bölüm fikirleri (taslak)
+# 2. Perde: Dünya Turu (bölüm 11–20) ve yeni dinolar — tasarım taslağı
 
-İlk 10 bölüm Türkiye ağırlıklı ve gerçek yerler. 2. Perde'de Türkiye dışındaki birkaç ünlü yer ve **tamamen özgün fantastik diyarlar** olacak.
-Her bölüm: 1 yeni mekanik + 1–2 yeni hayvan + kendi bossu; 5–6 dino, 9–10 yuva (İstanbul modeli).
+1. Perde: 10 bölüm (Türkiye + Londra + fantastik/uzay). 2. Perde: dünyadan ünlü yerler ve özgün fantastik diyarlar.
+3. Perde (21–30) sonra tasarlanacak; toplam 30 bölüm.
 
-## Gerçek yerler
-| Bölüm | Mekanik | Yeni hayvan / boss |
-|---|---|---|
-| **Piramitler** (Mısır) | Kum fırtınası: birkaç saniye menziller kısalır. Piramit içindeki gizli geçit (tünel kısa yol). Nil'de feluka tekneleri. Dokunulan obelisk güneş ışını yansıtır. | Deve kervanı (dayanıklı, yavaş, yük düşürür) · Boss: Firavun Keçisi |
-| **Venedik** | Kanallar: bölümün yarısı su yolu. Köprüler kalkar. "Yüksek su": sular yükselince bazı kara yolları kanala döner. Gondol tekneleri. | Güvercin sürüsü (uçan, yalnız Ptera/Raptor yetişir) · Boss: Karnaval Maskeli Boğa |
-| **Balon Vadisi** (peri bacalı bir vadiden esinli; gerçek adı kullanılmaz) | Sıcak hava balonlarından hayvanlar iner (roket/teleferik gibi); peri bacası kayalarına oyulmuş yuvalar menzil kazanır; isteğe bağlı karlı ya da güneşli. | Balon taşıyan kuzular · Boss: Dev Balon Koç |
-| **Fener Limanı** (büyük bir liman şehrinden esinli) | Meşale tutan dev heykel adası, sarı taksiler (trafik), asma köprü, metro; gökdelen çatılarında Ptera yuvaları. | Taksi kapan güvercinler · Boss: Borsa Boğası |
+**Kurallar:** her bölüm 1 yeni mekanik + 1 yeni hayvan + kendi bossu; 5–7 dino, 9–10 yuva (İstanbul modeli);
+bölümlerin çoğu bir **yeni dino** tanıtır. Yeni hayvan katmanı: **uçanlar** (yalnız uçan/tüküren/uzun boyunlu dinolar yetişir).
 
-Not: gerçek şehir ve yer adları yerine kurmaca adlar; ikonik ama eski ve kamuya ait yapılar stilize çizilir (bkz. [`TELIF_NOTU.md`](TELIF_NOTU.md)).
+## Yeni dinolar (7)
+| Dino | Rol | Saldırı | Ne zaman parlar | Yuva | Fiyat |
+|---|---|---|---|---|---|
+| **Spinosaurus** | Amfibi avcı | Hem su hem kara yuvasına konur; sudakileri ve kıyıdakileri ısırır, balık fırlatır | Deniz + kara karışık yollar | kara veya su | ~150 |
+| **Parasaurolophus** | Destek | Boru sesi: yakındaki dinolar %25 hızlı, hayvanlar %20 yavaş; kendi hasarı düşük | Kalabalık dalgalar, boss | kara | ~110 |
+| **Ankylosaurus** | Tank / yol kesici | Yolun üstüne çıkıp hayvanları durdurur; topuz kuyruk sersemletir; çok dayanıklı | Bosslar, zırhlılar, hızlılar | kara | ~130 |
+| **Dilophosaurus** | Zehir | Zehir tükürür: zamanla hasar + "kör" (hayvan bir an geri döner); uçanlara yetişir | Uçanlar, yüksek canlılar | kara | ~100 |
+| **Therizinosaurus** | Sürü kırıcı | Dev pençelerle önündeki 3 hayvanı keser; yün/tüy yolar | Sürüler, yünlüler | kara | ~140 |
+| **Quetzalcoatlus** | Dev uçan | Hayvanı kapıp yolun başına bırakır; uçanlarla havada dövüşür | Uçanlar, kaçanlar | çatı | ~180 |
+| **Carnotaurus** | Hücumcu | Boynuzlarla yol boyunca koşar, hızlı hayvanları yakalar | Hızlı sürüler (deve, ren geyiği) | kara | ~130 |
 
-## Özgün fantastik diyarlar
-Ejder, cüce, peri, büyü kristali gibi genel fantastik motifler kimsenin malı değildir. Başka oyunların **isimleri, karakterleri, harita adları ve çizim stili kopyalanmaz**; her diyar kendi adı ve görünüşüyle tasarlanır.
+Toplam: 9 dino + Kompi + 7 yeni = 17. Her bölümde yine 5–7'si seçilir.
 
-| Bölüm | Mekanik | Yeni hayvan / boss |
-|---|---|---|
-| **Dev Kemikler Vadisi** | Dev fosil kemiklerinden köprüler; gayzerler düzenli fışkırır ve üstündeki hayvanları geri fırlatır. | Kemik zırhlı koçlar · Boss: Fosil Boğa |
-| **Mantar Ormanı** | Dev zıplayan mantarlar hayvanları ileri fırlatır (kısa yol). Uyku sporları dinoları kısa süre yavaşlatır; parlayan mantarlar gecede ışık verir. | Uykucu domuzlar (yolu kapatıp uyur) · Boss: Dev Yaban Domuzu |
-| **Yüzen Adalar** | Gökteki adalar zincir köprülerle bağlı. Rüzgâr akımı hayvanları savurur. Ptera için çok çatı yuvası, kara yuvası az. | Uçan keçiler · Boss: Bulut Koçu |
-| **Kristal Mağaralar** | Karanlık mağara: kristallere dokununca ışık yansır ve yakındaki dinolar menzil kazanır. Yeraltı nehrinde sallar. | Mağara yarasası sürüsü (uçan) · Boss: Kristal Kabuklu Kaplumbağa |
-| **Lav Demirhanesi** | Raylı maden arabaları kısa yol; lav kanalları yuvaları ısıtır (Volkan Adası'na benzer ama sürekli). | Demir miğferli öküzler (çok zırh) · Boss: Ocak Bekçisi Bizon |
+## 2. Perde bölümleri
+| # | Bölüm | Yeni mekanik | Yeni hayvan · Boss | Tanıtılan dino |
+|---|---|---|---|---|
+| 11 | **Piramitler** | Kum fırtınası (menziller kısalır); piramit içi gizli geçit; Nil'de feluka tekneleri | Deve kervanı (ölünce yükü dağılır, 2 keçi çıkar) · **Firavun Keçisi** | Spinosaurus |
+| 12 | **Venedik** | Kanallar; kalkan köprüler; "yüksek su" bazı yolları kanala çevirir; gondollar | Güvercin sürüsü (uçan) · **Karnaval Maskeli Boğa** | Dilophosaurus |
+| 13 | **Balon Vadisi** | Balonlardan hayvanlar iner; peri bacası yuvaları menzil kazandırır; gün doğumu | Balonlu kuzu (uçar, balonu patlayınca düşer) · **Dev Balon Koç** | Parasaurolophus |
+| 14 | **Fener Limanı** | Sarı taksiler (dokun: trafik durur); meşaleli heykel adası; asma köprü; gökdelen çatıları | Simitçi martılar (uçan, kehribar çalar) · **Borsa Boğası** (hızı dalgalanır) | Ankylosaurus |
+| 15 | **Yağmur Ormanı** | Sağanak (menzil düşer, nehir taşar); liana ile sallanan hayvanlar (atlar) | Kapibara sürüsü (sevimli: kuzu gibi dinoları yavaşlatır) · **Orman Mandası** | Therizinosaurus |
+| 16 | **Kuzey Buzulu** | Kuzey ışıkları gecesi; ince buz çatlar (yol değişir); gayzerler hayvanları savurur | Ren geyiği sürüsü (çok hızlı) · **Misk Öküzü** (yünlü, zırhlı) | Carnotaurus |
+| 17 | **Mantar Ormanı** | Zıplayan dev mantarlar (kısa yol); uyku sporları dinoları kısa süre uyutur | Uykucu domuz (yolun ortasında uyuyup tıkar) · **Dev Yaban Domuzu** | — |
+| 18 | **Yüzen Adalar** | Zincir köprüler; rüzgâr akımı hayvanları savurur; kara az, çatı çok | Uçan keçiler · **Bulut Koçu** | Quetzalcoatlus |
+| 19 | **Kristal Mağaralar** | Karanlık; kristale dokun: ışık yansır, yakındaki dinolar menzil kazanır; yeraltı nehri | Yarasa sürüsü (uçan) · **Kristal Kabuklu Kaplumbağa** | — |
+| 20 | **Ateş Dağı Demirhanesi** (perde finali) | Raylı maden arabaları (kısa yol); lav kanalları yuvaları ısıtır; iki aşamalı final | Demir miğferli öküzler · **Ocak Bekçisi Bizon** (2 aşama) | — |
 
-## Sıra önerisi
-1. Piramitler ve Venedik (gerçek yer, tanıdık; yeni mekanikleri mevcut sistemle kolay).
-2. Mantar Ormanı ve Yüzen Adalar (en farklı görünüş, en eğlenceli mekanik).
-3. Diğerleri; bu bölümler Kahramanlık/Sonsuz modla birlikte gelebilir.
+## 3. Perde (21–30) için ayrılanlar
+Dev Kemikler Vadisi, okyanus altı şehir, bulutların üstündeki krallık, saat işleyen şehir, çöl vahası, Ay üssü 2 vb. (sonra seçilecek).
+
+## Uygulama sırası önerisi
+1. **Uçan hayvan katmanı** (yalnız uçan/tüküren/uzun boyunlu dinolar vurur) + 2 yeni dino (Spinosaurus, Dilophosaurus) + bölüm 11–12.
+2. Test (denge botu + elle), ardından 13–16, sonra 17–20.
+3. Her bölüm: harita çizimi (otomatik görsel hattı), yollar, 9–10 yuva, mekanik, dalgalar, denge ölçümü.
+
+Not: gerçek yerler stilize çizilir; yapıların adları ve işaretleri şimdilik sorun görülmüyor (bkz. [`TELIF_NOTU.md`](TELIF_NOTU.md)).
