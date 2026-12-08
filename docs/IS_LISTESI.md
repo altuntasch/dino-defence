@@ -1,10 +1,12 @@
 # İş listesi (sıradakiler)
 
 Güncel durum: 16 bölüm (1. Perde 10 + 2. Perde 11–16), 16 savunmacı (15 dino + Kompi) + kahraman Anne Dino,
-Hikâye / Kahramanlık / Sonsuz modları, Dino Kampı, TR/EN, yatay ve dik ekran, YouTube Playables paketi hazır.
+Hikâye modu (Kahramanlık ve Sonsuz "Yakında" diye kapalı: hataları giderilince açılacak), Dino Kampı, TR/EN, yatay ve dik ekran, YouTube Playables paketi hazır.
 
 | Sıra | İş | Kapsam |
 |---|---|---|
+| ✓ | ~~Anlaşılırlık turu~~ (tamamlandı) | Dinolar tek tek tanıtılıyor (B1: Raptor·T-Rex·Stego, B2 +Pteranodon, B3 +Mosasaurus, B4 +Triceratops, B6 +Pachy, B7 +Brachio, B8 +Kompi) · hayvan tanıtımlarında "İyi gelir:" dino resimleri · dino seçme kartında ✓ bu bölümde iyi geldiği hayvanlar · yeni dino kartında "Şunlara karşı iyi" · B1–5 denge yeniden ölçüldü |
+| 1 | **Kahramanlık ve Sonsuz modlarını düzeltmek** | Hataları bulup gidermek, sonra "Yakında" etiketini kaldırmak |
 | ✓ | ~~2. Perde paket 2 (bölüm 13–16)~~ (tamamlandı) | Balon Vadisi, Fener Limanı, Yağmur Ormanı, Kuzey Buzulu · yeni dinolar: Parasaurolophus, Ankylosaurus, Therizinosaurus, Carnotaurus · yeni hayvanlar: balonlu kuzu, martı, kapibara, ren geyiği + 4 boss · denge ölçümü |
 | 2 | **2. Perde paket 3 (bölüm 17–20)** | Mantar Ormanı, Yüzen Adalar, Kristal Mağaralar, Ateş Dağı Demirhanesi (perde finali) · Quetzalcoatlus · uykucu domuz, uçan keçi, yarasa, demir miğferli öküz |
 | 3 | **3. Perde (bölüm 21–30)** | Tasarım + uygulama · Giganotosaurus (final), Allosaurus, Baryonyx, Troodon, Microraptor, deniz sürüngenleri · kurt, çoban köpeği, timsah, köpekbalığı, ayı |

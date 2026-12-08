@@ -8,10 +8,10 @@ const COST={para:110,ankylo:130,theri:140,carno:130,spino:150,dilo:100,compy:70,
 const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=0;const COST=${JSON.stringify(COST)};
  const R=(xs)=>xs.map(i=>[i,'raptor']);
  const PL={
-  1:{raptors:R([4,7,6,3,2,5,1,0]),mixed:[[4,'raptor'],[7,'raptor'],[3,'stego'],[6,'raptor'],[2,'compy'],[5,'trex'],[1,'raptor'],[0,'raptor']]},
-  2:{raptors:R([3,2,1,4,0,5]),mixed:[[3,'raptor'],[2,'raptor'],[8,'brachio'],[6,'ptera'],[1,'trike'],[4,'stego'],[5,'raptor'],[0,'raptor'],[7,'ptera']]},
-  3:{raptors:R([1,2,3,0,4,6]),mixed:[[1,'raptor'],[2,'raptor'],[9,'mosa'],[6,'trike'],[7,'mosa'],[3,'compy'],[5,'ptera'],[0,'raptor'],[4,'raptor'],[8,'mosa']]},
-  4:{raptors:R([1,2,3,4,0,5]),mixed:[[1,'raptor'],[2,'raptor'],[8,'trike'],[7,'ptera'],[3,'stego'],[0,'raptor'],[4,'trex'],[6,'ptera'],[5,'raptor']]},
+  1:{raptors:R([4,7,6,3,2,5,1,0]),mixed:[[4,'raptor'],[7,'raptor'],[3,'stego'],[6,'raptor'],[2,'trex'],[5,'stego'],[1,'raptor'],[0,'raptor']]},
+  2:{raptors:R([3,2,1,4,0,5]),mixed:[[3,'raptor'],[2,'raptor'],[8,'trex'],[6,'ptera'],[1,'trex'],[4,'stego'],[5,'raptor'],[0,'raptor'],[7,'ptera']]},
+  3:{raptors:R([1,2,3,0,4,6]),mixed:[[1,'raptor'],[2,'raptor'],[9,'mosa'],[6,'trex'],[7,'mosa'],[3,'raptor'],[5,'ptera'],[0,'raptor'],[4,'raptor'],[8,'mosa']]},
+  4:{raptors:R([1,2,3,4,0,5]),mixed:[[1,'raptor'],[2,'raptor'],[8,'trike'],[7,'ptera'],[3,'stego'],[0,'raptor'],[4,'trike'],[6,'ptera'],[5,'raptor']]},
   5:{raptors:R([0,1,4,3,2,5,8]),mixed:[[0,'raptor'],[1,'raptor'],[7,'mosa'],[6,'ptera'],[3,'stego'],[4,'raptor'],[8,'trike'],[2,'raptor'],[5,'raptor']]},
   6:{raptors:R([2,3,4,0,1,7]),mixed:[[2,'raptor'],[3,'raptor'],[5,'mosa'],[4,'trike'],[9,'ptera'],[7,'stego'],[8,'mosa'],[0,'raptor'],[1,'pachy'],[6,'ptera']]},
   7:{raptors:R([1,3,0,2,4]),mixed:[[1,'raptor'],[3,'raptor'],[0,'trike'],[2,'stego'],[5,'mosa'],[4,'brachio'],[6,'mosa'],[8,'ptera'],[9,'ptera'],[7,'mosa']]},

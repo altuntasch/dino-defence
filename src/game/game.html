@@ -62,6 +62,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 #wprev .em{font-size:1.5em}
 #wprev small{font-size:.8em;margin-left:-2px}
 #wprev .bo{position:absolute;top:-.55em;left:.1em;font-size:.8em}
+#toast .tg{display:block;margin-top:.35em;font-size:.82em;font-weight:800}#toast .tg img{height:2.1em;vertical-align:middle;margin-left:.2em;filter:drop-shadow(0 1px 1px #0006)}
+.vs{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.62em;font-weight:800;color:#2f7d2a;flex-wrap:wrap}.vs img{height:1.9em!important;width:auto!important;margin:0!important}.vs .em{font-size:1.3em}
 #toast .ti{height:2.4em;width:auto;vertical-align:middle;margin-right:.5em;transform:scaleX(-1)}
 #sheet{position:absolute;left:50%;bottom:calc(var(--k)*16px);transform:translateX(-50%);display:none;gap:calc(var(--k)*10px);padding:calc(var(--k)*10px);align-items:stretch;max-width:calc(var(--k)*1000px)}
 #sheet.open{display:flex}
@@ -109,6 +111,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .landnote .rot{display:inline-block;animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .portrait .landnote{background:#ffd34a;color:#2a1a12;text-shadow:none;border:3px solid #2a1a12;border-radius:12px;padding:.35em .6em;opacity:1}
+#soonnote{min-height:1.2em;font-size:.8em;font-weight:800;color:#ffd34a;text-align:center;opacity:0;transition:opacity .2s}#soonnote.show{opacity:1;animation:soonfade 3s forwards}@keyframes soonfade{80%{opacity:1}100%{opacity:0}}
+.btn.soon{opacity:.62;filter:saturate(.5);position:relative}.soonb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#f2b630;color:#3a2600;font-size:.62em;font-weight:800;vertical-align:middle;letter-spacing:.3px}
 #ov-title{background:linear-gradient(90deg,#1c2a18f0 0,#1c2a18c0 34%,#1c2a1830 58%,transparent 75%);place-items:center start;padding-left:calc(var(--k)*70px)}
 .tpanel{display:flex;flex-direction:column;align-items:stretch;gap:max(4px,calc(var(--k)*10px));width:max(190px,calc(var(--k)*430px));text-align:center}
 .logo{display:block;width:100%;height:auto;margin:0 0 calc(var(--k)*-6px);filter:drop-shadow(0 calc(var(--k)*10px) calc(var(--k)*14px) #0009);animation:logoin .7s cubic-bezier(.3,1.6,.5,1) both}
@@ -237,8 +241,9 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     </svg>
     <p class="tag">Çiftlik hayvanları yumurtalara göz dikti!</p>
     <button class="btn hot big" data-mode="story">▶ Hikâye</button>
-    <button class="btn big" data-mode="hero">🛡️ Kahramanlık</button>
-    <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
+    <button class="btn big soon" data-mode="hero" aria-disabled="true">🛡️ Kahramanlık <span class="soonb">Yakında</span></button>
+    <button class="btn big soon" data-mode="endless" aria-disabled="true">♾️ Sonsuz <span class="soonb">Yakında</span></button>
+    <div id="soonnote"></div>
     <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button></div>
     <p class="landnote" id="landnote"><span class="rot">📱</span> En iyi deneyim için telefonu yatay tut</p>
     <p class="fsnote" id="fsnote"></p>
@@ -320,51 +325,51 @@ const DSCALE = { para: 0.4, ankylo: 0.42, theri: 0.42, carno: 0.42, spino: 0.46,
 const NOKB = (e) => e.def.boss || e.type === 'dana' || e.type === 'bizon' || e.type === 'sovalye';
 const SMALL = (e) => (e.type === 'tavuk' || e.type === 'kuzu' || e.type === 'ordek') && !e.def.boss;
 const INTRO = {
-  tavuk: 'Tavuklar ilk darbede ileri sıçrar. Raptor ile erkenden karşıla!',
+  tavuk: 'Tavuklar kalabalık gelir ve ilk darbede ileri sıçrar.',
   horoz: 'Horoz ötünce yakındaki tavuklar hızlanır. Önce onu avla!',
   hindi: 'Hindi canı yarıya inince kabarır: 3 sn boyunca %40 daha az hasar alır.',
-  koyun: 'Koyunun yünü 120 hasarı emer. Stegosaurus yünü tek vuruşta kırpar!',
-  kuzu: 'Kuzular çok sevimli: yakınındaki dinolar %15 daha yavaş saldırır!',
-  dana: 'Dana zırhlı ve itilemez. Triceratops boynuzuyla zırhını kırar!',
-  antilop: 'Antiloplar çok hızlı, sıçrar ve tırnakların %30\'undan kaçar. Pteranodon ile avla!',
-  devhoroz: 'DEV HOROZ geldi! Her 3 saniyede tavuk çağırıyor.',
-  rodeo: 'RODEO DANA! Canı yarıya inince sırtındaki kovboy kuzu atlar!',
-  ordek: 'Korsan ördekler denizden gelir! Sudaki hayvanlara yalnız Raptor, Pteranodon ve Mosasaurus yetişir.',
+  koyun: 'Koyunun yünü 120 hasarı emer; yünü tek vuruşta kırpan dino çok işe yarar.',
+  kuzu: 'Kuzular çok sevimli: yakınındaki dinolar %15 yavaş saldırır. Sürüyle gelir, alan hasarı iyi gelir.',
+  dana: 'Dana zırhlı (zırh 3) ve itilemez: küçük vuruşlar zırhta kaybolur, güçlü vuruş gerekir.',
+  antilop: 'Antiloplar çok hızlı, sıçrar ve tırnakların %30\'undan kaçar.',
+  devhoroz: 'DEV HOROZ! Her 3 saniyede tavuk çağırır.',
+  rodeo: 'RODEO DANA! Zırhlı; canı yarıya inince sırtındaki kovboy kuzu atlar.',
+  ordek: 'Korsan ördekler denizden gelir! Sudakilere yalnız bazı dinolar yetişir.',
   sal: 'Sal geliyor! Kıyıya varırsa 4 yolcu indirir. Denizde batırırsan yolcular yüzerek yavaşlar.',
-  bizon: 'BİZON! Çok zırhlı; 8 saniyede bir izdihamla hızlanır. Triceratops ile zırhını kır!',
+  bizon: 'BİZON! Çok zırhlı (zırh 4); 8 saniyede bir izdihamla hızlanır.',
   feribot: 'FERİBOT yanaşıyor! İçinde Kaptan Bizon var. İskeleye ulaşmadan batır!',
-  kaptan: 'KAPTAN BİZON karaya çıktı! Her şeyini ona yönelt!',
-  tiftik: 'Tiftik keçisi! Yünü 150 hasarı emer ve vurulmazsa yeniden uzar. Ayazdan da etkilenmez. Stegosaurus ile kırp!',
-  devkeci: 'DEV TİFTİK KEÇİSİ! Kocaman yünü hızla geri uzuyor: Stegosaurus ile kırp, hemen ardından vur!',
-  vapur: 'Vapur yanaşıyor! Üsküdar iskelesine varırsa 4 yolcu iner. Boğazda Mosasaurus ile batır!',
-  kayik: 'Saltanat kayığı deniz kapısına yanaşıyor! Rıhtıma varırsa 4 yolcu iner. Mosasaurus ile batır!',
-  koc: 'SULTAN KOÇU saraya giriyor! 240 yünlü, zırhlı; 8 sn\'de bir TOS atıp koşar. Stego ile kırp, Trike ile zırhını kır!',
-  devordek: 'DEV LASTİK ÖRDEK! Denizden geliyor ve 5 sn\'de bir yavru ördek çağırıyor. Mosasaurus ile karşıla!',
+  kaptan: 'KAPTAN BİZON karaya çıktı! Çok zırhlı; her şeyini ona yönelt!',
+  tiftik: 'Tiftik keçisi! Yünü 150 hasarı emer ve vurulmazsa yeniden uzar. Ayazdan etkilenmez.',
+  devkeci: 'DEV TİFTİK KEÇİSİ! Kocaman yünü hızla geri uzar: önce kırp, hemen ardından vur!',
+  vapur: 'Vapur yanaşıyor! İskeleye varırsa 4 yolcu iner. Suda batır!',
+  kayik: 'Saltanat kayığı deniz kapısına yanaşıyor! Rıhtıma varırsa 4 yolcu iner.',
+  koc: 'SULTAN KOÇU! 240 yünlü, zırhlı; 8 sn\'de bir tos atıp koşar.',
+  devordek: 'DEV LASTİK ÖRDEK! Denizden gelir ve 5 sn\'de bir yavru ördek çağırır.',
   dagkeci: 'Dağ keçileri sarp yamaçta 6 sn\'de bir 50 birim sıçrar ve kardan etkilenmez!',
-  yak: 'DAĞ YAKI! 300 yünü hızla uzar, zırhlı ve kara alışık. Stegosaurus ile kırp, Triceratops ile zırhını kır!',
-  sovalye: 'Şövalye danalar: zırh 4, neredeyse delinmez ve itilemez! Triceratops ile zırhını kır.',
-  karasovalye: 'KARA ŞÖVALYE BOĞA! Zırh 6, ara ara hücuma kalkar. Triceratops + T-Rex ile karşıla, asma köprüyü kaldır!',
-  pedalo: 'Deniz bisikleti yanaşıyor! Kıyıya varırsa 2 yolcu iner. Denizde Mosasaurus ile batır!',
-  roket: 'Kargo roketi iniyor! Piste inerse 3 yolcu çıkar. Havadayken yalnız Raptor ve Pteranodon yetişir!',
-  ayinek: 'AY İNEĞİ! Düşük yerçekiminde 5 sn\'de bir 70 birim hoplar. Pachy ve Stego burada daha uzağa iter!',
-  manda: 'BOĞAZ MANDASI yüzerek geliyor! Suda Mosasaurus, karada Triceratops ile karşıla!',
+  yak: 'DAĞ YAKI! 300 yünü hızla uzar, zırhlı ve kara alışık.',
+  sovalye: 'Şövalye danalar: zırh 4, neredeyse delinmez ve itilemez!',
+  karasovalye: 'KARA ŞÖVALYE BOĞA! Zırh 6, ara ara hücuma kalkar.',
+  pedalo: 'Deniz bisikleti yanaşıyor! Kıyıya varırsa 2 yolcu iner.',
+  roket: 'Kargo roketi iniyor! Piste inerse 3 yolcu çıkar. Havadayken yalnız bazı dinolar yetişir!',
+  ayinek: 'AY İNEĞİ! Düşük yerçekiminde 5 sn\'de bir 70 birim hoplar.',
+  manda: 'BOĞAZ MANDASI yüzerek geliyor! Suda ve karada çok dayanıklı.',
   deve: 'Deve kervanı! Dayanıklı ve yavaş; ölünce heybelerinden 2 kuzu fırlar.',
   tilki: 'TİLKİ! Hızlı bir yumurta hırsızı: yuvadan 2 yumurta kapıp geri kaçar. Kaçarken yakalarsan yumurtalar geri gelir!',
-  feluka: 'Feluka Nil\'den iniyor! Köprüye varırsa yolcular iner. Spinosaurus ve Mosasaurus suda batırır!',
-  firavun: 'FİRAVUN KEÇİSİ! Altın yünlü; 6 sn\'de bir çevresindeki hayvanları kutsar (zırh +2). Stego ile kırp, Trike ile zırh kır!',
-  guvercin: 'Güvercin sürüsü! Yoldan değil, uçarak düz gelir; yalnız Raptor, Pteranodon ve Dilophosaurus yetişir.',
+  feluka: 'Feluka Nil\'den iniyor! Köprüye varırsa yolcular iner. Suda batır!',
+  firavun: 'FİRAVUN KEÇİSİ! Altın yünlü; 6 sn\'de bir çevresindeki hayvanları kutsar (zırh +2).',
+  guvercin: 'Güvercin sürüsü! Yoldan değil, uçarak düz gelir; uçanlara yalnız bazı dinolar yetişir.',
   kartal: 'KARTAL! Uçarak gelir, 1 yumurta kapıp geri uçar; vurursan yumurta geri gelir!',
-  gondol: 'Gondol kanaldan geliyor! Meydana yanaşırsa yolcular iner. Mosasaurus ve Spinosaurus batırır!',
-  balon: 'Sıcak hava balonları! Havadan gelir, inince 2 kuzu bırakır. Raptor, Pteranodon ve Dilophosaurus patlatır!',
-  balonkoc: 'DEV BALON KOÇ! Yünlü ve zırhlı; 7 sn\'de bir balonla ileri süzülür. Stego ile kırp!',
+  gondol: 'Gondol kanaldan geliyor! Meydana yanaşırsa yolcular iner. Suda batır!',
+  balon: 'Sıcak hava balonları! Havadan gelir, inince 2 kuzu bırakır. Havadayken patlat!',
+  balonkoc: 'DEV BALON KOÇ! Yünlü ve zırhlı; 7 sn\'de bir balonla ileri süzülür.',
   marti: 'MARTI! Uçarak gelir, yuvadan 30 kehribar kapıp kaçar. Vurursan kehribar geri gelir!',
-  liman: 'Liman feribotu yanaşıyor! İskeleye varırsa yolcular iner. Spinosaurus ile batır!',
-  borsa: 'BORSA BOĞASI! Hızı sürekli inip çıkar: bir yavaşlar, bir fırlar. Ankylosaurus ile yavaşlat!',
+  liman: 'Liman feribotu yanaşıyor! İskeleye varırsa yolcular iner.',
+  borsa: 'BORSA BOĞASI! Hızı sürekli inip çıkar: bir yavaşlar, bir fırlar.',
   kapibara: 'Kapibaralar çok sevimli: yakınındaki dinolar %15 yavaş saldırır. Nehirde yüzebilirler!',
-  ormanmanda: 'ORMAN MANDASI! Vurulmadığında yaralarını sarar. Durmadan vur, Therizinosaurus ile kanat!',
-  rengeyigi: 'Ren geyikleri çok hızlı ve kara alışık! Carnotaurus hızlılara 2 kat vurur.',
-  misk: 'MİSK ÖKÜZÜ! Kalın yünü hızla uzar, zırhlı ve hücum eder. Stego ile kırp, Trike ile zırh kır!',
-  karnaval: 'KARNAVAL BOĞASI! 9 sn\'de bir maske takıp kısa süre görünmez olur ve hücum eder. Triceratops ile zırhını kır!',
+  ormanmanda: 'ORMAN MANDASI! Vurulmadığında yaralarını sarar; durmadan vur!',
+  rengeyigi: 'Ren geyikleri çok hızlı ve kara alışık!',
+  misk: 'MİSK ÖKÜZÜ! Kalın yünü hızla uzar, zırhlı ve hücum eder.',
+  karnaval: 'KARNAVAL BOĞASI! 9 sn\'de bir maske takıp kısa süre görünmez olur ve hücum eder.',
 };
 /*__LANG__*/
 const MODES = { ilk: 'İlk', guclu: 'En güçlü', hizli: 'En hızlı', yakin: 'En yakın' };
@@ -375,7 +380,7 @@ const LEVELS = [
     routes: { A: 'M-10 70 C80 70 120 150 200 150 S300 60 380 90 S440 250 520 240 S600 180 610 180', B: { d: 'M-10 300 C70 300 130 240 200 150', join: 'A' } },
     slots: [[150, 110], [160, 200], [250, 110], [250, 195], [360, 140], [470, 290], [560, 230], [440, 200], [455, 152, 'big', { locked: 'log', rangeMul: 2 }]],
     nest: { x: 605, y: 186 }, log: { x: 455, y: 126, cost: 50 }, fruits: [{ x: 40, y: 190 }, { x: 380, y: 300 }], hintSlot: 1,
-    dinos: ['raptor', 'compy', 'trex', 'stego'],
+    dinos: ['raptor', 'trex', 'stego'],
     startTip: 'Hazırlık: ilk dalga 10 sn sonra. İstersen hemen başlat ▶',
     waves: [
       { start: 10, groups: [['tavuk', 'A', 12, 1.2, 0]] },
@@ -389,10 +394,10 @@ const LEVELS = [
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 165], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
     nest: { x: 612, y: 326 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'stego', 'trike', 'brachio', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'trex', 'stego', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 340, y: 102, ix: 357, iy: 84 }, { x: 460, y: 212, ix: 478, iy: 196 }],
     metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3, tube: true },
-    startTip: 'Yeni: çatılara Pteranodon, parka Brachiosaurus! 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
+    startTip: 'Yeni: çatılara Pteranodon! Uçanları ve hızlıları vurur. 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 10, 1.1, 0], ['kuzu', 'A', 4, 1.6, 6]] },
       { start: 32, groups: [['hindi', 'A', 3, 2.5, 0], ['koyun', 'A', 2, 3, 3], ['antilop', 'B', 3, 3.5, 5]] },
@@ -410,7 +415,7 @@ const LEVELS = [
     slots: [[195, 205], [230, 228], [370, 232], [440, 224], [478, 180], [488, 82], [128, 190], [552, 160],
       [334, 128, 'roof'], [300, 236, 'big'], [80, 272, 'water'], [70, 172, 'water', { tide: true }], [400, 340, 'water'], [626, 232, 'water']],
     nest: { x: 205, y: 138 }, hintSlot: 1, roofName: 'Uçuruma',
-    dinos: ['raptor', 'trex', 'compy', 'trike', 'ptera', 'mosa'], keep: [0, 1, 2, 3, 4, 8, 9, 10, 11, 12], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'trex', 'ptera', 'mosa'], keep: [0, 1, 2, 3, 4, 8, 9, 10, 11, 12], // sade bölüm: anlamlı yuvalar
     tide: { t: 60, img: 'level3_tide' }, volcano: { t: 90, x: 334, y: 74, n: 3, again: 110 },
     startTip: 'Yeni: su yuvalarına Mosasaurus! 🌊 60. sn gelgit kum yolu açar, 🌋 90. sn volkan patlar.',
     waves: [
@@ -425,10 +430,10 @@ const LEVELS = [
     slots: [[70, 232], [175, 232], [300, 218], [330, 140], [410, 140], [480, 120], [500, 226], [400, 300],
       [600, 120, 'roof'], [200, 300, 'roof'], [300, 286, 'roof', { rangeMul: 1.4, name: 'Atakule seyir terası' }], [405, 215, 'big']],
     nest: { x: 560, y: 262 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'stego', 'trike', 'ptera'], keep: [0, 1, 2, 4, 6, 7, 8, 10, 11], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'trike', 'ptera'], keep: [0, 1, 2, 4, 6, 7, 8, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 360, y: 170, ix: 378, iy: 152 }, { x: 240, y: 200, ix: 258, iy: 184 }],
     metro: { route: 'A', inPt: [150, 200], outPt: [360, 215], sign1: [140, 182], sign2: [342, 232], time: 3 },
-    startTip: 'Ankara! Atakule\'nin terasına Pteranodon koy (menzil ×1,4). 🚇 Ankaray ve 🚦 Kızılay ışıkları burada da var; 60. sn ayaz bastırır.',
+    startTip: 'Ankara! Yeni: Triceratops zırhlı danaları deler. Atakule\'nin terasına Pteranodon koy (menzil ×1,4). 🚇 Ankaray ve 🚦 Kızılay ışıkları burada da var; 60. sn ayaz bastırır.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 1.1, 0], ['kuzu', 'B', 6, 1.4, 3]] },
       { start: 32, groups: [['tiftik', 'A', 3, 3, 0], ['hindi', 'B', 3, 2.5, 2], ['antilop', 'B', 3, 3, 5]] },
@@ -447,7 +452,7 @@ const LEVELS = [
     slots: [[165, 150], [170, 250], [80, 205], [255, 268], [470, 190], [560, 200],
       [250, 150, 'roof', { rangeMul: 1.4, name: 'Galata Kulesi' }], [362, 170, 'water'], [470, 280]],
     nest: { x: 190, y: 285 }, hintSlot: 4, fruits: [{ x: 40, y: 215 }, { x: 200, y: 330 }],
-    dinos: ['raptor', 'trex', 'stego', 'trike', 'ptera', 'mosa'],
+    dinos: ['raptor', 'stego', 'trike', 'ptera', 'mosa'],
     traffic: [{ x: 330, y: 110, ix: 340, iy: 136, r: 46, kind: 'barrier' }, { x: 210, y: 110, ix: 194, iy: 92 }],
     startTip: 'İstanbul! 🚧 Köprü bariyerine dokun: köprüdekiler 4 sn durur. Galata Kulesi\'ne Pteranodon, Boğaz\'a Mosasaurus koy; simitçiye dokun!',
     waves: [
@@ -1126,7 +1131,7 @@ function spawn(type, rt, wave, s) {
   G.enemies.push(e); G.waves[wave].spawned++; G.waves[wave].alive++;
   if (def.boss) setTimeout(() => { const d = G.dinos[Math.floor(Math.random() * G.dinos.length)], h = G.hero; if (h && !h.dead && Math.random() < 0.5) say(h.x, h.y, LINES.hero, { h: 66, force: true }); else if (d) say(d.x, d.y, LINES.boss, { force: true }); }, 1200);
   else if (LINES.enemy[type] && G.time > enemySayT && Math.random() < 0.06) { enemySayT = G.time + 14; setTimeout(() => !e.gone && say(e.x, e.y, LINES.enemy[type], { h: 46, gap: 4 }), 2500); }
-  if (!G.seen[type]) { G.seen[type] = true; if (INTRO[type]) toast(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key]); }
+  if (!G.seen[type]) { G.seen[type] = true; if (INTRO[type]) { const ct = (COUNTER[type] || []).filter((t) => LV.dinos.includes(t)); toast(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key], ct.length ? `<span class="tg">${tt('İyi gelir:')} ${dThumbs(ct)}</span>` : ''); } }
   return e;
 }
 function updateEnemy(e, dt) {
@@ -1204,7 +1209,7 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.3, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.25, 13: 1.27, 15: 1.05, 16: 0.95 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.25, 13: 1.27, 15: 1.05, 16: 0.95 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
@@ -2484,7 +2489,7 @@ function openSheet() {
   if (!s.dino) {
     const list = LV.dinos.filter((k) => fits(s, k));
     sh.innerHTML = list.map((k) => { const d = DINOS[k];
-      return `<button class="btn card ${G.pick === k ? 'sel' : ''} ${G.amber < d.maliyet ? 'no' : ''}" data-d="${k}"><img alt="" src="${ASSETS.thumbs['dino_' + k]}"><b>${esc(k === 'pachy' ? 'Pachy' : d.ad)}</b><span class="c">🟠 ${d.maliyet}</span>${G.pick === k ? `<span>${tt('Tekrar dokun: koy')}</span>` : `<span>${esc(d.rol.split('(')[0])}</span>`}</button>`; }).join('')
+      return `<button class="btn card ${G.pick === k ? 'sel' : ''} ${G.amber < d.maliyet ? 'no' : ''}" data-d="${k}"><img alt="" src="${ASSETS.thumbs['dino_' + k]}"><b>${esc(k === 'pachy' ? 'Pachy' : d.ad)}</b><span class="c">🟠 ${d.maliyet}</span>${G.pick === k ? `<span>${tt('Tekrar dokun: koy')}</span>` : `<span>${esc(d.rol.split('(')[0])}</span>`}${(() => { const gv = goodVs(k).slice(0, 4); return gv.length ? `<span class="vs">✓ ${gv.map(eThumb).join('')}</span>` : ''; })()}</button>`; }).join('')
       + (s.kind === 'roof' || s.kind === 'water' ? `<span style="align-self:center;font-size:.7em;max-width:8em;line-height:1.1">${s.kind === 'water' ? tt('Suya yalnız Mosasaurus konur') : LANG === 'en' ? (s.name ? `${s.name}: flying dinos only; range ×${s.rangeMul}` : 'Flying dinos only') : s.name ? `${s.name}: yalnız uçan dino; menzil ×${String(s.rangeMul).replace('.', ',')}` : (LV.roofName || 'Çatıya') + ' yalnız uçan dino konur'}</span>` : '')
       + '<button class="btn" data-close aria-label="Kapat">✕</button>';
   } else {
@@ -2577,10 +2582,15 @@ function updateGuides(dt) {
   }
 }
 // ---- düşman bilgi kartı
-const COUNTER = { balon: ['dilo', 'raptor', 'ptera'], balonkoc: ['stego', 'trike'], marti: ['dilo', 'raptor', 'ptera'], liman: ['spino', 'mosa'], borsa: ['ankylo', 'trike'], kapibara: ['theri', 'raptor'], ormanmanda: ['theri', 'trike'], rengeyigi: ['carno', 'ankylo'], misk: ['stego', 'trike'], deve: ['trex', 'trike', 'spino'], tilki: ['raptor', 'ptera', 'spino'], kartal: ['dilo', 'raptor', 'ptera'], guvercin: ['dilo', 'raptor', 'ptera'], firavun: ['stego', 'trike'], karnaval: ['trike', 'trex'], feluka: ['spino', 'mosa'], gondol: ['mosa', 'spino'], tavuk: ['raptor', 'compy'], horoz: ['raptor', 'trex'], hindi: ['trex', 'raptor'], koyun: ['stego'], kuzu: ['stego', 'brachio', 'compy'], dana: ['trike'],
-  antilop: ['ptera', 'raptor'], bizon: ['trike', 'trex'], ordek: ['mosa', 'raptor', 'ptera'], sal: ['mosa'], feribot: ['mosa'], kaptan: ['trike', 'trex'], devhoroz: ['trex'],
-  rodeo: ['trike', 'trex'], tiftik: ['stego'], devkeci: ['stego', 'trike'], vapur: ['mosa'], manda: ['mosa', 'trike'], kayik: ['mosa'], koc: ['stego', 'trike'],
-  devordek: ['mosa'], pedalo: ['mosa'], dagkeci: ['ptera', 'raptor'], yak: ['stego', 'trike'], sovalye: ['trike'], karasovalye: ['trike', 'trex'], roket: ['raptor', 'ptera'], ayinek: ['pachy', 'trike'] };
+const COUNTER = { balon: ['dilo', 'raptor', 'ptera'], balonkoc: ['stego', 'trike'], marti: ['dilo', 'raptor', 'ptera'], liman: ['spino', 'mosa'], borsa: ['ankylo', 'trike'], kapibara: ['theri', 'raptor'], ormanmanda: ['theri', 'trike'], rengeyigi: ['carno', 'ankylo'], misk: ['stego', 'trike'], deve: ['trex', 'trike', 'spino'], tilki: ['raptor', 'ptera', 'spino'], kartal: ['dilo', 'raptor', 'ptera'], guvercin: ['dilo', 'raptor', 'ptera'], firavun: ['stego', 'trike'], karnaval: ['trike', 'trex'], feluka: ['spino', 'mosa'], gondol: ['mosa', 'spino'], tavuk: ['raptor', 'stego', 'compy'], horoz: ['raptor', 'trex', 'ptera'], hindi: ['trex', 'raptor'], koyun: ['stego', 'theri'], kuzu: ['stego', 'brachio', 'compy', 'theri'], dana: ['trike', 'trex', 'ankylo'],
+  antilop: ['ptera', 'raptor', 'carno'], bizon: ['trike', 'trex', 'ankylo'], ordek: ['mosa', 'raptor', 'ptera', 'spino'], sal: ['mosa', 'spino'], feribot: ['mosa', 'spino'], kaptan: ['trike', 'trex'], devhoroz: ['trex'],
+  rodeo: ['trike', 'trex'], tiftik: ['stego', 'theri'], devkeci: ['stego', 'trike'], vapur: ['mosa', 'spino'], manda: ['mosa', 'trike', 'spino'], kayik: ['mosa', 'spino'], koc: ['stego', 'trike'],
+  devordek: ['mosa', 'spino'], pedalo: ['mosa', 'spino'], dagkeci: ['ptera', 'raptor', 'carno'], yak: ['stego', 'trike'], sovalye: ['trike'], karasovalye: ['trike', 'trex'], roket: ['raptor', 'ptera', 'dilo'], ayinek: ['pachy', 'trike'] };
+// bu bölümde gelecek hayvan türleri ve bir dinonun iyi geldiği hayvanlar
+function lvEnemies() { const s = new Set(); for (const w of (G && G.waves) || []) for (const [t] of w.groups) if (ENEM[t]) s.add(t); return [...s]; }
+function goodVs(dino) { return lvEnemies().filter((t) => (COUNTER[t] || []).includes(dino)); }
+function eThumb(t) { const d = ENEM[t]; return d.raft ? `<span class="em" title="${esc(d.ad || t)}">${t === 'roket' ? '🚀' : '⛵'}</span>` : `<img alt="" title="${esc(d.ad || t)}" src="${ASSETS.thumbs['enemy_' + (d.sprite || t)]}">`; }
+function dThumbs(list) { return list.map((t) => `<img alt="" title="${esc(DINOS[t].ad)}" src="${ASSETS.thumbs['dino_' + t]}">`).join(''); }
 let einfoT = 0, einfoE = null;
 function enemyInfo(e) {
   einfoE = e; einfoT = performance.now(); ring(e.x, e.y - 6, 20, 0xffd34a);
@@ -2652,7 +2662,7 @@ function renderLevels() {
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
   if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
   startLevel(id); });
-document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
+document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon')) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); };
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
@@ -2663,7 +2673,7 @@ $('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[dat
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
   if (!fresh.length) return false;
-  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t]; return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)}</b><span>${esc(d.rol)}</span><span style="opacity:.8">${esc(d.ozel)}</span><span class="c">🟠 ${d.maliyet}</span></div>`; }).join('');
+  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t]; return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)}</b><span>${esc(d.rol)}</span><span style="opacity:.8">${esc(d.ozel)}</span>${(() => { const gv = goodVs(t); return gv.length ? `<span class="vs"><b>${tt('Şunlara karşı iyi:')}</b> ${gv.map(eThumb).join('')}</span>` : ''; })()}<span class="c">🟠 ${d.maliyet}</span></div>`; }).join('');
   fresh.forEach((t) => seen.add(t)); store.set('dd-seen-dinos', [...seen].join(','));
   G.paused = true; $('ov-newdino').classList.add('open'); return true;
 }
@@ -2709,8 +2719,8 @@ function updateUI() {
 }
 let toastT;
 let toastAt = 0;
-function toast(msg, ms = 2400, img) { const t = $('toast'); msg = tt(msg); if (img) t.innerHTML = `<img alt="" class="ti" src="${img}">${esc(msg)}`; else t.textContent = msg;
-  ms = Math.min(ms, 1400 + 30 * msg.length, 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
+function toast(msg, ms = 2400, img, extra) { const t = $('toast'); msg = tt(msg); if (img || extra) t.innerHTML = `${img ? `<img alt="" class="ti" src="${img}">` : ''}${esc(msg)}${extra || ''}`; else t.textContent = msg;
+  ms = Math.min(ms, 1400 + 30 * msg.length + (extra ? 1200 : 0), extra ? 5200 : 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
   t.classList.add('show'); toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(hideToast, ms); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('show'); }
 $('toast').addEventListener('pointerdown', (ev) => { ev.stopPropagation(); hideToast(); }); // bildirime dokun: kapanır
@@ -2832,7 +2842,7 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
-window.__dd = { get G() { return G; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game };
+window.__dd = { get G() { return G; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
 </body>
