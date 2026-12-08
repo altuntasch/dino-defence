@@ -675,7 +675,7 @@ class Play extends Phaser.Scene {
     for (const [k, c] of Object.entries(ASSETS.chars)) this.load.image(tex(k), c.png);
   }
   create() {
-    scene = this;
+    scene = this; this.guideG = null; this.guideMk = null; // yeni bölüm: yol göstergesi yeniden kurulur
     if (YT && !Play.ready) { Play.ready = 1; try { YT.game.firstFrameReady(); } catch (e) {} store.ready.then(() => { try { YT.game.gameReady(); } catch (e) {} }); }
     this.add.image(-MARG * U, 0, LV.bg).setOrigin(0).setDisplaySize(WMAX, H);
     this.cameras.main.setScroll(-OFFX(), 0);
@@ -685,7 +685,9 @@ class Play extends Phaser.Scene {
       g.fillStyle(0xf2e6c8, 1).lineStyle(5, 0x2a1a12).fillCircle(13, 11, 8).strokeCircle(13, 11, 8);
       g.generateTexture('claw', 40, 22); g.clear();
       g.fillStyle(0x7a5a44).lineStyle(5, 0x2a1a12).fillCircle(24, 24, 18).strokeCircle(24, 24, 18).fillStyle(0xff6a2a).fillCircle(18, 18, 6);
-      g.generateTexture('rock', 48, 48);
+      g.generateTexture('rock', 48, 48); g.clear();
+      g.fillStyle(0xb8c2cc).lineStyle(3, 0x2a1a12).fillTriangle(2, 3, 30, 9, 2, 15).strokeTriangle(2, 3, 30, 9, 2, 15); // Stego dikeni
+      g.generateTexture('spike', 32, 18);
     }
     g.destroy();
     if (LV.tide) this.tideImg = this.add.image(-MARG * U, 0, LV.tide.img).setOrigin(0).setDisplaySize(WMAX, H).setAlpha(0).setDepth(1);
@@ -758,7 +760,7 @@ class Play extends Phaser.Scene {
     if (!G.running || G.paused || G.over) return;
     let dt = Math.min(delta, 50) / 1000 * G.speed;
     while (dt > 0) { const s = Math.min(dt, 1 / 60); step(s); dt -= s; }
-    render(delta / 1000 * G.speed);
+    render(delta / 1000 * G.speed); updateGuides(delta / 1000);
   }
 }
 
@@ -1498,6 +1500,8 @@ function updateDino(d, dt) {
       d.busy = true; d.target = t; d.cd = st.rate; d.face = t.x < d.x ? -1 : 1; d.rig.play('attack', false);
       if (d.type === 'ptera') { d.dive = { k: 0, x: t.x, y: t.y - 10, dur: 0.7, frac: 1, arc: 0 }; if (d.buddy) d.buddy.play('attack', false); }
       if (d.type === 'mosa') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.9, frac: 0.7, arc: 40 };
+      if (d.type === 'trex') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.5, frac: 0.32, arc: 5 }; // ısırmak için öne atılır
+      if (d.type === 'brachio') d.dive = { k: 0, x: t.x, y: t.y, dur: 0.7, frac: 0.1, arc: 10 }; // ağır gövde öne yüklenir
     }
   }
   if (d.dive) { // pteranodon dalışı / mosasaurus sıçrayışı: oyun zamanıyla ilerler (hız/duraklatma ile uyumlu)
@@ -1529,13 +1533,39 @@ function specTimers(d, dt) { // B dallarının bekleme süreli yetenekleri
     popText(d.x, d.y - 60, 'DALGA!', '#bfe9f7', 28); sfx('splash');
   }
 }
+function tailSweep(d, r, col) { // kuyruk savuruşu: dönen yay
+  const g = scene.add.graphics().setPosition(d.x * U, (d.y - 4) * U).setDepth(d.y * U + 2), o = { a: 0 }, a0 = d.face > 0 ? Math.PI * 0.6 : Math.PI * 0.4, dir = d.face > 0 ? 1 : -1;
+  scene.tweens.add({ targets: o, a: 1, duration: 260, ease: 'Cubic.Out', onUpdate: () => {
+    g.clear(); const R = r * U, sweep = Math.PI * 1.6 * o.a;
+    for (let k = 0; k < 4; k++) { const t0 = a0 + dir * (sweep - k * 0.25); g.lineStyle(10 - k * 2, col, 0.75 - k * 0.15).beginPath().arc(0, 0, R * (0.92 - k * 0.04), t0 - dir * 0.6, t0, dir < 0).strokePath(); }
+  }, onComplete: () => scene.tweens.add({ targets: g, alpha: 0, duration: 140, onComplete: () => g.destroy() }) });
+}
+function spikeShot(d, e, dmg) {
+  if (!G.dinos.includes(d)) return;
+  const im = scene.add.image(d.x * U, (d.y - 20) * U, 'spike').setDepth(8000).setRotation(Math.atan2(e.y - d.y + 10, e.x - d.x));
+  scene.tweens.add({ targets: im, x: e.x * U, y: (e.y - 10) * U, duration: 230, ease: 'Quad.In', onComplete: () => { im.destroy();
+    if (targetable(e)) { damage(e, dmg, { strip: true }); e.slow = Math.max(e.slow, 1.5); e.slowF = Math.min(e.slowF || 1, 0.7); fxSlash(e.x, e.y, 0xc8d2dc); } } });
+}
+function quakeFx(x, y, r) { // Brachio: çatlak izi + yayılan şok dalgası
+  const c = scene.add.graphics().setPosition(x * U, (y + 4) * U).setDepth(4);
+  for (let k = 0; k < 7; k++) { let a = k / 7 * Math.PI * 2 + Math.random() * 0.4, px = 0, py = 0; c.lineStyle(5, 0x3a2a1c, 0.75).beginPath().moveTo(0, 0);
+    for (let j = 0; j < 3; j++) { a += (Math.random() - 0.5) * 0.7; const L = (r * U * 0.35) * (0.6 + Math.random() * 0.5); px += Math.cos(a) * L; py += Math.sin(a) * L * 0.45; c.lineTo(px, py); } c.strokePath(); }
+  scene.tweens.add({ targets: c, alpha: 0, delay: 900, duration: 500, onComplete: () => c.destroy() });
+  const w = scene.add.graphics().setPosition(x * U, (y + 4) * U).setDepth(5); w.lineStyle(8, 0xf2e6c8, 0.9).strokeEllipse(0, 0, r * U * 2, r * U * 0.9);
+  w.setScale(0.15); scene.tweens.add({ targets: w, scale: 1.15, alpha: 0, duration: 380, ease: 'Cubic.Out', onComplete: () => w.destroy() });
+}
 function strike(d) {
   const st = dstats(d);
   let t = d.target;
   if (!t || !targetable(t) || Math.hypot(t.x - d.x, t.y - d.y) > st.range + 10) t = pickTarget(d, inRange(d, st.range));
   const sp = d.level >= 4 ? d.spec : '';
   if (d.type === 'stego') {
-    const hits = inRange(d, st.range); ring(d.x, d.y, st.range, sp === 'a' ? 0xff8a2a : 0x7fd0a8); fxDust(d.x, d.y + 6, 4, 0x9fd0b8);
+    const hits = inRange(d, st.range); fxDust(d.x, d.y + 6, 4, 0x9fd0b8); tailSweep(d, st.range, sp === 'a' ? 0xff8a2a : 0x7fd0a8);
+    d.sw = (d.sw || 0) + 1;
+    if (d.sw % 3 === 0) { // diken yelpazesi: menzilin biraz ötesine 3 diken
+      const far = G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - d.x, e.y - d.y) < st.range * 1.6).sort((p, q) => Math.hypot(q.x - d.x, q.y - d.y) - Math.hypot(p.x - d.x, p.y - d.y)).slice(0, 3);
+      far.forEach((e, i) => scene.time.delayedCall(i * 70, () => spikeShot(d, e, st.dmg * 0.8)));
+    }
     for (const e of hits) { damage(e, st.dmg, { strip: true }); if (!NOKB(e)) e.s = back(e, 15); if (d.level >= 3) { e.slow = sp === 'a' ? 3 : 2; e.slowF = sp === 'a' ? 0.5 : 0.7; } if (sp === 'a') e.vuln = 3; }
     if (hits.length) sfx('thud'); return;
   }
@@ -1550,8 +1580,14 @@ function strike(d) {
   if (d.type === 'trex') {
     fxBite(t.x, t.y);
     if (t.hp <= 40 && !t.def.boss) { damage(t, 9999); popText(t.x, t.y - 40, 'GULP!', '#fffaf0', 28); d.cd += 0.5; sfx('chomp'); return; }
+    if (!t.def.boss && !NOKB(t) && t.hp <= Math.max(120, t.max * 0.3) && !inWater(t)) { // Yakala-salla-fırlat
+      t.stun = Math.max(t.stun, 0.9); popText(t.x, t.y - 46, 'YAKALADI!', '#ffd34a', 24); sfx('chomp');
+      const c = t.rig.container; scene.tweens.add({ targets: c, angle: { from: -25, to: 25 }, duration: 70, yoyo: true, repeat: 3, onComplete: () => c.setAngle(0) });
+      scene.time.delayedCall(450, () => { if (t.gone) return; damage(t, st.dmg * 1.5); if (!t.gone) { t.s = back(t, 60); t.hop = t.hopLen = 0.5; } fxDust(t.x, t.y, 6); scene.cameras.main.shake(100, 0.005); });
+      return;
+    }
     const crit = Math.random() < 0.25, m = crit ? (d.level >= 2 ? 2.5 : 2) : 1;
-    damage(t, st.dmg * m); sfx('chomp');
+    damage(t, st.dmg * m); sfx('chomp'); if (!t.gone && !NOKB(t)) t.s = back(t, 10);
     if (crit) { popText(t.x, t.y - 46, 'CHOMP!', '#ff6a4a', 34); scene.cameras.main.shake(90, 0.004); }
     return;
   }
@@ -1578,7 +1614,10 @@ function strike(d) {
   if (d.type === 'brachio') {
     const hits = inRange(d, st.aoe, t.x, t.y);
     for (const e of hits) { damage(e, st.dmg); e.slow = sp === 'b' ? 3 : 2; e.slowF = sp === 'b' ? 0.4 : 0.6; }
-    ring(t.x, t.y, st.aoe, 0xd9c9a3); burst(t.x, t.y, 0xd9c9a3, 8); fxDust(t.x, t.y, 9); fxDust(d.x, d.y + 6, 5); scene.cameras.main.shake(220, 0.01); sfx('boom'); return;
+    quakeFx(t.x, t.y, st.aoe); burst(t.x, t.y, 0xd9c9a3, 8); fxDust(t.x, t.y, 9); fxDust(d.x, d.y + 6, 5); scene.cameras.main.shake(220, 0.01); sfx('boom');
+    const close = G.enemies.filter((e) => targetable(e) && canHit(d, e) && !hits.includes(e) && Math.hypot(e.x - d.x, e.y - d.y) < 60)[0]; // dibine sokulana kuyruk kamçısı
+    if (close) { damage(close, st.dmg * 0.4); if (!close.gone && !NOKB(close)) close.s = back(close, 30); line(d.x, d.y - 6, close.x, close.y - 8, 0xd9c9a3); popText(close.x, close.y - 40, 'KAMÇI!', '#f2e6c8', 22); }
+    return;
   }
   if (d.type === 'ptera') {
     damage(t, st.dmg * (sp === 'a' ? 2 : 1)); sfx('screech'); if (sp === 'a') fxSlash(t.x, t.y, 0xff8a2a);
@@ -2020,6 +2059,33 @@ $('sheet').addEventListener('click', (ev) => {
   if (b.hasAttribute('data-sell')) { G.amber += Math.round(d.spent * 0.7); killGear(d); d.rig.container.destroy(); G.dinos = G.dinos.filter((q) => q !== d); G.sel.dino = null; poof(d.x, d.y); sfx('coin'); closeSheet(); }
   updateUI();
 });
+// ---- yol göstergesi: dalga öncesi akan oklar; grup gelmeden 3 sn önce girişte uyarı (sudan gelenler de habersiz çıkmasın)
+const WATERY = (type) => { const d = ENEM[type]; return !!(d && (d.swim || d.raft)); };
+function updateGuides(dt) {
+  const S = scene; if (!S || !S.sys || !G) return;
+  if (!S.guideG) { S.guideG = S.add.graphics().setDepth(3); S.guideMk = {}; }
+  const g = S.guideG; g.clear(); G.guideT = (G.guideT || 0) + dt;
+  const n = nextWave(), active = {}; // rota -> { full, water }
+  if (n && !G.enemies.some((e) => !e.gone)) for (const gr of n.groups) { const a = active[gr[1]] || (active[gr[1]] = { full: true, water: false }); a.full = true; a.water = a.water || WATERY(gr[0]); }
+  for (const q of G.queue) { if (q.t - G.time > 3) break; const a = active[q.route] || (active[q.route] = { full: false, water: false, soon: true }); a.soon = true; a.water = a.water || WATERY(q.type); }
+  for (const k of Object.keys(S.guideMk)) if (!active[k]) S.guideMk[k].setVisible(false);
+  for (const [k, a] of Object.entries(active)) {
+    const r = ROUTES[k]; if (!r) continue;
+    const s0 = r.lead || 0, s1 = a.full ? r.len : Math.min(r.len, s0 + 150), col = a.water ? 0x7fd0f5 : 0xffd34a, step = 26, ph = (G.guideT * 45) % step;
+    for (let s = s0 + ph; s < s1; s += step) { // akan V okları
+      const p = posAt(r, s), q = posAt(r, s + 3), ang = Math.atan2(q.y - p.y, q.x - p.x), fade = a.full ? 0.55 : 0.85 * (1 - (s - s0) / 150);
+      const c = Math.cos(ang), sn = Math.sin(ang), x = p.x * U, y = p.y * U, L = 12;
+      g.lineStyle(9, 0x2a1a12, fade * 0.55).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
+      g.lineStyle(5, col, fade).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
+    }
+    const e0 = posAt(r, s0 + 8), ex = Math.max(34, Math.min(606, e0.x)), ey = Math.max(56, Math.min(300, e0.y)); // giriş işareti (arayüzün arkasında kalmasın)
+    let mk = S.guideMk[k];
+    if (!mk) { mk = S.guideMk[k] = S.add.container(0, 0).setDepth(9500); const rg = S.add.graphics(); const t = S.add.text(0, 0, '', { fontSize: '30px' }).setOrigin(0.5); mk.add([rg, t]); mk.rg = rg; mk.t = t; }
+    const pulse = 1 + 0.15 * Math.sin(G.guideT * 6);
+    mk.setVisible(true).setPosition(ex * U, ey * U).setScale(pulse); mk.t.setText(a.water ? '⛵' : '⚠️');
+    mk.rg.clear().fillStyle(a.water ? 0x2b6fa8 : 0xb0561a, 0.85).lineStyle(4, 0x2a1a12, 1).fillCircle(0, 0, 26).strokeCircle(0, 0, 26).lineStyle(4, col, 0.9).strokeCircle(0, 0, 34);
+  }
+}
 function nextWave() { return G.waves.find((w) => !w.started); }
 $('next').onclick = () => {
   if (!G.running || G.paused) return;

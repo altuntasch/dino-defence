@@ -73,3 +73,9 @@ güçlü yükseltme ve 4. seviye uzmanlık (9 dinonun hepsinde iki dal).
 Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · az dino + yükseltme + uzmanlık):
 L1 0·12·18·16 · L2 0·12·15·18 · L3 0·14·14·20 · L4 0·0·16·16 · L5 0·14·16·13 · L6 0·10·14·20 · L7 0·10·17·19 ·
 L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı çarpanı: Zirve ×1,35, Şato ×1,22.
+
+## Yol göstergesi ve dino mekanikleri (Aralık 2026)
+- Dalga öncesi gelecek dalganın yollarında yuvaya akan oklar (kara sarı, deniz mavi); her grup gelmeden 3 sn önce girişte ⚠️/⛵ işareti.
+- T-Rex hedefe atılıp ısırır; canı azalmış küçükleri yakalayıp sallar ve geri fırlatır. Stego kuyruğunu görünür yayla savurur, her 3. savuruşta 3 diken fırlatır.
+  Brachio'nun ezmesi çatlak ve şok dalgası bırakır, dibine sokulana kuyruk kamçısı atar. Denge ölçümünde fark rastgelelik sınırında.
+- 3D / daha zengin görsel için yol: [`GORSEL_YOL.md`](GORSEL_YOL.md).

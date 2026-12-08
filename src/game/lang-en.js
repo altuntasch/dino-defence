@@ -40,6 +40,7 @@ const EN_DICT = {
   "Zırhlı Sürü": "Armored Pack", "Kompi canı 280, aldıkları hasar -%30.": "Compy health 280, damage taken -30%.",
   "Zehirli Dişler": "Venom Fangs", "Isırık 3 sn zehirler ve yavaşlatır; ölen kompi 4 sn'de döner.": "Bites poison and slow for 3 s; a fallen compy returns in 4 s.",
   "TİRAN!": "TYRANT!", "STRIKE!": "STRIKE!",
+  "YAKALADI!": "GOTCHA!", "KAMÇI!": "WHIP!",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
   "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
