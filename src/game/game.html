@@ -28,6 +28,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #stage{position:relative;width:1280px;height:720px;overflow:hidden;border-radius:calc(var(--k)*14px);box-shadow:0 10px 40px #0008}
 #game{position:absolute;inset:0}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 60%,#0005 100%)}
+#vig.hit{animation:vighit .6s ease-out}@keyframes vighit{0%{box-shadow:inset 0 0 calc(var(--k)*160px) #ff2a1acc}100%{box-shadow:inset 0 0 0 transparent}}
 #ui{position:absolute;inset:0;pointer-events:none;font-size:max(10px,calc(var(--k)*26px))}
 #ui>*{pointer-events:auto}
 .pill{background:var(--cream);border:calc(var(--k)*4px) solid var(--ink);border-radius:calc(var(--k)*18px);box-shadow:0 calc(var(--k)*5px) 0 var(--ink);font-weight:800}
@@ -298,7 +299,7 @@ ENEM.roket = { ad: 'Kargo Roketi', can: 600, hiz: 30, zirh: 2, odul: 40, yumurta
 ENEM.ayinek = { ad: 'Ay İneği', can: 1600, hiz: 26, zirh: 4, odul: 260, yumurtaKaybi: 6, sprite: 'dana', tint: 0xdfe6ff, boss: true, jumper: 5, jumpLen: 70, jumpTxt: 'HOPLA!' };
 // ---- 2. Perde: uçanlar (fly), hırsızlar (thief: yumurta kapıp kaçar), deve (cargo), bosslar
 ENEM.deve.cargo = ['kuzu', 'kuzu'];
-ENEM.tilki.thief = 2; ENEM.tilki.sneak = true;
+ENEM.tilki.thief = 2;
 ENEM.kartal.fly = true; ENEM.kartal.thief = 1;
 ENEM.guvercin.fly = true;
 ENEM.firavun = { ad: 'Firavun Keçisi', can: 1600, hiz: 26, zirh: 3, odul: 250, yumurtaKaybi: 6, sprite: 'koyun', tint: 0xf0c75e, boss: true, wool: 300, bless: true };
@@ -339,7 +340,7 @@ const INTRO = {
   ayinek: 'AY İNEĞİ! Düşük yerçekiminde 5 sn\'de bir 70 birim hoplar. Pachy ve Stego burada daha uzağa iter!',
   manda: 'BOĞAZ MANDASI yüzerek geliyor! Suda Mosasaurus, karada Triceratops ile karşıla!',
   deve: 'Deve kervanı! Dayanıklı ve yavaş; ölünce heybelerinden 2 kuzu fırlar.',
-  tilki: 'TİLKİ! Yolun yarısına kadar gizlice gelir, yuvadan 2 yumurta kapıp kaçar. Kaçarken yakalarsan yumurtalar geri gelir!',
+  tilki: 'TİLKİ! Hızlı bir yumurta hırsızı: yuvadan 2 yumurta kapıp geri kaçar. Kaçarken yakalarsan yumurtalar geri gelir!',
   feluka: 'Feluka Nil\'den iniyor! Köprüye varırsa yolcular iner. Spinosaurus ve Mosasaurus suda batırır!',
   firavun: 'FİRAVUN KEÇİSİ! Altın yünlü; 6 sn\'de bir çevresindeki hayvanları kutsar (zırh +2). Stego ile kırp, Trike ile zırh kır!',
   guvercin: 'Güvercin sürüsü! Yoldan değil, uçarak düz gelir; yalnız Raptor, Pteranodon ve Dilophosaurus yetişir.',
@@ -1103,7 +1104,7 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.3, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.3, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.25 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
@@ -1177,10 +1178,11 @@ function makeRaft(def) { // sal / feribot: grafik + güvertede yolcu
   c.add(pr.container);
   return { container: c, images: pr.images, rig: { speed: 1, time: 0 }, update(dt) { pr.update(dt); }, play() { return this; } };
 }
+function hurtFlash() { const v = $('vig'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); } // yumurta kaybı: ekran kenarı kırmızı parlar
 function steal(e) { // hırsız yuvaya vardı: yumurta kapıp geri kaçar
   if (e.back) return; const n = Math.min(G.eggs, e.def.thief); G.eggs -= n; e.carry = n; e.back = true; sfx('leak');
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
-  popText(LV.nest.x, LV.nest.y - 50, `-${n} 🥚`, '#ff8070', 30);
+  popText(LV.nest.x, LV.nest.y - 50, `-${n} 🥚 ${e.def.ad}`, '#ff8070', 30); hurtFlash(); ring(LV.nest.x, LV.nest.y + 3, 70, 0xff4a3a);
   const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor(G.eggs <= 8 ? '#ff8070' : '#fffaf0');
   toast(LANG === 'en' ? `${e.def.ad} grabbed ${n} 🥚! Catch it before it escapes!` : `${e.def.ad} ${n} yumurta kaptı! Kaçmadan yakala!`, 2400);
 }
@@ -1188,7 +1190,7 @@ function leak(e) {
   e.gone = true; G.eggs = Math.max(0, G.eggs - e.def.yumurtaKaybi); G.waves[e.wave].alive--;
   e.rig.container.destroy(); sfx('leak'); (G.leaks = G.leaks || []).push(e.type + '@' + Math.round(G.time));
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
-  popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚`, '#ff8070', 30);
+  popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚 ${e.def.ad}`, '#ff8070', 30); hurtFlash();
   scene.tweens.add({ targets: scene.nest.container, x: '+=6', yoyo: true, repeat: 3, duration: 40 });
   const f = scene.nestFx; if (f) { f.tag.setText('🥚 ' + G.eggs).setColor(G.eggs <= 8 ? '#ff8070' : '#fffaf0'); ring(LV.nest.x, LV.nest.y + 3, 70, 0xff4a3a);
     scene.tweens.add({ targets: f.tag, scale: { from: 1.5, to: 1 }, duration: 350, ease: 'Back.Out' }); }
@@ -1196,7 +1198,7 @@ function leak(e) {
 }
 const back = (e, d) => Math.max(Math.min(e.s, e.route.lead), e.s - d * (LV.kb || 1)); // geri itme: harita kenarında durur
 const back0 = (e, d) => Math.max(e.route.lead, e.s - d);
-const targetable = (e) => !e.gone && e.tunnel <= 0 && e.s >= e.route.lead && !(e.maskT > 0) && !(e.def.sneak && !e.back && e.s < e.route.len * 0.5); // maske / gizlenen tilki
+const targetable = (e) => !e.gone && e.tunnel <= 0 && e.s >= e.route.lead && !(e.maskT > 0); // maskeli boss kısa süre vurulamaz
 const inWater = (e) => e.route.waterS > 0 && e.s < e.route.waterS;
 function canHit(d, e) { // deniz katmanı: sudakilere yalnız raptor, pteranodon, mosasaurus yetişir
   if (d.type === 'brachio' && d.level >= 4 && d.spec === 'a') return true; // Uzun Boyun: suya ve havaya yetişir
@@ -2045,8 +2047,9 @@ function render(rdt) {
     const step = walking ? Math.abs(Math.sin(ph)) * 1.6 : 0;
     c.setPosition(e.x * U, e.y * U - hop * U + bob * U - step * U).setDepth(e.y * U);
     if (e.def.fly) { c.setPosition(e.x * U, (e.y - 30) * U + Math.sin(scene.time.now / 170 + e.s) * 6).setDepth(9100); bg.fillStyle(0x000000, 0.2).fillEllipse(e.x * U, e.y * U + 6, 56, 16); } // uçan: havada + gölge
-    c.setAlpha(e.maskT > 0 || (e.def.sneak && !e.back && e.s < e.route.len * 0.5) ? 0.35 : 1); // maske / gizlenme
-    if (e.carry) bg.fillStyle(0xfffaf0).lineStyle(3, 0x2a1a12).fillEllipse(e.x * U, (e.y - (e.def.fly ? 74 : 50)) * U, 14, 18).strokeEllipse(e.x * U, (e.y - (e.def.fly ? 74 : 50)) * U, 14, 18); // kaçırılan yumurta
+    c.setAlpha(e.maskT > 0 ? 0.35 : 1); // maske
+    if (e.carry) { const ey = (e.y - (e.def.fly ? 78 : 58)) * U + Math.sin(scene.time.now / 120) * 4; // kaçırılan yumurta: büyük, kırmızı halkalı
+      bg.lineStyle(5, 0xff4a3a, 0.9).strokeCircle(e.x * U, ey, 22).fillStyle(0xfffaf0).lineStyle(4, 0x2a1a12).fillEllipse(e.x * U, ey, 22, 28).strokeEllipse(e.x * U, ey, 22, 28); }
     c.rotation = e.def.raft ? 0 : walking ? Math.sin(ph) * 0.07 : e.blockBy && e.wait ? Math.sin(scene.time.now / 55) * 0.09 : 0;
     if (wet) { // su yüzeyi: hayvanların alt gövdesini örter, salların çevresinde köpük
       const ww = e.def.raft ? (e.def.raft > 1 ? 260 : 150) : ESCALE[e.type] * 190;

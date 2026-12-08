@@ -108,3 +108,6 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - Yükseltme kutlaması (ışık sütunu, kıvılcım, beyaz parlama, yazılar, replik) yalnız ilk 3 yükseltmede ve 4. seviyede; sonrası kısa büyüme + küçük halka.
 - Açılışta "En iyi deneyim için telefonu yatay tut" notu (dik ekranda sarı rozet).
 - Yeni SVG logo (DINO / DEFENCE, pençe izleri, çatlak yumurta); Dino Kampı gece gökyüzü temalı: büyük yıldız sayacı, ilerleme çubuğu, simgeli kartlar, "Alındı" kurdelesi.
+- Piramitler düzeltmesi: tilki artık görünmez gelmiyor (göründükten 2–6 sn sonra yumurta kapıyordu); yumurta kaybında yuvada "-3 🥚 Deve" gibi alanın adı
+  yazar, ekran kenarı kırmızı parlar, hırsızın taşıdığı yumurta büyük ve kırmızı halkalı. Piramitler düşman canı ×1,25 (akıllı 14, yükseltmeli 14–15).
+- Sıradaki işler: [`IS_LISTESI.md`](IS_LISTESI.md).
