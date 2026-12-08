@@ -1,6 +1,6 @@
 # 4. Seviye: İki Dallı Uzmanlık
 
-> **Durum:** İstanbul'da deneniyor (Raptor, Stego, Triceratops, Pteranodon, Mosasaurus). Uygulanan değerler aşağıdaki
+> **Durum:** tüm bölümlerde ve 9 dinonun hepsinde var (önce İstanbul'da denendi). Uygulanan değerler aşağıdaki
 > tablodan biraz farklı: fiyat kurulum ×2; Keskin Göz menzil +%25 ve her 4. tırnak 3×; Raptor Çetesi 3 hedef (hız bonusu yok);
 > Fırtına Kanatları 6 sn; Gelgit Dalgası 10 sn. Panelde iki kart çıkar: ilk dokunuş açıklamayı gösterir, ikincisi satın alır.
 > Görünüm: dal renginde halka (A turuncu, B mor), dal rozeti, 4 yıldız; Raptor Çetesi'nde yanında ikinci raptor.

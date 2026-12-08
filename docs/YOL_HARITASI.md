@@ -52,3 +52,24 @@ Yeni birimler eski stratejilerin sonucunu değiştirmez.
 - Zorluk korunsun diye düşman canı bölüm bazında artırıldı (`HPKL`): varsayılan ×1,15; Londra ×1,3, İstanbul ×1,13; Volkan Adası ve Titan ×1 (sal/roket canı zaten yüksek).
 - Akıllı oyuncu (yumurta/20) eski → yeni: Londra 16 → 8–16 · Volkan 6–14 → 14 · Ankara 20 → 18–20 · İstanbul 14–16 → 14–18 · Beylerbeyi 16 → 16 ·
   Güneş Koyu 15 → 17 · Zirve 13 → 16 · Şato 20 → 20 · Titan 14 → 16–17. Dino koymayan her bölümde kaybeder; öğretici bölüm biraz kolaylaştı (yalnız raptor 8 → 12).
+
+## İstanbul modeli tüm bölümlerde (Aralık 2026)
+Her bölüm: 5–6 dino (düşman tanıtım kartlarının önerdiği dinolar o bölümde mutlaka var), 9–10 anlamlı yuva (`keep`),
+güçlü yükseltme ve 4. seviye uzmanlık (9 dinonun hepsinde iki dal).
+
+| Bölüm | Dinolar | Yuva |
+|---|---|---|
+| 1 Orman | Raptor, Kompi, T-Rex, Stego | 9 |
+| 2 Londra | Raptor, Pachy, Stego, Trike, Brachio, Ptera | 9 |
+| 3 Volkan Adası | Raptor, Kompi, Trike, Ptera, Mosa | 10 |
+| 4 Ankara | Raptor, T-Rex, Stego, Trike, Ptera | 9 |
+| 5 İstanbul | Raptor, Stego, Trike, Ptera, Mosa | 9 |
+| 6 Beylerbeyi | Raptor, Stego, Pachy, Trike, Ptera, Mosa | 10 |
+| 7 Güneş Koyu | Raptor, Stego, Trike, Brachio, Ptera, Mosa | 10 |
+| 8 Karlı Zirve | Raptor, Kompi, Stego, Pachy, Trike, Brachio | 9 |
+| 9 Krallık Şatosu | Raptor, Stego, T-Rex, Trike, Ptera, Mosa | 10 |
+| 10 Titan | Raptor, Stego, Pachy, Trike, Ptera, Brachio | 10 |
+
+Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · az dino + yükseltme + uzmanlık):
+L1 0·12·18·16 · L2 0·12·15·18 · L3 0·14·14·20 · L4 0·0·16·16 · L5 0·14·16·13 · L6 0·10·14·20 · L7 0·10·17·19 ·
+L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı çarpanı: Zirve ×1,35, Şato ×1,22.
