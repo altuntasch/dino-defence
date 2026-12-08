@@ -42,3 +42,41 @@ Dev Kemikler Vadisi, okyanus altı şehir, bulutların üstündeki krallık, saa
 3. Her bölüm: harita çizimi (otomatik görsel hattı), yollar, 9–10 yuva, mekanik, dalgalar, denge ölçümü.
 
 Not: gerçek yerler stilize çizilir; yapıların adları ve işaretleri şimdilik sorun görülmüyor (bkz. [`TELIF_NOTU.md`](TELIF_NOTU.md)).
+
+---
+## Ek plan: etobur dinolar, deniz yüzücüleri ve yaban hayvanları
+
+### Etobur dinolar (bizim taraf)
+| Dino | Rol | Saldırı | Nerede parlar |
+|---|---|---|---|
+| **Utahraptor** | Atlayan avcı | Uzaktaki hedefe sıçrayıp üstüne çöker, sonra yerine döner; hızlılara karşı | Hızlı sürüler, kaçanlar |
+| **Allosaurus** | Hızlı yırtıcı | Art arda ısırır, kanama bırakır; birkaç hedef arasında geçer | Orta canlı kalabalıklar |
+| **Giganotosaurus** | Dev son oyun yırtıcısı | En büyük ısırık; kükremesi hayvanları kısa süre geri kaçırır; pahalı | Bosslar, son bölümler |
+| **Baryonyx** | Kıyı avcısı | Kıyıdaki ve sığ sudaki hayvanları pençeyle yakalar | Kıyı yolları (Spinosaurus'a ucuz alternatif) |
+| **Troodon** | Gece avcısı | Karanlıkta görür: gece/karanlık bölümlerde menzil ve hız bonusu | Beylerbeyi gecesi, Kristal Mağaralar, Kuzey Buzulu |
+| **Microraptor** | Süzülen küçük sürü | Havada 3 küçük süzülen; uçan hayvanlara karşı (havadaki Kompi gibi) | Güvercin, yarasa, martı sürüleri |
+
+### Deniz yüzücüleri (deniz sürüngenleri; aslında dinozor değiller)
+| Canlı | Rol | Saldırı |
+|---|---|---|
+| **Spinosaurus** | Amfibi | Kara ve su yuvası; kıyıda ve suda avlanır (yarı sucul olduğu düşünülüyor) |
+| **Plesiosaurus** | Kıyı nişancısı | Uzun boynu sayesinde su yuvasından karadaki yola da yetişir |
+| **Ichthyosaurus** | Hızlı yüzücü | Yunus gibi hızlı, art arda ısırır; tekneleri geri iter |
+| **Liopleurodon** | Dev çene | Tekneleri tek ısırıkta parçalar; deniz bosslarına karşı |
+| **Archelon** (dev kaplumbağa) | Su tankı | Su yolunu kapatır, tekneleri durdurur (denizdeki Ankylosaurus/Kompi) |
+
+### Yaban hayvanı etoburlar (düşman tarafı)
+Çiftlik hayvanlarının yanına 2. ve 3. Perde'de yaban hayvanları katılır. Yeni tehdit: **yumurta çalmak ve dinolara saldırmak**.
+| Hayvan | Davranış |
+|---|---|
+| **Tilki** | Gizlice gelir (yaklaşana kadar soluk görünür); yuvadan 2 yumurta kapıp geri kaçar; yolda yakalanırsa yumurtalar geri gelir |
+| **Kurt sürüsü** | Birlikteyken hızlanır; uluma ile yakındaki hayvanları cesaretlendirir |
+| **Çoban köpeği** | Sürüyü korur: yanındaki koyun/kuzulara zırh verir; yol kesen Kompi/Ankylosaurus ile dövüşür |
+| **Kartal** | Uçar, yoldan değil düz çizgiyle yuvaya dalar; bir yumurta kapar |
+| **Timsah** | Nehirde su altında gizlenir; yalnız deniz dinoları görür; kıyıdaki dinoyu kısa süre sersemletir |
+| **Ayı** (boss) | Geçerken yakındaki dinoya pati atıp 3 sn sersemletir; çok dayanıklı |
+| **Köpekbalığı** | Denizde çok hızlı; sallara eşlik eder |
+
+### Önerilen dağılım (toplam yaklaşık 26 canlı; her bölümde yine 5–7 seçilir)
+- **2. Perde (11–20):** Spinosaurus, Dilophosaurus, Parasaurolophus, Ankylosaurus, Carnotaurus, Quetzalcoatlus, **Utahraptor**, **Plesiosaurus**. Yaban: tilki, kartal, timsah, kurt.
+- **3. Perde (21–30):** Allosaurus, Baryonyx, Troodon, Microraptor, Ichthyosaurus, Liopleurodon, Archelon, Therizinosaurus, final için **Giganotosaurus**. Yaban: çoban köpeği, köpekbalığı, ayı.
