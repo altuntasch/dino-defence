@@ -278,7 +278,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <div class="endbtns"><button class="btn hot" id="b-resume">Devam ▶</button><button class="btn" id="b-restart2">Baştan başla</button><button class="btn" id="b-menu2">Level seçimi</button><button class="btn fbb" id="b-fb-p">💬 Geri bildirim</button></div></div></div>
   <div class="ov" id="ov-fb"><div class="panel fbp"><h1>💬 Geri bildirim</h1>
     <div class="fbrow"><div class="fbshot"><img alt="" id="fb-img"><label><input type="checkbox" id="fb-useimg" checked> <span>Ekran görüntüsünü ekle</span></label></div>
-    <div class="fbform"><div class="fbcat" id="fb-cat"><button class="btn sel" data-c="hata">🐞 Hata</button><button class="btn" data-c="denge">⚖️ Zor/Kolay</button><button class="btn" data-c="fikir">💡 Fikir</button><button class="btn" data-c="sevdim">❤️ Beğendim</button></div>
+    <div class="fbform"><div class="fbcat" id="fb-cat"><button class="btn" data-c="hata">🐞 Hata</button><button class="btn" data-c="denge">⚖️ Zor/Kolay</button><button class="btn" data-c="fikir">💡 Fikir</button><button class="btn" data-c="sevdim">❤️ Beğendim</button></div>
     <textarea id="fb-text" maxlength="600" rows="3" placeholder="Ne gördün, ne düşünüyorsun?"></textarea>
     <input id="fb-name" maxlength="40" placeholder="Adın (isteğe bağlı)"></div></div>
     <p id="fb-msg"></p><div class="endbtns"><button class="btn" id="b-fb-cancel">Vazgeç</button><button class="btn hot" id="b-fb-send">Gönder ✉️</button></div></div></div>
@@ -887,7 +887,7 @@ function unlockAudio() { // iOS: ses ancak dokunuşla açılır; ana ekran uygul
   } catch (e) {}
 }
 for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, unlockAudio, true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); });
+if (!(typeof ytgame !== 'undefined' && ytgame.IN_PLAYABLES_ENV)) document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') AC.resume().catch(() => {}); }); // Playables: sayfa görünürlüğü yerine onPause/onResume (kural)
 // ses motoru: sentezlenmiş dino sesleri (kükreme = testere dalga + gırtlak titreşimi + formant filtreleri + nefes gürültüsü)
 let MST = null, NBUF = null; const LAST = {};
 function audioBus() {
@@ -2858,7 +2858,7 @@ const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPr
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
 const BUILD = '__BUILD__';
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
-let fbCat = 'hata', fbShot = '', fbWasPaused = false, fbFromPause = false;
+let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
   return { level: inGame ? LV.id : null, levelName: inGame ? LV.name : null, mode: MODE, wave: inGame ? G.waves.filter((w) => w.started).length : null,
@@ -2870,7 +2870,7 @@ function fbOpen() {
   if (!FB_ON) return;
   fbWasPaused = !!(G && G.paused); if (G && G.running && !G.over) G.paused = true;
   $('fb-msg').textContent = ''; $('fb-text').value = ''; $('fb-name').value = store.get('dd-fbname') || ''; $('b-fb-send').disabled = false;
-  $('fb-img').removeAttribute('src'); fbShot = '';
+  $('fb-img').removeAttribute('src'); fbShot = ''; fbCat = ''; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.remove('sel'));
   try { game.renderer.snapshot((img) => { const c = document.createElement('canvas'), w = 480, h = Math.round(w * img.height / img.width); c.width = w; c.height = h;
     c.getContext('2d').drawImage(img, 0, 0, w, h); fbShot = c.toDataURL('image/jpeg', 0.6); $('fb-img').src = fbShot; }, 'image/png'); } catch (e) {}
   $('ov-fb').classList.add('open');
@@ -2878,7 +2878,6 @@ function fbOpen() {
 function fbClose() { $('ov-fb').classList.remove('open'); if (fbFromPause) { fbFromPause = false; $('ov-pause').classList.add('open'); } else if (G && !fbWasPaused) G.paused = false; }
 async function fbSend() {
   const text = $('fb-text').value.trim(), name = $('fb-name').value.trim(), msg = $('fb-msg');
-  if (!text && fbCat !== 'sevdim') { msg.textContent = tt('Birkaç kelime yazar mısın?'); return; }
   $('b-fb-send').disabled = true; msg.textContent = tt('Gönderiliyor…'); store.set('dd-fbname', name);
   const item = { t: Date.now(), cat: fbCat, text: text.slice(0, 600), name: name.slice(0, 40), img: $('fb-useimg').checked ? fbShot : '', ...fbContext() };
   if (!FB_CLAUDE) {
@@ -2923,11 +2922,11 @@ async function fbList() { // yalnız oyun sahibi: tüm bildirimler, en yeni üst
 if (FB_ON && !YT) {
   $('b-fb-t').onclick = fbOpen; $('b-fb-p').onclick = () => { $('ov-pause').classList.remove('open'); fbFromPause = true; fbOpen(); };
   $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend; $('b-fbl-close').onclick = () => $('ov-fbl').classList.remove('open'); $('b-fb-list').onclick = fbList;
-  $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x === b)); });
+  $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = fbCat === b.dataset.c ? '' : b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x.dataset.c === fbCat)); }); // isteğe bağlı; tekrar dokununca kalkar
   if (FB_CLAUDE) cap('user').then(async (u) => { if (u && (await u.isOwner().catch(() => false))) $('b-fb-list').style.display = ''; });
 } else { $('b-fb-t').style.display = 'none'; $('b-fb-p').style.display = 'none'; }
 function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+if (!YT) document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); }); // Playables'ta yasak: orada YT.system.onPause kullanılır
 
 function renderLevels() {
   $('lv-title').textContent = tt(MODEINFO[MODE][0]); $('lv-note').textContent = tt(MODEINFO[MODE][1]); $('lvnote').textContent = '';
