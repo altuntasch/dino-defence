@@ -3526,9 +3526,9 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 // ===================================================================== geri bildirim (Claude sayfasının veritabanına yazılır; Playables sürümünde kapalı)
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
-const FB_URL = '';
+const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-08 21:25";
+const BUILD = "2026-12-08 21:34";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = 'hata', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
