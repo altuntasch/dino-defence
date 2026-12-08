@@ -1,5 +1,10 @@
 # 2. Perde: Dünya Turu (bölüm 11–20) ve yeni dinolar — tasarım taslağı
 
+> **Durum (ilk paket uygulandı):** uçan hayvan katmanı; Spinosaurus (amfibi) ve Dilophosaurus (zehir, uçaksavar);
+> deve, tilki (gizlenen yumurta hırsızı), kartal (uçan hırsız), güvercin, Feluka, Gondol, Firavun Keçisi, Karnaval Boğası;
+> **11 Piramitler** (kum fırtınası, piramit içi gizli geçit, Nil) ve **12 Venedik** (kanallar, kalkan köprüler, yükselen su, uçanlar).
+> Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · yükseltmeli): Piramitler 0·7·19·9, Venedik 0·8·14·20.
+
 1. Perde: 10 bölüm (Türkiye + Londra + fantastik/uzay). 2. Perde: dünyadan ünlü yerler ve özgün fantastik diyarlar.
 3. Perde (21–30) sonra tasarlanacak; toplam 30 bölüm.
 
@@ -49,7 +54,6 @@ Not: gerçek yerler stilize çizilir; yapıların adları ve işaretleri şimdil
 ### Etobur dinolar (bizim taraf)
 | Dino | Rol | Saldırı | Nerede parlar |
 |---|---|---|---|
-| **Utahraptor** | Atlayan avcı | Uzaktaki hedefe sıçrayıp üstüne çöker, sonra yerine döner; hızlılara karşı | Hızlı sürüler, kaçanlar |
 | **Allosaurus** | Hızlı yırtıcı | Art arda ısırır, kanama bırakır; birkaç hedef arasında geçer | Orta canlı kalabalıklar |
 | **Giganotosaurus** | Dev son oyun yırtıcısı | En büyük ısırık; kükremesi hayvanları kısa süre geri kaçırır; pahalı | Bosslar, son bölümler |
 | **Baryonyx** | Kıyı avcısı | Kıyıdaki ve sığ sudaki hayvanları pençeyle yakalar | Kıyı yolları (Spinosaurus'a ucuz alternatif) |
@@ -78,5 +82,5 @@ Not: gerçek yerler stilize çizilir; yapıların adları ve işaretleri şimdil
 | **Köpekbalığı** | Denizde çok hızlı; sallara eşlik eder |
 
 ### Önerilen dağılım (toplam yaklaşık 26 canlı; her bölümde yine 5–7 seçilir)
-- **2. Perde (11–20):** Spinosaurus, Dilophosaurus, Parasaurolophus, Ankylosaurus, Carnotaurus, Quetzalcoatlus, **Utahraptor**, **Plesiosaurus**. Yaban: tilki, kartal, timsah, kurt.
+- **2. Perde (11–20):** Spinosaurus, Dilophosaurus, Parasaurolophus, Ankylosaurus, Carnotaurus, Quetzalcoatlus, **Plesiosaurus** (Utahraptor çıkarıldı: ikonik değil). Yaban: tilki, kartal, timsah, kurt.
 - **3. Perde (21–30):** Allosaurus, Baryonyx, Troodon, Microraptor, Ichthyosaurus, Liopleurodon, Archelon, Therizinosaurus, final için **Giganotosaurus**. Yaban: çoban köpeği, köpekbalığı, ayı.

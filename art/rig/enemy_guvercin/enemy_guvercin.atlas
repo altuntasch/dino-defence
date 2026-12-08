@@ -1,0 +1,17 @@
+enemy_guvercin.png
+size:1024,160
+filter:Linear,Linear
+shadow
+bounds:644,0,180,64
+wing_back
+bounds:170,0,176,156
+tail
+bounds:826,0,100,60
+body
+bounds:348,0,172,116
+legs
+bounds:928,0,60,44
+wing_front
+bounds:0,0,168,160
+head
+bounds:522,0,120,80

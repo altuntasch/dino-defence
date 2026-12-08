@@ -17,6 +17,16 @@
     "leg_front",
     "arm"
   ],
+  "dino_dilo": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "arm",
+    "neck",
+    "frill",
+    "head"
+  ],
   "dino_maia": [
     "tail",
     "leg_back",
@@ -63,6 +73,17 @@
     "leg_front",
     "arm",
     "fx"
+  ],
+  "dino_spino": [
+    "tail",
+    "leg_back",
+    "plates",
+    "body",
+    "leg_front",
+    "arm",
+    "neck",
+    "head",
+    "jaw"
   ],
   "dino_stego": [
     "plates",
@@ -113,6 +134,22 @@
     "leg_front",
     "head"
   ],
+  "enemy_deve": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "neck",
+    "head"
+  ],
+  "enemy_guvercin": [
+    "wing_back",
+    "tail",
+    "body",
+    "legs",
+    "wing_front",
+    "head"
+  ],
   "enemy_hindi": [
     "tail",
     "legs",
@@ -125,6 +162,14 @@
     "tail",
     "body",
     "arm",
+    "head"
+  ],
+  "enemy_kartal": [
+    "wing_back",
+    "tail",
+    "body",
+    "legs",
+    "wing_front",
     "head"
   ],
   "enemy_koyun": [
@@ -147,6 +192,13 @@
     "tail",
     "body",
     "arm",
+    "head"
+  ],
+  "enemy_tilki": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
     "head"
   ],
   "prop_in": [

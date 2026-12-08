@@ -1,0 +1,15 @@
+enemy_tilki.png
+size:1024,230
+filter:Linear,Linear
+shadow
+bounds:0,166,356,64
+tail
+bounds:584,0,164,106
+leg_back
+bounds:202,0,76,124
+body
+bounds:280,0,220,124
+leg_front
+bounds:502,0,80,120
+head
+bounds:0,0,200,164

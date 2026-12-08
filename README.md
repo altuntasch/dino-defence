@@ -2,7 +2,7 @@
 
 Dinozorlarla oynanan, **mobil öncelikli** bir tower defense oyunu. Kuleler yerine dinozorlar yerleştirilir;
 yuvadaki yumurtalara saldıran çiftlik hayvanları (tavuktan bizona) durdurulur.
-10 level (Orman · Londra · Volkan Adası · Ankara · İstanbul · Beylerbeyi Sarayı · Güneş Koyu · Karlı Zirve · Krallık Şatosu · Titan/Satürn), level başına ~2 dakika. Ücretli oyun (4,99 USD), uygulama içi satın alma yok.
+12 bölüm (Orman · Londra · Volkan Adası · Ankara · İstanbul · Beylerbeyi Sarayı · Güneş Koyu · Karlı Zirve · Krallık Şatosu · Titan/Satürn · Piramitler · Venedik), level başına ~2 dakika. Ücretli oyun (4,99 USD), uygulama içi satın alma yok.
 
 - **Tasarım dokümanı:** [`GAME_DESIGN.md`](GAME_DESIGN.md)
 - **Hemen oyna:** https://altuntasch.github.io/dino-defence/ (telefon yatay ya da dik; Türkçe/İngilizce)

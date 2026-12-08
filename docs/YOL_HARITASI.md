@@ -97,3 +97,9 @@ L8 0·10·16–20·4 · L9 0·10·14·20 · L10 0·10·14·20. Düşman canı ç
 - **Sonsuz:** Hikâye'de kazanılan haritalar; dalgalar bitmez (her dalga %10 daha güçlü, her 5. dalgada boss); en iyi dalga sayısı kaydedilir.
 - Playables skoru = toplam yıldız + haritalardaki en iyi sonsuz dalga sayılarının toplamı.
 - Yer adları ve telif: [`TELIF_NOTU.md`](TELIF_NOTU.md).
+
+## 2. Perde ilk paket (Aralık 2026)
+- Bölüm 11 Piramitler ve 12 Venedik; Spinosaurus ve Dilophosaurus; uçan hayvanlar, yumurta hırsızları, yeni bosslar (ayrıntı: [`YENI_BOLUMLER.md`](YENI_BOLUMLER.md)).
+- Önemli düzeltme: tükürük, Stego dikenleri, T-Rex'in yakala-fırlat hamlesi, Kuyruk Fırtınası, çığ, büyük dalga ve **meteor** gerçek saatle
+  çalışıyordu (duraklatma ve 2× hızla uyumsuz; denge botunda hiç uygulanmıyordu). Hepsi oyun zamanına geçti; bölümler yeniden ölçüldü:
+  dino yok her yerde 0; yalnız raptor 2–13; akıllı oyuncu 9–20; yükseltmeli 6–20. Ankara, İstanbul, Şato ve Titan'da düşman canı ayarlandı.

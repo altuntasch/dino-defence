@@ -35,7 +35,7 @@ function idle(parts) {
 }
 
 // Her dino kendi saldırı karakteristiğine göre (GDD §9). Anticipation -> darbe -> toparlanma.
-const HIT_AT = { trex: 0.33, raptor: 0.25, stego: 0.45, brachio: 0.6, pachy: 0.3, trike: 0.35, mosa: 0.5, ptera: 0.45, compy: 0.2, maia: 0.3 };
+const HIT_AT = { trex: 0.33, raptor: 0.25, stego: 0.45, brachio: 0.6, pachy: 0.3, trike: 0.35, mosa: 0.5, ptera: 0.45, compy: 0.2, maia: 0.3, spino: 0.35, dilo: 0.3 };
 const ATTACK = {
   trex:    { head: rot([[0, 0], [0.25, 12], [0.33, -18], [0.6, 0]]), jaw: rot([[0, 0], [0.25, -14], [0.33, 4], [0.6, 0]]) },
   raptor:  { arm: rot([[0, 0], [0.15, 40], [0.25, -50], [0.5, 0]]), body: rot([[0, 0], [0.15, 6], [0.25, -6], [0.5, 0]]) },
@@ -46,6 +46,8 @@ const ATTACK = {
   mosa:    { body: tr([[0, 0, 0], [0.3, -6, -14], [0.5, 8, 16], [0.9, 0, 0]]), head: rot([[0, 0], [0.3, 10], [0.5, -12], [0.9, 0]]), jaw: rot([[0, 0], [0.35, -22], [0.5, 8], [0.9, 0]]) },
   compy:   { head: rot([[0, 0], [0.12, 14], [0.2, -20], [0.4, 0]]), body: tr([[0, 0, 0], [0.12, -6, 0], [0.2, 8, -2], [0.4, 0, 0]]), arm: rot([[0, 0], [0.12, 30], [0.2, -40], [0.4, 0]]) },
   maia:    { head: rot([[0, 0], [0.2, 12], [0.3, -22], [0.6, 0]]), neck: rot([[0, 0], [0.2, 6], [0.3, -10], [0.6, 0]]), body: tr([[0, 0, 0], [0.2, -6, 0], [0.3, 10, 0], [0.6, 0, 0]]) },
+  spino:   { head: rot([[0, 0], [0.25, 10], [0.35, -14], [0.65, 0]]), jaw: rot([[0, 0], [0.25, -20], [0.35, 6], [0.65, 0]]), neck: rot([[0, 0], [0.25, 6], [0.35, -8], [0.65, 0]]), plates: rot([[0, 0], [0.35, -4], [0.65, 0]]) },
+  dilo:    { frill: sc([[0, 1, 1], [0.15, 1.45, 1.45], [0.4, 1.45, 1.45], [0.6, 1, 1]]), head: rot([[0, 0], [0.2, 8], [0.3, -12], [0.6, 0]]), neck: rot([[0, 0], [0.2, 4], [0.3, -6], [0.6, 0]]) },
   ptera:   { body: tr([[0, 0, 0], [0.3, 30, -50], [0.45, 30, -50], [0.8, 0, 0]]), head: rot([[0, 0], [0.3, -30], [0.8, 0]]) },
 };
 
@@ -55,6 +57,8 @@ function walk(parts) {
   for (const [p, s] of [['leg_back', 1], ['leg_front', -1], ['legs', 1]])
     if (parts.includes(p)) b[p] = rot([[0, 0], [0.15, 14 * s], [0.45, -14 * s], [0.6, 0]]);
   if (parts.includes('head')) b.head = rot([[0, 0], [0.3, 4], [0.6, 0]]);
+  if (parts.includes('wing_front')) b.wing_front = rot([[0, 0], [0.15, 22], [0.3, -10], [0.45, 22], [0.6, 0]]); // uçanlar kanat çırpar
+  if (parts.includes('wing_back')) b.wing_back = rot([[0, 0], [0.15, -22], [0.3, 10], [0.45, -22], [0.6, 0]]);
   return { bones: b };
 }
 

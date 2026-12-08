@@ -1,0 +1,17 @@
+enemy_kartal.png
+size:1024,282
+filter:Linear,Linear
+shadow
+bounds:0,218,220,64
+wing_back
+bounds:222,0,228,200
+tail
+bounds:788,0,116,84
+body
+bounds:452,0,188,108
+legs
+bounds:222,218,84,64
+wing_front
+bounds:0,0,220,216
+head
+bounds:642,0,144,90

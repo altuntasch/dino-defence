@@ -1,0 +1,17 @@
+enemy_deve.png
+size:1024,264
+filter:Linear,Linear
+shadow
+bounds:0,200,364,64
+tail
+bounds:734,0,42,76
+leg_back
+bounds:274,0,104,152
+body
+bounds:0,0,272,198
+leg_front
+bounds:380,0,104,148
+neck
+bounds:486,0,108,148
+head
+bounds:596,0,136,108

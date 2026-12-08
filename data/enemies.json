@@ -1,12 +1,156 @@
 {
-  "tavuk":   { "ad": "Tavuk",   "tier": 1, "can": 30,   "hiz": 70,  "zirh": 0, "odul": 4,   "yumurtaKaybi": 1,  "katman": "kara", "ozel": "Kanat Çırpma: ilk vuruşta 40px ileri sıçrar; sürüyle (10-20) gelir" },
-  "horoz":   { "ad": "Horoz",   "tier": 2, "can": 70,   "hiz": 60,  "zirh": 0, "odul": 8,   "yumurtaKaybi": 1,  "katman": "kara", "ozel": "Ötüş: 5 sn'de bir 100px içindeki tavuklara +30% hız (3 sn)" },
-  "hindi":   { "ad": "Hindi",   "tier": 3, "can": 160,  "hiz": 45,  "zirh": 1, "odul": 12,  "yumurtaKaybi": 2,  "katman": "kara", "ozel": "Kabarma: %50 canın altında 3 sn %40 hasar azaltma (1 kez)" },
-  "koyun":   { "ad": "Koyun",   "tier": 4, "can": 220,  "hiz": 40,  "zirh": 0, "odul": 14,  "yumurtaKaybi": 2,  "katman": "kara", "ozel": "Yün Kalkanı: ilk 120 hasarı emer; Stegosaurus tek vuruşta kırpar" },
-  "kuzu":    { "ad": "Kuzu",    "tier": 5, "can": 90,   "hiz": 70,  "zirh": 0, "odul": 6,   "yumurtaKaybi": 1,  "katman": "kara", "ozel": "Sevimlilik: 60px içindeki dinoların saldırı hızı -%15; 6'lı sürü" },
-  "dana":    { "ad": "Dana",    "tier": 6, "can": 380,  "hiz": 35,  "zirh": 3, "odul": 25,  "yumurtaKaybi": 3,  "katman": "kara", "ozel": "Sağlam: geri itme bağışıklığı; zırh 3" },
-  "antilop": { "ad": "Antilop", "tier": 7, "can": 130,  "hiz": 75, "zirh": 1, "odul": 18,  "yumurtaKaybi": 2,  "katman": "kara", "ozel": "Sıçrama: mermilerden %30 kaçınır; 7 sn'de bir 40 birim sıçrar" },
-  "bizon":   { "ad": "Bizon",   "tier": 8, "can": 1100, "hiz": 30,  "zirh": 4, "odul": 120, "yumurtaKaybi": 4, "katman": "kara", "ozel": "İzdiham: 8 sn'de bir 2 sn hız 90; sersemletme süresi yarıya iner" },
-  "ordek":   { "ad": "Korsan Ördek", "tier": 3, "can": 60, "hiz": 65, "zirh": 0, "odul": 6, "yumurtaKaybi": 1, "katman": "deniz", "ozel": "Deniz şeridinde yüzer; sadece Mosasaurus/Pteranodon/Raptor vurabilir" },
-  "sal":     { "ad": "Sal (4 yolcu)", "tier": 5, "can": 400, "hiz": 30, "zirh": 2, "odul": 20, "yumurtaKaybi": 0, "katman": "deniz", "ozel": "Kıyıya varınca 4 koyun/kuzu indirir; batarsa yolcular ıslak (-%30 hız) yüzer" }
+  "tavuk": {
+    "ad": "Tavuk",
+    "tier": 1,
+    "can": 30,
+    "hiz": 70,
+    "zirh": 0,
+    "odul": 4,
+    "yumurtaKaybi": 1,
+    "katman": "kara",
+    "ozel": "Kanat Çırpma: ilk vuruşta 40px ileri sıçrar; sürüyle (10-20) gelir"
+  },
+  "horoz": {
+    "ad": "Horoz",
+    "tier": 2,
+    "can": 70,
+    "hiz": 60,
+    "zirh": 0,
+    "odul": 8,
+    "yumurtaKaybi": 1,
+    "katman": "kara",
+    "ozel": "Ötüş: 5 sn'de bir 100px içindeki tavuklara +30% hız (3 sn)"
+  },
+  "hindi": {
+    "ad": "Hindi",
+    "tier": 3,
+    "can": 160,
+    "hiz": 45,
+    "zirh": 1,
+    "odul": 12,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Kabarma: %50 canın altında 3 sn %40 hasar azaltma (1 kez)"
+  },
+  "koyun": {
+    "ad": "Koyun",
+    "tier": 4,
+    "can": 220,
+    "hiz": 40,
+    "zirh": 0,
+    "odul": 14,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Yün Kalkanı: ilk 120 hasarı emer; Stegosaurus tek vuruşta kırpar"
+  },
+  "kuzu": {
+    "ad": "Kuzu",
+    "tier": 5,
+    "can": 90,
+    "hiz": 70,
+    "zirh": 0,
+    "odul": 6,
+    "yumurtaKaybi": 1,
+    "katman": "kara",
+    "ozel": "Sevimlilik: 60px içindeki dinoların saldırı hızı -%15; 6'lı sürü"
+  },
+  "dana": {
+    "ad": "Dana",
+    "tier": 6,
+    "can": 380,
+    "hiz": 35,
+    "zirh": 3,
+    "odul": 25,
+    "yumurtaKaybi": 3,
+    "katman": "kara",
+    "ozel": "Sağlam: geri itme bağışıklığı; zırh 3"
+  },
+  "antilop": {
+    "ad": "Antilop",
+    "tier": 7,
+    "can": 130,
+    "hiz": 75,
+    "zirh": 1,
+    "odul": 18,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Sıçrama: mermilerden %30 kaçınır; 7 sn'de bir 40 birim sıçrar"
+  },
+  "bizon": {
+    "ad": "Bizon",
+    "tier": 8,
+    "can": 1100,
+    "hiz": 30,
+    "zirh": 4,
+    "odul": 120,
+    "yumurtaKaybi": 4,
+    "katman": "kara",
+    "ozel": "İzdiham: 8 sn'de bir 2 sn hız 90; sersemletme süresi yarıya iner"
+  },
+  "ordek": {
+    "ad": "Korsan Ördek",
+    "tier": 3,
+    "can": 60,
+    "hiz": 65,
+    "zirh": 0,
+    "odul": 6,
+    "yumurtaKaybi": 1,
+    "katman": "deniz",
+    "ozel": "Deniz şeridinde yüzer; sadece Mosasaurus/Pteranodon/Raptor vurabilir"
+  },
+  "sal": {
+    "ad": "Sal (4 yolcu)",
+    "tier": 5,
+    "can": 400,
+    "hiz": 30,
+    "zirh": 2,
+    "odul": 20,
+    "yumurtaKaybi": 0,
+    "katman": "deniz",
+    "ozel": "Kıyıya varınca 4 koyun/kuzu indirir; batarsa yolcular ıslak (-%30 hız) yüzer"
+  },
+  "deve": {
+    "ad": "Deve",
+    "tier": 6,
+    "can": 420,
+    "hiz": 30,
+    "zirh": 1,
+    "odul": 30,
+    "yumurtaKaybi": 3,
+    "katman": "kara",
+    "ozel": "Yük taşır: ölünce heybelerinden 2 kuzu fırlar"
+  },
+  "tilki": {
+    "ad": "Tilki",
+    "tier": 5,
+    "can": 150,
+    "hiz": 62,
+    "zirh": 0,
+    "odul": 18,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Gizlice gelir; yuvadan 2 yumurta kapıp geri kaçar, yakalanırsa yumurtalar geri gelir"
+  },
+  "kartal": {
+    "ad": "Kartal",
+    "tier": 6,
+    "can": 160,
+    "hiz": 42,
+    "zirh": 0,
+    "odul": 20,
+    "yumurtaKaybi": 1,
+    "katman": "hava",
+    "ozel": "Uçar: yoldan değil düz gelir; 1 yumurta kapıp geri uçar"
+  },
+  "guvercin": {
+    "ad": "Güvercin",
+    "tier": 2,
+    "can": 40,
+    "hiz": 46,
+    "zirh": 0,
+    "odul": 5,
+    "yumurtaKaybi": 1,
+    "katman": "hava",
+    "ozel": "Uçan sürü: yalnız Raptor, Pteranodon ve Dilophosaurus yetişir"
+  }
 }

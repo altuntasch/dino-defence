@@ -4,7 +4,7 @@
 //   smartup: 5 dinodan sonra önce yükselt · SPEC: 3. seviyedeki dinoya 4. seviye uzmanlığı al (spec olan bölümlerde)
 // Kural: dino koymayan kaybeder, akıllı oyuncu kazanır; yeni birimler eski stratejilerin sonucunu bozmamalı.
 const {chromium}=require('playwright');const LVL=+process.env.LVL||2;const fs=require('fs');
-const COST={compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
+const COST={spino:150,dilo:100,compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
 const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=0;const COST=${JSON.stringify(COST)};
  const R=(xs)=>xs.map(i=>[i,'raptor']);
  const PL={
@@ -17,6 +17,8 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
   7:{raptors:R([1,3,0,2,4]),mixed:[[1,'raptor'],[3,'raptor'],[0,'trike'],[2,'stego'],[5,'mosa'],[4,'brachio'],[6,'mosa'],[8,'ptera'],[9,'ptera'],[7,'mosa']]},
   8:{raptors:R([1,4,0,3,2,5,7,8]),mixed:[[1,'raptor'],[4,'raptor'],[0,'stego'],[3,'raptor'],[2,'trike'],[5,'raptor'],[6,'brachio'],[7,'compy'],[8,'pachy']]},
   9:{raptors:R([1,3,4,5,2,0,6]),mixed:[[1,'raptor'],[3,'raptor'],[4,'raptor'],[5,'trike'],[2,'stego'],[9,'mosa'],[7,'ptera'],[6,'trex'],[0,'raptor'],[8,'ptera']]},
+  11:{raptors:R([0,1,2,3,4,5,6]),mixed:[[4,'raptor'],[3,'raptor'],[8,'spino'],[2,'trex'],[0,'raptor'],[6,'trike'],[9,'ptera'],[1,'stego'],[7,'mosa'],[5,'raptor']]},
+  12:{raptors:R([1,4,3,6,2,0,5]),mixed:[[1,'raptor'],[4,'dilo'],[3,'dilo'],[6,'raptor'],[8,'mosa'],[2,'trike'],[9,'ptera'],[0,'raptor'],[7,'spino'],[5,'trex']]},
   10:{raptors:R([1,5,2,6,4,0,3]),mixed:[[1,'raptor'],[5,'raptor'],[2,'trike'],[7,'ptera'],[6,'stego'],[4,'raptor'],[8,'ptera'],[9,'brachio'],[0,'raptor'],[3,'pachy']]},
  }[${LVL}];
  PL.none=[]; PL.smart=PL.smartup=PL.mixedup=PL.mixed;

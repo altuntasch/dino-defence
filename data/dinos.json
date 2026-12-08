@@ -1,22 +1,224 @@
 {
-  "raptor":  { "ad": "Velociraptor", "rol": "Hızlı menzilli (tırnak fırlatır)", "maliyet": 60,  "hasar": 8,   "atisAraligi": 0.6, "menzil": 140, "hedef": ["kara","hava","deniz"], "slot": "kara",
-               "ozel": "Hızlı tek hedef; ucuz erken savunma", "yukseltme": ["Çift Pençe: 2 tırnak", "Kanatma: 3 sn boyunca 4 hasar/sn"], "level": 1 },
-  "trex":    { "ad": "T-Rex", "rol": "Ağır yakın dövüş (ısırır)", "maliyet": 120, "hasar": 55, "atisAraligi": 1.6, "menzil": 70, "hedef": ["kara"], "slot": "kara",
-               "ozel": "%25 kritik ısırık; küçükleri tek lokmada yer", "yukseltme": ["Kemik Kıran: kritik x2.5", "Kükreme: 8 sn'de bir 90px alanda 1 sn sersemletme"], "level": 1 },
-  "stego":   { "ad": "Stegosaurus", "rol": "360° alan hasarı (dikenli kuyruk)", "maliyet": 90, "hasar": 18, "atisAraligi": 1.2, "menzil": 75, "hedef": ["kara"], "slot": "kara",
-               "ozel": "Geri itme; koyun yün kalkanını tek vuruşta kırpar", "yukseltme": ["Geniş Savuruş: +25% menzil", "Diken Halısı: yere diken bırakır, %30 yavaşlatma"], "level": 1 },
-  "pachy":   { "ad": "Pachycephalosaurus", "rol": "Kontrol (kafa atar, toslar)", "maliyet": 100, "hasar": 30, "atisAraligi": 2.5, "menzil": 110, "hedef": ["kara"], "slot": "kara",
-               "ozel": "Hedefi yol üzerinde 40px geri fırlatır + 0.6 sn sersemletme", "yukseltme": ["Demir Kafa: 70px geri itme", "Domino: 3 düşmana zincirlenir"], "level": 1 },
-  "trike":   { "ad": "Triceratops", "rol": "Delici hat saldırısı (boynuz)", "maliyet": 140, "hasar": 40, "atisAraligi": 2.0, "menzil": 120, "hedef": ["kara"], "slot": "kara",
-               "ozel": "Hattaki herkesi deler; zırhı 4 sn -3 düşürür (Bizon/Dana sayacı)", "yukseltme": ["Kırık Kalkan: zırh -5", "Hücum: 12 sn'de bir yol boyunca koşar"], "level": 2 },
-  "brachio": { "ad": "Brachiosaurus", "rol": "Dev alan hasarı (tepeden ezer)", "maliyet": 220, "hasar": 90, "atisAraligi": 3.5, "menzil": 160, "hedef": ["kara"], "slot": "buyuk",
-               "ozel": "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; sadece 2x2 büyük slot", "yukseltme": ["Ağır Adım: alan 110px", "Deprem: 20 sn'de bir tüm haritaya 25 hasar"], "level": 2 },
-  "ptera":   { "ad": "Pteranodon", "rol": "Hava birimi (yukarıdan dalış)", "maliyet": 130, "hasar": 22, "atisAraligi": 1.4, "menzil": 220, "hedef": ["kara","deniz"], "slot": "cati",
-               "ozel": "Çatı/uçurum slotu; hızlı düşmanlara öncelik", "yukseltme": ["Kaldır-At: küçük düşmanı kapıp yolun başına bırakır", "Sürü: 2. pteranodon"], "level": 2 },
-  "mosa":    { "ad": "Mosasaurus", "rol": "Deniz canavarı (sudan atlayıp ısırır)", "maliyet": 140, "hasar": 120, "atisAraligi": 3.0, "menzil": 150, "hedef": ["deniz","kiyi"], "slot": "su",
-               "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır", "yukseltme": ["Derin Dalış: menzil 200", "Girdap: deniz şeridini 3 sn %60 yavaşlatır"], "level": 3 },
-  "compy":   { "ad": "Kompsognatus Sürüsü", "rol": "Yolu keser (küçük sürü)", "maliyet": 70, "hasar": 6, "atisAraligi": 0.8, "menzil": 100, "hedef": ["kara"], "slot": "kara",
-               "ozel": "İnden 3 kompi çıkar, yolda hayvanları durdurup dövüşür; ölen kompi 8 sn'de yeniden doğar. 📍 ile toplanma noktasını taşı.", "yukseltme": ["Güçlü Sürü: kompi canı ve hasarı +%50", "Kalabalık Sürü: 4. kompi, hızlı yeniden doğma"], "level": 1 },
-  "maia":    { "ad": "Anne Dino", "rol": "Kahraman (Maiasaura): dokun ve yürüt", "maliyet": 0, "hasar": 18, "atisAraligi": 1.0, "menzil": 34, "hedef": ["kara"], "slot": "kahraman",
-               "ozel": "Her bölümde yuvanın yanında başlar; dokunup haritada bir yere dokununca oraya yürür, hayvanları durdurup ısırır. Yenilirse 15 sn sonra yuvada doğar.", "yukseltme": ["Güçlü Anne: can ve hasar +%35", "Koruyucu Anne: can ve hasar +%35, kükreme"], "level": 1 }
+  "raptor": {
+    "ad": "Velociraptor",
+    "rol": "Hızlı menzilli (tırnak fırlatır)",
+    "maliyet": 60,
+    "hasar": 8,
+    "atisAraligi": 0.6,
+    "menzil": 140,
+    "hedef": [
+      "kara",
+      "hava",
+      "deniz"
+    ],
+    "slot": "kara",
+    "ozel": "Hızlı tek hedef; ucuz erken savunma",
+    "yukseltme": [
+      "Çift Pençe: 2 tırnak",
+      "Kanatma: 3 sn boyunca 4 hasar/sn"
+    ],
+    "level": 1
+  },
+  "trex": {
+    "ad": "T-Rex",
+    "rol": "Ağır yakın dövüş (ısırır)",
+    "maliyet": 120,
+    "hasar": 55,
+    "atisAraligi": 1.6,
+    "menzil": 70,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "%25 kritik ısırık; küçükleri tek lokmada yer",
+    "yukseltme": [
+      "Kemik Kıran: kritik x2.5",
+      "Kükreme: 8 sn'de bir 90px alanda 1 sn sersemletme"
+    ],
+    "level": 1
+  },
+  "stego": {
+    "ad": "Stegosaurus",
+    "rol": "360° alan hasarı (dikenli kuyruk)",
+    "maliyet": 90,
+    "hasar": 18,
+    "atisAraligi": 1.2,
+    "menzil": 75,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "Geri itme; koyun yün kalkanını tek vuruşta kırpar",
+    "yukseltme": [
+      "Geniş Savuruş: +25% menzil",
+      "Diken Halısı: yere diken bırakır, %30 yavaşlatma"
+    ],
+    "level": 1
+  },
+  "pachy": {
+    "ad": "Pachycephalosaurus",
+    "rol": "Kontrol (kafa atar, toslar)",
+    "maliyet": 100,
+    "hasar": 30,
+    "atisAraligi": 2.5,
+    "menzil": 110,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "Hedefi yol üzerinde 40px geri fırlatır + 0.6 sn sersemletme",
+    "yukseltme": [
+      "Demir Kafa: 70px geri itme",
+      "Domino: 3 düşmana zincirlenir"
+    ],
+    "level": 1
+  },
+  "trike": {
+    "ad": "Triceratops",
+    "rol": "Delici hat saldırısı (boynuz)",
+    "maliyet": 140,
+    "hasar": 40,
+    "atisAraligi": 2.0,
+    "menzil": 120,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "Hattaki herkesi deler; zırhı 4 sn -3 düşürür (Bizon/Dana sayacı)",
+    "yukseltme": [
+      "Kırık Kalkan: zırh -5",
+      "Hücum: 12 sn'de bir yol boyunca koşar"
+    ],
+    "level": 2
+  },
+  "brachio": {
+    "ad": "Brachiosaurus",
+    "rol": "Dev alan hasarı (tepeden ezer)",
+    "maliyet": 220,
+    "hasar": 90,
+    "atisAraligi": 3.5,
+    "menzil": 160,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "buyuk",
+    "ozel": "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; sadece 2x2 büyük slot",
+    "yukseltme": [
+      "Ağır Adım: alan 110px",
+      "Deprem: 20 sn'de bir tüm haritaya 25 hasar"
+    ],
+    "level": 2
+  },
+  "ptera": {
+    "ad": "Pteranodon",
+    "rol": "Hava birimi (yukarıdan dalış)",
+    "maliyet": 130,
+    "hasar": 22,
+    "atisAraligi": 1.4,
+    "menzil": 220,
+    "hedef": [
+      "kara",
+      "deniz"
+    ],
+    "slot": "cati",
+    "ozel": "Çatı/uçurum slotu; hızlı düşmanlara öncelik",
+    "yukseltme": [
+      "Kaldır-At: küçük düşmanı kapıp yolun başına bırakır",
+      "Sürü: 2. pteranodon"
+    ],
+    "level": 2
+  },
+  "mosa": {
+    "ad": "Mosasaurus",
+    "rol": "Deniz canavarı (sudan atlayıp ısırır)",
+    "maliyet": 140,
+    "hasar": 120,
+    "atisAraligi": 3.0,
+    "menzil": 150,
+    "hedef": [
+      "deniz",
+      "kiyi"
+    ],
+    "slot": "su",
+    "ozel": "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır",
+    "yukseltme": [
+      "Derin Dalış: menzil 200",
+      "Girdap: deniz şeridini 3 sn %60 yavaşlatır"
+    ],
+    "level": 3
+  },
+  "compy": {
+    "ad": "Kompsognatus Sürüsü",
+    "rol": "Yolu keser (küçük sürü)",
+    "maliyet": 70,
+    "hasar": 6,
+    "atisAraligi": 0.8,
+    "menzil": 100,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "İnden 3 kompi çıkar, yolda hayvanları durdurup dövüşür; ölen kompi 8 sn'de yeniden doğar. 📍 ile toplanma noktasını taşı.",
+    "yukseltme": [
+      "Güçlü Sürü: kompi canı ve hasarı +%50",
+      "Kalabalık Sürü: 4. kompi, hızlı yeniden doğma"
+    ],
+    "level": 1
+  },
+  "maia": {
+    "ad": "Anne Dino",
+    "rol": "Kahraman (Maiasaura): dokun ve yürüt",
+    "maliyet": 0,
+    "hasar": 18,
+    "atisAraligi": 1.0,
+    "menzil": 34,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kahraman",
+    "ozel": "Her bölümde yuvanın yanında başlar; dokunup haritada bir yere dokununca oraya yürür, hayvanları durdurup ısırır. Yenilirse 15 sn sonra yuvada doğar.",
+    "yukseltme": [
+      "Güçlü Anne: can ve hasar +%35",
+      "Koruyucu Anne: can ve hasar +%35, kükreme"
+    ],
+    "level": 1
+  },
+  "spino": {
+    "ad": "Spinosaurus",
+    "rol": "Amfibi avcı (kara ve suda ısırır)",
+    "maliyet": 150,
+    "hasar": 40,
+    "atisAraligi": 1.5,
+    "menzil": 110,
+    "hedef": [
+      "kara",
+      "deniz"
+    ],
+    "slot": "amfibi",
+    "ozel": "Hem kara hem su yuvasına konur; sudakilere ve kıyıdakilere yetişir, sudakilere +%50 hasar",
+    "yukseltme": [
+      "Balıkçı Çenesi: sudakilere 2 kat hasar",
+      "Yelken Gösterisi: 9 sn'de bir çevresindekileri geri kaçırır"
+    ],
+    "level": 11
+  },
+  "dilo": {
+    "ad": "Dilophosaurus",
+    "rol": "Zehir tükürür (uçanlara da)",
+    "maliyet": 100,
+    "hasar": 10,
+    "atisAraligi": 1.0,
+    "menzil": 150,
+    "hedef": [
+      "kara",
+      "hava"
+    ],
+    "slot": "kara",
+    "ozel": "Uçanlara 2,5 kat hasar (uçaksavar); zehir 3 sn boyunca saniyede 6 hasar verir ve hayvanı bir an şaşırtır",
+    "yukseltme": [
+      "Asit: zehir saniyede 10",
+      "Çift Tükürük: aynı anda 2 hedef"
+    ],
+    "level": 12
+  }
 }
