@@ -454,7 +454,9 @@ const EN_DICT = {
   "👥 Kalabalık · Kontrol": "👥 Crowds · Control",
   "4. seviye: iki yoldan birini seç. Seçim kalıcıdır.": "Level 4: pick one of two paths. The choice is permanent.",
   "ŞLAP!": "SPLASH!",
-  "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır; karadakilere yola kadar su sıçratır (yarı hasar + yavaşlatma)": "Water nest only; swallows sea units with ≤60 HP in one bite, sinks a raft in 2 bites; splashes animals on the road (half damage + slow)"
+  "Sadece su slotu; ≤60 can deniz birimini tek ısırıkta yutar, salı 2 ısırıkta batırır; karadakilere yola kadar su sıçratır (yarı hasar + yavaşlatma)": "Water nest only; swallows sea units with ≤60 HP in one bite, sinks a raft in 2 bites; splashes animals on the road (half damage + slow)",
+  "👥 Toplu ısırık": "👥 Group bite",
+  "%25 kritik ısırık; küçükleri tek lokmada yer; toplu ısırık: hedefin yanındaki 2-3 hayvana da %60 hasar": "25% critical bite; swallows small ones whole; group bite: also hits 2-3 animals next to the target for 60% damage"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

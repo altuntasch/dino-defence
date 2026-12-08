@@ -396,7 +396,7 @@ const INTRO = {
 /*__LANG__*/
 // dino özellik etiketleri: bilgi kartında önde görünür (hangi işe yarar)
 const TRAITS = {
-  raptor: ['🏹 Uzaktan', '⚡ Hızlı atış', '🕊️ Uçanlara da', '🌊 Suya da'], trex: ['💥 Güçlü ısırık', '🎯 Tek hedef', '📣 Kükreme: sersemletir'],
+  raptor: ['🏹 Uzaktan', '⚡ Hızlı atış', '🕊️ Uçanlara da', '🌊 Suya da'], trex: ['💥 Güçlü ısırık', '👥 Toplu ısırık', '📣 Kükreme: sersemletir'],
   stego: ['🌀 Çevresine alan', '✂️ Yün kırpar', '↩️ Geri iter'], pachy: ['💫 Sersemletir', '↩️ Geri fırlatır'], trike: ['🔱 Hattı deler', '🛡️ Zırh kırar'],
   brachio: ['🌀 Geniş alan', '🐌 Yavaşlatır', '🏔️ Büyük yuva'], ptera: ['🏹 Uzaktan', '🕊️ Uçanlara', '🌊 Suya', '🏠 Çatıya'],
   mosa: ['🌊 Su yuvası', '⛵ Tekne batırır', '💦 Yola su sıçratır', '🐌 Yavaşlatır'], compy: ['🚧 Yolu keser', '♻️ Yeniden doğar'],
@@ -916,7 +916,7 @@ function roarV(t, f, dur, vol, o = {}) { // f: temel perde, o.bright: formant ka
   lfo.start(t); lfo.stop(t + dur + 0.1);
   if (o.sub) tn(t, dur * 0.9, 'sine', f * 0.6, f * 0.4, vol * 0.8, MST, dur * 0.1); // göğüs titreşimi
 }
-const SFXGAP = { warp: 0.2, claw: 0.07, chomp: 0.08, coin: 0.05, thud: 0.07, splash: 0.1, screech: 0.15, boom: 0.12, place: 0.1, roar: 0.4 };
+const SFXGAP = { honk: 0.6, maia: 0.5, warp: 0.2, claw: 0.07, chomp: 0.08, coin: 0.05, thud: 0.07, splash: 0.1, screech: 0.15, boom: 0.12, place: 0.1, roar: 0.4 };
 function sfx(kind, arg) {
   if (quiet() || !AC || AC.state !== 'running') return;
   const t = AC.currentTime + 0.005; if (SFXGAP[kind] && LAST[kind] && t - LAST[kind] < SFXGAP[kind]) return; LAST[kind] = t;
@@ -958,6 +958,10 @@ function sfx(kind, arg) {
       for (const f of [98, 147]) { const o = AC.createOscillator(), lp = AC.createBiquadFilter(), g = envG(t, 0.25, 0.14, 0.5, 0.5); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 0.97, t); o.frequency.linearRampToValueAtTime(f, t + 0.2);
         lp.type = 'lowpass'; lp.frequency.setValueAtTime(300, t); lp.frequency.linearRampToValueAtTime(1400, t + 0.4); lp.frequency.linearRampToValueAtTime(500, t + 1.2); o.connect(lp); lp.connect(g); g.connect(MST); o.start(t); o.stop(t + 1.3); }
       if (arg) roarV(t + 0.5, 60, 1.4, 0.45, { sub: true }); break; }
+    case 'honk': // Parasaurolophus: tepesindeki borudan derin, yankılı dino böğürmesi
+      roarV(t, 118 * r(), 0.75, 0.3, { bright: 0.65, growl: 7, breath: 0.25, sub: true }); roarV(t + 0.05, 236 * r(), 0.6, 0.1, { bright: 0.8, growl: 7, breath: 0.1 }); break;
+    case 'maia': // Anne Dino: raptor benzeri kısa çağrı
+      roarV(t, 190 * r(), 0.34, 0.3, { bright: 1.5, growl: 34, breath: 0.7 }); roarV(t + 0.22, 240 * r(), 0.22, 0.2, { bright: 1.7, growl: 40 }); break;
     case 'whistle': { const o = AC.createOscillator(), v = AC.createOscillator(), vg = AC.createGain(), g = envG(t, 0.02, 0.12, 0.45, 0.12); // cankurtaran düdüğü (titreşimli)
       o.type = 'sine'; o.frequency.value = 2900; v.frequency.value = 38; vg.gain.value = 260; v.connect(vg); vg.connect(o.frequency); o.connect(g); g.connect(MST); o.start(t); v.start(t); o.stop(t + 0.62); v.stop(t + 0.62);
       nz(t, 0.5, 'bandpass', 2900, 2900, 4, 0.05); break; }
@@ -1786,7 +1790,7 @@ function heroHome() {
 function initHero() {
   const home = heroHome();
   const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), max: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
-  h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.3).play('idle');
+  h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.37).play('idle');
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
   h.g = scene.add.graphics().setDepth(9060);
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
@@ -1824,7 +1828,7 @@ function updateHero(dt) {
       h.xp += dm; if (h.lv < 3 && h.xp >= HERO.xp[h.lv]) heroLevel(); }
   } else { h.idleT += dt; if (h.idleT > 2 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + 12 * dt); }
   if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YAVRULARIMA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
-  h.rig.update(dt); const sc = 0.3 * (1 + 0.08 * (h.lv - 1));
+  h.rig.update(dt); const sc = 0.37 * (1 + 0.08 * (h.lv - 1));
   c.setPosition(h.x * U, h.y * U).setDepth(h.y * U + 1); c.scaleX = sc * h.face; c.scaleY = sc;
   const g = h.g; g.clear(); const w = 44, bx = h.x * U - w / 2, by = (h.y - 40) * U;
   if (h.sel) g.lineStyle(5, 0xffd34a, 0.9).strokeEllipse(h.x * U, (h.y + 2) * U, 70, 24);
@@ -1843,8 +1847,8 @@ function updateHeroBtn() {
 }
 function heroTap(x, y) { // true: dokunuş kahramanla ilgiliydi
   const h = G.hero; if (!h || h.dead) return false;
-  if (Math.hypot(x - h.x, y - (h.y - 14)) < 26) { h.sel = !h.sel; if (h.sel) { toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
-  if (h.sel) { h.sel = false; h.dest = { x: Math.max(8, Math.min(632, x)), y: Math.max(20, Math.min(352, y)) }; freeUnit(h); sfx('whistle'); updateHeroBtn(); return true; }
+  if (Math.hypot(x - h.x, y - (h.y - 14)) < 26) { h.sel = !h.sel; if (h.sel) { sfx('maia'); toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
+  if (h.sel) { h.sel = false; h.dest = { x: Math.max(8, Math.min(632, x)), y: Math.max(20, Math.min(352, y)) }; freeUnit(h); sfx('maia'); updateHeroBtn(); return true; }
   return false;
 }
 // ===================================================================== vuruş efektleri ve ölüm animasyonu
@@ -2127,6 +2131,8 @@ function strike(d) {
   }
   if (d.type === 'trex') {
     fxBite(t.x, t.y);
+    { const n = d.level >= 2 ? 3 : 2, side = G.enemies.filter((e) => e !== t && targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < 45).slice(0, n); // toplu ısırık
+      for (const e of side) { damage(e, st.dmg * 0.6); fxBite(e.x, e.y); } }
     if (t.hp <= 40 && !t.def.boss) { damage(t, 9999); popText(t.x, t.y - 40, 'GULP!', '#fffaf0', 28); d.cd += 0.5; sfx('chomp'); return; }
     if (!t.def.boss && !NOKB(t) && t.hp <= Math.max(120, t.max * 0.3) && !inWater(t)) { // Yakala-salla-fırlat
       t.stun = Math.max(t.stun, 0.9); popText(t.x, t.y - 46, 'YAKALADI!', '#ffd34a', 24); sfx('chomp');
@@ -2140,7 +2146,7 @@ function strike(d) {
     return;
   }
   if (d.type === 'para') { // boru sesi: hafif hasar + nota halkası
-    damage(t, st.dmg); ring(d.x, d.y - 20, 30, 0xe8742a); popText(d.x + 10, d.y - 70, '♪', '#ffd34a', 26); sfx('whistle'); return;
+    damage(t, st.dmg); ring(d.x, d.y - 20, 30, 0xe8742a); popText(d.x + 10, d.y - 70, '♪', '#ffd34a', 26); sfx('honk'); return;
   }
   if (d.type === 'ankylo') { // topuz kuyruk: sersemletir, zırhlılara ek hasar
     const list = sp === 'b' ? G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < 45) : [t];
@@ -2818,7 +2824,7 @@ $('next').onclick = () => {
     if (bonus && G.time > 9) { G.amber += bonus; popText(LV.nest.x - 40, LV.nest.y - 60, `Erken çağrı +${bonus} 🟠`, '#ffd34a', 24); } }
   step(0);
 };
-$('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) toast('Anne Dino: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
+$('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) sfx('maia'); if (h.sel) toast('Anne Dino: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
 $('b-meteor').onclick = () => { if (!G.running || G.meteorT > 0) return; G.aiming = !G.aiming; scene.aimG.clear(); if (G.aiming) toast('Meteorun düşeceği yere dokun'); updateUI(); };
 $('b-roar').onclick = roar;
 $('b-speed').onclick = () => { G.speed = G.speed === 1 ? 2 : 1; updateUI(); };
