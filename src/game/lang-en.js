@@ -55,7 +55,7 @@ const EN_DICT = {
   "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
   "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
   "Kazandığın bölümler: hayvanlar %10 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 10% stronger and 2 extra waves. Win to earn 🛡️.",
-  "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
+  "Dalgalar bitmez, her 5. dalgada boss, her 10. dalgada ödül. Biriken kehribarla 🥚 yumurta al. Kaç dalga dayanabilirsin?": "Waves never end: a boss every 5th wave, a reward every 10th. Spend spare amber on 🥚 eggs. How many waves can you hold?",
   "En iyi deneyim için telefonu yatay tut": "Best played with your phone sideways",
   "✓ Alındı": "✓ Owned",
   // ---- 2. Perde
@@ -480,7 +480,9 @@ const EN_DICT = {
   "Henüz geri bildirim yok.": "No feedback yet.",
   "Okunamadı.": "Couldn't read it.",
   "Geri bildirim henüz kurulmadı.": "Feedback isn't set up yet.",
-  "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?"
+  "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?",
+  "Yumurta al": "Buy an egg",
+  "Yuva dolu: en çok 20 yumurta": "Nest is full: 20 eggs max"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

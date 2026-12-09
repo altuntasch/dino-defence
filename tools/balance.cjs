@@ -49,6 +49,7 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
      for(const t of G.traffic){const cx=t.zone?t.zone[0]:t.x,cy=t.zone?t.zone[1]:t.y,R=t.zone?t.zone[2]:t.kind==='catapult'?(t.range||300):Math.max(70,t.r||0);if(t.cd<=0&&(live.filter(e=>e.s>=e.route.lead&&Math.hypot(e.x-cx,e.y-cy)<R).length>=3||live.some(e=>e.def.boss&&Math.hypot(e.x-cx,e.y-cy)<Math.max(t.r||32,t.zone?R:0))))D.trafficTap(t);}}
    if(strategy.early&&G.enemies.length===0&&G.waves.some(w=>!w.started)&&G.time>12)document.getElementById('next').click();
   }
+  if(D.buyEgg&&G.eggs<16&&G.amber>(G.eggCost||300)+150&&i%60===0)D.buyEgg();
   D.step(1/60);}
  return {win:G.over&&G.eggs>0,eggs:G.eggs,time:+G.time.toFixed(1),kills:G.kills,dinos:G.dinos.map(d=>d.type.slice(0,2)+d.level).join(' '),amber:G.amber,leaks:(G.leaks||[]).slice(-6).join(' '),waves:G.waves.filter(w=>w.cleared).length+'/'+G.waves.length};}`;
 (async()=>{const b=await chromium.launch();

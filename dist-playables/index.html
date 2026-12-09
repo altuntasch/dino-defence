@@ -46,7 +46,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 #top .sp{flex:1}
 #abil{position:absolute;left:calc(var(--k)*20px);bottom:calc(var(--k)*20px);display:flex;gap:calc(var(--k)*14px)}
 #abil .btn{flex-direction:column;line-height:1;font-size:.8em;min-width:calc(var(--k)*120px)}
-#abil .btn i{font-style:normal;font-size:1.7em}
+#abil .btn i{font-style:normal;font-size:1.7em}#abil .btn.no{opacity:.55;filter:grayscale(.6)}
 #b-hero{position:relative;padding:calc(var(--k)*4px) calc(var(--k)*10px)!important}
 #b-hero img{height:calc(var(--k)*62px);width:auto;transform:scaleX(-1)}
 #b-hero .hb{position:absolute;left:12%;right:12%;bottom:calc(var(--k)*8px);height:calc(var(--k)*9px);background:#2a1a12;border-radius:9px;overflow:hidden}
@@ -214,6 +214,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
       <button class="btn" id="b-meteor" aria-label="Meteor Yağmuru"><i>☄️</i>Meteor</button>
       <button class="btn" id="b-roar" aria-label="Anne Dino Kükremesi"><i>📣</i>Kükreme</button>
       <button class="btn" id="b-hero" aria-label="Anne Dino (kahraman)"></button>
+      <button class="btn" id="b-egg" aria-label="Yumurta al" style="display:none"><i>🥚</i><span></span></button>
     </div>
     <div id="wprev" class="pill"></div>
     <button class="btn hot" id="next">Dalgayı başlat ▶</button>
@@ -253,7 +254,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <p class="tag">Çiftlik hayvanları yumurtalara göz dikti!</p>
     <button class="btn hot big" data-mode="story">▶ Hikâye</button>
     <button class="btn big soon" data-mode="hero" aria-disabled="true">🛡️ Kahramanlık <span class="soonb">Yakında</span></button>
-    <button class="btn big soon" data-mode="endless" aria-disabled="true">♾️ Sonsuz <span class="soonb">Yakında</span></button>
+    <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
     <div id="soonnote"></div>
     <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button><button class="btn fbb" id="b-fb-t" aria-label="Geri bildirim">💬</button></div>
     <button class="btn" id="b-fb-list" style="display:none">📋 Geri bildirimler</button>
@@ -643,7 +644,7 @@ const EN_DICT = {
   "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
   "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
   "Kazandığın bölümler: hayvanlar %10 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 10% stronger and 2 extra waves. Win to earn 🛡️.",
-  "Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?": "Waves never end, animals get stronger every wave, a boss every 5th wave. How long can you hold?",
+  "Dalgalar bitmez, her 5. dalgada boss, her 10. dalgada ödül. Biriken kehribarla 🥚 yumurta al. Kaç dalga dayanabilirsin?": "Waves never end: a boss every 5th wave, a reward every 10th. Spend spare amber on 🥚 eggs. How many waves can you hold?",
   "En iyi deneyim için telefonu yatay tut": "Best played with your phone sideways",
   "✓ Alındı": "✓ Owned",
   // ---- 2. Perde
@@ -1068,7 +1069,9 @@ const EN_DICT = {
   "Henüz geri bildirim yok.": "No feedback yet.",
   "Okunamadı.": "Couldn't read it.",
   "Geri bildirim henüz kurulmadı.": "Feedback isn't set up yet.",
-  "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?"
+  "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?",
+  "Yumurta al": "Buy an egg",
+  "Yuva dolu: en çok 20 yumurta": "Nest is full: 20 eggs max"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
@@ -1716,11 +1719,25 @@ const unlocked = (id) => ALLOPEN || id === 1 || best.get(id - 1) > 0;
 let MODE = 'story';
 const MODEINFO = { story: ['Hikâye', 'Çiftlik hayvanları yumurtalara göz dikti! Yol kenarındaki yuvalara dokunup dino yerleştir.'],
   hero: ['Kahramanlık', 'Kazandığın bölümler: hayvanlar %10 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.'],
-  endless: ['Sonsuz', 'Dalgalar bitmez, hayvanlar her dalgada güçlenir, her 5. dalgada boss gelir. Kaç dalga dayanabilirsin?'] };
+  endless: ['Sonsuz', 'Dalgalar bitmez, her 5. dalgada boss, her 10. dalgada ödül. Biriken kehribarla 🥚 yumurta al. Kaç dalga dayanabilirsin?'] };
 const modeOpen = (id) => MODE === 'story' ? unlocked(id) : ALLOPEN || best.get(id) > 0;
 const heroDone = (id) => store.get('dd:h' + id) === '1';
 const endlessBest = (id) => +store.get('dd:e' + id) || 0;
 const playScore = () => totalStars() + LEVELS.reduce((a, l) => a + endlessBest(l.id), 0); // Playables skoru: yıldız + sonsuz modda dayanılan dalgalar
+// Sonsuz: biriken kehribarla yumurta alınır (her alışta pahalanır), 10 dalgada bir ödül, rekor geçilince kutlama
+const EGG0 = 300, EGGSTEP = 120;
+function buyEgg() {
+  if (MODE !== 'endless' || !G.running || G.over) return; const c = G.eggCost || EGG0;
+  if (G.eggs >= 20) return toast(tt('Yuva dolu: en çok 20 yumurta'));
+  if (G.amber < c) return toast(tt('Yeterli kehribar yok'));
+  G.amber -= c; G.eggs++; G.eggCost = c + EGGSTEP; sfx('coin'); popText(LV.nest.x, LV.nest.y - 40, '+1 🥚', '#7cd04a', 30);
+  const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs); lastUI = ''; updateUI();
+}
+function endlessCleared() { // bir dalga temizlenince (yalnız Sonsuz)
+  const n = G.waves.filter((w) => w.cleared).length, old = endlessBest(LV.id);
+  if (n % 10 === 0) { const b = 100 + 10 * n; G.amber += b; banner(LANG === 'en' ? `♾️ Wave ${n}! +${b} 🟠` : `♾️ ${n}. dalga! +${b} 🟠`); sfx('up'); }
+  if (old > 0 && n === old + 1) { banner(LANG === 'en' ? '🏆 New record!' : '🏆 Yeni rekor!'); sfx('up'); }
+}
 const modeHp = (wave) => MODE === 'hero' ? 1.1 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) : 1;
 const mkWave = (w) => ({ ...w, started: false, spawned: 0, total: w.groups.reduce((n, g) => n + g[2], 0), alive: 0, cleared: false });
 const scaleWave = (w, start, k, name) => ({ start, name, groups: w.groups.map((g) => { const c = [...g]; c[2] = Math.max(1, Math.round(g[2] * k)); return c; }) });
@@ -1732,7 +1749,9 @@ function buildWaves() {
 function endlessMore() { // sonsuz mod: sıradaki dalgaları üret
   while (G.waves.filter((w) => !w.started).length < 2) {
     const i = G.waves.length, boss = i % 5 === 4, base = boss ? LV.waves[4] : LV.waves[i % 4], prev = G.waves[i - 1];
-    G.waves.push(mkWave(scaleWave(base, prev.start + 26, 1 + 0.12 * (i - 4), boss ? base.name : undefined)));
+    const w = scaleWave(base, prev.start + 26, 1 + 0.12 * (i - 4), boss ? base.name : undefined);
+    if (i >= 8 && !boss) { const mix = LV.waves[(i + 2) % 4]; for (const g of mix.groups) { const c = [...g]; c[2] = Math.max(1, Math.round(g[2] * 0.4 * (1 + 0.06 * (i - 8)))); c[4] = (g[4] || 0) + 4; w.groups.push(c); } } // 9. dalgadan sonra karışık sürüler
+    G.waves.push(mkWave(w));
   }
 }
 const PERKS = [
@@ -1902,7 +1921,7 @@ function step(dt) {
   for (const s of G.shots) updateShot(s, dt);
   G.shots = G.shots.filter((s) => !s.done);
   G.enemies = G.enemies.filter((e) => !e.gone);
-  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 40; toast('Dalga temizlendi! +40 🟠'); sfx('coin'); }
+  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 40; toast('Dalga temizlendi! +40 🟠'); sfx('coin'); if (MODE === 'endless') endlessCleared(); }
   if (G.eggs <= 0) return finish(false);
   if (MODE === 'endless') endlessMore();
   else if (G.waves.every((w) => w.cleared)) finish(true);
@@ -3516,6 +3535,7 @@ $('next').onclick = () => {
 $('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) sfx('maia'); if (h.sel) toast('Anne Dino: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
 $('b-meteor').onclick = () => { if (!G.running || G.meteorT > 0) return; G.aiming = !G.aiming; scene.aimG.clear(); if (G.aiming) toast('Meteorun düşeceği yere dokun'); updateUI(); };
 $('b-roar').onclick = roar;
+$('b-egg').onclick = buyEgg;
 $('b-speed').onclick = () => { G.speed = G.speed === 1 ? 2 : 1; updateUI(); };
 $('b-mute').onclick = () => { muted = !muted; $('b-mute').textContent = muted ? '🔇' : '🔊'; };
 $('b-pause').onclick = () => pause(true);
@@ -3529,7 +3549,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-08 22:19";
+const BUILD = "2026-12-09 06:29";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -3657,6 +3677,7 @@ function updateUI() {
   const sig = [G.eggs, G.amber, cur, m, s, G.speed, Math.ceil(G.meteorT), Math.ceil(G.roarT), G.aiming, n && Math.ceil(n.start - G.time)].join();
   if (sig === lastUI) return; lastUI = sig;
   $('v-eggs').textContent = G.eggs; $('v-amber').textContent = G.amber; $('v-wave').textContent = MODE === 'endless' ? `${cur} ♾️` : `${cur}/${G.waves.length}`;
+  { const eb = $('b-egg'), on = MODE === 'endless'; eb.style.display = on ? '' : 'none'; if (on) { const c = G.eggCost || EGG0, t = `🟠 ${c}`; const sp = eb.querySelector('span'); if (sp.textContent !== t) sp.textContent = t; eb.classList.toggle('no', G.amber < c || G.eggs >= 20); } }
   $('v-time').textContent = `${m}:${String(s).padStart(2, '0')}`; $('b-speed').textContent = G.speed + '×';
   // Düğmenin içi baştan yazılmaz: dokunurken öğe değişirse tarayıcı tıklamayı yok sayar (düğmeler "tıklanmıyor" olurdu)
   for (const [id, t] of [['b-meteor', G.meteorT], ['b-roar', G.roarT]]) { const b = $(id); setCd(b, t > 0 ? Math.ceil(t) : ''); b.classList.toggle('hot', id === 'b-meteor' && G.aiming); }
@@ -3797,7 +3818,7 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
-window.__dd = { get G() { return G; }, setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
+window.__dd = { get G() { return G; }, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= 3) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
 </body>
