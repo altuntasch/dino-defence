@@ -55,6 +55,8 @@ Amaç: oyunu bitirenlere yeni hedef; güç vermez, yalnız görünüm.
 - **Paket 1 uygulandı:** 21 Kurt Ormanı (dolunay, meşaleler), 22 Çoban Yaylası (çanlar), 23 Kartal Kayalıkları (rüzgâr, kartal yuvaları); Allosaurus, Microraptor; kurt, çoban köpeği; bosslar Kurt Reisi, Dev Çoban Köpeği, Altın Kartal.
   Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · yükseltmeli): 21: 0·0·12·20, 22: 0·0·18·20, 23: 0·0·12·20. Kahramanlık: 14, 20, 8.
 
+- **Başarımlar ve Gardırop uygulandı:** Dino Kampı sayfasının altında 28 başarım (ilerleme çubuklu) ve Gardırop: 11 şapka (tüm dinolar takar), 17 renk (dino başına, Anne Dino ve yuva dahil). Her başarım bir görünüm açar; kayıt cihazda (`dd-stats`, `dd-ach`, `dd-hat`, `dd-skins`).
+
 ## Önerilen sıra
 1. 3. Perde paket 1 (21–23) + Allosaurus, Microraptor, kurt, çoban köpeği.
 2. Başarımlar + Dino Gardırobu (ilk 20 görünüm).

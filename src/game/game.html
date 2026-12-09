@@ -167,6 +167,10 @@ body.menu #ui{visibility:hidden}
 .camp .perk{background:linear-gradient(180deg,#fffaf0,#f2e2bc);color:var(--ink);position:relative;overflow:hidden;width:calc(var(--k)*170px);min-width:96px;line-height:1.05;gap:2px;padding:calc(var(--k)*10px) calc(var(--k)*8px);font-size:.82em}
 .camp .perks{display:block;max-height:62vh;font-size:.85em;overflow-y:auto;margin:calc(var(--k)*8px) 0;padding:0 calc(var(--k)*6px)}.camp .psec h3{margin:calc(var(--k)*10px) 0 calc(var(--k)*6px);color:#ffd34a;text-align:left;font-size:1.05em;border-bottom:2px solid #ffd34a55;padding-bottom:2px}.camp .pgrid{display:flex;flex-wrap:wrap;gap:calc(var(--k)*10px);justify-content:center}
 .camp h1{font-size:2em}.camptabs{display:flex;gap:calc(var(--k)*10px);justify-content:center;margin-top:calc(var(--k)*8px)}.camptabs .btn{min-height:0;padding:.25em 1em;font-size:.85em}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*200px),1fr));gap:calc(var(--k)*8px)}.ach{background:#fffaf033;border:2px solid #ffd34a55;border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;gap:2px;font-size:.72em;line-height:1.1;color:#fffaf0;text-align:left;opacity:.75}
+.ach.ok{background:linear-gradient(180deg,#fff4c8,#f2d88a);color:#2a1a12;border-color:#2a1a12;opacity:1}.ach .ai{font-size:1.6em}.ach small{opacity:.8}.ach .abar{height:6px;border-radius:4px;background:#0004;overflow:hidden}.ach .abar i{display:block;height:100%;background:#ffb43a}.ach .arw{font-weight:800;color:#ffd34a}.ach.ok .arw{color:#8a4a10}
+.wsub{margin:.4em 0 .2em;color:#d8e0ff;font-weight:800;font-size:.8em;text-align:left}.wgrid{display:flex;flex-wrap:wrap;gap:calc(var(--k)*8px)}.panel .wd{flex:0 0 auto;width:calc(var(--k)*112px);flex-direction:column;min-width:0;font-size:.7em;min-height:0;padding:4px 6px;gap:2px;font-size:.7em;line-height:1}.wd .wi{font-size:2.8em;line-height:1.1}.wd.sel{outline:calc(var(--k)*5px) solid #ffd34a;background:#fff4c8}.wd.lk{opacity:.45}
+.wimg{display:block;position:relative}.wimg img{height:calc(var(--k)*46px);min-height:30px;width:auto;transform:scaleX(-1)}.wimg::after{content:"";position:absolute;right:-2px;bottom:0;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #2a1a12}
 .camp .pips{display:flex;gap:4px;justify-content:center}.camp .pips i{width:.8em;height:.8em;border-radius:50%;border:2px solid #2a1a12;background:#d8cdb4}.camp .pips i.on{background:#ff8a1a;box-shadow:0 0 0 2px #ffd34a}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
 .camp .perk .i{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#ffb43a);border:3px solid var(--ink);font-size:1.6em}
 .camp .perk .c{background:#2a1a12;color:#ffd34a;border-radius:99px;padding:.05em .7em;margin-top:.2em}
@@ -1184,7 +1188,7 @@ function buyEgg() {
   if (MODE !== 'endless' || !G.running || G.over) return; const c = G.eggCost || EGG0;
   if (G.eggs >= 20) return toast(tt('Yuva dolu: en çok 20 yumurta'));
   if (G.amber < c) return toast(tt('Yeterli kehribar yok'));
-  G.amber -= c; G.eggs++; G.eggCost = c + EGGSTEP; sfx('coin'); popText(LV.nest.x, LV.nest.y - 40, '+1 🥚', '#7cd04a', 30);
+  G.amber -= c; G.eggs++; G.eggCost = c + EGGSTEP; stat('eggbuy'); sfx('coin'); popText(LV.nest.x, LV.nest.y - 40, '+1 🥚', '#7cd04a', 30);
   const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs); lastUI = ''; updateUI();
 }
 function endlessCleared() { // bir dalga temizlenince (yalnız Sonsuz)
@@ -1243,9 +1247,83 @@ function renderCamp() {
   const card = (p) => { const lv = perkLv(p.k), max = p.t.length, nx = p.t[lv], full = lv >= max;
     const pips = max > 1 ? `<span class="pips">${p.t.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>` : '';
     return `<button class="btn perk ${full ? 'own' : left < nx[1] ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b>${pips}<span>${esc(tt((full ? p.t[max - 1] : nx)[0]))}</span><span class="c">${full ? (LANG === 'en' ? 'MAX' : 'TAM') : nx[1] + ' ⭐'}</span></button>`; };
-  $('perks').innerHTML = PGROUPS.map(([g, n]) => `<div class="psec"><h3>${esc(tt(n))}</h3><div class="pgrid">${PERKS.filter((p) => p.g === g).map(card).join('')}</div></div>`).join('');
+  const have = achHave(), hk = hatOn(), on = skinsOn(), EN = LANG === 'en';
+  const rwName = (rw) => HATS[rw] ? HATS[rw][0] + ' ' + tt(HATS[rw][1]) : '🎨 ' + tt(SKINS[rw][2]);
+  const achs = ACH.map(([k, ic, ad, ds, prog, goal, rw]) => { const ok = have.has(k), v = Math.min(goal, Math.floor(prog()));
+    return `<div class="ach ${ok ? 'ok' : ''}"><span class="ai">${ok ? ic : '🔒'}</span><b>${esc(tt(ad))}</b><small>${esc(tt(ds))}</small>
+      ${goal > 1 ? `<span class="abar"><i style="width:${Math.round(v / goal * 100)}%"></i></span><small>${v}/${goal}</small>` : ''}<span class="arw">${rwName(rw)}</span></div>`; }).join('');
+  const hats = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(HATS)].map(([k, [ic, nm]]) => { const own = !k || ACH.some((a) => a[6] === k && have.has(a[0]));
+    return `<button class="btn wd ${hk === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-hat="${k}" ${own ? '' : 'disabled'}><span class="wi">${own ? ic : '🔒'}</span><small>${esc(tt(nm))}</small></button>`; }).join('');
+  const skins = Object.entries(SKINS).map(([k, [ty, col, nm]]) => { const own = ACH.some((a) => a[6] === k && have.has(a[0])), img = ty === 'nest' ? ASSETS.thumbs.prop_yuva : ASSETS.thumbs['dino_' + ty], hex = '#' + col.toString(16).padStart(6, '0');
+    return `<button class="btn wd ${on.has(k) ? 'sel' : ''} ${own ? '' : 'lk'}" data-skin="${k}" ${own ? '' : 'disabled'}><span class="wimg" style="--c:${hex}"><img alt="" src="${img}"></span><small>${own ? esc(tt(nm)) : '🔒 ' + esc(tt(nm))}</small></button>`; }).join('');
+  $('perks').innerHTML = PGROUPS.map(([g, n]) => `<div class="psec"><h3>${esc(tt(n))}</h3><div class="pgrid">${PERKS.filter((p) => p.g === g).map(card).join('')}</div></div>`).join('')
+    + `<div class="psec"><h3>🏆 ${EN ? 'Achievements' : 'Başarımlar'} <small>${have.size}/${ACH.length}</small></h3><div class="agrid">${achs}</div></div>`
+    + `<div class="psec"><h3>👕 ${EN ? 'Wardrobe' : 'Gardırop'} <small>${EN ? 'looks only, no power' : 'yalnız görünüm, güç vermez'}</small></h3><p class="wsub">${EN ? 'Hat (all dinos)' : 'Şapka (tüm dinolar)'}</p><div class="wgrid">${hats}</div><p class="wsub">${EN ? 'Colors' : 'Renkler'}</p><div class="wgrid">${skins}</div></div>`;
 }
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
+// ===================================================================== başarımlar ve gardırop (kozmetik: güç vermez)
+let STATS = (() => { try { return JSON.parse(store.get('dd-stats') || '{}') || {}; } catch (e) { return {}; } })();
+const stat = (k, n = 1) => { STATS[k] = (STATS[k] || 0) + n; };
+const saveStats = () => store.set('dd-stats', JSON.stringify(STATS));
+const WOOL = /^(koyun|kuzu|tiftik|koc|devkeci|yak|firavun|balonkoc|bulutkoc|misk)$/, CHICK = /^(tavuk|horoz|devhoroz|hindi)$/;
+const lvWon = (a, b) => LEVELS.filter((l) => l.id >= a && l.id <= b).every((l) => best.get(l.id) > 0);
+const maxEndless = () => Math.max(0, ...LEVELS.map((l) => endlessBest(l.id)));
+// [anahtar, simge, ad, açıklama, ilerleme(sayı), hedef, ödül]
+const ACH = [
+  ['win1', '🏁', 'İlk Zafer', 'Bir bölüm kazan', () => STATS.wins || 0, 1, 'h_cap'],
+  ['perfect', '💯', 'Kusursuz', 'Bir bölümü 20 yumurtayla kazan', () => STATS.perfect || 0, 1, 's_trex'],
+  ['stars30', '⭐', 'Yıldız Avcısı', 'Hikâye\'de 30 yıldız topla', totalStars, 30, 's_brachio'],
+  ['stars60', '🌟', 'Yıldız Ustası', 'Hikâye\'de 60 yıldız topla', totalStars, 60, 'h_tophat'],
+  ['chick', '🐔', 'Tavuk Kovalayan', '200 tavuk, horoz ya da hindi püskürt', () => STATS.chick || 0, 200, 'h_flower'],
+  ['wool', '✂️', 'Yün Makası', '150 yünlü hayvan püskürt', () => STATS.wool || 0, 150, 's_stego'],
+  ['boss', '👑', 'Boss Avcısı', '25 boss yen', () => STATS.boss || 0, 25, 'h_helmet'],
+  ['fly', '🕊️', 'Kuş Gözlemcisi', '100 uçan hayvan düşür', () => STATS.fly || 0, 100, 's_ptera'],
+  ['raft', '⛵', 'Gemi Batıran', '30 tekne batır', () => STATS.raft || 0, 30, 'h_pirate'],
+  ['k1000', '🦖', 'Bin Hayvan', 'Toplam 1000 hayvan püskürt', () => STATS.kills || 0, 1000, 's_raptor'],
+  ['k5000', '🦕', 'Beş Bin Hayvan', 'Toplam 5000 hayvan püskürt', () => STATS.kills || 0, 5000, 's_spino'],
+  ['meteor', '☄️', 'Meteor Ustası', '50 meteor düşür', () => STATS.meteor || 0, 50, 'h_cowboy'],
+  ['roar', '📣', 'Kükreyen Anne', '50 kez kükre', () => STATS.roar || 0, 50, 's_maia'],
+  ['spec', '🎖️', 'Usta Eğitmen', '20 dinoyu 4. seviyeye çıkar', () => STATS.spec || 0, 20, 'h_grad'],
+  ['army', '🪖', 'Kalabalık Ordu', 'Bir bölümde 10 dino diz', () => STATS.army || 0, 10, 's_trike'],
+  ['mini', '🎯', 'Az ve Öz', 'Bir bölümü en çok 4 dinoyla kazan', () => STATS.mini || 0, 1, 'h_glasses'],
+  ['early', '⏩', 'Sabırsız', 'Dalgayı 50 kez erken çağır', () => STATS.early || 0, 50, 's_carno'],
+  ['shield5', '🛡️', 'Kahraman', 'Kahramanlık\'ta 5 kalkan', heroShields, 5, 's_ankylo'],
+  ['shield20', '🏆', 'Büyük Kahraman', 'Kahramanlık\'ta 20 kalkan', heroShields, 20, 'h_crown'],
+  ['end10', '♾️', 'Sonsuz Yolcu', 'Sonsuz\'da 10 dalgaya dayan', maxEndless, 10, 's_mosa'],
+  ['end25', '🌌', 'Sonsuz Efsane', 'Sonsuz\'da 25 dalgaya dayan', maxEndless, 25, 's_nest'],
+  ['eggs', '🥚', 'Yumurta Bakıcısı', 'Sonsuz\'da 10 yumurta al', () => STATS.eggbuy || 0, 10, 'h_santa'],
+  ['act1', '📗', '1. Perde', '1–10. bölümleri kazan', () => (lvWon(1, 10) ? 1 : 0), 1, 's_pachy'],
+  ['act2', '📘', '2. Perde', '11–20. bölümleri kazan', () => (lvWon(11, 20) ? 1 : 0), 1, 's_dilo'],
+  ['wolf', '🐺', 'Kurt Avcısı', '100 kurt püskürt', () => STATS.wolf || 0, 100, 's_allo'],
+  ['collect', '📖', 'Dino Koleksiyoncusu', '18 dinonun hepsini sahaya koy', () => (STATS.types || '').split(',').filter(Boolean).length, 18, 's_theri'],
+  ['camp', '🏕️', 'Kamp Lideri', 'Dino Kampı\'nda 50 yıldız harca', () => perkSpent(), 50, 'h_bow'],
+  ['mother', '🦕', 'Güçlü Anne', 'Anne Dino\'yu bir bölümde 3. seviyeye çıkar', () => STATS.mother || 0, 1, 's_quetz'],
+];
+const HATS = { h_cap: ['🧢', 'Şapka'], h_tophat: ['🎩', 'Silindir'], h_flower: ['🌸', 'Çiçek'], h_helmet: ['⛑️', 'Kask'], h_pirate: ['🏴‍☠️', 'Korsan bayrağı'], h_cowboy: ['🤠', 'Kovboy'],
+  h_grad: ['🎓', 'Mezuniyet kepi'], h_glasses: ['🕶️', 'Güneş gözlüğü'], h_crown: ['👑', 'Taç'], h_santa: ['🎅', 'Noel şapkası'], h_bow: ['🎀', 'Fiyonk'] };
+const SKINS = { s_trex: ['trex', 0xffd34a, 'Altın T-Rex'], s_brachio: ['brachio', 0xffb0d8, 'Pembe Brachio'], s_stego: ['stego', 0x9affc0, 'Zümrüt Stego'], s_ptera: ['ptera', 0xb8e8ff, 'Buz Ptera'],
+  s_raptor: ['raptor', 0xff7a6a, 'Kızıl Raptor'], s_spino: ['spino', 0x9aa0ff, 'Gece Spino'], s_maia: ['maia', 0xffd8f0, 'Kraliyet Anne'], s_trike: ['trike', 0xff9a50, 'Lav Trike'],
+  s_carno: ['carno', 0xc8a0ff, 'Mor Carno'], s_ankylo: ['ankylo', 0xc8d0dc, 'Çelik Ankylo'], s_mosa: ['mosa', 0xa0ffe8, 'Turkuaz Mosa'], s_nest: ['nest', 0xffd34a, 'Altın Yuva'],
+  s_pachy: ['pachy', 0xe0b080, 'Bronz Pachy'], s_dilo: ['dilo', 0xfff07a, 'Limon Dilo'], s_allo: ['allo', 0xd8dce6, 'Gümüş Allo'], s_theri: ['theri', 0xa0e0ff, 'Buz Theri'], s_quetz: ['quetz', 0xffc070, 'Gün Batımı Quetzal'] };
+const achHave = () => new Set((store.get('dd-ach') || '').split(',').filter(Boolean));
+const hatOn = () => store.get('dd-hat') || '';
+const skinsOn = () => new Set((store.get('dd-skins') || '').split(',').filter(Boolean));
+const skinFor = (type) => { const on = skinsOn(); for (const [k, v] of Object.entries(SKINS)) if (v[0] === type && on.has(k)) return v[1]; return 0; };
+function achCheck(quiet) {
+  const have = achHave(); let n = 0;
+  for (const [k, ic, ad, , prog, goal, rw] of ACH) if (!have.has(k) && prog() >= goal) { have.add(k); n++;
+    if (!quiet) { const r = HATS[rw] ? HATS[rw][0] + ' ' + tt(HATS[rw][1]) : '🎨 ' + tt(SKINS[rw][2]);
+      setTimeout(() => { banner(`🏆 ${tt(ad)}!`); toast((LANG === 'en' ? 'Achievement! Unlocked: ' : 'Başarım! Açılan ödül: ') + r, 3200); sfx('up'); }, 600 + n * 1600); } }
+  if (n) store.set('dd-ach', [...have].join(','));
+}
+function dressDino(d) { // gardırop: renk ve şapka
+  const c = skinFor(d.type); if (c) d.rig.images.forEach((im) => im && im.setTint(c));
+  const hk = hatOn(); if (!hk || !HATS[hk] || d.type === 'compy') return;
+  const data = d.rig.rig.data, bi = data.index.head ?? data.index.body; if (bi == null) return;
+  const sl = data.slots.find((q) => q.bone === bi && q.attachment), a = sl ? sl.attachment : { x: 0, y: 0, height: 0, scaleY: 1 };
+  const c2 = scene.add.container(0, 0), t = scene.add.text(a.x || 0, -((a.y || 0) + (a.height || 0) * (a.scaleY || 0.5) / 2) + 6, HATS[hk][0], { fontSize: '64px' }).setOrigin(0.5, 0.85);
+  c2.add(t); d.rig.container.add(c2); d.hat = { c: c2, bi };
+}
 
 // ===================================================================== Phaser sahnesi
 const RIGDATA = {}, ATL = {};
@@ -1332,6 +1410,7 @@ class Play extends Phaser.Scene {
       this.add.text(x * U, y * U, 'M', TXT(26)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#2b5fd9', 0);
     }
     this.nest = new DinoRig.PhaserRig(this, LV.nest.x * U, LV.nest.y * U, RIGDATA.prop_yuva, tex('prop_yuva'), ATL.prop_yuva, 0.5).play('idle');
+    { const c = skinFor('nest'); if (c) this.nest.images.forEach((im) => im && im.setTint(c)); }
     this.nest.container.setDepth(LV.nest.y * U);
     { // yuva işareti: altında nabız gibi atan halka, üstünde yumurta sayısı; bölüm başında "koru" oku
       const nx = LV.nest.x * U, ny = LV.nest.y * U;
@@ -1546,6 +1625,7 @@ const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
 const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
+  stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');
   const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
   e.gone = true; G.kills++; G.amber += gain; G.waves[e.wave].alive--;
   if (e.carryAmber) { G.amber += e.carryAmber; popText(e.x, e.y - 76, `+${e.carryAmber} 🟠`, '#ffd34a', 28); e.carryAmber = 0; }
@@ -1764,7 +1844,8 @@ function place(slot, type) {
     spent: def.maliyet, roar: 8, charge: 12, quake: 20, aww: 0, face: 1, sc0: sc, gear: [], popX: 1, popY: 1, deco: null, buddy: null };
   rig.on('hit', () => strike(d));
   rig.on('complete', (n) => { if (n === 'attack') { d.busy = false; d.rig.play('idle', true); } });
-  slot.dino = d; G.dinos.push(d); G.placed++;
+  slot.dino = d; G.dinos.push(d); G.placed++; dressDino(d);
+  { const ts = new Set((STATS.types || '').split(',').filter(Boolean)); if (!ts.has(type)) { ts.add(type); STATS.types = [...ts].join(','); } STATS.army = Math.max(STATS.army || 0, G.dinos.length); }
   if (type === 'compy') initCompy(d);
   rig.container.y -= 60; rig.container.setAlpha(0);
   scene.tweens.add({ targets: rig.container, y: '+=60', alpha: 1, duration: 260, ease: 'Bounce.Out', onComplete: () => ring(slot.x, slot.y + 6, 30, 0xd9c9a3) });
@@ -1840,6 +1921,7 @@ function syncGear(d, dt) {
     b.x += (tx - b.x) * Math.min(1, dt * 6); b.y += (ty - b.y) * Math.min(1, dt * 6);
     b.scaleX = d.sc * o.k * d.face; b.scaleY = d.sc * o.k; d.buddy.update(dt);
   }
+  if (d.hat) { const m = d.rig.rig.world[d.hat.bi]; d.hat.c.setPosition(m[4], -m[5]).setRotation(Math.atan2(-m[1], m[0])); }
   if (d.deco) { d.deco.t += dt; if (d.deco.spin) d.deco.spin.rotation -= dt * 2.2; if (d.deco.glow) d.deco.glow.setAlpha(0.3 + 0.2 * Math.sin(d.deco.t * 3)); }
 }
 // Zemin: Sv2 gümüş, Sv3 altın halka; rütbe yıldızları; Mosasaurus girdabı, Stego diken halısı
@@ -1882,6 +1964,7 @@ function drawDeco(d) {
 function killGear(d) { killUnits(d); if (d.deco) d.deco.parts.forEach((o) => o.destroy()); if (d.buddy) d.buddy.container.destroy(); d.deco = null; d.buddy = null; }
 const LVSCALE = [1, 1.12, 1.24, 1.34];
 function levelUp(d) {
+  if (d.level === 3) stat('spec');
   d.level++; const lv = d.level, c = d.rig.container, def = DINOS[d.type];
   const to = d.sc0 * LVSCALE[lv - 1];
   // tam kutlama yalnız ilk 3 yükseltmede ve 4. seviyede; sonrası sade (ekran sürekli yanıp sönmesin)
@@ -2004,6 +2087,7 @@ function initHero() {
   const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), max: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
   h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.37).play('idle');
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
+  { const c = skinFor('maia'); if (c) h.rig.images.forEach((im) => im && im.setTint(c)); }
   h.g = scene.add.graphics().setDepth(9060);
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
   const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
@@ -2014,7 +2098,7 @@ function heroDown() {
   h.rig.container.setVisible(false); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
 }
 function heroLevel() {
-  const h = G.hero; h.lv++; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (1 + 0.25 * perkLv('hero')); h.hp = Math.max(h.hp, h.max * k);
+  const h = G.hero; h.lv++; if (h.lv >= 3) STATS.mother = 1; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (1 + 0.25 * perkLv('hero')); h.hp = Math.max(h.hp, h.max * k);
   sfx('up'); setTimeout(() => sfx('roar', 0.5), 150); ring(h.x, h.y, 50, 0xffd34a);
   popText(h.x, h.y - 80, 'ANNE DİNO SV ' + h.lv + '!', '#ffd34a', 28);
 }
@@ -2556,6 +2640,7 @@ function updateShot(s, dt) {
 
 // ---- yetenekler ve çevre
 function castMeteor(x, y) {
+  stat('meteor');
   if (hrule().noMeteor) return;
   G.aiming = false; scene.aimG.clear(); G.meteorT = 35 - [0, 5, 8, 10][perkLv('meteor')]; updateUI();
   const r = scene.add.image((x - 80) * U, (y - 160) * U, 'rock').setDepth(9500).setScale(1.4);
@@ -2567,7 +2652,7 @@ function castMeteor(x, y) {
 }
 function roar() {
   if (G.roarT > 0 || !G.running || hrule().noRoar) return;
-  G.roarT = 50 - [0, 10, 18, 25][perkLv('roar')]; sfx('roar'); scene.cameras.main.shake(400, 0.008);
+  G.roarT = 50 - [0, 10, 18, 25][perkLv('roar')]; stat('roar'); sfx('roar'); scene.cameras.main.shake(400, 0.008);
   ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('ANNE DİNO KÜKREDİ!');
   for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = back(e, 30); }
   updateUI();
@@ -3096,7 +3181,7 @@ $('next').onclick = () => {
   const n = nextWave(); if (!n) return;
   const gap = Math.max(0, n.start - G.time), bonus = Math.ceil(gap) * 2 * (hasPerk('faststart') ? 2 : 1);
   if (gap > 0) { for (const w of G.waves) if (!w.started) w.start -= gap;
-    if (bonus && G.time > 9) { G.amber += bonus; popText(LV.nest.x - 40, LV.nest.y - 60, `Erken çağrı +${bonus} 🟠`, '#ffd34a', 24); } }
+    if (bonus && G.time > 9) { stat('early'); G.amber += bonus; popText(LV.nest.x - 40, LV.nest.y - 60, `Erken çağrı +${bonus} 🟠`, '#ffd34a', 24); } }
   step(0);
 };
 $('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) sfx('maia'); if (h.sel) toast('Anne Dino: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
@@ -3258,13 +3343,18 @@ function renderGuide() {
 $('b-guide').onclick = () => { renderGuide(); $('ov-guide').classList.add('open'); };
 $('b-guide-close').onclick = () => $('ov-guide').classList.remove('open');
 $('guide-body').addEventListener('click', (ev) => { const c = ev.target.closest('.gcard'); if (c && !c.classList.contains('lock')) c.classList.toggle('open'); });
+setInterval(() => { if (G && G.running && !G.over) { saveStats(); achCheck(); } }, 8000); // oyun içinde de açılır
+setTimeout(() => achCheck(true), 1500); // eski kayıtlardan kazanılmış olanlar sessizce açılır
 $('b-about').onclick = () => { $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
 $('b-about-close').onclick = () => $('ov-about').classList.remove('open');
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
-$('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), lv = perkLv(p.k), nx = p.t[lv];
-  if (!nx || starsLeft() < nx[1]) return; const m = new Map(perkMap()); m.set(p.k, lv + 1); store.set('dd-perks', [...m].map(([k, l]) => k + ':' + l).join(',')); sfx('up'); renderCamp(); });
+$('perks').addEventListener('click', (ev) => {
+  const hb = ev.target.closest('[data-hat]'); if (hb && !hb.disabled) { store.set('dd-hat', hb.dataset.hat); sfx('coin'); renderCamp(); return; }
+  const sb = ev.target.closest('[data-skin]'); if (sb && !sb.disabled) { const on = skinsOn(), k = sb.dataset.skin; on.has(k) ? on.delete(k) : on.add(k); store.set('dd-skins', [...on].join(',')); sfx('coin'); renderCamp(); return; }
+  const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), lv = perkLv(p.k), nx = p.t[lv];
+  if (!nx || starsLeft() < nx[1]) return; const m = new Map(perkMap()); m.set(p.k, lv + 1); store.set('dd-perks', [...m].map(([k, l]) => k + ':' + l).join(',')); sfx('up'); achCheck(); renderCamp(); });
 // yeni dino tanıtımı: bu bölümde ilk kez görülen dinolar
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
@@ -3332,7 +3422,8 @@ function showHint() {
 function hideHint() { $('hint').style.display = 'none'; }
 
 function finish(win) {
-  if (G.over) return; G.over = true; closeSheet(); hideToast(); lastUI = ''; updateUI();
+  if (G.over) return; G.over = true;
+  if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
   const newShield = MODE === 'hero' && win && !heroDone(LV.id);
@@ -3347,7 +3438,7 @@ function finish(win) {
     $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} wave${Math.max(n, old) === 1 ? '' : 's'} · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
     const dt = (x) => new Date(x).toLocaleDateString(EN ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' });
     $('end-stars').innerHTML += `<table class="etop"><tr><th>#</th><th>${EN ? 'Waves' : 'Dalga'}</th><th>${EN ? 'Animals' : 'Hayvan'}</th><th>${EN ? 'Time' : 'Süre'}</th><th></th></tr>${top.map((r, i) => `<tr class="${r === me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉', '4', '5'][i]}</td><td><b>${r.w}</b></td><td>${r.k}</td><td>${Math.floor(r.t / 60)}:${String(r.t % 60).padStart(2, '0')}</td><td>${dt(r.d)}</td></tr>`).join('')}</table>`;
-    $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); return;
+    $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); saveStats(); achCheck(); return;
   }
   if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
   $('end-title').textContent = MODE === 'hero' && win ? (EN ? '🛡️ Heroic victory!' : '🛡️ Kahramanlık zaferi!') : tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
@@ -3376,7 +3467,7 @@ function finish(win) {
       22: 'Önce çoban köpeklerini avla, sonra sürüye Stego; çanı kalabalığa çal!',
       23: 'Kartallara Microraptor ve Dilophosaurus; kartal yuvalarını boş bırakma!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
-  setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak');
+  setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
 }
 
 // ===================================================================== ölçekleme + başlat
