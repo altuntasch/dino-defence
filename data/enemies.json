@@ -262,5 +262,27 @@
     "yumurtaKaybi": 2,
     "katman": "kara",
     "ozel": "Sürüyü korur: yanındaki koyun ve kuzulara +2 zırh verir"
+  },
+  "timsah": {
+    "ad": "Timsah",
+    "tier": 7,
+    "can": 380,
+    "hiz": 34,
+    "zirh": 3,
+    "odul": 30,
+    "yumurtaKaybi": 2,
+    "katman": "deniz",
+    "ozel": "Suyun altında yüzer: yalnız Mosasaurus, Spinosaurus ve Baryonyx görür; kıyıdaki dinoyu 2 sn sersemletir"
+  },
+  "kopekbaligi": {
+    "ad": "Köpekbalığı",
+    "tier": 5,
+    "can": 200,
+    "hiz": 58,
+    "zirh": 1,
+    "odul": 18,
+    "yumurtaKaybi": 1,
+    "katman": "deniz",
+    "ozel": "Denizde çok hızlı; yanındaki tekneleri hızlandırır; kıyıya varırsa 1 yumurta kapar"
   }
 }

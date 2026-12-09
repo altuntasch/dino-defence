@@ -5,9 +5,9 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const b64 = (f, mime = 'image/png') => `data:${mime};base64,` + fs.readFileSync(f).toString('base64');
-const NEED = ['dino_raptor', 'dino_trex', 'dino_stego', 'dino_pachy', 'dino_trike', 'dino_brachio', 'dino_ptera', 'dino_mosa', 'dino_compy', 'dino_maia', 'dino_spino', 'dino_dilo', 'dino_para', 'dino_ankylo', 'dino_theri', 'dino_carno', 'dino_quetz', 'dino_allo', 'dino_micro', 'prop_in',
-  'enemy_tavuk', 'enemy_horoz', 'enemy_hindi', 'enemy_koyun', 'enemy_kuzu', 'enemy_dana', 'enemy_antilop', 'enemy_bizon', 'enemy_ordek', 'enemy_deve', 'enemy_tilki', 'enemy_kartal', 'enemy_guvercin', 'enemy_marti', 'enemy_kapibara', 'enemy_rengeyigi', 'enemy_domuz', 'enemy_yarasa', 'enemy_kaplumbaga', 'enemy_okuz', 'enemy_ucankeci', 'enemy_kurt', 'enemy_coban', 'prop_yuva'];
-const BGS = ['level1_bg', 'level2_bg', 'level3_bg', 'level3_tide', 'level4_bg', 'level5_bg', 'level6_bg', 'level6_lights', 'level7_bg', 'level8_bg', 'level9_bg', 'level10_bg', 'level11_bg', 'level12_bg', 'level13_bg', 'level14_bg', 'level15_bg', 'level16_bg', 'level17_bg', 'level18_bg', 'level19_bg', 'level20_bg', 'level21_bg', 'level22_bg', 'level23_bg'];
+const NEED = ['dino_raptor', 'dino_trex', 'dino_stego', 'dino_pachy', 'dino_trike', 'dino_brachio', 'dino_ptera', 'dino_mosa', 'dino_compy', 'dino_maia', 'dino_spino', 'dino_dilo', 'dino_para', 'dino_ankylo', 'dino_theri', 'dino_carno', 'dino_quetz', 'dino_allo', 'dino_micro', 'dino_bary', 'dino_troo', 'prop_in',
+  'enemy_tavuk', 'enemy_horoz', 'enemy_hindi', 'enemy_koyun', 'enemy_kuzu', 'enemy_dana', 'enemy_antilop', 'enemy_bizon', 'enemy_ordek', 'enemy_deve', 'enemy_tilki', 'enemy_kartal', 'enemy_guvercin', 'enemy_marti', 'enemy_kapibara', 'enemy_rengeyigi', 'enemy_domuz', 'enemy_yarasa', 'enemy_kaplumbaga', 'enemy_okuz', 'enemy_ucankeci', 'enemy_kurt', 'enemy_coban', 'enemy_timsah', 'enemy_kopekbaligi', 'prop_yuva'];
+const BGS = ['level1_bg', 'level2_bg', 'level3_bg', 'level3_tide', 'level4_bg', 'level5_bg', 'level6_bg', 'level6_lights', 'level7_bg', 'level8_bg', 'level9_bg', 'level10_bg', 'level11_bg', 'level12_bg', 'level13_bg', 'level14_bg', 'level15_bg', 'level16_bg', 'level17_bg', 'level18_bg', 'level19_bg', 'level20_bg', 'level21_bg', 'level22_bg', 'level23_bg', 'level24_bg', 'level25_bg', 'level26_bg'];
 const chars = {}, thumbs = {}, bgs = {};
 for (const n of NEED) {
   const d = path.join(ROOT, 'art', 'rig', n);

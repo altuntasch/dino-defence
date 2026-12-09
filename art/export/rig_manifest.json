@@ -16,6 +16,15 @@
     "leg_front",
     "head"
   ],
+  "dino_bary": [
+    "tail",
+    "leg_back",
+    "body",
+    "arm",
+    "leg_front",
+    "neck",
+    "head"
+  ],
   "dino_brachio": [
     "tail",
     "leg_back",
@@ -169,6 +178,15 @@
     "leg_front",
     "head"
   ],
+  "dino_troo": [
+    "tail",
+    "leg_back",
+    "body",
+    "arm",
+    "leg_front",
+    "neck",
+    "head"
+  ],
   "enemy_antilop": [
     "leg_back",
     "tail",
@@ -258,6 +276,11 @@
     "wing_front",
     "head"
   ],
+  "enemy_kopekbaligi": [
+    "tail",
+    "body",
+    "head"
+  ],
   "enemy_koyun": [
     "legs",
     "body",
@@ -311,6 +334,13 @@
     "head"
   ],
   "enemy_tilki": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "head"
+  ],
+  "enemy_timsah": [
     "tail",
     "leg_back",
     "body",

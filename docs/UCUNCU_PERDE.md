@@ -57,6 +57,9 @@ Amaç: oyunu bitirenlere yeni hedef; güç vermez, yalnız görünüm.
 
 - **Başarımlar ve Gardırop uygulandı:** Dino Kampı sayfasının altında 28 başarım (ilerleme çubuklu) ve Gardırop: 11 şapka (tüm dinolar takar), 17 renk (dino başına, Anne Dino ve yuva dahil). Her başarım bir görünüm açar; kayıt cihazda (`dd-stats`, `dd-ach`, `dd-hat`, `dd-skins`).
 
+- **Paket 2 uygulandı:** 24 Timsah Bataklığı (sis, su altından timsahlar), 25 Mercan Resifi (köpekbalıkları, büyük dalga), 26 Ay Işığı Vadisi (gece, ateş böcekleri, yarasalar); Baryonyx, Troodon; timsah, köpekbalığı; bosslar Dev Timsah, Kaptan Köpekbalığı, Baykuş Reisi.
+  Ölçüm: 24: 0·0·17·20, 25: 0·0·3·16 (yükseltme şart), 26: 0·0·18·8.
+
 ## Önerilen sıra
 1. 3. Perde paket 1 (21–23) + Allosaurus, Microraptor, kurt, çoban köpeği.
 2. Başarımlar + Dino Gardırobu (ilk 20 görünüm).

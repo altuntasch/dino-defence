@@ -348,5 +348,42 @@
       "Kalabalık Sürü: aynı anda 4 hedef"
     ],
     "level": 23
+  },
+  "bary": {
+    "ad": "Baryonyx",
+    "rol": "Kıyı avcısı (pençe)",
+    "maliyet": 130,
+    "hasar": 34,
+    "atisAraligi": 1.2,
+    "menzil": 105,
+    "hedef": [
+      "kara",
+      "deniz"
+    ],
+    "slot": "kara",
+    "ozel": "Karadan suya ve kıyıya yetişir; sudakilere 2 kat; suyun altındaki timsahları görür",
+    "yukseltme": [
+      "Balıkçı Pençesi: sudakilere 2,5 kat",
+      "Kapan: her 3. vuruş hayvanı 1,5 sn tutar"
+    ],
+    "level": 24
+  },
+  "troo": {
+    "ad": "Troodon",
+    "rol": "Gece avcısı (hızlı pençe)",
+    "maliyet": 90,
+    "hasar": 14,
+    "atisAraligi": 0.6,
+    "menzil": 115,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "Karanlıkta görür: gece ve mağarada menzil +%40, hasar +%40",
+    "yukseltme": [
+      "Keskin Göz: gece menzil +%60",
+      "Pusu: her hayvana ilk vuruşu 3 kat"
+    ],
+    "level": 26
   }
 }

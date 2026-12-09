@@ -1,0 +1,15 @@
+enemy_timsah.png
+size:1024,198
+filter:Linear,Linear
+shadow
+bounds:0,134,420,64
+tail
+bounds:446,0,120,76
+leg_back
+bounds:568,0,64,76
+body
+bounds:0,0,284,132
+leg_front
+bounds:634,0,56,72
+head
+bounds:286,0,158,114

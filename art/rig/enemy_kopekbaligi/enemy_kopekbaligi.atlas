@@ -1,0 +1,11 @@
+enemy_kopekbaligi.png
+size:1024,236
+filter:Linear,Linear
+shadow
+bounds:546,0,340,64
+tail
+bounds:334,0,104,160
+body
+bounds:0,0,332,236
+head
+bounds:440,0,104,82

@@ -1,0 +1,342 @@
+{
+ "skeleton": {
+  "spine": "4.2.00",
+  "x": -128,
+  "y": -24,
+  "width": 256,
+  "height": 256,
+  "images": "./images/"
+ },
+ "bones": [
+  {
+   "name": "root"
+  },
+  {
+   "name": "body",
+   "parent": "root",
+   "x": 6,
+   "y": 92.5
+  },
+  {
+   "name": "shadow",
+   "parent": "root",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "x": -35,
+   "y": 0
+  },
+  {
+   "name": "leg_back",
+   "parent": "body",
+   "x": -29,
+   "y": -16.5
+  },
+  {
+   "name": "arm",
+   "parent": "body",
+   "x": 25,
+   "y": -1.5
+  },
+  {
+   "name": "leg_front",
+   "parent": "body",
+   "x": 11,
+   "y": -22.5
+  },
+  {
+   "name": "neck",
+   "parent": "body",
+   "x": 25,
+   "y": 4.5
+  },
+  {
+   "name": "head",
+   "parent": "neck",
+   "x": 24,
+   "y": 30
+  }
+ ],
+ "slots": [
+  {
+   "name": "shadow",
+   "bone": "shadow",
+   "attachment": "shadow"
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "attachment": "tail"
+  },
+  {
+   "name": "leg_back",
+   "bone": "leg_back",
+   "attachment": "leg_back"
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "attachment": "body"
+  },
+  {
+   "name": "arm",
+   "bone": "arm",
+   "attachment": "arm"
+  },
+  {
+   "name": "leg_front",
+   "bone": "leg_front",
+   "attachment": "leg_front"
+  },
+  {
+   "name": "neck",
+   "bone": "neck",
+   "attachment": "neck"
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "attachment": "head"
+  }
+ ],
+ "skins": [
+  {
+   "name": "default",
+   "attachments": {
+    "shadow": {
+     "shadow": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 388,
+      "height": 64
+     }
+    },
+    "tail": {
+     "tail": {
+      "x": -47,
+      "y": -10,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 188,
+      "height": 62
+     }
+    },
+    "leg_back": {
+     "leg_back": {
+      "x": 0,
+      "y": -27,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 96,
+      "height": 144
+     }
+    },
+    "body": {
+     "body": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 220,
+      "height": 146
+     }
+    },
+    "arm": {
+     "arm": {
+      "x": 25,
+      "y": -20,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 100,
+      "height": 80
+     }
+    },
+    "leg_front": {
+     "leg_front": {
+      "x": 0,
+      "y": -24,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 80,
+      "height": 132
+     }
+    },
+    "neck": {
+     "neck": {
+      "x": 24,
+      "y": 25,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 96,
+      "height": 100
+     }
+    },
+    "head": {
+     "head": {
+      "x": 31,
+      "y": 20.5,
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "width": 156,
+      "height": 82
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "hit": {}
+ },
+ "animations": {
+  "idle": {
+   "bones": {
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.6,
+       "x": 0,
+       "y": 3
+      },
+      {
+       "time": 1.2,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "tail": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.6,
+       "value": 5
+      },
+      {
+       "time": 1.2,
+       "value": 0
+      }
+     ]
+    },
+    "head": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.6,
+       "value": -3
+      },
+      {
+       "time": 1.2,
+       "value": 0
+      }
+     ]
+    }
+   }
+  },
+  "hit": {
+   "bones": {
+    "body": {
+     "scale": [
+      {
+       "x": 1,
+       "y": 1
+      },
+      {
+       "time": 0.06,
+       "x": 1.12,
+       "y": 0.88
+      },
+      {
+       "time": 0.15,
+       "x": 1,
+       "y": 1
+      }
+     ]
+    }
+   }
+  },
+  "attack": {
+   "bones": {
+    "arm": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 30
+      },
+      {
+       "time": 0.35,
+       "value": -40
+      },
+      {
+       "time": 0.6,
+       "value": 0
+      }
+     ]
+    },
+    "head": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 8
+      },
+      {
+       "time": 0.35,
+       "value": -10
+      },
+      {
+       "time": 0.6,
+       "value": 0
+      }
+     ]
+    },
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.2,
+       "x": -6,
+       "y": 0
+      },
+      {
+       "time": 0.35,
+       "x": 10,
+       "y": 0
+      },
+      {
+       "time": 0.6,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.35,
+     "name": "hit"
+    }
+   ]
+  }
+ }
+}
