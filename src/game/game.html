@@ -1169,11 +1169,20 @@ for (const [k, c] of Object.entries(ASSETS.chars)) { RIGDATA[k] = DinoRig.parse(
 const tex = (k) => 'c_' + k;
 const TXT = (size, col = '#fffaf0') => ({ fontFamily: '"Baloo 2", sans-serif', fontSize: `${size}px`, fontStyle: '800', color: col, stroke: '#2a1a12', strokeThickness: 7 });
 
+const levelBgs = (L) => [L.bg, L.tide && L.tide.img, L.lights].filter(Boolean);
+function levelChars(L) { // bölümde kullanılabilecek karakter atlasları: tüm dinolar + yuvalar + bölümün hayvanları (yolcu, çağrılan, binici dahil) + menü hayvanları
+  const out = new Set(Object.keys(ASSETS.chars).filter((k) => k.startsWith('dino_') || k.startsWith('prop_')));
+  const add = (t, seen = new Set()) => { const d = ENEM[t]; if (!d || seen.has(t)) return; seen.add(t); out.add('enemy_' + (d.sprite || t));
+    for (const x of [...(d.passengers || []), ...(d.cargo || []), ...(d.summon ? [d.summon[0]] : [])]) add(x, seen); };
+  for (const w of L.waves) for (const g of w.groups) add(g[0]);
+  for (const t of ['tavuk', 'kuzu', 'koyun', 'dana', 'hindi', 'bizon', 'horoz', 'antilop']) add(t); // devhoroz/rodeo çağrıları ve menü sahnesi
+  return out;
+}
 class Play extends Phaser.Scene {
   constructor() { super('play'); }
-  preload() {
-    for (const [k, v] of Object.entries(ASSETS.bgs)) this.load.image(k, v);
-    for (const [k, c] of Object.entries(ASSETS.chars)) this.load.image(tex(k), c.png);
+  preload() { // yalnız bu bölümün gördüğü görseller (hepsini birden çözmek açılışta takılmaya yol açıyordu); yüklenmiş olanlar atlanır
+    for (const k of levelBgs(LV)) if (ASSETS.bgs[k] && !this.textures.exists(k)) this.load.image(k, ASSETS.bgs[k]);
+    for (const k of levelChars(LV)) if (ASSETS.chars[k] && !this.textures.exists(tex(k))) this.load.image(tex(k), ASSETS.chars[k].png);
   }
   create() {
     scene = this; this.guideG = null; this.guideMk = null; // yeni bölüm: yol göstergesi yeniden kurulur
@@ -1258,6 +1267,7 @@ class Play extends Phaser.Scene {
     this.stormG = LV.storm ? this.add.graphics().setDepth(9300) : null;
     this.floodR = LV.flood ? this.add.rectangle(-MARG * U, 0, WMAX, H, 0x3f8fa8, 0).setOrigin(0).setDepth(5) : null;
     this.menu = G.running ? null : menuShow(this); // başlangıç menüsünün arka planı
+    if (this.menu && !Play.warm) { this.cameras.main.setAlpha(0.002); this.warmN = 0; this.warmT = 0; } // ilk açılış: tarayıcı oturana kadar sahne gizli
     this.input.removeAllListeners();
     this.input.on('pointerdown', onTap);
     this.input.on('pointermove', (p) => { if (G.aiming) drawAim(p.worldX / U, p.worldY / U); });
@@ -1265,7 +1275,12 @@ class Play extends Phaser.Scene {
   }
   update(time, delta) {
     this.nest.update(delta / 1000);
-    if (this.menu) this.menu(delta / 1000);
+    if (this.menu && !Play.warm) { // ilk karelerde tarayıcı resimleri çözüp yerleştirirken takılır: akış düzelene (ya da 2,5 sn) kadar bekle, sonra yumuşakça göster
+      this.warmT += delta; this.warmN = delta < 34 ? this.warmN + 1 : 0;
+      if ((this.warmN >= 20 && this.warmT > 1200) || this.warmT > 3000) { Play.warm = 1; this.tweens.add({ targets: this.cameras.main, alpha: 1, duration: 450 }); }
+      return;
+    }
+    if (this.menu) this.menu(Math.min(delta, 50) / 1000);
     if (!G.running || G.paused || G.over) return;
     let dt = Math.min(delta, 50) / 1000 * G.speed;
     while (dt > 0) { const s = Math.min(dt, 1 / 60); step(s); dt -= s; }
@@ -3305,8 +3320,7 @@ const langPick = () => YT ? YT.system.getLanguage().catch(() => 'tr') : store.ge
 if (!YT) setLang(/^tr/i.test(langPick()) ? 'tr' : 'en');
 FS.ui();
 if (document.fonts) document.fonts.load('800 30px "Baloo 2"').catch(() => {}); // haritadaki yazılar ilk karede de doğru yazı tipiyle çizilsin
-renderLevels();
-store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await langPick()) ? 'tr' : 'en'); FS.ui(); renderLevels(); }); // Playables kaydı ve dili gelince yenile
+store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await langPick()) ? 'tr' : 'en'); FS.ui(); }); // bölüm listesi açılınca çizilir; Playables kaydı ve dili gelince yenile
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
