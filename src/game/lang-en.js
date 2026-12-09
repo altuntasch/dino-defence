@@ -539,7 +539,10 @@ const EN_DICT = {
   "Oyun kişisel veri toplamaz; ilerlemen yalnız bu cihazda saklanır.": "The game collects no personal data; your progress is stored only on this device.",
   "💬 ile geri bildirim gönderirsen yazdıkların ve ekran görüntüsü yalnız geliştiriciye ulaşır.": "If you send feedback with 💬, your message and screenshot go only to the developer.",
   "Phaser 3 oyun motoru — MIT Lisansı, © Richard Davey, Phaser Studio Inc.": "Phaser 3 game engine — MIT License, © Richard Davey, Phaser Studio Inc.",
-  "Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)": "Baloo 2 typeface — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)"
+  "Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)": "Baloo 2 typeface — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)",
+  "Rehber": "Guide",
+  "📖 Rehber": "📖 Guide",
+  "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓."
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
