@@ -148,12 +148,13 @@ body.menu #ui{visibility:hidden}
 #camp-sub{margin:0;font-weight:800;color:#d8e0ff;font-size:.9em}
 .camp .perk{background:linear-gradient(180deg,#fffaf0,#f2e2bc);color:var(--ink);position:relative;overflow:hidden;width:calc(var(--k)*196px);min-width:96px;padding:calc(var(--k)*10px) calc(var(--k)*8px);font-size:.82em}
 .camp .perks{flex-wrap:nowrap;gap:calc(var(--k)*10px)}.portrait .camp .perks{flex-wrap:wrap}
-.camp h1{font-size:2em}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
+.camp h1{font-size:2em}.camptabs{display:flex;gap:calc(var(--k)*10px);justify-content:center;margin-top:calc(var(--k)*8px)}.camptabs .btn{min-height:0;padding:.25em 1em;font-size:.85em}
+.camp .pips{display:flex;gap:4px;justify-content:center}.camp .pips i{width:.7em;height:.7em;border-radius:50%;border:2px solid #2a1a12;background:#fffaf0}.camp .pips i.on{background:#ffb43a}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
 .camp .perk .i{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#ffb43a);border:3px solid var(--ink);font-size:1.6em}
 .camp .perk .c{background:#2a1a12;color:#ffd34a;border-radius:99px;padding:.05em .7em;margin-top:.2em}
 .camp .perk.own{background:linear-gradient(180deg,#e9fbd8,#b9e89a)}.camp .perk.own .i{background:radial-gradient(circle at 35% 30%,#efffd8,#7cc84a)}
-.camp .perk.own::after{content:"✓ Alındı";position:absolute;top:10px;right:-30px;transform:rotate(35deg);background:#3f8a32;color:#fff;font-weight:800;font-size:.75em;padding:2px 34px;border:2px solid #2a1a12}
-html:lang(en) .camp .perk.own::after{content:"✓ Owned"}
+.camp .perk.own::after{content:"✓ Tam";position:absolute;top:10px;right:-30px;transform:rotate(35deg);background:#3f8a32;color:#fff;font-weight:800;font-size:.75em;padding:2px 34px;border:2px solid #2a1a12}
+html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 .camp .perk.no{opacity:1;filter:grayscale(.75) brightness(.92)}.camp .perk.no .c{background:#6a6a6a;color:#fff}
 .camp .perk:not(.own):not(.no){box-shadow:0 0 0 calc(var(--k)*4px) #ffd34a,0 calc(var(--k)*6px) 0 #2a1a12}
 .perk{display:flex;flex-direction:column;align-items:center;width:calc(var(--k)*230px);min-width:110px;padding:calc(var(--k)*12px);border-radius:calc(var(--k)*18px);
@@ -270,7 +271,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
   </div></div>
   <div class="ov" id="ov-camp"><div class="panel camp"><h1>⭐ Dino Kampı</h1>
     <div class="camp-stars"><div class="big" id="camp-left">0 ⭐</div><div class="camp-bar"><i id="camp-fill"></i></div><p id="camp-sub"></p></div>
-    <div class="perks" id="perks"></div>
+    <div class="camptabs" id="camptabs"></div><div class="perks" id="perks"></div>
     <div class="endbtns"><button class="btn" id="b-camp-reset">Sıfırla</button><button class="btn hot" id="b-camp-close">Tamam</button></div></div></div>
   <div class="ov" id="ov-newdino"><div class="panel"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
     <div class="endbtns"><button class="btn hot" id="b-newdino">Hadi başlayalım ▶</button></div></div></div>
@@ -1075,10 +1076,49 @@ const EN_DICT = {
   "Yuva dolu: en çok 20 yumurta": "Nest is full: 20 eggs max",
   "Uçanlara 2,5 kat hasar (uçaksavar); zehir 3 sn boyunca saniyede 8 hasar verir ve hayvanı bir an şaşırtır": "2.5× damage to flyers (anti-air); venom deals 8 damage/s for 3 s and briefly confuses the animal",
   "Asit: zehir saniyede 14": "Acid: venom 14/s",
-  "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; büyük yuvada daha da güçlü": "80px area; the ground shake slows by 40% for 2 s; even stronger on a big nest"
+  "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; büyük yuvada daha da güçlü": "80px area; the ground shake slows by 40% for 2 s; even stronger on a big nest",
+  // ---- Dino Kampı kademeleri
+  "+40 başlangıç kehribarı": "+40 starting amber",
+  "+80 başlangıç kehribarı": "+80 starting amber",
+  "+120 başlangıç kehribarı": "+120 starting amber",
+  "Meteor %30 güçlü, 5 sn erken": "Meteor 30% stronger, ready 5 s sooner",
+  "Meteor %60 güçlü, 8 sn erken": "Meteor 60% stronger, ready 8 s sooner",
+  "Meteor %90 güçlü, 10 sn erken": "Meteor 90% stronger, ready 10 s sooner",
+  "Güçlü Kükreme": "Mighty Roar",
+  "Kükreme 10 sn erken hazır": "Roar ready 10 s sooner",
+  "Kükreme 18 sn erken hazır": "Roar ready 18 s sooner",
+  "Kükreme 25 sn erken hazır": "Roar ready 25 s sooner",
+  "Anne Dino canı ve hasarı +%25": "Mother Dino HP and damage +25%",
+  "Anne Dino canı ve hasarı +%50": "Mother Dino HP and damage +50%",
+  "Anne Dino canı ve hasarı +%75": "Mother Dino HP and damage +75%",
+  "Yükseltmeler %10 ucuz": "Upgrades 10% cheaper",
+  "Yükseltmeler %18 ucuz": "Upgrades 18% cheaper",
+  "Yükseltmeler %25 ucuz": "Upgrades 25% cheaper",
+  "Etçiller": "Carnivores",
+  "Raptor, T-Rex, Carno, Dilo, Spino: +%10 hasar": "Raptor, T-Rex, Carno, Dilo, Spino: +10% damage",
+  "Zırhlılar": "Armored",
+  "Stego, Ankylo, Trike, Pachy: sersemletme ve geri itme +%25": "Stego, Ankylo, Trike, Pachy: +25% stun and knockback",
+  "Gök ve Deniz": "Sky and Sea",
+  "Ptera, Quetzal, Mosa: +%15 menzil": "Ptera, Quetzal, Mosa: +15% range",
+  "Devler ve Sürü": "Giants and Pack",
+  "Brachio, Para, Theri: +%15 alan · Kompi canı +%15": "Brachio, Para, Theri: +15% area · Compy HP +15%",
+  "Yumurta Kalkanı": "Egg Shield",
+  "Her bölümde ilk 2 yumurta kaybını engeller": "Blocks the first 2 egg losses in every level",
+  "Dalga Ödülü": "Wave Reward",
+  "Dalga temizleme ödülü 40 → 60": "Wave clear reward 40 → 60",
+  "Satış İadesi": "Refund",
+  "Dino satınca %70 yerine %90 geri": "Selling a dino refunds 90% instead of 70%",
+  "Yuva Çiti": "Nest Fence",
+  "Yuvanın yakınındaki hayvanlar %20 yavaş": "Animals near the nest are 20% slower",
+  "Hızlı Başlangıç": "Quick Start",
+  "Erken çağrı bonusu 2 kat": "Early call bonus doubled",
+  "Temel": "Core",
+  "Aileler": "Families",
+  "Yardımcı": "Helpers"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
+  [/^Dalga temizlendi! \+(\d+) 🟠$/, (m, a) => `Wave cleared! +${a} 🟠`],
   [/^Dalga (\d+)\/5 · (.+)$/, (m, a, b) => `Wave ${a}/5 · ${tt(b)}`], [/^Dalga (\d+)\/5$/, (m, a) => `Wave ${a}/5`],
   [/^(.+) düştü!$/, (m, a) => `${tt(a)} defeated!`], [/^(.+) (\d+) sn sonra hazır$/, (m, a, b) => `${tt(a)} ready in ${b} s`],
   [/^Simitler (\d+) sn sonra fırından çıkar$/, (m, a) => `Simits out of the oven in ${a} s`], [/^Meyveler (\d+) sn sonra olgunlaşır$/, (m, a) => `Fruit ripens in ${a} s`],
@@ -1100,7 +1140,7 @@ const TRAITS = {
 };
 const SPECTAG = { a: '🎯 Tek hedef · Boss', b: '👥 Kalabalık · Kontrol' };
 const MODES = { ilk: 'İlk', guclu: 'En güçlü', hizli: 'En hızlı', yakin: 'En yakın' };
-const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2) * (hasPerk('train') ? 0.9 : 1));
+const upCost = (d, lvl) => Math.round(DINOS[d].maliyet * (lvl === 1 ? 0.8 : 1.2) * (1 - [0, 0.1, 0.18, 0.25][perkLv('train')]));
 
 const LEVELS = [
   { id: 1, name: 'Balta Girmemiş Orman', sub: 'Öğretici · iki patika, nehir köprüsü', bg: 'level1_bg', start: 250, hpMul: 1,
@@ -1775,22 +1815,42 @@ function endlessMore() { // sonsuz mod: sıradaki dalgaları üret
     G.waves.push(mkWave(w));
   }
 }
+// Dino Kampı: kademeli güçlendirmeler (temel), dino aileleri, yardımcılar. Kayıt: "anahtar:kademe" virgüllü.
 const PERKS = [
-  { k: 'amber', i: '🟠', ad: 'Kehribar Kesesi', d: 'Her bölüme +40 kehribarla başla.', c: 3 },
-  { k: 'meteor', i: '☄️', ad: 'Büyük Meteor', d: 'Meteor %30 daha güçlü, 5 sn daha erken hazır.', c: 4 },
-  { k: 'roar', i: '📣', ad: 'Güçlü Ses Telleri', d: 'Kükreme 10 sn daha erken hazır.', c: 3 },
-  { k: 'hero', i: '🦕', ad: 'Güçlü Anne', d: 'Anne Dino\'nun canı +%25.', c: 3 },
-  { k: 'train', i: '🎓', ad: 'Usta Eğitmen', d: 'Yükseltmeler %10 ucuz.', c: 5 },
+  { k: 'amber', g: 'temel', i: '🟠', ad: 'Kehribar Kesesi', t: [['+40 başlangıç kehribarı', 3], ['+80 başlangıç kehribarı', 5], ['+120 başlangıç kehribarı', 7]] },
+  { k: 'meteor', g: 'temel', i: '☄️', ad: 'Büyük Meteor', t: [['Meteor %30 güçlü, 5 sn erken', 3], ['Meteor %60 güçlü, 8 sn erken', 5], ['Meteor %90 güçlü, 10 sn erken', 7]] },
+  { k: 'roar', g: 'temel', i: '📣', ad: 'Güçlü Kükreme', t: [['Kükreme 10 sn erken hazır', 2], ['Kükreme 18 sn erken hazır', 4], ['Kükreme 25 sn erken hazır', 6]] },
+  { k: 'hero', g: 'temel', i: '🦕', ad: 'Güçlü Anne', t: [['Anne Dino canı ve hasarı +%25', 3], ['Anne Dino canı ve hasarı +%50', 5], ['Anne Dino canı ve hasarı +%75', 7]] },
+  { k: 'train', g: 'temel', i: '🎓', ad: 'Usta Eğitmen', t: [['Yükseltmeler %10 ucuz', 4], ['Yükseltmeler %18 ucuz', 6], ['Yükseltmeler %25 ucuz', 8]] },
+  { k: 'carn', g: 'aile', i: '🦖', ad: 'Etçiller', t: [['Raptor, T-Rex, Carno, Dilo, Spino: +%10 hasar', 8]] },
+  { k: 'armor', g: 'aile', i: '🛡️', ad: 'Zırhlılar', t: [['Stego, Ankylo, Trike, Pachy: sersemletme ve geri itme +%25', 8]] },
+  { k: 'sky', g: 'aile', i: '🪽', ad: 'Gök ve Deniz', t: [['Ptera, Quetzal, Mosa: +%15 menzil', 8]] },
+  { k: 'giant', g: 'aile', i: '🦕', ad: 'Devler ve Sürü', t: [['Brachio, Para, Theri: +%15 alan · Kompi canı +%15', 8]] },
+  { k: 'eggshield', g: 'yard', i: '🥚', ad: 'Yumurta Kalkanı', t: [['Her bölümde ilk 2 yumurta kaybını engeller', 6]] },
+  { k: 'wave', g: 'yard', i: '🎁', ad: 'Dalga Ödülü', t: [['Dalga temizleme ödülü 40 → 60', 5]] },
+  { k: 'sell', g: 'yard', i: '💰', ad: 'Satış İadesi', t: [['Dino satınca %70 yerine %90 geri', 4]] },
+  { k: 'fence', g: 'yard', i: '🌿', ad: 'Yuva Çiti', t: [['Yuvanın yakınındaki hayvanlar %20 yavaş', 8]] },
+  { k: 'faststart', g: 'yard', i: '⚡', ad: 'Hızlı Başlangıç', t: [['Erken çağrı bonusu 2 kat', 4]] },
 ];
-const perks = () => new Set((store.get('dd-perks') || '').split(',').filter(Boolean));
-const hasPerk = (k) => perks().has(k);
-const starsLeft = () => totalStars() + heroShields() * SHIELD_STARS - PERKS.filter((p) => perks().has(p.k)).reduce((a, p) => a + p.c, 0);
+const PGROUPS = [['temel', 'Temel'], ['aile', 'Aileler'], ['yard', 'Yardımcı']];
+const FAM = { carn: ['raptor', 'trex', 'carno', 'dilo', 'spino'], armor: ['stego', 'ankylo', 'trike', 'pachy'], sky: ['ptera', 'quetz', 'mosa'], giant: ['brachio', 'para', 'theri', 'compy'] };
+let PKRAW = null, PKMAP = new Map();
+function perkMap() { const raw = store.get('dd-perks') || ''; if (raw !== PKRAW) { PKRAW = raw; PKMAP = new Map(raw.split(',').filter(Boolean).map((x) => { const [k, l] = x.split(':'); return [k, +l || 1]; })); } return PKMAP; }
+const perkLv = (k) => perkMap().get(k) || 0;
+const famHas = (k, type) => perkLv(k) > 0 && FAM[k].includes(type);
+const hasPerk = (k) => perkLv(k) > 0;
+const perkSpent = () => PERKS.reduce((a, p) => a + p.t.slice(0, perkLv(p.k)).reduce((b, x) => b + x[1], 0), 0);
+const starsLeft = () => totalStars() + heroShields() * SHIELD_STARS - perkSpent();
+let campTab = 'temel';
 function renderCamp() {
-  const own = perks(), left = starsLeft();
+  const left = starsLeft();
   const total = totalStars(), max = LEVELS.length * 3, sh = heroShields();
   $('camp-left').textContent = `${left} ⭐`; $('camp-fill').style.width = Math.round(total / max * 100) + '%';
   $('camp-sub').textContent = (LANG === 'en' ? `Stars to spend · ${total}/${max} earned in Story` : `Harcanabilir yıldız · Hikâye'de ${total}/${max} kazanıldı`) + (sh ? (LANG === 'en' ? ` · 🛡️ ${sh} × ${SHIELD_STARS} ⭐` : ` · 🛡️ ${sh} × ${SHIELD_STARS} ⭐`) : '');
-  $('perks').innerHTML = PERKS.map((p) => `<button class="btn perk ${own.has(p.k) ? 'own' : left < p.c ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b><span>${esc(tt(p.d))}</span><span class="c">${own.has(p.k) ? (LANG === 'en' ? 'Owned' : 'Alındı') : left < p.c ? `🔒 ${p.c} ⭐` : `${p.c} ⭐`}</span></button>`).join('');
+  $('camptabs').innerHTML = PGROUPS.map(([g, n]) => `<button class="btn ${campTab === g ? 'hot' : ''}" data-tab="${g}">${esc(tt(n))}</button>`).join('');
+  $('perks').innerHTML = PERKS.filter((p) => p.g === campTab).map((p) => { const lv = perkLv(p.k), max = p.t.length, nx = p.t[lv], full = lv >= max;
+    const pips = max > 1 ? `<span class="pips">${p.t.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>` : '';
+    return `<button class="btn perk ${full ? 'own' : left < nx[1] ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b>${pips}<span>${esc(tt((full ? p.t[max - 1] : nx)[0]))}</span><span class="c">${full ? (LANG === 'en' ? 'MAX' : 'TAM') : nx[1] + ' ⭐'}</span></button>`; }).join('');
 }
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 
@@ -1942,7 +2002,7 @@ function step(dt) {
   for (const s of G.shots) updateShot(s, dt);
   G.shots = G.shots.filter((s) => !s.done);
   G.enemies = G.enemies.filter((e) => !e.gone);
-  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; G.amber += 40; toast('Dalga temizlendi! +40 🟠'); sfx('coin'); if (MODE === 'endless') endlessCleared(); }
+  for (const w of G.waves) if (w.started && !w.cleared && w.spawned >= w.total && w.alive <= 0) { w.cleared = true; const wb = hasPerk('wave') ? 60 : 40; G.amber += wb; toast(`Dalga temizlendi! +${wb} 🟠`); sfx('coin'); if (MODE === 'endless') endlessCleared(); }
   if (G.eggs <= 0) return finish(false);
   if (MODE === 'endless') endlessMore();
   else if (G.waves.every((w) => w.cleared)) finish(true);
@@ -2011,7 +2071,7 @@ function updateEnemy(e, dt) {
   if (e.def.stampede && e.stun <= 0) { e.stampede -= dt; if (e.stampede <= 0) { e.stampede = 8; e.rush = 2; popText(e.x, e.y - 60, e.def.rushTxt || 'İZDİHAM!', '#ff8a3a', 24); scene.cameras.main.shake(200, 0.004); } }
   if (e.stun > 0) e.stun -= dt * (e.def.stampede ? 2 : 1);
   else if (e.s < e.route.lead) e.s += Math.max(e.speed, 40) * 3 * dt;
-  else if (!e.wait) e.s += (e.back ? -1.2 : 1) * (e.def.market ? e.mk || 1 : 1) * (G.flood && !e.def.fly && !e.def.swim && !inWater(e) ? 0.85 : 1) * (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
+  else if (!e.wait) e.s += (e.back ? -1.2 : 1) * (hasPerk('fence') && Math.hypot(e.x - LV.nest.x, e.y - LV.nest.y) < 90 ? 0.8 : 1) * (e.def.market ? e.mk || 1 : 1) * (G.flood && !e.def.fly && !e.def.swim && !inWater(e) ? 0.85 : 1) * (e.rush > 0 ? 90 : e.speed) * (e.buff > 0 ? 1.3 : 1) * (e.slow > 0 ? e.slowF : 1) * (inWater(e) && !e.def.swim ? 0.7 : 1) * (G.snow && !e.def.snowProof ? 0.8 : 1) * (LV.stairs && !inWater(e) && LV.stairs.some(([sx, sy, sr]) => Math.hypot(e.x - sx, e.y - sy) < sr) ? 0.6 : 1) * dt;
   if (e.def.raft && e.s >= e.route.waterS) return unload(e);
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
     e.metroDone = true; e.tunnel = LV.metro.time; e.rig.container.setVisible(false); ring(e.x, e.y, 20, 0x2b5fd9);
@@ -2185,7 +2245,8 @@ function steal(e) { // hırsız yuvaya vardı: yumurta kapıp geri kaçar
   toast(LANG === 'en' ? `${e.def.ad} grabbed ${n} 🥚! Catch it before it escapes!` : `${e.def.ad} ${n} yumurta kaptı! Kaçmadan yakala!`, 2400);
 }
 function leak(e) {
-  e.gone = true; G.eggs = Math.max(0, G.eggs - e.def.yumurtaKaybi); G.waves[e.wave].alive--;
+  const sv = Math.min(G.eggShield || 0, e.def.yumurtaKaybi); if (sv) { G.eggShield -= sv; popText(LV.nest.x, LV.nest.y - 80, `🛡️ ${sv} 🥚`, '#9ae07a', 26); }
+  e.gone = true; G.eggs = Math.max(0, G.eggs - (e.def.yumurtaKaybi - sv)); G.waves[e.wave].alive--;
   e.rig.container.destroy(); sfx('leak'); (G.leaks = G.leaks || []).push(e.type + '@' + Math.round(G.time));
   $('eggs').classList.remove('hurt'); void $('eggs').offsetWidth; $('eggs').classList.add('hurt');
   popText(LV.nest.x, LV.nest.y - 50, `-${e.def.yumurtaKaybi} 🥚 ${e.def.ad}`, '#ff8070', 30); hurtFlash();
@@ -2252,9 +2313,10 @@ function dstats(d, lv = d.level) {
   if (d.type === 'mosa' && lv >= 2) range = 200 * d.slot.rangeMul;
   const sp = lv >= 4 ? d.spec : '', rr = d.type === 'raptor' && sp === 'a' ? 1.25 : 1, rt = 1;
   if (d.type === 'brachio' && sp === 'a') range = 260 * d.slot.rangeMul / u.range[i]; // Uzun Boyun
-  return { dmg: def.hasar * u.dmg[i], rate: +(def.atisAraligi * u.rate[i] * rt).toFixed(2), range: range * u.range[i] * rr * (G && G.stormT > 0 ? LV.storm.mul || 0.75 : 1) * (d.glowT > 0 ? 1.3 : 1), aoe: d.type === 'brachio' ? (sp === 'b' ? 140 : lv >= 2 ? 110 : 80) : 0 };
+  if (famHas('sky', d.type) || (d.type === 'para' && famHas('giant', 'para'))) range *= 1.15;
+  return { dmg: def.hasar * u.dmg[i] * (famHas('carn', d.type) ? 1.1 : 1), rate: +(def.atisAraligi * u.rate[i] * rt).toFixed(2), range: range * u.range[i] * rr * (G && G.stormT > 0 ? LV.storm.mul || 0.75 : 1) * (d.glowT > 0 ? 1.3 : 1), aoe: d.type === 'brachio' ? (sp === 'b' ? 140 : lv >= 2 ? 110 : 80) * (famHas('giant', 'brachio') ? 1.15 : 1) : 0 };
 }
-const compyHp = (lv, sp) => lv >= 4 ? (sp === 'a' ? 280 : 190) : (upg().chp || COMPY.hp)[lv - 1], compyDmg = (lv) => lv >= 4 ? 20 : (upg().cdmg || COMPY.dmg)[lv - 1];
+const compyHp = (lv, sp) => (lv >= 4 ? (sp === 'a' ? 280 : 190) : (upg().chp || COMPY.hp)[lv - 1]) * (famHas('giant', 'compy') ? 1.15 : 1), compyDmg = (lv) => lv >= 4 ? 20 : (upg().cdmg || COMPY.dmg)[lv - 1];
 function inRange(d, r, x = d.x, y = d.y) { return G.enemies.filter((e) => targetable(e) && canHit(d, e) && Math.hypot(e.x - x, e.y - y) <= r); }
 function pickTarget(d, list) {
   if (!list.length) return null;
@@ -2520,7 +2582,7 @@ function heroHome() {
 }
 function initHero() {
   const home = heroHome();
-  const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), max: HERO.hp[0] * (hasPerk('hero') ? 1.25 : 1), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
+  const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), max: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
   h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.37).play('idle');
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
   h.g = scene.add.graphics().setDepth(9060);
@@ -2533,7 +2595,7 @@ function heroDown() {
   h.rig.container.setVisible(false); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
 }
 function heroLevel() {
-  const h = G.hero; h.lv++; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (hasPerk('hero') ? 1.25 : 1); h.hp = Math.max(h.hp, h.max * k);
+  const h = G.hero; h.lv++; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (1 + 0.25 * perkLv('hero')); h.hp = Math.max(h.hp, h.max * k);
   sfx('up'); setTimeout(() => sfx('roar', 0.5), 150); ring(h.x, h.y, 50, 0xffd34a);
   popText(h.x, h.y - 80, 'ANNE DİNO SV ' + h.lv + '!', '#ffd34a', 28);
 }
@@ -2556,7 +2618,7 @@ function updateHero(dt) {
   h.moving = moving;
   if (e && Math.hypot(e.x - h.x, e.y - h.y) < 22) {
     h.face = e.x > h.x ? 1 : -1; h.cd -= dt; h.idleT = 0;
-    if (h.cd <= 0) { h.cd = HERO.rate; const dm = damage(e, HERO.dmg[h.lv - 1]); h.rig.play('attack', false); fxBite(e.x, e.y); if (Math.random() < 0.5) sfx('chomp');
+    if (h.cd <= 0) { h.cd = HERO.rate; const dm = damage(e, HERO.dmg[h.lv - 1] * (1 + 0.25 * perkLv('hero'))); h.rig.play('attack', false); fxBite(e.x, e.y); if (Math.random() < 0.5) sfx('chomp');
       h.xp += dm; if (h.lv < 3 && h.xp >= HERO.xp[h.lv]) heroLevel(); }
   } else { h.idleT += dt; if (h.idleT > 2 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + 12 * dt); }
   if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YAVRULARIMA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
@@ -2858,7 +2920,12 @@ function quakeFx(x, y, r) { // Brachio: çatlak izi + yayılan şok dalgası
   const w = scene.add.graphics().setPosition(x * U, (y + 4) * U).setDepth(5); w.lineStyle(8, 0xf2e6c8, 0.9).strokeEllipse(0, 0, r * U * 2, r * U * 0.9);
   w.setScale(0.15); scene.tweens.add({ targets: w, scale: 1.15, alpha: 0, duration: 380, ease: 'Cubic.Out', onComplete: () => w.destroy() });
 }
-function strike(d) {
+function strike(d) { // Zırhlılar ailesi: vuruşun verdiği sersemletme ve geri itme %25 artar
+  if (!famHas('armor', d.type)) return strike0(d);
+  const snap = G.enemies.map((e) => [e, e.stun, e.s]); strike0(d);
+  for (const [e, st0, s0] of snap) { if (e.gone) continue; if (e.stun > st0) e.stun += (e.stun - Math.max(0, st0)) * 0.25; if (e.s < s0 - 1) e.s = back(e, (s0 - e.s) * 0.25); }
+}
+function strike0(d) {
   const st = dstats(d);
   let t = d.target;
   if (!t || !targetable(t) || Math.hypot(t.x - d.x, t.y - d.y) > st.range + 10) t = pickTarget(d, inRange(d, st.range));
@@ -2907,7 +2974,7 @@ function strike(d) {
   }
   if (d.type === 'theri') { // dev pençeler: hedef + çevresindekiler
     const n = sp === 'b' ? 6 : d.level >= 2 ? 4 : 3;
-    const list = [t, ...G.enemies.filter((e) => e !== t && targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < 45).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))].slice(0, n);
+    const list = [t, ...G.enemies.filter((e) => e !== t && targetable(e) && canHit(d, e) && Math.hypot(e.x - t.x, e.y - t.y) < (famHas('giant', 'theri') ? 52 : 45)).sort((a, b) => Math.hypot(a.x - t.x, a.y - t.y) - Math.hypot(b.x - t.x, b.y - t.y))].slice(0, n);
     for (const e of list) { damage(e, st.dmg * (sp === 'a' ? 1.6 : 1), { strip: true }); if (e.gone) continue; if (d.level >= 3) e.bleed = 3; if (sp === 'a') e.perm = Math.min(6, (e.perm || 0) + 2); fxSlash(e.x, e.y, 0xf2e6c8); }
     sfx('claw'); return;
   }
@@ -3044,17 +3111,17 @@ function updateShot(s, dt) {
 // ---- yetenekler ve çevre
 function castMeteor(x, y) {
   if (hrule().noMeteor) return;
-  G.aiming = false; scene.aimG.clear(); G.meteorT = hasPerk('meteor') ? 30 : 35; updateUI();
+  G.aiming = false; scene.aimG.clear(); G.meteorT = 35 - [0, 5, 8, 10][perkLv('meteor')]; updateUI();
   const r = scene.add.image((x - 80) * U, (y - 160) * U, 'rock').setDepth(9500).setScale(1.4);
   scene.tweens.add({ targets: r, x: x * U, y: y * U, duration: 550 / G.speed, ease: 'Quad.In', onComplete: () => r.destroy() });
   later(0.55, () => { // çarpma oyun zamanıyla (duraklatma/hız uyumlu)
     scene.cameras.main.shake(250, 0.012); sfx('boom'); ring(x, y, 45, 0xff8a3a); ring(x, y, 30, 0xffd34a); burst(x, y, 0xff8a3a, 12);
-    for (const e of [...G.enemies]) if (targetable(e) && Math.hypot(e.x - x, e.y - y) < 45) damage(e, hasPerk('meteor') ? 195 : 150);
+    for (const e of [...G.enemies]) if (targetable(e) && Math.hypot(e.x - x, e.y - y) < 45) damage(e, 150 * (1 + 0.3 * perkLv('meteor')));
   });
 }
 function roar() {
   if (G.roarT > 0 || !G.running || hrule().noRoar) return;
-  G.roarT = hasPerk('roar') ? 40 : 50; sfx('roar'); scene.cameras.main.shake(400, 0.008);
+  G.roarT = 50 - [0, 10, 18, 25][perkLv('roar')]; sfx('roar'); scene.cameras.main.shake(400, 0.008);
   ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('ANNE DİNO KÜKREDİ!');
   for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = back(e, 30); }
   updateUI();
@@ -3438,7 +3505,7 @@ function openSheet() {
       ${gv.length ? `<div class="vs">✓ ${gv.map(eThumb).join('')}</div>` : ''}</div></div>
       ${can ? `<button class="btn hot up" data-up ${G.amber < cost ? 'disabled' : ''}>⬆ 🟠 ${cost}<small>${nextGain(d).split(' · ')[0]}</small></button>`
         : sp ? ['a', 'b'].map((k) => `<button class="btn spec sc ${k} ${pick === k ? 'sel' : ''}" data-spec="${k}" ${G.amber < specCost(d.type) ? 'disabled' : ''}><b>${SPECICON[d.type][k]} ${esc(tt(SPEC[d.type][k].ad))}</b><small>${pick === k ? esc(tt(SPEC[d.type][k].d)) : tt(SPECTAG[k])}</small><em>${pick === k ? tt('Tekrar dokun: al') : '🟠 ' + specCost(d.type)}</em></button>`).join('') : ''}
-      ${d.type === 'compy' ? `<button class="btn sm" data-rally>📍</button>` : ''}<button class="btn sm" data-sell>${EN ? 'Sell' : 'Sat'}<small>+${Math.round(d.spent * 0.7)}</small></button><button class="btn sm" data-close aria-label="Kapat">✕</button>`;
+      ${d.type === 'compy' ? `<button class="btn sm" data-rally>📍</button>` : ''}<button class="btn sm" data-sell>${EN ? 'Sell' : 'Sat'}<small>+${Math.round(d.spent * (hasPerk('sell') ? 0.9 : 0.7))}</small></button><button class="btn sm" data-close aria-label="Kapat">✕</button>`;
   }
 }
 function nextGain(d) { // yükseltmenin sayısal kazancı: "⚔ 8→12 · ⏱ 0,6→0,53 sn"
@@ -3463,7 +3530,7 @@ $('sheet').addEventListener('click', (ev) => {
   if (b.hasAttribute('data-up')) { const c = upCost(d.type, d.level); if (G.amber < c || d.level >= (hrule().maxLv || 3)) return; G.amber -= c; d.spent += c; levelUp(d); openSheet(); drawRange(); }
   if (b.hasAttribute('data-rally')) { G.rallyPick = d; closeSheet(); toast('📍 Yolda, inin menzili içinde bir yere dokun'); G.rallyRange = d; drawRallyRange(d); return; }
   if (b.hasAttribute('data-mode')) { const ks = Object.keys(MODES); d.mode = ks[(ks.indexOf(d.mode) + 1) % ks.length]; openSheet(); }
-  if (b.hasAttribute('data-sell')) { G.amber += Math.round(d.spent * 0.7); killGear(d); d.rig.container.destroy(); G.dinos = G.dinos.filter((q) => q !== d); G.sel.dino = null; poof(d.x, d.y); sfx('coin'); closeSheet(); }
+  if (b.hasAttribute('data-sell')) { G.amber += Math.round(d.spent * (hasPerk('sell') ? 0.9 : 0.7)); killGear(d); d.rig.container.destroy(); G.dinos = G.dinos.filter((q) => q !== d); G.sel.dino = null; poof(d.x, d.y); sfx('coin'); closeSheet(); }
   updateUI();
 });
 // ---- başlangıç menüsü sahnesi: kükreyen T-Rex, üstüne koşan hayvanları savurur
@@ -3571,7 +3638,7 @@ function nextWave() { return G.waves.find((w) => !w.started); }
 $('next').onclick = () => {
   if (!G.running || G.paused) return;
   const n = nextWave(); if (!n) return;
-  const gap = Math.max(0, n.start - G.time), bonus = Math.ceil(gap) * 2;
+  const gap = Math.max(0, n.start - G.time), bonus = Math.ceil(gap) * 2 * (hasPerk('faststart') ? 2 : 1);
   if (gap > 0) { for (const w of G.waves) if (!w.started) w.start -= gap;
     if (bonus && G.time > 9) { G.amber += bonus; popText(LV.nest.x - 40, LV.nest.y - 60, `Erken çağrı +${bonus} 🟠`, '#ffd34a', 24); } }
   step(0);
@@ -3593,7 +3660,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 06:54";
+const BUILD = "2026-12-09 07:09";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -3681,8 +3748,9 @@ $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-titl
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
-$('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), own = perks();
-  if (own.has(p.k) || starsLeft() < p.c) return; own.add(p.k); store.set('dd-perks', [...own].join(',')); sfx('up'); renderCamp(); });
+$('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), lv = perkLv(p.k), nx = p.t[lv];
+  if (!nx || starsLeft() < nx[1]) return; const m = new Map(perkMap()); m.set(p.k, lv + 1); store.set('dd-perks', [...m].map(([k, l]) => k + ':' + l).join(',')); sfx('up'); renderCamp(); });
+$('camptabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return; campTab = b.dataset.tab; renderCamp(); });
 // yeni dino tanıtımı: bu bölümde ilk kez görülen dinolar
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
@@ -3699,7 +3767,7 @@ function startLevel(id) {
   ['ov-title', 'ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open')); document.body.classList.remove('menu');
   if (G) closeSheet();
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
-  if (hasPerk('amber')) G.amber += 40;
+  G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
     $('b-meteor').classList.toggle('ban', !!hr.noMeteor); $('b-roar').classList.toggle('ban', !!hr.noRoar); $('b-hero').style.display = hr.noHero ? 'none' : ''; }
   setTimeout(() => { updateUI(); showHint(); toast(MODE === 'hero' && HRULE[LV.id] ? '🛡️ ' + ruleText(HRULE[LV.id]) : LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
