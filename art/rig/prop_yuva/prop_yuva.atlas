@@ -1,11 +1,11 @@
 prop_yuva.png
-size:1024,296
+size:1024,394
 filter:Linear,Linear
 shadow
-bounds:390,156,404,64
+bounds:422,238,436,64
 nest_back
-bounds:0,156,388,140
+bounds:0,238,420,156
 eggs
-bounds:0,0,244,154
+bounds:0,0,350,236
 nest_front
-bounds:246,0,416,152
+bounds:352,0,484,172

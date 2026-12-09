@@ -148,10 +148,10 @@ body.menu #ui{visibility:hidden}
 .camp-bar{width:min(80%,calc(var(--k)*600px));height:calc(var(--k)*16px);min-height:8px;background:#0006;border:3px solid #2a1a12;border-radius:99px;overflow:hidden}
 .camp-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd34a,#ff8a2a);border-radius:99px;transition:width .4s}
 #camp-sub{margin:0;font-weight:800;color:#d8e0ff;font-size:.9em}
-.camp .perk{background:linear-gradient(180deg,#fffaf0,#f2e2bc);color:var(--ink);position:relative;overflow:hidden;width:calc(var(--k)*196px);min-width:96px;padding:calc(var(--k)*10px) calc(var(--k)*8px);font-size:.82em}
-.camp .perks{flex-wrap:nowrap;gap:calc(var(--k)*10px)}.portrait .camp .perks{flex-wrap:wrap}
+.camp .perk{background:linear-gradient(180deg,#fffaf0,#f2e2bc);color:var(--ink);position:relative;overflow:hidden;width:calc(var(--k)*170px);min-width:96px;line-height:1.05;gap:2px;padding:calc(var(--k)*10px) calc(var(--k)*8px);font-size:.82em}
+.camp .perks{display:block;max-height:62vh;font-size:.85em;overflow-y:auto;margin:calc(var(--k)*8px) 0;padding:0 calc(var(--k)*6px)}.camp .psec h3{margin:calc(var(--k)*10px) 0 calc(var(--k)*6px);color:#ffd34a;text-align:left;font-size:1.05em;border-bottom:2px solid #ffd34a55;padding-bottom:2px}.camp .pgrid{display:flex;flex-wrap:wrap;gap:calc(var(--k)*10px);justify-content:center}
 .camp h1{font-size:2em}.camptabs{display:flex;gap:calc(var(--k)*10px);justify-content:center;margin-top:calc(var(--k)*8px)}.camptabs .btn{min-height:0;padding:.25em 1em;font-size:.85em}
-.camp .pips{display:flex;gap:4px;justify-content:center}.camp .pips i{width:.7em;height:.7em;border-radius:50%;border:2px solid #2a1a12;background:#fffaf0}.camp .pips i.on{background:#ffb43a}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
+.camp .pips{display:flex;gap:4px;justify-content:center}.camp .pips i{width:.8em;height:.8em;border-radius:50%;border:2px solid #2a1a12;background:#d8cdb4}.camp .pips i.on{background:#ff8a1a;box-shadow:0 0 0 2px #ffd34a}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
 .camp .perk .i{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#ffb43a);border:3px solid var(--ink);font-size:1.6em}
 .camp .perk .c{background:#2a1a12;color:#ffd34a;border-radius:99px;padding:.05em .7em;margin-top:.2em}
 .camp .perk.own{background:linear-gradient(180deg,#e9fbd8,#b9e89a)}.camp .perk.own .i{background:radial-gradient(circle at 35% 30%,#efffd8,#7cc84a)}
@@ -273,7 +273,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
   </div></div>
   <div class="ov" id="ov-camp"><div class="panel camp"><h1>⭐ Dino Kampı</h1>
     <div class="camp-stars"><div class="big" id="camp-left">0 ⭐</div><div class="camp-bar"><i id="camp-fill"></i></div><p id="camp-sub"></p></div>
-    <div class="camptabs" id="camptabs"></div><div class="perks" id="perks"></div>
+    <div class="perks" id="perks"></div>
     <div class="endbtns"><button class="btn" id="b-camp-reset">Sıfırla</button><button class="btn hot" id="b-camp-close">Tamam</button></div></div></div>
   <div class="ov" id="ov-newdino"><div class="panel"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
     <div class="endbtns"><button class="btn hot" id="b-newdino">Hadi başlayalım ▶</button></div></div></div>
@@ -1132,10 +1132,10 @@ function renderCamp() {
   const total = totalStars(), max = LEVELS.length * 3, sh = heroShields();
   $('camp-left').textContent = `${left} ⭐`; $('camp-fill').style.width = Math.round(total / max * 100) + '%';
   $('camp-sub').textContent = (LANG === 'en' ? `Stars to spend · ${total}/${max} earned in Story` : `Harcanabilir yıldız · Hikâye'de ${total}/${max} kazanıldı`) + (sh ? (LANG === 'en' ? ` · 🛡️ ${sh} × ${SHIELD_STARS} ⭐` : ` · 🛡️ ${sh} × ${SHIELD_STARS} ⭐`) : '');
-  $('camptabs').innerHTML = PGROUPS.map(([g, n]) => `<button class="btn ${campTab === g ? 'hot' : ''}" data-tab="${g}">${esc(tt(n))}</button>`).join('');
-  $('perks').innerHTML = PERKS.filter((p) => p.g === campTab).map((p) => { const lv = perkLv(p.k), max = p.t.length, nx = p.t[lv], full = lv >= max;
+  const card = (p) => { const lv = perkLv(p.k), max = p.t.length, nx = p.t[lv], full = lv >= max;
     const pips = max > 1 ? `<span class="pips">${p.t.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>` : '';
-    return `<button class="btn perk ${full ? 'own' : left < nx[1] ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b>${pips}<span>${esc(tt((full ? p.t[max - 1] : nx)[0]))}</span><span class="c">${full ? (LANG === 'en' ? 'MAX' : 'TAM') : nx[1] + ' ⭐'}</span></button>`; }).join('');
+    return `<button class="btn perk ${full ? 'own' : left < nx[1] ? 'no' : ''}" data-perk="${p.k}"><span class="i">${p.i}</span><b>${esc(tt(p.ad))}</b>${pips}<span>${esc(tt((full ? p.t[max - 1] : nx)[0]))}</span><span class="c">${full ? (LANG === 'en' ? 'MAX' : 'TAM') : nx[1] + ' ⭐'}</span></button>`; };
+  $('perks').innerHTML = PGROUPS.map(([g, n]) => `<div class="psec"><h3>${esc(tt(n))}</h3><div class="pgrid">${PERKS.filter((p) => p.g === g).map(card).join('')}</div></div>`).join('');
 }
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 
@@ -1211,7 +1211,7 @@ class Play extends Phaser.Scene {
       m.fillStyle(0x2b5fd9).lineStyle(4, 0x2a1a12).fillRoundedRect(x * U - 18, y * U - 18, 36, 36, 6).strokeRoundedRect(x * U - 18, y * U - 18, 36, 36, 6);
       this.add.text(x * U, y * U, 'M', TXT(26)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#2b5fd9', 0);
     }
-    this.nest = new DinoRig.PhaserRig(this, LV.nest.x * U, LV.nest.y * U, RIGDATA.prop_yuva, tex('prop_yuva'), ATL.prop_yuva, 0.42).play('idle');
+    this.nest = new DinoRig.PhaserRig(this, LV.nest.x * U, LV.nest.y * U, RIGDATA.prop_yuva, tex('prop_yuva'), ATL.prop_yuva, 0.5).play('idle');
     this.nest.container.setDepth(LV.nest.y * U);
     { // yuva işareti: altında nabız gibi atan halka, üstünde yumurta sayısı; bölüm başında "koru" oku
       const nx = LV.nest.x * U, ny = LV.nest.y * U;
@@ -3035,7 +3035,6 @@ $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
 $('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), lv = perkLv(p.k), nx = p.t[lv];
   if (!nx || starsLeft() < nx[1]) return; const m = new Map(perkMap()); m.set(p.k, lv + 1); store.set('dd-perks', [...m].map(([k, l]) => k + ':' + l).join(',')); sfx('up'); renderCamp(); });
-$('camptabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return; campTab = b.dataset.tab; renderCamp(); });
 // yeni dino tanıtımı: bu bölümde ilk kez görülen dinolar
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
