@@ -165,6 +165,11 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 #fb-msg{min-height:1.2em;font-weight:800;margin:.4em 0}.fbl{max-width:calc(var(--k)*1000px)!important;max-height:90vh;display:flex;flex-direction:column}#fbl-list{overflow:auto;text-align:left;font-size:.75em;display:flex;flex-direction:column;gap:8px;min-height:60px}
 .fbi{display:flex;gap:10px;background:#fff4dc;border:3px solid #2a1a12;border-radius:10px;padding:6px}.fbi img{width:150px;flex:none;border-radius:6px;border:2px solid #2a1a12;cursor:zoom-in}.fbi img.big{width:min(70vw,640px)}.fbi b{display:block}.fbi small{opacity:.7;display:block}
 .portrait .fbrow{flex-direction:column}.portrait .fbshot{width:100%}
+#boot{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#3b6630,#1c2a18 75%);display:grid;place-items:center;transition:opacity .45s}#boot.go{opacity:0;pointer-events:none}
+#boot .bt{text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;line-height:.9}#boot .bt1{font-size:min(16vw,110px);color:#ffd34a;text-shadow:0 6px 0 #2a1a12}#boot .bt2{font-size:min(9vw,62px);color:#7cd04a;text-shadow:0 5px 0 #2a1a12}
+#boot .begg{font-size:min(12vw,64px);margin:.25em 0 .15em;animation:bwob 0.9s ease-in-out infinite}@keyframes bwob{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+#boot .bbar{width:min(60vw,320px);height:16px;margin:0 auto;border:4px solid #2a1a12;border-radius:12px;background:#fffaf0;overflow:hidden}#boot .bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb43a,#ffd34a);transition:width .2s}
+#boot .btx{color:#fffaf0;font-size:min(4.5vw,22px);margin-top:.5em}
 .btn.soon{opacity:.62;filter:saturate(.5);position:relative}.soonb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#f2b630;color:#3a2600;font-size:.62em;font-weight:800;vertical-align:middle;letter-spacing:.3px}
 #ov-title{background:linear-gradient(90deg,#1c2a18f0 0,#1c2a18c0 34%,#1c2a1830 58%,transparent 75%);place-items:center start;padding-left:calc(var(--k)*70px)}
 .tpanel{display:flex;flex-direction:column;align-items:stretch;gap:max(4px,calc(var(--k)*10px));width:max(190px,calc(var(--k)*430px));text-align:center}
@@ -236,6 +241,10 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
 </style>
 </head>
 <body class="menu">
+<div id="boot"><div class="bt"><div class="bt1">DINO</div><div class="bt2">DEFENCE</div>
+  <div class="begg">🥚</div><div class="bbar"><i id="bootfill"></i></div><div class="btx" id="boottx">Yükleniyor…</div></div></div>
+<script>(function(){var en=/[?&]lang=en/.test(location.search)||(function(){try{var l=localStorage.getItem('dd-lang');return l?l==='en':!/^tr/i.test(navigator.language||'tr')}catch(e){return false}})();if(en)document.getElementById('boottx').textContent='Loading…';
+var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(function(){p+=(92-p)*0.06;f.style.width=p+'%'},60);})();</script>
 <div id="stage">
   <div id="game"></div>
   <div id="vig"></div>
@@ -1946,6 +1955,9 @@ function levelChars(L) { // bölümde kullanılabilecek karakter atlasları: tü
   for (const t of ['tavuk', 'kuzu', 'koyun', 'dana', 'hindi', 'bizon', 'horoz', 'antilop']) add(t); // devhoroz/rodeo çağrıları ve menü sahnesi
   return out;
 }
+function bootDone() { const b = $('boot'); if (!b || b.classList.contains('go')) return; clearInterval(window.__bootT); $('bootfill').style.width = '100%';
+  setTimeout(() => { b.classList.add('go'); setTimeout(() => b.remove(), 500); }, 180); }
+setTimeout(bootDone, 6000); // her ihtimale karşı
 class Play extends Phaser.Scene {
   constructor() { super('play'); }
   preload() { // yalnız bu bölümün gördüğü görseller (hepsini birden çözmek açılışta takılmaya yol açıyordu); yüklenmiş olanlar atlanır
@@ -2045,7 +2057,7 @@ class Play extends Phaser.Scene {
     this.nest.update(delta / 1000);
     if (this.menu && !Play.warm) { // ilk karelerde tarayıcı resimleri çözüp ekran kartına yüklerken takılır: akış düzelene (en çok 2 sn) kadar sahne hareketsiz durur
       this.warmT += delta; this.warmN = delta < 34 ? this.warmN + 1 : 0;
-      if ((this.warmN >= 10 && this.warmT > 500) || this.warmT > 2000) Play.warm = 1;
+      if ((this.warmN >= 10 && this.warmT > 500) || this.warmT > 2500) { Play.warm = 1; bootDone(); }
       return;
     }
     if (this.menu) this.menu(Math.min(delta, 50) / 1000);
@@ -3764,7 +3776,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 09:12";
+const BUILD = "2026-12-09 09:20";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -4088,6 +4100,7 @@ if (YT) $('b-lang').style.display = 'none'; // Playables'ta dil YouTube ayarınd
 $('b-lang').onclick = () => { store.set('dd-lang', LANG === 'en' ? 'tr' : 'en'); setTimeout(() => location.reload(), 400); };
 const langPick = () => YT ? YT.system.getLanguage().catch(() => 'tr') : store.get('dd-lang') || navigator.language || 'tr'; // Playables: dil her açılışta YouTube'dan alınır, buluta kaydedilmez (kural)
 if (!YT) setLang(/^tr/i.test(langPick()) ? 'tr' : 'en');
+if ($('boottx')) $('boottx').textContent = LANG === 'en' ? 'Loading…' : 'Yükleniyor…';
 FS.ui();
 if (document.fonts) document.fonts.load('800 30px "Baloo 2"').catch(() => {}); // haritadaki yazılar ilk karede de doğru yazı tipiyle çizilsin
 store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await langPick()) ? 'tr' : 'en'); FS.ui(); }); // bölüm listesi açılınca çizilir; Playables kaydı ve dili gelince yenile
