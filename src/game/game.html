@@ -1267,7 +1267,7 @@ class Play extends Phaser.Scene {
     this.stormG = LV.storm ? this.add.graphics().setDepth(9300) : null;
     this.floodR = LV.flood ? this.add.rectangle(-MARG * U, 0, WMAX, H, 0x3f8fa8, 0).setOrigin(0).setDepth(5) : null;
     this.menu = G.running ? null : menuShow(this); // başlangıç menüsünün arka planı
-    if (this.menu && !Play.warm) { this.cameras.main.setAlpha(0.002); this.warmN = 0; this.warmT = 0; } // ilk açılış: tarayıcı oturana kadar sahne gizli
+    if (this.menu && !Play.warm) { this.warmN = 0; this.warmT = 0; } // ilk açılış: sahne görünür ama tarayıcı oturana kadar hareketsiz
     this.input.removeAllListeners();
     this.input.on('pointerdown', onTap);
     this.input.on('pointermove', (p) => { if (G.aiming) drawAim(p.worldX / U, p.worldY / U); });
@@ -1275,9 +1275,9 @@ class Play extends Phaser.Scene {
   }
   update(time, delta) {
     this.nest.update(delta / 1000);
-    if (this.menu && !Play.warm) { // ilk karelerde tarayıcı resimleri çözüp yerleştirirken takılır: akış düzelene (ya da 2,5 sn) kadar bekle, sonra yumuşakça göster
+    if (this.menu && !Play.warm) { // ilk karelerde tarayıcı resimleri çözüp ekran kartına yüklerken takılır: akış düzelene (en çok 2 sn) kadar sahne hareketsiz durur
       this.warmT += delta; this.warmN = delta < 34 ? this.warmN + 1 : 0;
-      if ((this.warmN >= 20 && this.warmT > 1200) || this.warmT > 3000) { Play.warm = 1; this.tweens.add({ targets: this.cameras.main, alpha: 1, duration: 450 }); }
+      if ((this.warmN >= 10 && this.warmT > 500) || this.warmT > 2000) Play.warm = 1;
       return;
     }
     if (this.menu) this.menu(Math.min(delta, 50) / 1000);
@@ -2875,9 +2875,11 @@ function menuShow(S) {
   const rex = new DinoRig.PhaserRig(S, tx, ty, RIGDATA.dino_trex, tex('dino_trex'), ATL.dino_trex, 1.05).play('idle');
   rex.container.setDepth(ty); rex.on('complete', (n) => { if (n === 'attack') rex.play('idle', true); });
   const KINDS = ['tavuk', 'koyun', 'dana', 'kuzu', 'hindi', 'bizon', 'horoz', 'antilop'], mobs = [];
+  let warmers = KINDS.map((k) => { const key = 'enemy_' + k, r = new DinoRig.PhaserRig(S, tx, ty, RIGDATA[key], tex(key), ATL[key], 0.3).play('walk'); r.container.setAlpha(0.003).setDepth(1); return r; }); // ilk çizim maliyeti görünmezken ödensin
   let t = 0, next = 0.3, roarT = 4;
   return (dt) => {
     t += dt; next -= dt; roarT -= dt; rex.update(dt);
+    if (warmers) { warmers.forEach((r) => r.container.destroy()); warmers = null; }
     if (roarT <= 0) { roarT = 7 + Math.random() * 4; rex.play('attack', false); S.cameras.main.shake(200, 0.004); }
     if (next <= 0 && mobs.length < 7) {
       next = 0.7 + Math.random() * 0.9; const k = KINDS[Math.floor(Math.random() * KINDS.length)], key = 'enemy_' + k, sc = ESCALE[k] * 1.5;
