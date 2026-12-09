@@ -153,7 +153,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .gcard{background:#fff4dc;border:3px solid #2a1a12;border-radius:12px;padding:6px 8px;font-size:.7em;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .gcard .gh{display:flex;align-items:center;gap:8px}.gcard .gh img{height:calc(var(--k)*52px);width:auto;flex:none}.gcard .gh b{font-size:1.25em;display:block}.gcard .gh small{opacity:.75;font-weight:700}
 .gcard .gl{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-weight:800}.gcard .gl img{height:calc(var(--k)*26px);width:auto}.gcard .gl .em{font-size:1.3em}
-.gcard .gx{display:none;border-top:2px dashed #2a1a1233;padding-top:4px}.gcard.open .gx{display:block}.gcard.open{grid-column:span 2;background:#fffaf0}
+.gcard .gx{display:none;border-top:2px dashed #2a1a1233;padding-top:4px}.gcard.open .gx{display:block}.gcard.open{grid-column:1/-1;background:#fffaf0}
+.lvt{width:100%;border-collapse:collapse;margin-top:4px;font-size:.95em}.lvt th{text-align:left;font-size:.85em;opacity:.7;border-bottom:2px solid #2a1a1233}.lvt td{padding:2px 4px;border-bottom:1px solid #2a1a121f;vertical-align:top;white-space:nowrap}.lvt td:last-child{white-space:normal;min-width:10em}
 .gcard.lock{filter:grayscale(1);opacity:.55;cursor:default}.gcard.lock img{filter:brightness(0)}.gcard .tg{display:inline-block;background:#fffaf0;border:2px solid #2a1a12;border-radius:8px;padding:0 5px;margin:1px 2px 1px 0;font-weight:800}
 .portrait .gcard.open{grid-column:auto}
 .about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
@@ -3743,7 +3744,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 07:48";
+const BUILD = "2026-12-09 07:56";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -3846,6 +3847,15 @@ function firstLevels() { // her dino ve hayvanın ilk göründüğü bölüm
   for (const L of LEVELS) { for (const k of L.dinos) if (!(k in dl)) dl[k] = L.id; for (const w of L.waves) for (const g of w.groups) add(g[0], L.id); if (L.waves.some((w) => w.groups.some((g) => g[0] === 'rodeo'))) add('kuzu', L.id); }
   return { dl, el };
 }
+function lvTable(k) { // Rehber: seviye seviye vuruş, hız, güç, menzil ve kazanılan etki
+  const EN = LANG === 'en', d = DINOS[k], f1 = (x) => String(x).replace('.', EN ? '.' : ',');
+  const row = (lv, spec, txt) => { if (k === 'compy') return `<tr><td>${lv}${spec ? (spec === 'a' ? '🎯' : '👥') : ''}</td><td>❤️ ${Math.round(compyHp(lv, spec))}</td><td>⚔ ${Math.round(compyDmg(lv))}</td><td colspan="3"></td><td>${esc(txt)}</td></tr>`;
+    const st = dstats({ type: k, slot: { rangeMul: 1 }, level: lv, spec }, lv);
+    return `<tr><td>${lv}${spec ? (spec === 'a' ? '🎯' : '👥') : ''}</td><td>⚔ ${Math.round(st.dmg)}</td><td>⏱ ${f1(st.rate)}</td><td>💪 ${Math.round(st.dmg / st.rate)}</td><td>📏 ${Math.round(st.range)}</td><td>${st.aoe ? '🌀 ' + Math.round(st.aoe) : ''}</td><td>${esc(txt)}</td></tr>`; };
+  const sp = SPEC[k], rows = [row(1, '', d.ozel), row(2, '', d.yukseltme[0]), row(3, '', d.yukseltme[1])];
+  if (sp) rows.push(row(4, 'a', tt(sp.a.ad) + ': ' + tt(sp.a.d)), row(4, 'b', tt(sp.b.ad) + ': ' + tt(sp.b.d)));
+  return `<table class="lvt"><tr><th>${EN ? 'Lv' : 'Sv'}</th><th>${EN ? 'Hit' : 'Vuruş'}</th><th>${EN ? 'Every' : 'Aralık'}</th><th>${EN ? 'Power/s' : 'Güç/sn'}</th><th>${EN ? 'Range' : 'Menzil'}</th><th></th><th>${EN ? 'Effect' : 'Etki'}</th></tr>${rows.join('')}</table>`;
+}
 function enAbility(t, d) { return INTRO[t] || d.ozel || ''; }
 function renderGuide() {
   const EN = LANG === 'en', { dl, el } = firstLevels(), sd = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), se = new Set((store.get('dd-seen-en') || '').split(',').filter(Boolean));
@@ -3859,8 +3869,7 @@ function renderGuide() {
     return `<div class="gcard" data-g="d"><div class="gh"><img alt="" src="${ASSETS.thumbs['dino_' + k]}"><div><b>${esc(k === 'pachy' ? 'Pachy' : d.ad)}</b><small>🟠 ${d.maliyet} · ${lvTxt(dl[k])}</small></div></div>
       <div>${(TRAITS[k] || []).map((x) => `<span class="tg">${esc(tt(x))}</span>`).join('')}</div>
       ${good.length ? `<div class="gl">✓ ${good.slice(0, 8).map((t) => enImg(t)).join('')}${good.length > 8 ? `<small>+${good.length - 8}</small>` : ''}</div>` : ''}
-      <div class="gx"><div>${esc(d.rol)}</div><div style="opacity:.85">${esc(d.ozel)}</div>
-        <div>⬆ ${d.yukseltme.map((x) => esc(x)).join(' · ')}</div>${sp ? `<div>4 → 🎯 <b>${esc(tt(sp.a.ad))}</b>: ${esc(tt(sp.a.d))}<br>4 → 👥 <b>${esc(tt(sp.b.ad))}</b>: ${esc(tt(sp.b.d))}</div>` : ''}</div></div>`; }).join('');
+      <div class="gx"><div><b>${esc(d.rol)}</b></div>${lvTable(k)}</div></div>`; }).join('');
   const ens = Object.keys(el).sort((a, b) => el[a] - el[b] || (ENEM[a].boss ? 1 : 0) - (ENEM[b].boss ? 1 : 0));
   const eCards = ens.map((t) => { const d = ENEM[t], open = ALLOPEN || se.has(t);
     if (!open) return `<div class="gcard lock"><div class="gh">${d.raft ? '<span class="em" style="font-size:2em">❓</span>' : enImg(t)}<div><b>❓</b><small>${lvTxt(el[t])}</small></div></div></div>`;
