@@ -2,6 +2,37 @@
 <html lang="tr">
 <head>
 <script src="https://www.youtube.com/game_api/v1"></script>
+<!--
+Dino Defence. Görseller, müzik ve sesler bu projede üretilmiştir (müzik ve efektler kodla sentezlenir).
+
+Üçüncü taraf yazılım ve yazı tipi:
+
+* Phaser 3.90.0 (https://phaser.io)
+The MIT License (MIT)
+
+Copyright (c) 2024 Richard Davey, Phaser Studio Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+* Baloo 2 yazı tipi — Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2).
+  SIL Open Font License, Version 1.1 — https://openfontlicense.org
+-->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1c2a18">
@@ -2710,6 +2741,16 @@ const THEMES = {
   8: { bpm: 88, root: 57, scale: DOR, prog: [0, 6, 3, 0], lead: 'flute', bass: 'triangle', drums: 'soft', seed: 88 },
   9: { bpm: 102, root: 57, scale: MIN, prog: [0, 6, 5, 4], lead: 'pluck', bass: 'triangle', drums: 'march', seed: 99 },
   10: { bpm: 108, root: 60, scale: LYD, prog: [0, 1, 5, 4], lead: 'synth', bass: 'saw', drums: 'synth', seed: 1010 },
+  11: { bpm: 90, root: 57, scale: HICAZ, prog: [0, 1, 0, 6], lead: 'pluck', bass: 'triangle', drums: 'davul', seed: 1111 }, // çöl
+  12: { bpm: 96, root: 62, scale: MAJ, prog: [0, 3, 1, 4], lead: 'harp', bass: 'triangle', drums: 'soft', seed: 1212 }, // kanallar
+  13: { bpm: 98, root: 60, scale: DOR, prog: [0, 3, 6, 4], lead: 'flute', bass: 'triangle', drums: 'soft', seed: 1313 }, // balon vadisi
+  14: { bpm: 116, root: 58, scale: MIN, prog: [0, 5, 6, 4], lead: 'brass', bass: 'saw', drums: 'rock', seed: 1414 }, // liman şehri
+  15: { bpm: 106, root: 63, scale: DOR, prog: [0, 6, 3, 4], lead: 'marimba', bass: 'triangle', drums: 'tribal', seed: 1515 }, // yağmur ormanı
+  16: { bpm: 86, root: 59, scale: MIN, prog: [0, 5, 3, 6], lead: 'steel', bass: 'triangle', drums: 'soft', seed: 1616 }, // buzul
+  17: { bpm: 100, root: 61, scale: LYD, prog: [0, 4, 1, 5], lead: 'marimba', bass: 'triangle', drums: 'tribal', seed: 1717 }, // mantar ormanı
+  18: { bpm: 110, root: 65, scale: MAJ, prog: [0, 4, 3, 5], lead: 'flute', bass: 'triangle', drums: 'soft', seed: 1818 }, // yüzen adalar
+  19: { bpm: 92, root: 56, scale: MIN, prog: [0, 2, 5, 4], lead: 'steel', bass: 'saw', drums: 'synth', seed: 1919 }, // kristal mağara
+  20: { bpm: 120, root: 57, scale: HICAZ, prog: [0, 1, 4, 0], lead: 'brass', bass: 'saw', drums: 'march', seed: 2020 }, // ateş dağı finali
 };
 let MUS = null, musT = 0, musStep = 0, musTheme = null, musMotif = null;
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -3660,7 +3701,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 07:13";
+const BUILD = "2026-12-09 07:35";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
