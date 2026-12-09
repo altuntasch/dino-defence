@@ -545,7 +545,8 @@ const EN_DICT = {
   "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓.",
   "Kamp": "Camp",
   "Görüş": "Feedback",
-  "Büyüt": "Full"
+  "Büyüt": "Full",
+  "Bilgi": "About"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

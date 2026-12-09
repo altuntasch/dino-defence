@@ -77,7 +77,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .info h3{margin:0;font-size:1.3em;line-height:1}
 .info .row{display:flex;gap:calc(var(--k)*10px);flex-wrap:wrap}
 .info .btn{min-height:calc(var(--k)*72px);font-size:1em;white-space:nowrap}
-#toast{position:absolute;left:50%;top:calc(var(--k)*120px);transform:translateX(-50%);padding:calc(var(--k)*10px) calc(var(--k)*26px);max-width:70%;text-align:center;
+#toast{position:absolute;left:50%;top:calc(var(--k)*120px);transform:translateX(-50%);padding:max(6px,calc(var(--k)*10px)) max(12px,calc(var(--k)*26px));max-width:70%;text-align:center;font-size:max(13px,calc(var(--k)*24px));
  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;line-height:1.15}
 #toast.show{pointer-events:auto;cursor:pointer;opacity:1;transform:translateX(-50%) translateY(calc(var(--k)*6px))}
 #banner{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:3em;font-weight:800;color:var(--cream);pointer-events:none;
@@ -148,7 +148,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 @keyframes logoin{0%{transform:scale(.5) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
 .tag{margin:0 0 calc(var(--k)*4px);color:var(--cream);font-weight:800;font-size:max(10px,calc(var(--k)*21px));text-shadow:0 2px 0 #2a1a12;white-space:nowrap}
 .tpanel .big{font-size:max(15px,calc(var(--k)*34px));min-height:max(32px,calc(var(--k)*72px));justify-content:center}
-.trow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--k)*8px)}.trow .btn{flex-direction:column;gap:2px;line-height:1;padding:.25em .1em!important}.trow .btn i{font-style:normal;font-size:1.25em}.trow .btn span{font-size:.55em;white-space:nowrap}.trow .btn{flex:1;min-width:0;font-size:max(11px,calc(var(--k)*22px));min-height:max(28px,calc(var(--k)*62px));padding:0 .4em}
+.trow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--k)*8px)}.trow .btn{flex-direction:column;justify-content:center;gap:max(2px,calc(var(--k)*4px));line-height:1;padding:max(4px,calc(var(--k)*8px)) 0!important;min-width:0;min-height:max(44px,calc(var(--k)*84px))}.trow .btn i{font-style:normal;font-size:max(18px,calc(var(--k)*32px));line-height:1}.trow .btn span{font-size:max(7.5px,calc(var(--k)*12.5px));letter-spacing:-.02em;white-space:nowrap;font-weight:800;overflow:hidden;text-overflow:clip;max-width:100%}.trow{gap:max(4px,calc(var(--k)*6px))!important}.trow .btn{flex:1;min-width:0;font-size:max(11px,calc(var(--k)*22px));min-height:max(28px,calc(var(--k)*62px));padding:0 .4em}
 .lvhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.lvhead .btn{justify-self:start;min-width:0;font-size:.9em;min-height:max(26px,calc(var(--k)*58px))}
 .lv .badge{font-weight:800;color:#b07a10}
 .portrait #ov-title{place-items:stretch center;padding:calc(var(--k)*50px) 0;background:linear-gradient(0deg,#1c2a18e0 0,#1c2a1880 30%,transparent 50%)}
@@ -178,6 +178,14 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
  border:calc(var(--k)*4px) solid var(--ink);background:#fff7e2;font-size:.9em;line-height:1.15;gap:.25em;box-sizing:border-box}
 .perk.own{background:#e2f5d0}.perk.no{opacity:.55}.perk b{font-size:1.15em}.perk .i{font-size:2.2em;line-height:1}.perk img{height:calc(var(--k)*90px);min-height:44px;width:auto;transform:scaleX(-1)}
 .perk .c{font-weight:800;color:#b07a10}
+.nd{max-width:min(96vw,calc(var(--k)*1180px))!important;max-height:94vh;display:flex;flex-direction:column;padding:max(8px,calc(var(--k)*16px))!important}.nd h1{margin:0 0 .2em;font-size:max(18px,calc(var(--k)*44px))}
+.nd .perks{margin:0;flex-wrap:nowrap;gap:max(6px,calc(var(--k)*12px));overflow-y:auto;min-height:0}
+.nd .perk{width:auto;flex:1 1 0;max-width:calc(var(--k)*360px);min-width:0;font-size:max(11px,calc(var(--k)*20px));padding:max(6px,calc(var(--k)*12px));gap:.15em}
+.nd .perk img{height:max(40px,calc(var(--k)*90px));min-height:0}.nd .perk b{font-size:1.2em}.nd .perk .r{font-weight:800}.nd .perk .o{opacity:.8;font-size:.9em}
+.nd .perk .vs{font-size:.85em}.nd .perk .vs img{height:max(22px,calc(var(--k)*40px))!important;transform:none}
+.nd .endbtns{margin-top:max(6px,calc(var(--k)*12px))}.nd .endbtns .btn{min-height:0;padding:.35em 2em}
+.portrait .nd .perks{flex-direction:column;flex-wrap:nowrap}.portrait .nd .perk{max-width:none;flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+.portrait .nd .perk img{grid-row:span 4}
 #einfo{position:absolute;left:50%;top:calc(var(--k)*110px);transform:translateX(-50%);display:none;align-items:center;gap:calc(var(--k)*14px);padding:calc(var(--k)*8px) calc(var(--k)*20px);font-size:.8em;line-height:1.15;z-index:3;pointer-events:none}
 #einfo.show{display:flex}#einfo .th{height:calc(var(--k)*76px);transform:scaleX(-1)}#einfo .hp{display:block;width:calc(var(--k)*200px);height:calc(var(--k)*12px);background:#2a1a12;border-radius:6px;overflow:hidden;margin:.2em 0}
 #einfo .hp i{display:block;height:100%;background:#7cd04a}#einfo .ct img{height:calc(var(--k)*44px);vertical-align:middle;transform:scaleX(-1)}#einfo small{opacity:.85}
@@ -279,7 +287,7 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
     <button class="btn big" data-mode="hero">🛡️ Kahramanlık</button>
     <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
     <div id="soonnote"></div>
-    <div class="trow"><button class="btn" id="b-camp"><i>⭐</i><span>Kamp</span></button><button class="btn" id="b-guide"><i>📖</i><span>Rehber</span></button><button class="btn" id="b-fb-t"><i>💬</i><span>Görüş</span></button><button class="btn" id="b-about"><i>ℹ️</i><span>Hakkında</span></button><button class="btn" id="b-lang"><i>🌐</i><span>English</span></button><button class="btn" id="b-fs2"><i>⛶</i><span>Büyüt</span></button></div>
+    <div class="trow"><button class="btn" id="b-camp"><i>⭐</i><span>Kamp</span></button><button class="btn" id="b-guide"><i>📖</i><span>Rehber</span></button><button class="btn" id="b-fb-t"><i>💬</i><span>Görüş</span></button><button class="btn" id="b-about"><i>ℹ️</i><span>Bilgi</span></button><button class="btn" id="b-lang"><i>🌐</i><span>English</span></button><button class="btn" id="b-fs2"><i>⛶</i><span>Büyüt</span></button></div>
     <button class="btn" id="b-fb-list" style="display:none">📋 Geri bildirimler</button>
     <p class="landnote" id="landnote"><span class="rot">📱</span> En iyi deneyim için telefonu yatay tut</p>
     <p class="fsnote" id="fsnote"></p>
@@ -294,7 +302,7 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
     <div class="camp-stars"><div class="big" id="camp-left">0 ⭐</div><div class="camp-bar"><i id="camp-fill"></i></div><p id="camp-sub"></p></div>
     <div class="perks" id="perks"></div>
     <div class="endbtns"><button class="btn" id="b-camp-reset">Sıfırla</button><button class="btn hot" id="b-camp-close">Tamam</button></div></div></div>
-  <div class="ov" id="ov-newdino"><div class="panel"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
+  <div class="ov" id="ov-newdino"><div class="panel nd"><h1>Yeni dino!</h1><div class="perks" id="newdinos"></div>
     <div class="endbtns"><button class="btn hot" id="b-newdino">Hadi başlayalım ▶</button></div></div></div>
   <div class="ov" id="ov-pause"><div class="panel"><h1>Duraklatıldı</h1><p></p>
     <div class="endbtns"><button class="btn hot" id="b-resume">Devam ▶</button><button class="btn" id="b-restart2">Baştan başla</button><button class="btn" id="b-menu2">Level seçimi</button><button class="btn fbb" id="b-fb-p">💬 Geri bildirim</button></div></div></div>
@@ -3161,7 +3169,7 @@ $('perks').addEventListener('click', (ev) => { const b = ev.target.closest('[dat
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
   if (!fresh.length) return false;
-  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t]; return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)}</b><span>${esc(d.rol)}</span><span style="opacity:.8">${esc(d.ozel)}</span>${(() => { const gv = goodVs(t); return gv.length ? `<span class="vs"><b>${tt('Şunlara karşı iyi:')}</b> ${gv.map(eThumb).join('')}</span>` : ''; })()}<span class="c">🟠 ${d.maliyet}</span></div>`; }).join('');
+  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t], gv = goodVs(t).slice(0, 5); return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)} <span class="c">🟠 ${d.maliyet}</span></b><span class="r">${esc(d.rol.split('(')[0].trim())}</span><span class="o">${(TRAITS[t] || []).slice(0, 3).map((x) => esc(tt(x))).join(' · ')}</span>${gv.length ? `<span class="vs">✓ ${gv.map(eThumb).join('')}</span>` : ''}</div>`; }).join('');
   fresh.forEach((t) => seen.add(t)); store.set('dd-seen-dinos', [...seen].join(','));
   G.paused = true; $('ov-newdino').classList.add('open'); return true;
 }
