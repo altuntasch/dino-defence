@@ -542,7 +542,10 @@ const EN_DICT = {
   "Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)": "Baloo 2 typeface — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)",
   "Rehber": "Guide",
   "📖 Rehber": "📖 Guide",
-  "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓."
+  "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓.",
+  "Kamp": "Camp",
+  "Görüş": "Feedback",
+  "Büyüt": "Full"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

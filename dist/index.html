@@ -148,7 +148,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 @keyframes rot{0%,30%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 .portrait .landnote{background:#ffd34a;color:#2a1a12;text-shadow:none;border:3px solid #2a1a12;border-radius:12px;padding:.35em .6em;opacity:1}
 #soonnote{min-height:1.2em;font-size:.8em;font-weight:800;color:#ffd34a;text-align:center;opacity:0;transition:opacity .2s}#soonnote.show{opacity:1;animation:soonfade 3s forwards}@keyframes soonfade{80%{opacity:1}100%{opacity:0}}
-.trow .fbb{flex:none;min-width:calc(var(--k)*70px)}
+
 .guide{max-width:calc(var(--k)*1100px)!important;width:96%}.guide .gnote{margin:0;font-size:.72em;opacity:.75}.guide .gbody{max-height:64vh;overflow-y:auto;text-align:left;padding:0 calc(var(--k)*6px)}
 .guide h3{margin:.7em 0 .35em;color:#b0561a;border-bottom:2px solid #b0561a44;font-size:1em}.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*220px),1fr));gap:calc(var(--k)*8px)}
 .gcard{background:#fff4dc;border:3px solid #2a1a12;border-radius:12px;padding:6px 8px;font-size:.7em;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;gap:3px}
@@ -173,7 +173,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 @keyframes logoin{0%{transform:scale(.5) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
 .tag{margin:0 0 calc(var(--k)*4px);color:var(--cream);font-weight:800;font-size:max(10px,calc(var(--k)*21px));text-shadow:0 2px 0 #2a1a12;white-space:nowrap}
 .tpanel .big{font-size:max(15px,calc(var(--k)*34px));min-height:max(32px,calc(var(--k)*72px));justify-content:center}
-.trow{display:flex;gap:calc(var(--k)*10px);justify-content:center}.trow .btn{flex:1;min-width:0;font-size:max(11px,calc(var(--k)*22px));min-height:max(28px,calc(var(--k)*62px));padding:0 .4em}
+.trow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--k)*8px)}.trow .btn{flex-direction:column;gap:2px;line-height:1;padding:.25em .1em!important}.trow .btn i{font-style:normal;font-size:1.25em}.trow .btn span{font-size:.55em;white-space:nowrap}.trow .btn{flex:1;min-width:0;font-size:max(11px,calc(var(--k)*22px));min-height:max(28px,calc(var(--k)*62px));padding:0 .4em}
 .lvhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.lvhead .btn{justify-self:start;min-width:0;font-size:.9em;min-height:max(26px,calc(var(--k)*58px))}
 .lv .badge{font-weight:800;color:#b07a10}
 .portrait #ov-title{place-items:stretch center;padding:calc(var(--k)*50px) 0;background:linear-gradient(0deg,#1c2a18e0 0,#1c2a1880 30%,transparent 50%)}
@@ -210,7 +210,7 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 #tut .hand{position:absolute;left:0;top:0;font-size:calc(var(--k)*70px);transform:translate(-30%,0);animation:tap 0.9s ease-in-out infinite;filter:drop-shadow(0 3px 0 #2a1a12)}
 #tut .tl{position:absolute;left:0;top:calc(var(--k)*80px);transform:translateX(-50%);white-space:nowrap;padding:calc(var(--k)*6px) calc(var(--k)*16px);font-size:.85em}
 @keyframes tap{0%,100%{transform:translate(-30%,0)}50%{transform:translate(-30%,calc(var(--k)*-16px))}}
-#b-fs2,#b-lang{min-height:max(26px,calc(var(--k)*64px));font-size:.9em;min-width:0;margin-top:max(4px,calc(var(--k)*6px))}
+
 .fsnote{font-size:.62em;margin:.4em 0 0;opacity:.75}
 .stars{font-size:2.6em;letter-spacing:.1em;line-height:1.1}
 .off{filter:grayscale(1) brightness(1.6);opacity:.35}
@@ -300,7 +300,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <button class="btn big" data-mode="hero">🛡️ Kahramanlık</button>
     <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
     <div id="soonnote"></div>
-    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button><button class="btn fbb" id="b-fb-t" aria-label="Geri bildirim">💬</button><button class="btn fbb" id="b-guide" aria-label="Rehber">📖</button><button class="btn fbb" id="b-about" aria-label="Hakkında">ℹ️</button></div>
+    <div class="trow"><button class="btn" id="b-camp"><i>⭐</i><span>Kamp</span></button><button class="btn" id="b-guide"><i>📖</i><span>Rehber</span></button><button class="btn" id="b-fb-t"><i>💬</i><span>Görüş</span></button><button class="btn" id="b-about"><i>ℹ️</i><span>Hakkında</span></button><button class="btn" id="b-lang"><i>🌐</i><span>English</span></button><button class="btn" id="b-fs2"><i>⛶</i><span>Büyüt</span></button></div>
     <button class="btn" id="b-fb-list" style="display:none">📋 Geri bildirimler</button>
     <p class="landnote" id="landnote"><span class="rot">📱</span> En iyi deneyim için telefonu yatay tut</p>
     <p class="fsnote" id="fsnote"></p>
@@ -1189,7 +1189,10 @@ const EN_DICT = {
   "Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)": "Baloo 2 typeface — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)",
   "Rehber": "Guide",
   "📖 Rehber": "📖 Guide",
-  "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓."
+  "Kartlara dokun: ayrıntılar açılır. Henüz karşılaşmadıkların ❓ olarak görünür.": "Tap a card for details. Ones you haven't met yet show as ❓.",
+  "Kamp": "Camp",
+  "Görüş": "Feedback",
+  "Büyüt": "Full"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [
@@ -1829,7 +1832,7 @@ function xlateDom(root) {
 function setLang(l) {
   if (l !== 'en' || LANG === 'en') return; LANG = 'en'; document.documentElement.lang = 'en';
   const seen = new Set(); for (const o of [DINOS, ENEM, INTRO, LEVELS, TK, LINES, MODES]) xlate(o, seen);
-  xlateDom(document.body); $('b-lang').textContent = '🌐 Türkçe';
+  xlateDom(document.body); $('b-lang').querySelector('span').textContent = 'Türkçe';
 }
 // ---- ilerleme: bölümler sırayla açılır (adres çubuğuna ?tum=1 hepsini açar), yıldızla Dino Kampı güçlendirmeleri
 const ALLOPEN = /[?&]tum=1/.test(location.search);
@@ -3745,7 +3748,7 @@ const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 07:56";
+const BUILD = "2026-12-09 07:58";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
