@@ -54,7 +54,7 @@ const EN_DICT = {
   "⭐ Kamp": "⭐ Camp",
   "Çiftlik hayvanları yumurtalara göz dikti!": "Farm animals are after the eggs!", "▶ Hikâye": "▶ Story", "🛡️ Kahramanlık": "🛡️ Heroic", "♾️ Sonsuz": "♾️ Endless",
   "← Menü": "← Menu", "Hikâye": "Story", "Kahramanlık": "Heroic", "Sonsuz": "Endless",
-  "Kazandığın bölümler: hayvanlar %10 daha güçlü ve 2 ek dalga. Başarınca 🛡️ kazanırsın.": "Levels you've won: animals 10% stronger and 2 extra waves. Win to earn 🛡️.",
+  "Kazandığın bölümler: güçlü hayvanlar, 2 ek dalga ve her bölümde özel bir kural. Her 🛡️ Dino Kampı'nda 5 ⭐.": "Levels you've won: stronger animals, 2 extra waves and a special rule in every level. Each 🛡️ is worth 5 ⭐ in the Dino Camp.",
   "Dalgalar bitmez, her 5. dalgada boss, her 10. dalgada ödül. Biriken kehribarla 🥚 yumurta al. Kaç dalga dayanabilirsin?": "Waves never end: a boss every 5th wave, a reward every 10th. Spend spare amber on 🥚 eggs. How many waves can you hold?",
   "En iyi deneyim için telefonu yatay tut": "Best played with your phone sideways",
   "✓ Alındı": "✓ Owned",

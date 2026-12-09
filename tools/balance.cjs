@@ -30,17 +30,17 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
   10:{raptors:R([1,5,2,6,4,0,3]),mixed:[[1,'raptor'],[5,'raptor'],[2,'trike'],[7,'ptera'],[6,'stego'],[4,'raptor'],[8,'ptera'],[9,'brachio'],[0,'raptor'],[3,'pachy']]},
  }[${LVL}];
  PL.none=[]; PL.smart=PL.smartup=PL.mixedup=PL.mixed;
- const plan=PL[strategy.plan];
+ const plan=PL[strategy.plan];const SKIP=new Set();const ML=D.maxLv?D.maxLv():3;
  for(let i=0;i<60*(+(${JSON.stringify(process.env.TMAX||'240')}))&&!G.over;i++){acc+=1/60;
   if(acc>0.5){acc=0;
-   const UP=strategy.plan.endsWith('up')&&G.dinos.length>=5, upOne=()=>{const c=G.dinos.filter(d=>d.level<3).sort((a,b)=>a.level-b.level)[0];if(!c)return false;D.upgrade(G.slots.findIndex(s=>s.dino===c));return true;};
+   const UP=strategy.plan.endsWith('up')&&G.dinos.length>=5, upOne=()=>{const c=G.dinos.filter(d=>d.level<ML).sort((a,b)=>a.level-b.level)[0];if(!c)return false;D.upgrade(G.slots.findIndex(s=>s.dino===c));return true;};
    const SP=${JSON.stringify(process.env.SPEC||'')};
    const d3=SP&&G.dinos.find(d=>d.level===3);
    if(UP&&d3){const k=SP==='mix'?({raptor:'b',stego:'a',trike:'a',ptera:'b',mosa:'b'})[d3.type]||'a':SP;D.spec(G.slots.indexOf(d3.slot),k);}
-   else if(UP&&G.dinos.some(d=>d.level<3)){upOne();}
+   else if(UP&&G.dinos.some(d=>d.level<ML)){upOne();}
    else if(false){const d=G.dinos.find(d=>d.level===3);const k=SP==='mix'?({raptor:'b',stego:'a',trike:'a',ptera:'b',mosa:'b'})[d.type]||'a':SP;D.spec(G.slots.indexOf(d.slot),k);}
-   else for(const [si,t] of plan){const s=G.slots[si];if(!s.dino){if(G.amber>=COST[t])D.place(si,t);break;}}
-   if(strategy.plan!=='none'&&plan.every(([si])=>G.slots[si].dino)){for(const d of G.dinos){if(d.level<3)D.upgrade(G.slots.indexOf(d.slot));}}
+   else for(const [si,t] of plan){const s=G.slots[si];if(!s.dino&&!SKIP.has(si)){if(G.amber>=COST[t]&&!D.place(si,t))SKIP.add(si);break;}}
+   if(strategy.plan!=='none'&&plan.every(([si])=>G.slots[si].dino||SKIP.has(si))){for(const d of G.dinos){if(d.level<ML)D.upgrade(G.slots.indexOf(d.slot));}}
    if(strategy.plan.startsWith('smart')){
      const boss=G.enemies.find(e=>e.def.boss&&e.tunnel<=0); const live=G.enemies.filter(e=>e.tunnel<=0); const lead=live.reduce((p,q)=>!p||q.s/q.route.len>p.s/p.route.len?q:p,null);
      if(G.meteorT<=0&&(boss||(lead&&lead.s/lead.route.len>0.8))){const t=boss&&boss.s/boss.route.len>0.5?boss:lead;if(t)D.castMeteor(t.x,t.y);}
