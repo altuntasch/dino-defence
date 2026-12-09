@@ -158,6 +158,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lvt{width:100%;border-collapse:collapse;margin-top:4px;font-size:.95em}.lvt th{text-align:left;font-size:.85em;opacity:.7;border-bottom:2px solid #2a1a1233}.lvt td{padding:2px 4px;border-bottom:1px solid #2a1a121f;vertical-align:top;white-space:nowrap}.lvt td:last-child{white-space:normal;min-width:10em}
 .gcard.lock{filter:grayscale(1);opacity:.55;cursor:default}.gcard.lock img{filter:brightness(0)}.gcard .tg{display:inline-block;background:#fffaf0;border:2px solid #2a1a12;border-radius:8px;padding:0 5px;margin:1px 2px 1px 0;font-weight:800}
 .portrait .gcard.open{grid-column:auto}
+.etop{margin:.3em auto 0;border-collapse:collapse;font-size:.32em;font-weight:700;letter-spacing:0}.etop th{opacity:.6;padding:0 .7em}.etop td{padding:.1em .7em;border-top:1px solid #2a1a1222}.etop tr.me td{background:#ffe08a}
 .about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
 .fbp{max-width:calc(var(--k)*900px)!important}.fbrow{display:flex;gap:calc(var(--k)*14px);align-items:flex-start;text-align:left}
 .fbshot{flex:none;width:calc(var(--k)*300px);display:flex;flex-direction:column;gap:6px;font-size:.75em}.fbshot img{width:100%;border:3px solid #2a1a12;border-radius:10px;background:#ccc;min-height:40px}
@@ -1880,6 +1881,7 @@ function ruleText(r) { const EN = LANG === 'en', o = [];
 const SHIELD_STARS = 5; // her 🛡️ Dino Kampı'nda 5 yıldız
 const heroShields = () => LEVELS.filter((l) => heroDone(l.id)).length;
 const endlessBest = (id) => +store.get('dd:e' + id) || 0;
+const endlessTop = (id) => { try { return JSON.parse(store.get('dd:et' + id) || '[]'); } catch (e) { return []; } }; // haritanın en iyi 5 koşusu
 const playScore = () => totalStars() + LEVELS.reduce((a, l) => a + endlessBest(l.id), 0); // Playables skoru: yıldız + sonsuz modda dayanılan dalgalar
 // Sonsuz: biriken kehribarla yumurta alınır (her alışta pahalanır), 10 dalgada bir ödül, rekor geçilince kutlama
 const EGG0 = 300, EGGSTEP = 120;
@@ -1895,7 +1897,7 @@ function endlessCleared() { // bir dalga temizlenince (yalnız Sonsuz)
   if (n % 10 === 0) { const b = 100 + 10 * n; G.amber += b; banner(LANG === 'en' ? `♾️ Wave ${n}! +${b} 🟠` : `♾️ ${n}. dalga! +${b} 🟠`); sfx('up'); }
   if (old > 0 && n === old + 1) { banner(LANG === 'en' ? '🏆 New record!' : '🏆 Yeni rekor!'); sfx('up'); }
 }
-const modeHp = (wave) => MODE === 'hero' ? 1.1 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) : 1;
+const modeHp = (wave) => MODE === 'hero' ? 1.1 : MODE === 'endless' ? 1 + 0.1 * Math.max(0, wave - 4) + 0.008 * Math.max(0, wave - 4) ** 2 : 1; // sonsuz: dalgalar ilerledikçe hızlanan artış
 const mkWave = (w) => ({ ...w, started: false, spawned: 0, total: w.groups.reduce((n, g) => n + g[2], 0), alive: 0, cleared: false });
 const scaleWave = (w, start, k, name) => ({ start, name, groups: w.groups.map((g) => { const c = [...g]; c[2] = Math.max(1, Math.round(g[2] * k)); return c; }) });
 function buildWaves() {
@@ -2150,6 +2152,7 @@ function spawn(type, rt, wave, s) {
     hg.fillStyle(0xffffff, 0.55).fillEllipse(-56, -180, 46, 24); hg.fillStyle(0x9aa4b4).lineStyle(5, 0x2a1a12).fillRoundedRect(-60, 0, 120, 16, 6).strokeRoundedRect(-60, 0, 120, 16, 6);
     rig.container.add(hg);
   }
+  if (MODE === 'endless' && wave >= 8) { e.armor += Math.floor((wave - 4) / 8); e.speed = Math.round(e.speed * (1 + Math.min(0.3, 0.015 * Math.max(0, wave - 10)))); } // geç dalgalar: zırh ve hız
   G.enemies.push(e); G.waves[wave].spawned++; G.waves[wave].alive++;
   if (def.boss) setTimeout(() => { const d = G.dinos[Math.floor(Math.random() * G.dinos.length)], h = G.hero; if (h && !h.dead && Math.random() < 0.5) say(h.x, h.y, LINES.hero, { h: 66, force: true }); else if (d) say(d.x, d.y, LINES.boss, { force: true }); }, 1200);
   else if (LINES.enemy[type] && G.time > enemySayT && Math.random() < 0.06) { enemySayT = G.time + 14; setTimeout(() => !e.gone && say(e.x, e.y, LINES.enemy[type], { h: 46, gap: 4 }), 2500); }
@@ -3786,7 +3789,7 @@ const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 13:03";
+const BUILD = "2026-12-09 20:26";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -4010,10 +4013,13 @@ function finish(win) {
   const EN = LANG === 'en', clock = `${Math.floor(G.time / 60)}:${String(Math.floor(G.time % 60)).padStart(2, '0')}`;
   if (MODE === 'endless') { // sonsuz mod: skor ekranı
     const n = G.waves.filter((w) => w.cleared).length, old = endlessBest(LV.id); if (n > old) store.set('dd:e' + LV.id, n);
+    const me = { w: n, k: G.kills, t: Math.round(G.time), d: Date.now() }, top = [...endlessTop(LV.id), me].sort((a, b) => b.w - a.w || b.k - a.k).slice(0, 5); store.set('dd:et' + LV.id, JSON.stringify(top));
     if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
     $('end-title').textContent = EN ? `♾️ You held ${n} wave${n === 1 ? '' : 's'}!` : `♾️ ${n} dalga dayandın!`;
     $('end-stars').innerHTML = n > old && old > 0 ? '🏆' : '';
     $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} wave${Math.max(n, old) === 1 ? '' : 's'} · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
+    const dt = (x) => new Date(x).toLocaleDateString(EN ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' });
+    $('end-stars').innerHTML += `<table class="etop"><tr><th>#</th><th>${EN ? 'Waves' : 'Dalga'}</th><th>${EN ? 'Animals' : 'Hayvan'}</th><th>${EN ? 'Time' : 'Süre'}</th><th></th></tr>${top.map((r, i) => `<tr class="${r === me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉', '4', '5'][i]}</td><td><b>${r.w}</b></td><td>${r.k}</td><td>${Math.floor(r.t / 60)}:${String(r.t % 60).padStart(2, '0')}</td><td>${dt(r.d)}</td></tr>`).join('')}</table>`;
     $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); return;
   }
   if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
