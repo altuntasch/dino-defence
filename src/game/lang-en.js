@@ -523,7 +523,23 @@ const EN_DICT = {
   "Erken çağrı bonusu 2 kat": "Early call bonus doubled",
   "Temel": "Core",
   "Aileler": "Families",
-  "Yardımcı": "Helpers"
+  "Yardımcı": "Helpers",
+  "Hakkında": "About",
+  "Çiftlik hayvanları yumurtalara göz dikti! Yol kenarına dinozorlarını diz, yuvayı koru.": "The farm animals are after the eggs! Line up your dinosaurs along the road and protect the nest.",
+  "Yapımcı": "Made by",
+  "Keltozor — oyun tasarımı ve geliştirme": "Keltozor — game design and development",
+  "Görseller, müzik ve sesler": "Art, music and sound",
+  "Bu oyun için özel olarak üretildi. Müzik ve ses efektleri, dosya kullanılmadan oyun içinde kodla sentezlenir.": "Made specifically for this game. Music and sound effects are synthesized in code while you play, without any audio files.",
+  "Kullanılan açık kaynak": "Open source used",
+  "Gizlilik": "Privacy",
+  "Oyun kişisel veri toplamaz; ilerlemen yalnız bu cihazda saklanır. 💬 ile geri bildirim gönderirsen yazdıkların ve ekran görüntüsü yalnız geliştiriciye ulaşır.": "The game collects no personal data; your progress is stored only on this device. If you send feedback with 💬, your message and screenshot go only to the developer.",
+  "Görüşlerin": "Your feedback",
+  "Ana menüdeki 💬 düğmesinden ya da oyun sırasında ⏸ → 💬 Geri bildirim ile yazabilirsin.": "Use the 💬 button on the main menu, or ⏸ → 💬 Feedback during a game.",
+  "🦕 Oyundaki dinozorlar gerçek türlerden esinlenmiş çizgi karakterlerdir; boyları ve güçleri oyun için uyarlanmıştır.": "🦕 The dinosaurs are cartoon characters inspired by real species; their sizes and powers are adapted for the game.",
+  "Oyun kişisel veri toplamaz; ilerlemen yalnız bu cihazda saklanır.": "The game collects no personal data; your progress is stored only on this device.",
+  "💬 ile geri bildirim gönderirsen yazdıkların ve ekran görüntüsü yalnız geliştiriciye ulaşır.": "If you send feedback with 💬, your message and screenshot go only to the developer.",
+  "Phaser 3 oyun motoru — MIT Lisansı, © Richard Davey, Phaser Studio Inc.": "Phaser 3 game engine — MIT License, © Richard Davey, Phaser Studio Inc.",
+  "Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)": "Baloo 2 typeface — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

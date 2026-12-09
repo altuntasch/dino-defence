@@ -119,6 +119,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .portrait .landnote{background:#ffd34a;color:#2a1a12;text-shadow:none;border:3px solid #2a1a12;border-radius:12px;padding:.35em .6em;opacity:1}
 #soonnote{min-height:1.2em;font-size:.8em;font-weight:800;color:#ffd34a;text-align:center;opacity:0;transition:opacity .2s}#soonnote.show{opacity:1;animation:soonfade 3s forwards}@keyframes soonfade{80%{opacity:1}100%{opacity:0}}
 .trow .fbb{flex:none;min-width:calc(var(--k)*70px)}
+.about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns{justify-content:center}
 .fbp{max-width:calc(var(--k)*900px)!important}.fbrow{display:flex;gap:calc(var(--k)*14px);align-items:flex-start;text-align:left}
 .fbshot{flex:none;width:calc(var(--k)*300px);display:flex;flex-direction:column;gap:6px;font-size:.75em}.fbshot img{width:100%;border:3px solid #2a1a12;border-radius:10px;background:#ccc;min-height:40px}
 .fbform{flex:1;display:flex;flex-direction:column;gap:calc(var(--k)*8px)}.fbcat{display:flex;flex-wrap:wrap;gap:6px}.fbcat .btn{font-size:.8em;min-height:0;padding:.3em .7em}.fbcat .btn.sel{background:#ffd34a}
@@ -260,7 +261,7 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <button class="btn big" data-mode="hero">🛡️ Kahramanlık</button>
     <button class="btn big" data-mode="endless">♾️ Sonsuz</button>
     <div id="soonnote"></div>
-    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button><button class="btn fbb" id="b-fb-t" aria-label="Geri bildirim">💬</button></div>
+    <div class="trow"><button class="btn" id="b-camp">⭐ Kamp</button><button class="btn" id="b-fs2">⛶</button><button class="btn" id="b-lang">🌐 English</button><button class="btn fbb" id="b-fb-t" aria-label="Geri bildirim">💬</button><button class="btn fbb" id="b-about" aria-label="Hakkında">ℹ️</button></div>
     <button class="btn" id="b-fb-list" style="display:none">📋 Geri bildirimler</button>
     <p class="landnote" id="landnote"><span class="rot">📱</span> En iyi deneyim için telefonu yatay tut</p>
     <p class="fsnote" id="fsnote"></p>
@@ -285,6 +286,17 @@ body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
     <textarea id="fb-text" maxlength="600" rows="3" placeholder="Ne gördün, ne düşünüyorsun?"></textarea>
     <input id="fb-name" maxlength="40" placeholder="Adın (isteğe bağlı)"></div></div>
     <p id="fb-msg"></p><div class="endbtns"><button class="btn" id="b-fb-cancel">Vazgeç</button><button class="btn hot" id="b-fb-send">Gönder ✉️</button></div></div></div>
+  <div class="ov" id="ov-about"><div class="panel about"><h1>🦖 Dino Defence</h1><p class="ver" id="about-ver"></p>
+    <div class="abody">
+      <p>Çiftlik hayvanları yumurtalara göz dikti! Yol kenarına dinozorlarını diz, yuvayı koru.</p>
+      <h3>Yapımcı</h3><p>Keltozor — oyun tasarımı ve geliştirme</p>
+      <h3>Görseller, müzik ve sesler</h3><p>Bu oyun için özel olarak üretildi. Müzik ve ses efektleri, dosya kullanılmadan oyun içinde kodla sentezlenir.</p>
+      <h3>Kullanılan açık kaynak</h3><p>Phaser 3 oyun motoru — MIT Lisansı, © Richard Davey, Phaser Studio Inc.<br>Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)</p>
+      <h3>Gizlilik</h3><p>Oyun kişisel veri toplamaz; ilerlemen yalnız bu cihazda saklanır.</p><p id="about-fbpriv">💬 ile geri bildirim gönderirsen yazdıkların ve ekran görüntüsü yalnız geliştiriciye ulaşır.</p>
+      <h3 id="about-fbh">Görüşlerin</h3><p id="about-fb">Ana menüdeki 💬 düğmesinden ya da oyun sırasında ⏸ → 💬 Geri bildirim ile yazabilirsin.</p>
+      <p class="dinofact">🦕 Oyundaki dinozorlar gerçek türlerden esinlenmiş çizgi karakterlerdir; boyları ve güçleri oyun için uyarlanmıştır.</p>
+    </div>
+    <div class="endbtns"><button class="btn hot" id="b-about-close">Tamam</button></div></div></div>
   <div class="ov" id="ov-fbl"><div class="panel fbl"><h1>📋 Geri bildirimler</h1><div id="fbl-list"></div><div class="endbtns"><button class="btn hot" id="b-fbl-close">Kapat</button></div></div></div>
   <div class="ov" id="ov-end"><div class="panel"><h1 id="end-title"></h1><div class="stars" id="end-stars"></div><p id="end-text"></p>
     <div class="endbtns"><button class="btn" id="b-again">Tekrar oyna ↻</button><button class="btn hot" id="b-nextlv">Sonraki level ▶</button><button class="btn" id="b-menu">Level seçimi</button></div></div></div>
@@ -3040,6 +3052,8 @@ $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[da
   startLevel(id); });
 document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon') && !ALLOPEN) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); };
+$('b-about').onclick = () => { $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
+$('b-about-close').onclick = () => $('ov-about').classList.remove('open');
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
