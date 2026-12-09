@@ -240,5 +240,27 @@
     "yumurtaKaybi": 6,
     "katman": "kara",
     "ozel": "Kristal kabuk 500 hasarı emer; kırılınca kaplumbağa sersemler"
+  },
+  "kurt": {
+    "ad": "Kurt",
+    "tier": 5,
+    "can": 200,
+    "hiz": 54,
+    "zirh": 1,
+    "odul": 16,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Sürü avcısı: yanında 2 kurt daha varsa hızlanır; gece daha da hızlı"
+  },
+  "coban": {
+    "ad": "Çoban Köpeği",
+    "tier": 6,
+    "can": 320,
+    "hiz": 44,
+    "zirh": 2,
+    "odul": 28,
+    "yumurtaKaybi": 2,
+    "katman": "kara",
+    "ozel": "Sürüyü korur: yanındaki koyun ve kuzulara +2 zırh verir"
   }
 }

@@ -1,4 +1,14 @@
 {
+  "dino_allo": [
+    "tail",
+    "leg_back",
+    "body",
+    "arm",
+    "leg_front",
+    "neck",
+    "head",
+    "jaw"
+  ],
   "dino_ankylo": [
     "tail",
     "leg_back",
@@ -51,6 +61,11 @@
     "neck",
     "arm",
     "head"
+  ],
+  "dino_micro": [
+    "wing_back",
+    "body",
+    "wing_front"
   ],
   "dino_mosa": [
     "water_back",
@@ -171,6 +186,13 @@
     "head",
     "fx"
   ],
+  "enemy_coban": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "enemy_dana": [
     "tail",
     "leg_back",
@@ -239,6 +261,13 @@
   "enemy_koyun": [
     "legs",
     "body",
+    "head"
+  ],
+  "enemy_kurt": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
     "head"
   ],
   "enemy_kuzu": [

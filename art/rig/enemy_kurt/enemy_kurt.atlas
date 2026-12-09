@@ -1,0 +1,15 @@
+enemy_kurt.png
+size:1024,176
+filter:Linear,Linear
+shadow
+bounds:658,0,340,64
+leg_back
+bounds:428,0,72,132
+tail
+bounds:568,0,88,66
+body
+bounds:184,0,242,136
+leg_front
+bounds:502,0,64,128
+head
+bounds:0,0,182,176

@@ -311,5 +311,42 @@
       "Çifte Kapış: 2 hayvanı birden kapar"
     ],
     "level": 18
+  },
+  "allo": {
+    "ad": "Allosaurus",
+    "rol": "Hızlı yırtıcı (art arda ısırır)",
+    "maliyet": 120,
+    "hasar": 20,
+    "atisAraligi": 0.75,
+    "menzil": 85,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "Art arda hızlı ısırık; her ısırık 3 sn kanama bırakır",
+    "yukseltme": [
+      "Yırtıcı Diş: kanama 2 kat",
+      "Av Zinciri: her ısırıkta yanındaki hayvana da %50"
+    ],
+    "level": 21
+  },
+  "micro": {
+    "ad": "Microraptor",
+    "rol": "Süzülen minik sürü (3 hedef)",
+    "maliyet": 110,
+    "hasar": 9,
+    "atisAraligi": 0.9,
+    "menzil": 170,
+    "hedef": [
+      "kara",
+      "hava"
+    ],
+    "slot": "cati",
+    "ozel": "Üç minik raptor aynı anda 3 hedefe dalar; uçanlara 2,5 kat hasar",
+    "yukseltme": [
+      "Keskin Pençe: uçanlara 3 kat",
+      "Kalabalık Sürü: aynı anda 4 hedef"
+    ],
+    "level": 23
   }
 }

@@ -51,6 +51,10 @@ Amaç: oyunu bitirenlere yeni hedef; güç vermez, yalnız görünüm.
   - **Kahramanlık**: 10 ve 20 kalkan → özel taç.
 - Teknik: dinolar zaten parça parça çizildiği için renk tonu ve aksesuar eklemek kolay; seviye süsleri (gümüş/altın) aynı yöntemle yapılıyor.
 
+## Durum
+- **Paket 1 uygulandı:** 21 Kurt Ormanı (dolunay, meşaleler), 22 Çoban Yaylası (çanlar), 23 Kartal Kayalıkları (rüzgâr, kartal yuvaları); Allosaurus, Microraptor; kurt, çoban köpeği; bosslar Kurt Reisi, Dev Çoban Köpeği, Altın Kartal.
+  Ölçüm (yumurta/20; dino yok · yalnız raptor · akıllı · yükseltmeli): 21: 0·0·12·20, 22: 0·0·18·20, 23: 0·0·12·20. Kahramanlık: 14, 20, 8.
+
 ## Önerilen sıra
 1. 3. Perde paket 1 (21–23) + Allosaurus, Microraptor, kurt, çoban köpeği.
 2. Başarımlar + Dino Gardırobu (ilk 20 görünüm).

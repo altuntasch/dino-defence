@@ -1,0 +1,15 @@
+enemy_coban.png
+size:1024,148
+filter:Linear,Linear
+shadow
+bounds:618,0,340,64
+leg_back
+bounds:244,0,64,128
+tail
+bounds:548,0,68,70
+body
+bounds:0,0,242,148
+leg_front
+bounds:310,0,60,124
+head
+bounds:372,0,174,120

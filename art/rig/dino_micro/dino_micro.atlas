@@ -1,0 +1,11 @@
+dino_micro.png
+size:1024,128
+filter:Linear,Linear
+shadow
+bounds:688,0,260,64
+wing_back
+bounds:256,0,220,114
+body
+bounds:0,0,254,128
+wing_front
+bounds:478,0,208,108

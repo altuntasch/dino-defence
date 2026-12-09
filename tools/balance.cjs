@@ -4,7 +4,7 @@
 //   smartup: 5 dinodan sonra önce yükselt · SPEC: 3. seviyedeki dinoya 4. seviye uzmanlığı al (spec olan bölümlerde)
 // Kural: dino koymayan kaybeder, akıllı oyuncu kazanır; yeni birimler eski stratejilerin sonucunu bozmamalı.
 const {chromium}=require('playwright');const LVL=+process.env.LVL||2;const fs=require('fs');
-const COST={quetz:170,para:110,ankylo:130,theri:140,carno:130,spino:150,dilo:100,compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
+const COST={allo:120,micro:110,quetz:170,para:110,ankylo:130,theri:140,carno:130,spino:150,dilo:100,compy:70,raptor:60,trex:120,stego:90,pachy:100,trike:140,brachio:220,ptera:130,mosa:140};
 const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=0;const COST=${JSON.stringify(COST)};
  const R=(xs)=>xs.map(i=>[i,'raptor']);
  const PL={
@@ -27,6 +27,9 @@ const BOT=`(strategy)=>{const D=__dd,G=D.G;G.running=true;G.paused=true;let acc=
   18:{raptors:R([2,4,6,5,1,0,3]),mixed:[[2,'raptor'],[4,'raptor'],[10,'quetz'],[6,'dilo'],[5,'trike'],[9,'quetz'],[1,'stego'],[0,'raptor'],[3,'trex'],[7,'ptera']]},
   19:{raptors:R([0,1,3,2,5,4,7]),mixed:[[0,'raptor'],[1,'dilo'],[3,'raptor'],[8,'spino'],[9,'quetz'],[2,'trike'],[5,'dilo'],[4,'stego'],[7,'trex'],[6,'raptor']]},
   20:{raptors:R([3,4,1,5,2,0,6]),mixed:[[3,'raptor'],[4,'trike'],[1,'raptor'],[5,'carno'],[8,'quetz'],[2,'ankylo'],[0,'trex'],[6,'stego'],[7,'raptor']]},
+  21:{raptors:R([1,3,4,0,2,6,7]),mixed:[[1,'allo'],[3,'raptor'],[4,'allo'],[0,'stego'],[6,'trike'],[2,'theri'],[5,'ptera'],[7,'trex'],[9,'raptor']]},
+  22:{raptors:R([0,4,2,3,5,6,1]),mixed:[[0,'raptor'],[4,'allo'],[2,'raptor'],[3,'stego'],[5,'trike'],[6,'stego'],[1,'pachy'],[9,'ptera'],[7,'trex']]},
+  23:{raptors:R([1,3,0,5,2,4]),mixed:[[1,'raptor'],[3,'dilo'],[7,'micro'],[5,'raptor'],[8,'micro'],[2,'dilo'],[0,'trike'],[9,'quetz'],[4,'stego']]},
   10:{raptors:R([1,5,2,6,4,0,3]),mixed:[[1,'raptor'],[5,'raptor'],[2,'trike'],[7,'ptera'],[6,'stego'],[4,'raptor'],[8,'ptera'],[9,'brachio'],[0,'raptor'],[3,'pachy']]},
  }[${LVL}];
  PL.none=[]; PL.smart=PL.smartup=PL.mixedup=PL.mixed;
