@@ -130,7 +130,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .lv{width:100%;box-sizing:border-box;min-height:0;min-width:0;flex-direction:column;align-items:stretch;padding:0;text-align:left;font-size:.9em;line-height:1.15;border-radius:max(8px,calc(var(--k)*18px))}
 .lv img{width:100%;height:max(34px,calc(var(--k)*82px));object-fit:cover;display:block;border-bottom:max(2px,calc(var(--k)*4px)) solid var(--ink);flex:none}
 .lv div{padding:max(3px,calc(var(--k)*6px)) max(5px,calc(var(--k)*10px));overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.small .lv small,.small .panel h2,.small .lv .st{display:none}
+.small .lv small,.small .panel h2{display:none}.small .lv .st{font-size:.8em;line-height:1;margin-bottom:1px}.small .lv .st .badge{font-size:1em}
 .small .panel h1{font-size:1.9em}
 .small .btn{min-height:0;padding-top:3px;padding-bottom:3px}
 .lv b{font-size:1.15em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4304,7 +4304,7 @@ const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-09 23:38";
+const BUILD = "2026-12-09 23:40";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
