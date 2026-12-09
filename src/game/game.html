@@ -1121,9 +1121,38 @@ const YT = (typeof ytgame !== 'undefined' && ytgame.IN_PLAYABLES_ENV) ? ytgame :
 const store = { // küçük anahtar-değer kaydı: Playables'ta ytgame.game.saveData, değilse localStorage
   d: {}, ready: null,
   get(k) { if (!YT) { try { return localStorage.getItem(k); } catch (e) { return null; } } return k in this.d ? this.d[k] : null; },
-  set(k, v) { v = String(v); if (!YT) { try { localStorage.setItem(k, v); } catch (e) {} return; } this.d[k] = v; clearTimeout(this.t); this.t = setTimeout(() => YT.game.saveData(JSON.stringify(this.d)).catch(() => {}), 300); },
+  set(k, v) { v = String(v); if (!YT) { try { localStorage.setItem(k, v); } catch (e) {} idbSave(); return; } this.d[k] = v; clearTimeout(this.t); this.t = setTimeout(() => YT.game.saveData(JSON.stringify(this.d)).catch(() => {}), 300); },
 };
-store.ready = YT ? YT.game.loadData().then((s) => { try { store.d = JSON.parse(s || '{}') || {}; } catch (e) { store.d = {}; } }).catch(() => {}) : Promise.resolve();
+// Yedek kayıt (tarayıcı sürümü): iPhone/Safari localStorage'ı diske geç yazar; uygulama hemen kapanırsa son kayıt kaybolabiliyor.
+// Bu yüzden ilerleme ayrıca IndexedDB'ye yazılır ve açılışta iki kayıt birleştirilir (yıldız, rekor, başarım: hangisi ilerideyse o).
+let idbT = 0;
+function idbOpen() { return new Promise((res) => { try { const r = indexedDB.open('dino-defence', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } }); }
+function lsSnap() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('dd')) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+function idbWrite() { idbOpen().then((db) => { if (!db) return; try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(lsSnap(), 'snap'); tx.oncomplete = () => db.close(); } catch (e) {} }); }
+function idbSave(now) { if (YT || typeof indexedDB === 'undefined') return; clearTimeout(idbT); if (now) idbWrite(); else idbT = setTimeout(idbWrite, 400); }
+function mergeKV(k, a, b) { // a: localStorage, b: yedek
+  if (a == null) return b; if (b == null || a === b) return a;
+  const csv = (x) => x.split(',').filter(Boolean), uni = () => [...new Set([...csv(a), ...csv(b)])].join(',');
+  if (/^dd:(l|e)\d+$/.test(k)) return String(Math.max(+a || 0, +b || 0));
+  if (/^dd:h\d+$/.test(k)) return a === '1' || b === '1' ? '1' : a;
+  if (/^dd:et\d+$/.test(k)) { try { const all = [...JSON.parse(a), ...JSON.parse(b)], seen = new Set(); return JSON.stringify(all.filter((r) => !seen.has(r.d) && seen.add(r.d)).sort((x, y) => y.w - x.w || y.k - x.k).slice(0, 5)); } catch (e) { return a; } }
+  if (k === 'dd-ach' || k === 'dd-seen-dinos' || k === 'dd-seen-en' || k === 'dd-skins') return uni();
+  if (k === 'dd-perks') { const m = new Map(); for (const x of [...csv(a), ...csv(b)]) { const [p, l] = x.split(':'); m.set(p, Math.max(m.get(p) || 0, +l || 1)); } return [...m].map(([p, l]) => p + ':' + l).join(','); }
+  if (k === 'dd-stats') { try { const x = JSON.parse(a), y = JSON.parse(b); for (const [q, v] of Object.entries(y)) x[q] = q === 'types' ? [...new Set([...(x.types || '').split(','), ...String(v).split(',')].filter(Boolean))].join(',') : Math.max(+x[q] || 0, +v || 0); return JSON.stringify(x); } catch (e) { return a; } }
+  return a;
+}
+function idbRestore() {
+  return new Promise((res) => { if (typeof indexedDB === 'undefined') return res(); const to = setTimeout(res, 1500);
+    idbOpen().then((db) => { if (!db) { clearTimeout(to); return res(); }
+      try { const rq = db.transaction('kv', 'readonly').objectStore('kv').get('snap');
+        rq.onsuccess = () => { const snap = rq.result || {}; let ch = 0;
+          for (const [k, v] of Object.entries(snap)) { let a = null; try { a = localStorage.getItem(k); } catch (e) {} const m = mergeKV(k, a, v); if (m !== a && m != null) { try { localStorage.setItem(k, m); ch++; } catch (e) {} } }
+          db.close(); clearTimeout(to); if (ch) setTimeout(() => { try { STATS = JSON.parse(localStorage.getItem('dd-stats') || '{}') || {}; } catch (e) {} }, 0); idbSave(true); res(); };
+        rq.onerror = () => { clearTimeout(to); res(); }; } catch (e) { clearTimeout(to); res(); } }); });
+}
+if (!YT) { addEventListener('pagehide', () => idbSave(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) { try { saveStats(); } catch (e) {} idbSave(true); } });
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} }
+store.ready = YT ? YT.game.loadData().then((s) => { try { store.d = JSON.parse(s || '{}') || {}; } catch (e) { store.d = {}; } }).catch(() => {}) : idbRestore();
 let sysAudio = true; // platformun ses ayarı
 const quiet = () => muted || !sysAudio;
 if (YT) {
