@@ -1350,11 +1350,16 @@ function renderCamp() {
       ${goal > 1 ? `<span class="abar"><i style="width:${Math.round(v / goal * 100)}%"></i></span><small>${v}/${goal}</small>` : ''}<span class="arw">${rwName(rw)}</span></div>`; }).join('');
   const hats = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(HATS)].map(([k, [ic, nm]]) => { const own = !k || ACH.some((a) => a[6] === k && have.has(a[0]));
     return `<button class="btn wd ${hk === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-hat="${k}" ${own ? '' : 'disabled'}><span class="wi">${own ? ic : '🔒'}</span><small>${esc(tt(nm))}</small></button>`; }).join('');
+  const mh = mHatOn(), mf = mFaceOn();
+  const mhats = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(HATS).filter(([k]) => k !== 'h_glasses')].map(([k, [ic, nm]]) => { const own = hatOwn(k);
+    return `<button class="btn wd ${mh === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-mhat="${k}" ${own ? '' : 'disabled'}><span class="wi">${own ? ic : '🔒'}</span><small>${esc(tt(nm))}</small></button>`; }).join('');
+  const mfaces = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(FACES)].map(([k, [ic, nm]]) => { const own = faceOwn(k);
+    return `<button class="btn wd ${mf === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-mface="${k}" ${own ? '' : 'disabled'}><span class="wi">${own ? ic : '🔒'}</span><small>${esc(tt(nm))}${own || !k ? '' : '<br>' + esc(tt(k === 'f_sun' ? 'Az ve Öz başarımı' : 'Güçlü Anne başarımı'))}</small></button>`; }).join('');
   const skins = Object.entries(SKINS).map(([k, [ty, col, nm]]) => { const own = ACH.some((a) => a[6] === k && have.has(a[0])), img = ty === 'nest' ? ASSETS.thumbs.prop_yuva : ASSETS.thumbs['dino_' + ty], hex = '#' + col.toString(16).padStart(6, '0');
     return `<button class="btn wd ${on.has(k) ? 'sel' : ''} ${own ? '' : 'lk'}" data-skin="${k}" ${own ? '' : 'disabled'}><span class="wimg" style="--c:${hex}"><img alt="" src="${img}"></span><small>${own ? esc(tt(nm)) : '🔒 ' + esc(tt(nm))}</small></button>`; }).join('');
   $('perks').innerHTML = PGROUPS.map(([g, n]) => `<div class="psec"><h3>${esc(tt(n))}</h3><div class="pgrid">${PERKS.filter((p) => p.g === g).map(card).join('')}</div></div>`).join('')
     + `<div class="psec"><h3>🏆 ${EN ? 'Achievements' : 'Başarımlar'} <small>${have.size}/${ACH.length}</small></h3><div class="agrid">${achs}</div></div>`
-    + `<div class="psec"><h3>👕 ${EN ? 'Wardrobe' : 'Gardırop'} <small>${EN ? 'looks only, no power' : 'yalnız görünüm, güç vermez'}</small></h3><p class="wsub">${EN ? 'Hat (all dinos)' : 'Şapka (tüm dinolar)'}</p><div class="wgrid">${hats}</div><p class="wsub">${EN ? 'Colors' : 'Renkler'}</p><div class="wgrid">${skins}</div></div>`;
+    + `<div class="psec"><h3>👕 ${EN ? 'Wardrobe' : 'Gardırop'} <small>${EN ? 'looks only, no power' : 'yalnız görünüm, güç vermez'}</small></h3><p class="wsub">🦕 ${EN ? 'Mother Dino: hat' : 'Anne Dino: şapka'}</p><div class="wgrid">${mhats}</div><p class="wsub">🦕 ${EN ? 'Mother Dino: glasses' : 'Anne Dino: gözlük'}</p><div class="wgrid">${mfaces}</div><p class="wsub">${EN ? 'Hat (other dinos)' : 'Şapka (diğer dinolar)'}</p><div class="wgrid">${hats}</div><p class="wsub">${EN ? 'Colors' : 'Renkler'}</p><div class="wgrid">${skins}</div></div>`;
 }
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 // ===================================================================== başarımlar ve gardırop (kozmetik: güç vermez)
@@ -1403,6 +1408,10 @@ const SKINS = { s_trex: ['trex', 0xffd34a, 'Altın T-Rex'], s_brachio: ['brachio
   s_pachy: ['pachy', 0xe0b080, 'Bronz Pachy'], s_dilo: ['dilo', 0xfff07a, 'Limon Dilo'], s_allo: ['allo', 0xd8dce6, 'Gümüş Allo'], s_theri: ['theri', 0xa0e0ff, 'Buz Theri'], s_quetz: ['quetz', 0xffc070, 'Gün Batımı Quetzal'] };
 const achHave = () => new Set((store.get('dd-ach') || '').split(',').filter(Boolean));
 const hatOn = () => store.get('dd-hat') || '';
+const FACES = { f_reading: ['👓', 'Gözlük'], f_sun: ['🕶️', 'Güneş gözlüğü'], f_mono: ['🧐', 'Tek gözlük'] }; // Anne Dino'nun yüz aksesuarları
+const mHatOn = () => store.get('dd-mhat') ?? 'h_bow', mFaceOn = () => store.get('dd-mface') ?? 'f_reading';
+const faceOwn = (k) => !k || k === 'f_reading' || (k === 'f_sun' && hatOwn('h_glasses')) || (k === 'f_mono' && achHave().has('mother'));
+const hatOwn = (k) => !k || ACH.some((a) => a[6] === k && achHave().has(a[0]));
 const skinsOn = () => new Set((store.get('dd-skins') || '').split(',').filter(Boolean));
 const skinFor = (type) => { const on = skinsOn(); for (const [k, v] of Object.entries(SKINS)) if (v[0] === type && on.has(k)) return v[1]; return 0; };
 function achCheck(quiet) {
@@ -1412,14 +1421,17 @@ function achCheck(quiet) {
       setTimeout(() => { banner(`🏆 ${tt(ad)}!`); toast((LANG === 'en' ? 'Achievement! Unlocked: ' : 'Başarım! Açılan ödül: ') + r, 3200); sfx('up'); }, 600 + n * 1600); } }
   if (n) store.set('dd-ach', [...have].join(','));
 }
-function dressDino(d) { // gardırop: renk ve şapka
+function dressDino(d, hk = hatOn(), fk = '') { // gardırop: renk, şapka (Anne Dino'da ayrıca gözlük)
   const c = skinFor(d.type); if (c) d.rig.images.forEach((im) => im && im.setTint(c));
-  const hk = hatOn(); if (!hk || !HATS[hk] || d.type === 'compy') return;
+  if (d.type === 'compy' || (!HATS[hk] && !FACES[fk])) return;
   const data = d.rig.rig.data, bi = data.index.head ?? data.index.body; if (bi == null) return;
   const sl = data.slots.find((q) => q.bone === bi && q.attachment), a = sl ? sl.attachment : { x: 0, y: 0, height: 0, scaleY: 1 };
-  const c2 = scene.add.container(0, 0), t = scene.add.text(a.x || 0, -((a.y || 0) + (a.height || 0) * (a.scaleY || 0.5) / 2) + 6, HATS[hk][0], { fontSize: '64px' }).setOrigin(0.5, 0.85);
-  c2.add(t); d.rig.container.add(c2); d.hat = { c: c2, bi };
+  const c2 = scene.add.container(0, 0), top = -((a.y || 0) + (a.height || 0) * (a.scaleY || 0.5) / 2);
+  if (FACES[fk]) c2.add(scene.add.text((a.x || 0) + 18, top + 26, FACES[fk][0], { fontSize: '54px' }).setOrigin(0.5));
+  if (HATS[hk]) c2.add(scene.add.text(a.x || 0, top + 6, HATS[hk][0], { fontSize: '64px' }).setOrigin(0.5, 0.85));
+  d.rig.container.add(c2); d.hat = { c: c2, bi };
 }
+const hatFollow = (d) => { if (d.hat) { const m = d.rig.rig.world[d.hat.bi]; d.hat.c.setPosition(m[4], -m[5]).setRotation(Math.atan2(-m[1], m[0])); } };
 
 // ===================================================================== Phaser sahnesi
 const RIGDATA = {}, ATL = {};
@@ -2026,7 +2038,7 @@ function syncGear(d, dt) {
     b.x += (tx - b.x) * Math.min(1, dt * 6); b.y += (ty - b.y) * Math.min(1, dt * 6);
     b.scaleX = d.sc * o.k * d.face; b.scaleY = d.sc * o.k; d.buddy.update(dt);
   }
-  if (d.hat) { const m = d.rig.rig.world[d.hat.bi]; d.hat.c.setPosition(m[4], -m[5]).setRotation(Math.atan2(-m[1], m[0])); }
+  hatFollow(d);
   if (d.deco) { d.deco.t += dt; if (d.deco.spin) d.deco.spin.rotation -= dt * 2.2; if (d.deco.glow) d.deco.glow.setAlpha(0.3 + 0.2 * Math.sin(d.deco.t * 3)); }
 }
 // Zemin: Sv2 gümüş, Sv3 altın halka; rütbe yıldızları; Mosasaurus girdabı, Stego diken halısı
@@ -2181,6 +2193,7 @@ function killUnits(d) { if (!d.units) return; for (const u of d.units) { freeUni
 // ===================================================================== kahraman: Anne Dino (Maiasaura)
 // kahraman eklendi: bölüm başına hayvan canı çarpanı (otomatik oyuncuyla eski zorluğa ayarlandı)
 const HADJ = { 1: 1, 2: 1.15, 3: 1.08, 4: 1.15, 5: 1.08, 6: 1.1, 7: 1.2, 8: 1.22, 9: 1.14, 10: 1.28 };
+const HERO_SC = 0.56; // Anne Dino diğer dinolardan belirgin biçimde büyük
 const HERO = { hp: [200, 260, 340], dmg: [11, 14, 18], rate: 1.0, speed: 62, resp: 15, xp: [0, 260, 760] };
 function heroHome() {
   const n = LV.nest; let best = null, bd = 1e9;
@@ -2190,17 +2203,17 @@ function heroHome() {
 function initHero() {
   const home = heroHome();
   const h = G.hero = { home, x: home.x, y: home.y, post: { ...home }, lv: 1, xp: 0, hp: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), max: HERO.hp[0] * (1 + 0.25 * perkLv('hero')), dead: false, t: 0, target: null, cd: 0.4, face: -1, moving: false, dest: null, idleT: 0, roar: 12, sel: false, hero: true };
-  h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, 0.37).play('idle');
+  h.rig = new DinoRig.PhaserRig(scene, h.x * U, h.y * U, RIGDATA.dino_maia, tex('dino_maia'), ATL.dino_maia, HERO_SC).play('idle'); h.type = 'maia';
   h.rig.on('complete', (n) => { if (n === 'attack') h.rig.play(h.moving ? 'walk' : 'idle', true); });
-  { const c = skinFor('maia'); if (c) h.rig.images.forEach((im) => im && im.setTint(c)); }
-  h.g = scene.add.graphics().setDepth(9060);
+  dressDino(h, mHatOn(), mFaceOn());
+  h.aura = scene.add.graphics().setDepth(5); h.g = scene.add.graphics().setDepth(9060); h.at = 0;
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
   const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
   if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Anne Dino! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
 }
 function heroDown() {
   const h = G.hero; freeUnit(h); h.dead = true; h.t = HERO.resp; h.sel = false; poof(h.x, h.y); burst(h.x, h.y - 20, 0x4fa38a, 10);
-  h.rig.container.setVisible(false); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
+  h.rig.container.setVisible(false); h.aura.clear(); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
 }
 function heroLevel() {
   const h = G.hero; h.lv++; if (h.lv >= 3) STATS.mother = 1; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (1 + 0.25 * perkLv('hero')); h.hp = Math.max(h.hp, h.max * k);
@@ -2230,13 +2243,20 @@ function updateHero(dt) {
       h.xp += dm; if (h.lv < 3 && h.xp >= HERO.xp[h.lv]) heroLevel(); }
   } else { h.idleT += dt; if (h.idleT > 2 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + 12 * dt); }
   if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YAVRULARIMA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
-  h.rig.update(dt); const sc = 0.37 * (1 + 0.08 * (h.lv - 1));
+  h.rig.update(dt); hatFollow(h); const sc = HERO_SC * (1 + 0.07 * (h.lv - 1));
   c.setPosition(h.x * U, h.y * U).setDepth(h.y * U + 1); c.scaleX = sc * h.face; c.scaleY = sc;
-  const g = h.g; g.clear(); const w = 44, bx = h.x * U - w / 2, by = (h.y - 40) * U;
-  if (h.sel) g.lineStyle(5, 0xffd34a, 0.9).strokeEllipse(h.x * U, (h.y + 2) * U, 70, 24);
-  if (h.dest) g.lineStyle(4, 0xffd34a, 0.7).strokeCircle(h.dest.x * U, h.dest.y * U, 12);
-  g.fillStyle(0x2a1a12, 1).fillRect(bx - 2, by - 2, w + 4, 10).fillStyle(0x7cd04a, 1).fillRect(bx, by, w * h.hp / h.max, 6);
-  for (let i = 0; i < h.lv; i++) g.fillStyle(0xffd34a, 1).fillCircle(bx + w + 10 + i * 9, by + 3, 3.5);
+  h.at += dt; const pu = 0.5 + 0.5 * Math.sin(h.at * 3), ax = h.x * U, ay = (h.y + 3) * U;
+  const A = h.aura; A.clear(); A.fillStyle(0xffd34a, h.sel ? 0.36 : 0.22 + 0.1 * pu).fillEllipse(ax, ay, 96 + 8 * pu, 34 + 3 * pu); // altın hale: her zaman nerede olduğu belli
+  A.lineStyle(h.sel ? 5 : 3, 0xffd34a, h.sel ? 0.95 : 0.7).strokeEllipse(ax, ay, 96 + 8 * pu, 34 + 3 * pu);
+  const g = h.g; g.clear(); const w = 54, bx = h.x * U - w / 2, by = (h.y - 62) * U;
+  if (h.dest) { // gideceği yer: kesik çizgi ve bayrak
+    const tx = h.dest.x * U, ty = h.dest.y * U, L = Math.hypot(tx - ax, ty - ay), n = Math.floor(L / 16);
+    g.lineStyle(4, 0xffd34a, 0.8); for (let i = 0; i < n; i += 2) { const a1 = i / n, a2 = Math.min(1, (i + 1) / n); g.beginPath().moveTo(ax + (tx - ax) * a1, ay + (ty - ay) * a1).lineTo(ax + (tx - ax) * a2, ay + (ty - ay) * a2).strokePath(); }
+    g.lineStyle(4, 0xffd34a, 0.9).strokeEllipse(tx, ty, 40 + 10 * pu, 16 + 4 * pu);
+    g.fillStyle(0x6b4a2a, 1).fillRect(tx - 2, ty - 34, 4, 34).fillStyle(0xffd34a, 1).fillTriangle(tx + 2, ty - 34, tx + 22, ty - 27, tx + 2, ty - 20);
+  }
+  g.fillStyle(0x2a1a12, 1).fillRoundedRect(bx - 3, by - 3, w + 6, 12, 5).fillStyle(0x7cd04a, 1).fillRoundedRect(bx, by, Math.max(1, w * h.hp / h.max), 6, 3);
+  for (let i = 0; i < h.lv; i++) g.fillStyle(0xffd34a, 1).fillCircle(bx + w + 11 + i * 10, by + 3, 4);
   updateHeroBtn();
 }
 let heroBtnSig = '';
@@ -2249,8 +2269,13 @@ function updateHeroBtn() {
 }
 function heroTap(x, y) { // true: dokunuş kahramanla ilgiliydi
   const h = G.hero; if (!h || h.dead) return false;
-  if (Math.hypot(x - h.x, y - (h.y - 14)) < 26) { h.sel = !h.sel; if (h.sel) { sfx('maia'); toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
-  if (h.sel) { h.sel = false; h.dest = { x: Math.max(8, Math.min(632, x)), y: Math.max(20, Math.min(352, y)) }; freeUnit(h); sfx('maia'); updateHeroBtn(); return true; }
+  const hd = Math.hypot((x - h.x) * 0.8, y - (h.y - 16)), sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y)));
+  if (!h.sel && hd < 28 && !(sd < 22 && sd < hd)) { h.sel = true; if (h.sel) { sfx('maia'); toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
+  if (h.sel) {
+    if (hd < 28) { h.sel = false; updateHeroBtn(); return true; } // kendine yeniden dokun: vazgeç
+    let p = null, bd = 1e9; for (const q of landPts()) { const k = Math.hypot(q.x - x, q.y - y); if (k < bd) { bd = k; p = q; } }
+    if (!p || bd > 70) { toast(LANG === 'en' ? 'Tap near a road' : 'Yola yakın bir yere dokun', 1600); return true; } // yoldan çok uzak: seçili kalır
+    h.sel = false; h.dest = { x: p.x, y: p.y }; freeUnit(h); sfx('maia'); ring(p.x, p.y, 16, 0xffd34a); updateHeroBtn(); return true; }
   return false;
 }
 // ===================================================================== vuruş efektleri ve ölüm animasyonu
@@ -3122,7 +3147,7 @@ function onTap(p) {
   if (G.aiming) return castMeteor(x, y);
   if (!G.rallyPick && !(G.hero && G.hero.sel)) { // düşmana dokun: bilgi kartı (yuva ya da Anne Dino daha yakınsa onlar seçilir)
     let ed = 22, en = null; for (const e of G.enemies) { if (!targetable(e)) continue; const k = Math.hypot(x - e.x, y - (e.y - 10)); if (k < ed) { ed = k; en = e; } }
-    const sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y))), h = G.hero, hd = h && !h.dead ? Math.hypot(x - h.x, y - (h.y - 14)) : 1e9;
+    const sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y))), h = G.hero, hd = h && !h.dead ? Math.hypot((x - h.x) * 0.8, y - (h.y - 16)) : 1e9;
     if (en && sd > ed && hd > ed) { enemyInfo(en); return; }
   }
   if (heroTap(x, y)) return;
@@ -3476,6 +3501,7 @@ $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); 
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
 $('b-camp-reset').onclick = () => { store.set('dd-perks', ''); renderCamp(); };
 $('perks').addEventListener('click', (ev) => {
+  const mb = ev.target.closest('[data-mhat],[data-mface]'); if (mb && !mb.disabled) { if (mb.dataset.mhat != null) store.set('dd-mhat', mb.dataset.mhat); else store.set('dd-mface', mb.dataset.mface); sfx('maia'); renderCamp(); return; }
   const hb = ev.target.closest('[data-hat]'); if (hb && !hb.disabled) { store.set('dd-hat', hb.dataset.hat); sfx('coin'); renderCamp(); return; }
   const sb = ev.target.closest('[data-skin]'); if (sb && !sb.disabled) { const on = skinsOn(), k = sb.dataset.skin; on.has(k) ? on.delete(k) : on.add(k); store.set('dd-skins', [...on].join(',')); sfx('coin'); renderCamp(); return; }
   const b = ev.target.closest('[data-perk]'); if (!b) return; const p = PERKS.find((q) => q.k === b.dataset.perk), lv = perkLv(p.k), nx = p.t[lv];
@@ -3672,7 +3698,7 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
-window.__dd = { get G() { return G; }, maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
+window.__dd = { get G() { return G; }, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
 </body>

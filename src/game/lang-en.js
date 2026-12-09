@@ -672,6 +672,7 @@ const EN_DICT = {
   "Taç": "Crown",
   "Noel şapkası": "Santa hat",
   "Fiyonk": "Bow",
+  "Gözlük": "Glasses", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
   "Zümrüt Stego": "Emerald Stego",
