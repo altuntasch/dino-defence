@@ -482,7 +482,10 @@ const EN_DICT = {
   "Geri bildirim henüz kurulmadı.": "Feedback isn't set up yet.",
   "Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?": "Couldn't send: check your internet connection and try again?",
   "Yumurta al": "Buy an egg",
-  "Yuva dolu: en çok 20 yumurta": "Nest is full: 20 eggs max"
+  "Yuva dolu: en çok 20 yumurta": "Nest is full: 20 eggs max",
+  "Uçanlara 2,5 kat hasar (uçaksavar); zehir 3 sn boyunca saniyede 8 hasar verir ve hayvanı bir an şaşırtır": "2.5× damage to flyers (anti-air); venom deals 8 damage/s for 3 s and briefly confuses the animal",
+  "Asit: zehir saniyede 14": "Acid: venom 14/s",
+  "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; büyük yuvada daha da güçlü": "80px area; the ground shake slows by 40% for 2 s; even stronger on a big nest"
 };
 // Değişken içeren metinler: [düzenli ifade, çeviri işlevi]; yakalanan adlar da çevrilir
 const EN_PAT = [

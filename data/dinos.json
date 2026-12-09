@@ -59,9 +59,9 @@
     "ad": "Pachycephalosaurus",
     "rol": "Kontrol (kafa atar, toslar)",
     "maliyet": 100,
-    "hasar": 30,
-    "atisAraligi": 2.5,
-    "menzil": 110,
+    "hasar": 45,
+    "atisAraligi": 2.0,
+    "menzil": 120,
     "hedef": [
       "kara"
     ],
@@ -94,15 +94,15 @@
   "brachio": {
     "ad": "Brachiosaurus",
     "rol": "Dev alan hasarı (tepeden ezer)",
-    "maliyet": 220,
+    "maliyet": 200,
     "hasar": 90,
     "atisAraligi": 3.5,
     "menzil": 160,
     "hedef": [
       "kara"
     ],
-    "slot": "buyuk",
-    "ozel": "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; sadece 2x2 büyük slot",
+    "slot": "kara",
+    "ozel": "80px alan; yer sarsıntısı 2 sn %40 yavaşlatma; büyük yuvada daha da güçlü",
     "yukseltme": [
       "Ağır Adım: alan 110px",
       "Deprem: 20 sn'de bir tüm haritaya 25 hasar"
@@ -187,8 +187,8 @@
     "ad": "Spinosaurus",
     "rol": "Amfibi avcı (kara ve suda ısırır)",
     "maliyet": 150,
-    "hasar": 40,
-    "atisAraligi": 1.5,
+    "hasar": 55,
+    "atisAraligi": 1.3,
     "menzil": 110,
     "hedef": [
       "kara",
@@ -206,17 +206,17 @@
     "ad": "Dilophosaurus",
     "rol": "Zehir tükürür (uçanlara da)",
     "maliyet": 100,
-    "hasar": 10,
+    "hasar": 16,
     "atisAraligi": 1.0,
-    "menzil": 150,
+    "menzil": 160,
     "hedef": [
       "kara",
       "hava"
     ],
     "slot": "kara",
-    "ozel": "Uçanlara 2,5 kat hasar (uçaksavar); zehir 3 sn boyunca saniyede 6 hasar verir ve hayvanı bir an şaşırtır",
+    "ozel": "Uçanlara 2,5 kat hasar (uçaksavar); zehir 3 sn boyunca saniyede 8 hasar verir ve hayvanı bir an şaşırtır",
     "yukseltme": [
-      "Asit: zehir saniyede 10",
+      "Asit: zehir saniyede 14",
       "Çift Tükürük: aynı anda 2 hedef"
     ],
     "level": 12
