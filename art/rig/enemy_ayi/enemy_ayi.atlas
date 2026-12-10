@@ -1,0 +1,15 @@
+enemy_ayi.png
+size:1024,262
+filter:Linear,Linear
+shadow
+bounds:0,198,364,64
+leg_back
+bounds:466,0,124,122
+tail
+bounds:366,198,56,56
+body
+bounds:0,0,280,196
+leg_front
+bounds:592,0,128,118
+head
+bounds:282,0,182,164

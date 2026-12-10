@@ -62,6 +62,15 @@
     "frill",
     "head"
   ],
+  "dino_giga": [
+    "tail",
+    "leg_back",
+    "body",
+    "leg_front",
+    "arm",
+    "head",
+    "jaw"
+  ],
   "dino_maia": [
     "tail",
     "leg_back",
@@ -195,6 +204,13 @@
     "neck",
     "head"
   ],
+  "enemy_ayi": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "head"
+  ],
   "enemy_bizon": [
     "tail",
     "leg_back",
@@ -203,6 +219,13 @@
     "leg_front",
     "head",
     "fx"
+  ],
+  "enemy_boga": [
+    "leg_back",
+    "tail",
+    "body",
+    "leg_front",
+    "head"
   ],
   "enemy_coban": [
     "leg_back",

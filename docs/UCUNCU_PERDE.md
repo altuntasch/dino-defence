@@ -60,6 +60,9 @@ Amaç: oyunu bitirenlere yeni hedef; güç vermez, yalnız görünüm.
 - **Paket 2 uygulandı:** 24 Timsah Bataklığı (sis, su altından timsahlar), 25 Mercan Resifi (köpekbalıkları, büyük dalga), 26 Ay Işığı Vadisi (gece, ateş böcekleri, yarasalar); Baryonyx, Troodon; timsah, köpekbalığı; bosslar Dev Timsah, Kaptan Köpekbalığı, Baykuş Reisi.
   Ölçüm: 24: 0·0·17·20, 25: 0·0·3·16 (yükseltme şart), 26: 0·0·18·8.
 
+- **Paket 3 uygulandı (3. Perde tamam):** 27 Dev Kemikler Vadisi (dokununca devrilen dev kaburgalar), 28 Kayıp Vadi (şelale, nehirden inen sal ve timsahlar, asma köprü), 29 Volkan Zirvesi (lav fışkırmaları, lav kenarı yuvaları), 30 Büyük Final: Yuva Adası (yuva ortada, 4 yönden saldırı, 6 dalga); Giganotosaurus; ayı (pati atıp dinoyu sersemletir), boğa (vurulunca öfkelenip hücum eder); bosslar Kemik Boğa, Koca Ayı, Lav Ayısı (2 aşama), **Kral Boğa** (2 aşama, boğa çağırır). Yeni başarım "3. Perde" → Kül Giga rengi.
+  Ölçüm (yalnız raptor · akıllı · yükseltmeli): 27: 0·20·15, 28: 0·14·15, 29: 0·10·14, 30: 0·13·8. Kahramanlık (akıllı · yükseltmeli): 27: 18·20, 28: 8·0, 29: 0·6, 30: 13·3.
+
 ## Önerilen sıra
 1. 3. Perde paket 1 (21–23) + Allosaurus, Microraptor, kurt, çoban köpeği.
 2. Başarımlar + Dino Gardırobu (ilk 20 görünüm).

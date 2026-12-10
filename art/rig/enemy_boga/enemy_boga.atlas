@@ -1,0 +1,15 @@
+enemy_boga.png
+size:1024,280
+filter:Linear,Linear
+shadow
+bounds:0,216,364,64
+leg_back
+bounds:592,0,108,118
+tail
+bounds:530,0,60,144
+body
+bounds:254,0,274,186
+leg_front
+bounds:702,0,108,114
+head
+bounds:0,0,252,214

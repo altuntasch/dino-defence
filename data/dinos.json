@@ -385,5 +385,23 @@
       "Pusu: her hayvana ilk vuruşu 3 kat"
     ],
     "level": 26
+  },
+  "giga": {
+    "ad": "Giganotosaurus",
+    "rol": "Dev yırtıcı (son oyun)",
+    "maliyet": 220,
+    "hasar": 130,
+    "atisAraligi": 2.2,
+    "menzil": 100,
+    "hedef": [
+      "kara"
+    ],
+    "slot": "kara",
+    "ozel": "En büyük ısırık: çevresine de yarı hasar; kükremesi yakındaki hayvanları geri kaçırır",
+    "yukseltme": [
+      "Dev Isırık: bosslara 2 kat",
+      "Yer Sarsan Kükreme: 6 sn'de bir çevreyi sersemletir"
+    ],
+    "level": 29
   }
 }

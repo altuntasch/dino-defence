@@ -35,8 +35,9 @@ function idle(parts) {
 }
 
 // Her dino kendi saldırı karakteristiğine göre (GDD §9). Anticipation -> darbe -> toparlanma.
-const HIT_AT = { trex: 0.33, raptor: 0.25, stego: 0.45, brachio: 0.6, pachy: 0.3, trike: 0.35, mosa: 0.5, ptera: 0.45, quetz: 0.45, allo: 0.3, micro: 0.4, bary: 0.35, troo: 0.25, compy: 0.2, maia: 0.3, spino: 0.35, dilo: 0.3, para: 0.35, ankylo: 0.4, theri: 0.3, carno: 0.3 };
+const HIT_AT = { giga: 0.36, trex: 0.33, raptor: 0.25, stego: 0.45, brachio: 0.6, pachy: 0.3, trike: 0.35, mosa: 0.5, ptera: 0.45, quetz: 0.45, allo: 0.3, micro: 0.4, bary: 0.35, troo: 0.25, compy: 0.2, maia: 0.3, spino: 0.35, dilo: 0.3, para: 0.35, ankylo: 0.4, theri: 0.3, carno: 0.3 };
 const ATTACK = {
+  giga:    { head: rot([[0, 0], [0.28, 14], [0.36, -20], [0.66, 0]]), jaw: rot([[0, 0], [0.28, -16], [0.36, 4], [0.66, 0]]) },
   trex:    { head: rot([[0, 0], [0.25, 12], [0.33, -18], [0.6, 0]]), jaw: rot([[0, 0], [0.25, -14], [0.33, 4], [0.6, 0]]) },
   raptor:  { arm: rot([[0, 0], [0.15, 40], [0.25, -50], [0.5, 0]]), body: rot([[0, 0], [0.15, 6], [0.25, -6], [0.5, 0]]) },
   stego:   { tail: rot([[0, 0], [0.2, -25], [0.45, 60], [0.8, 0]]), body: tr([[0, 0, 0], [0.45, -4, 0], [0.8, 0, 0]]) },
