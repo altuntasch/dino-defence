@@ -304,10 +304,4 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
   const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
-function placeToast() { // yatay: yetenek düğmeleriyle dalga düğmesi arasına ortala; dino kartı açıksa kartın hemen üstüne çık
-  const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = '';
-  if (document.body.classList.contains('portrait')) return;
-  const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
-  if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; }
-  const sh = $('sheet'); if (sh.classList.contains('open')) { const r = sh.getBoundingClientRect(); t.style.bottom = (innerHeight - r.top + 8) + 'px'; t.style.left = ''; t.style.maxWidth = ''; }
-}
+function placeToast() { const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = ''; } // ipucu kutusu: üstte ortada (CSS)

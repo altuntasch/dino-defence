@@ -186,6 +186,14 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     k.open && !k.over ? ok('telefon: dino kartı açıkken ipucu kartın üstünde') : bad('telefon ipucu/kart', JSON.stringify(k));
     await ctx.close(); }
 
+  // 14b. açılışta ekran dönerse (ana ekran uygulaması) oyun alanı çerçeveyi tam doldurur
+  for (const delay of [100, 400, 1500]) { const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true }); const p = await ctx.newPage();
+    await p.addInitScript(() => { localStorage.setItem('dd-tut', 'done'); localStorage.setItem('dd:l1', '3'); });
+    p.goto(URL).catch(() => {}); await p.waitForTimeout(delay); await p.setViewportSize({ width: 852, height: 393 }); await p.waitForTimeout(3000);
+    const r = await p.evaluate(() => { const c = document.querySelector('canvas').getBoundingClientRect(), s = document.getElementById('game').getBoundingClientRect(); return [Math.round(c.width), Math.round(s.width)]; });
+    Math.abs(r[0] - r[1]) <= 3 ? ok(`döndürme (${delay} ms): oyun alanı çerçeveyi dolduruyor`) : bad(`döndürme (${delay} ms)`, `tuval ${r[0]} / çerçeve ${r[1]}`);
+    await ctx.close(); }
+
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
   { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
     const bads = [];

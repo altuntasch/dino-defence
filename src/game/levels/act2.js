@@ -135,7 +135,7 @@
   { id: 18, name: 'Yüzen Adalar', sub: 'Gökteki adalar, zincir köprüler, rüzgâr akımı', bg: 'level18_bg', start: 640, hpMul: 0.55,
     routes: {
       A: 'M-10 180 H120 V100 H280 V240 H420 V120 H560',
-      F1: 'M300 -10 C320 60 480 40 575 115', F2: 'M-10 330 C200 300 420 330 575 130',
+      F1: 'M110 -10 C150 130 260 210 360 200 C460 190 520 160 575 115', F2: 'M-10 330 C200 300 420 330 575 130',
     },
     slots: [[60, 140], [200, 60], [200, 140], [241, 250], [350, 200], [490, 80], [490, 160], [130, 252, 'roof', { rangeMul: 1.2, name: 'Bulut' }], [280, 322, 'roof', { rangeMul: 1.2, name: 'Bulut' }],
       [430, 302, 'roof', { rangeMul: 1.2, name: 'Bulut' }], [400, 46, 'roof', { rangeMul: 1.3, name: 'Bulut' }]],

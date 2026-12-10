@@ -199,10 +199,8 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 /* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
-/* yatay ekran: ipuçları altta ortada (sol yetenek düğmeleriyle sağdaki dalga düğmesi arasında), biraz küçük; sağ üst düğmeler küçük */
-body:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*22px);max-width:46%;font-size:max(12px,calc(var(--k)*21px));line-height:1.25}
-body:not(.portrait) #toast.show{transform:translateX(-50%) translateY(calc(var(--k)*-6px))}
-body:not(.portrait) #toast .ti{height:2.1em}
+body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
+/* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
 .portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}

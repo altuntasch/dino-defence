@@ -32,7 +32,11 @@ addEventListener('resize', fit); fit();
 if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 addEventListener('orientationchange', () => [60, 250, 600, 1200].forEach((t) => setTimeout(fit, t)));
 addEventListener('pageshow', () => setTimeout(fit, 100));
-setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); }, 700); // olay kaçarsa yakala
+setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); else healCanvas(); }, 700); // olay kaçarsa yakala
+function healCanvas() { // tuval sahneden darsa (ör. ana ekran uygulamasında ölçüler açılıştan sonra değişirse) yeniden boyutlandır
+  if (typeof game === 'undefined' || !game.canvas) return; const c = game.canvas.getBoundingClientRect(), s = $('game').getBoundingClientRect();
+  if (Math.abs(c.width - s.width) > 3 || Math.abs(c.height - s.height) > 3) { game.scale.setGameSize(SW, H); game.scale.displaySize.setAspectRatio(SW / H); if (scene && scene.cameras) { scene.cameras.resize(SW, H); scene.cameras.main.setScroll(-OFFX(), 0); } game.scale.refresh(); }
+}
 // çevrimdışı oyun + otomatik güncelleme (yalnız https'te)
 if (!YT && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- tam ekran: düğme + telefonu yan çevirip ilk dokunuşta otomatik
@@ -73,5 +77,6 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
+game.events.once('ready', () => { fit(); healCanvas(); }); // açılışta döndürme ölçüsü kaçtıysa
 window.__dd = { get G() { return G; }, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }

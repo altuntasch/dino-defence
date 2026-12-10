@@ -245,10 +245,8 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 /* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
-/* yatay ekran: ipuçları altta ortada (sol yetenek düğmeleriyle sağdaki dalga düğmesi arasında), biraz küçük; sağ üst düğmeler küçük */
-body:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*22px);max-width:46%;font-size:max(12px,calc(var(--k)*21px));line-height:1.25}
-body:not(.portrait) #toast.show{transform:translateX(-50%) translateY(calc(var(--k)*-6px))}
-body:not(.portrait) #toast .ti{height:2.1em}
+body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
+/* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
 .portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
@@ -1921,7 +1919,7 @@ const LEVELS = [
   { id: 18, name: 'Yüzen Adalar', sub: 'Gökteki adalar, zincir köprüler, rüzgâr akımı', bg: 'level18_bg', start: 640, hpMul: 0.55,
     routes: {
       A: 'M-10 180 H120 V100 H280 V240 H420 V120 H560',
-      F1: 'M300 -10 C320 60 480 40 575 115', F2: 'M-10 330 C200 300 420 330 575 130',
+      F1: 'M110 -10 C150 130 260 210 360 200 C460 190 520 160 575 115', F2: 'M-10 330 C200 300 420 330 575 130',
     },
     slots: [[60, 140], [200, 60], [200, 140], [241, 250], [350, 200], [490, 80], [490, 160], [130, 252, 'roof', { rangeMul: 1.2, name: 'Bulut' }], [280, 322, 'roof', { rangeMul: 1.2, name: 'Bulut' }],
       [430, 302, 'roof', { rangeMul: 1.2, name: 'Bulut' }], [400, 46, 'roof', { rangeMul: 1.3, name: 'Bulut' }]],
@@ -4627,7 +4625,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 23:23";
+const BUILD = "2026-12-10 23:30";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4928,13 +4926,7 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
   const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
-function placeToast() { // yatay: yetenek düğmeleriyle dalga düğmesi arasına ortala; dino kartı açıksa kartın hemen üstüne çık
-  const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = '';
-  if (document.body.classList.contains('portrait')) return;
-  const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
-  if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; }
-  const sh = $('sheet'); if (sh.classList.contains('open')) { const r = sh.getBoundingClientRect(); t.style.bottom = (innerHeight - r.top + 8) + 'px'; t.style.left = ''; t.style.maxWidth = ''; }
-}
+function placeToast() { const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = ''; } // ipucu kutusu: üstte ortada (CSS)
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';
@@ -4969,7 +4961,11 @@ addEventListener('resize', fit); fit();
 if (window.visualViewport) visualViewport.addEventListener('resize', fit);
 addEventListener('orientationchange', () => [60, 250, 600, 1200].forEach((t) => setTimeout(fit, t)));
 addEventListener('pageshow', () => setTimeout(fit, 100));
-setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); }, 700); // olay kaçarsa yakala
+setInterval(() => { const [w, h] = viewport(); if (w + 'x' + h !== lastVP) fit(); else healCanvas(); }, 700); // olay kaçarsa yakala
+function healCanvas() { // tuval sahneden darsa (ör. ana ekran uygulamasında ölçüler açılıştan sonra değişirse) yeniden boyutlandır
+  if (typeof game === 'undefined' || !game.canvas) return; const c = game.canvas.getBoundingClientRect(), s = $('game').getBoundingClientRect();
+  if (Math.abs(c.width - s.width) > 3 || Math.abs(c.height - s.height) > 3) { game.scale.setGameSize(SW, H); game.scale.displaySize.setAspectRatio(SW / H); if (scene && scene.cameras) { scene.cameras.resize(SW, H); scene.cameras.main.setScroll(-OFFX(), 0); } game.scale.refresh(); }
+}
 // çevrimdışı oyun + otomatik güncelleme (yalnız https'te)
 if (!YT && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- tam ekran: düğme + telefonu yan çevirip ilk dokunuşta otomatik
@@ -5010,6 +5006,7 @@ store.ready = store.ready.then(async () => { if (YT) setLang(/^tr/i.test(await l
 G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
+game.events.once('ready', () => { fit(); healCanvas(); }); // açılışta döndürme ölçüsü kaçtıysa
 window.__dd = { get G() { return G; }, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
