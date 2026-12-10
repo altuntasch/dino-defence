@@ -244,10 +244,10 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 /* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
-/* yatay ekran: ipuçları üstte ortada (üst çubukla sağ düğmeler arasında), sağ üst düğmeler küçük */
-body:not(.portrait) #toast{top:calc(var(--k)*12px);left:54%;max-width:40%;font-size:max(11px,calc(var(--k)*19px));line-height:1.2;padding:max(5px,calc(var(--k)*8px)) max(10px,calc(var(--k)*18px))}
-body:not(.portrait) #toast.show{transform:translateX(-50%)}
-body:not(.portrait) #toast .ti{height:1.9em}body:not(.portrait) #toast .tg{margin-top:.2em}body:not(.portrait) #toast .tg img{height:1.7em}
+/* yatay ekran: ipuçları altta ortada (sol yetenek düğmeleriyle sağdaki dalga düğmesi arasında), biraz küçük; sağ üst düğmeler küçük */
+body:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*22px);max-width:46%;font-size:max(12px,calc(var(--k)*21px));line-height:1.25}
+body:not(.portrait) #toast.show{transform:translateX(-50%) translateY(calc(var(--k)*-6px))}
+body:not(.portrait) #toast .ti{height:2.1em}
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
 .portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
@@ -4569,7 +4569,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-10 21:21";
+const BUILD = "2026-12-10 21:27";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -4785,8 +4785,8 @@ let toastAt = 0;
 function toast(msg, ms = 2400, img, extra) { const t = $('toast'); msg = tt(msg); if (img || extra) t.innerHTML = `${img ? `<img alt="" class="ti" src="${img}">` : ''}${esc(msg)}${extra || ''}`; else t.textContent = msg;
   ms = Math.min(ms, 1400 + 30 * msg.length + (extra ? 1200 : 0), extra ? 5200 : 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
   if (!document.body.classList.contains('portrait')) { // yatay: üst çubukla sağ düğmeler arasındaki boşluğa ortala
-    const a = $('stats').getBoundingClientRect(), b = $('b-speed').getBoundingClientRect(), g = 12;
-    if (a.width && b.width && b.left - a.right > 160) { t.style.left = (a.right + b.left) / 2 + 'px'; t.style.maxWidth = (b.left - a.right - 2 * g) + 'px'; } else { t.style.left = ''; t.style.maxWidth = ''; }
+    const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
+    if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; } else { t.style.left = ''; t.style.maxWidth = ''; }
   } else { t.style.left = ''; t.style.maxWidth = ''; }
   t.classList.add('show'); toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(hideToast, ms); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('show'); }
