@@ -117,7 +117,7 @@ $('b-guide-close').onclick = () => $('ov-guide').classList.remove('open');
 $('guide-body').addEventListener('click', (ev) => { const c = ev.target.closest('.gcard'); if (c && !c.classList.contains('lock')) c.classList.toggle('open'); });
 setInterval(() => { if (G && G.running && !G.over) { saveStats(); achCheck(); } }, 8000); // oyun içinde de açılır
 setTimeout(() => achCheck(true), 1500); // eski kayıtlardan kazanılmış olanlar sessizce açılır
-$('b-about').onclick = () => { $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
+$('b-about').onclick = () => { $('pcode').style.display = YT ? 'none' : ''; $('pc-msg').textContent = ''; $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
 $('b-about-close').onclick = () => $('ov-about').classList.remove('open');
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
@@ -252,6 +252,43 @@ function finish(win) {
       29: 'Giganotosaurus\'u lav kenarına koy; kartallara Quetzalcoatlus ve Dilophosaurus!',
       30: 'Dört yönü de koru: denize Mosa, havaya Microraptor, iki yola Giga ve Trike. Meteoru Kral Boğa\'ya sakla!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
-  setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
+  $('end-stars').classList.toggle('pop', !!win && MODE !== 'endless');
+  setTimeout(() => { $('ov-end').classList.add('open'); if (win && MODE !== 'endless') { confetti(); for (let i = 0; i < (MODE === 'hero' ? 1 : stars); i++) setTimeout(() => sfx('coin'), 300 + i * 300); } }, 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
 }
 
+function confetti() { // zafer: ekrana renkli kâğıt parçaları yağar (3 sn)
+  const old = $('confetti'); if (old) old.remove(); const c = document.createElement('div'); c.id = 'confetti';
+  const col = ['#ffd34a', '#ff7ab0', '#7cd04a', '#3a8ae0', '#ff8a3a', '#b07aff'];
+  for (let i = 0; i < 60; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = col[i % col.length];
+    p.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; p.style.animationDelay = Math.random() * 0.6 + 's'; p.style.transform = `rotate(${Math.random() * 360}deg)`; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+}
+// ---- İlerleme kodu: tüm "dd" kayıtlarını sıkıştırılmış bir metne çevirir; uygularken mevcut ilerlemeyle birleştirir (hiçbir şey silinmez)
+const b64u = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (t) => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+async function pipeZ(u8, Z) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Z('deflate-raw'))).arrayBuffer()); }
+async function progressCode() {
+  saveStats(); const o = lsSnap(); delete o['dd-fbname']; const raw = new TextEncoder().encode(JSON.stringify(o));
+  if (typeof CompressionStream !== 'undefined') try { return 'DD1-' + b64u(await pipeZ(raw, CompressionStream)); } catch (e) {}
+  return 'DD0-' + b64u(raw);
+}
+async function readProgressCode(code) {
+  const m = String(code).replace(/\s+/g, '').match(/^DD([01])-([A-Za-z0-9_-]+)$/); if (!m) throw new Error('bad');
+  let u8 = unb64u(m[2]); if (m[1] === '1') u8 = await pipeZ(u8, DecompressionStream);
+  const o = JSON.parse(new TextDecoder().decode(u8)); if (!o || typeof o !== 'object') throw new Error('bad');
+  return Object.fromEntries(Object.entries(o).filter(([k, v]) => /^dd[:-][\w:-]+$/.test(k) && typeof v === 'string' && v.length < 20000));
+}
+async function applyProgressCode(code) { // dönüş: değişen kayıt sayısı
+  const o = await readProgressCode(code); let n = 0;
+  for (const [k, v] of Object.entries(o)) { const a = store.get(k), m = mergeKV(k, a, v); if (m != null && m !== a) { store.set(k, m); n++; } }
+  idbSave(true); return n;
+}
+$('b-pc-copy').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
+  try { const c = await progressCode(); t.value = c; t.select();
+    let ok = false; try { await navigator.clipboard.writeText(c); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) {} }
+    msg.textContent = tt(ok ? 'Kod kopyalandı! Öbür tarafta Bilgi → İlerleme kodu → yapıştır → Kodu uygula.' : 'Kod aşağıda: seçip kopyala.'); sfx('coin');
+  } catch (e) { msg.textContent = tt('Kod oluşturulamadı.'); } };
+$('b-pc-use').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
+  if (!t.value.trim()) { msg.textContent = tt('Önce kodu kutuya yapıştır.'); t.focus(); return; }
+  try { const n = await applyProgressCode(t.value); msg.textContent = tt(n ? 'İlerleme yüklendi! Oyun yeniden açılıyor…' : 'Bu koddaki ilerleme zaten sende var.'); sfx('up'); if (n) setTimeout(() => location.reload(), 1200); }
+  catch (e) { msg.textContent = tt('Kod okunamadı: tamamını kopyaladığından emin ol.'); } };

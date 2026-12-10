@@ -51,3 +51,29 @@ function deathAnim(e) {
       onComplete: () => scene.tweens.add({ targets: g, y: g.y + 30 * U, x: g.x + (Math.random() - 0.5) * 30, alpha: 0, angle: g.angle + 120, duration: 700, ease: 'Sine.InOut', onComplete: () => g.destroy() }) });
   }
 }
+// ---- ortam hareketi (oyunu etkilemez, yalnız görüntü): gündüz bulut gölgeleri ve kuş sürüleri; gece, mağara ve uzayda süzülen ışıklar
+function ambientInit() {
+  const X0 = -MARG * U, WW = WMAX, day = !LV.cave && !LV.space, R = Math.random;
+  return { day, t: 0, birdT: 6 + R() * 6, birds: [],
+    clouds: day ? Array.from({ length: 3 }, (_, i) => ({ x: X0 + R() * WW, y: H * (0.15 + 0.3 * i), rx: 260 + R() * 160, ry: 110 + R() * 60, v: 7 + R() * 6 })) : [],
+    motes: Array.from({ length: LV.space ? 26 : 16 }, () => ({ x: X0 + R() * WW, y: R() * H, p: R() * 6.3, v: 0.4 + R() * 0.6 })) };
+}
+function ambientTick(dt) {
+  const A = scene.amb, g = scene.ambG, X0 = -MARG * U, X1 = X0 + WMAX; g.clear(); A.t += dt;
+  const dark = !A.day || G.night;
+  for (const c of A.clouds) { c.x += c.v * dt; if (c.x - c.rx > X1) c.x = X0 - c.rx; if (!dark) g.fillStyle(0x0a1a10, 0.055).fillEllipse(c.x, c.y, c.rx * 2, c.ry * 2); }
+  if (A.day && !G.night) { // kuş sürüsü: 15-25 sn'de bir ekranı boydan boya geçer
+    A.birdT -= dt;
+    if (A.birdT <= 0) { A.birdT = 15 + Math.random() * 10; const dir = Math.random() < 0.5 ? 1 : -1, y = H * (0.12 + Math.random() * 0.4), n = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) A.birds.push({ x: dir > 0 ? X0 - 40 - i * 34 : X1 + 40 + i * 34, y: y + (i % 2 ? 18 : -10) * Math.ceil(i / 2), v: dir * (110 + Math.random() * 20), p: Math.random() * 6 }); }
+    g.lineStyle(3.5, 0x2a1a12, 0.55);
+    for (const b of A.birds) { b.x += b.v * dt; b.p += dt * 9; const w = 9 + Math.sin(b.p) * 5;
+      g.beginPath().moveTo(b.x - 11, b.y - w * 0.6).lineTo(b.x, b.y).lineTo(b.x + 11, b.y - w * 0.6).strokePath(); }
+    A.birds = A.birds.filter((b) => b.x > X0 - 300 && b.x < X1 + 300);
+  }
+  if (dark) for (const m of A.motes) { // süzülen ışıklar (gece/mağara: ateş böceği, uzay: yıldız parıltısı)
+    m.p += dt * m.v * 2; if (!LV.space) { m.x += Math.sin(m.p) * 10 * dt; m.y += Math.cos(m.p * 0.7) * 8 * dt; }
+    const a = LV.space ? 0.25 + 0.5 * Math.abs(Math.sin(m.p)) : 0.35 + 0.45 * Math.abs(Math.sin(m.p * 1.3));
+    g.fillStyle(LV.space ? 0xffffff : 0xfff2a0, a * 0.5).fillCircle(m.x, m.y, LV.space ? 4 : 7).fillStyle(LV.space ? 0xffffff : 0xfff6c0, a).fillCircle(m.x, m.y, LV.space ? 1.6 : 2.6);
+  }
+}

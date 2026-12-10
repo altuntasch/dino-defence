@@ -159,7 +159,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .gcard.lock{filter:grayscale(1);opacity:.55;cursor:default}.gcard.lock img{filter:brightness(0)}.gcard .tg{display:inline-block;background:#fffaf0;border:2px solid #2a1a12;border-radius:8px;padding:0 5px;margin:1px 2px 1px 0;font-weight:800}
 .portrait .gcard.open{grid-column:auto}
 .etop{margin:.3em auto 0;border-collapse:collapse;font-size:.32em;font-weight:700;letter-spacing:0}.etop th{opacity:.6;padding:0 .7em}.etop td{padding:.1em .7em;border-top:1px solid #2a1a1222}.etop tr.me td{background:#ffe08a}
-.about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
+.pcrow{display:flex;gap:10px;flex-wrap:wrap}.panel .pcrow .btn{font-size:.8em;min-width:0;min-height:0;padding:6px 16px}#pc-text{width:100%;box-sizing:border-box;margin-top:8px;font:600 .7em monospace;border:3px solid #2a1a12;border-radius:8px;padding:6px;word-break:break-all}#pc-msg{min-height:1.2em;font-weight:800;margin:.3em 0}.about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
 .fbp{max-width:calc(var(--k)*900px)!important}.fbrow{display:flex;gap:calc(var(--k)*14px);align-items:flex-start;text-align:left}
 .fbshot{flex:none;width:calc(var(--k)*300px);display:flex;flex-direction:column;gap:6px;font-size:.75em}.fbshot img{width:100%;border:3px solid #2a1a12;border-radius:10px;background:#ccc;min-height:40px}
 .fbform{flex:1;display:flex;flex-direction:column;gap:calc(var(--k)*8px)}.fbcat{display:flex;flex-wrap:wrap;gap:6px}.fbcat .btn{font-size:.8em;min-height:0;padding:.3em .7em}.fbcat .btn.sel{background:#ffd34a}
@@ -230,7 +230,7 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 @keyframes tap{0%,100%{transform:translate(-30%,0)}50%{transform:translate(-30%,calc(var(--k)*-16px))}}
 
 .fsnote{font-size:.62em;margin:.4em 0 0;opacity:.75}
-.stars{font-size:2.6em;letter-spacing:.1em;line-height:1.1}
+.stars{font-size:2.6em;letter-spacing:.1em;line-height:1.1}.stars.pop span{display:inline-block;animation:starpop .55s cubic-bezier(.2,1.6,.4,1) backwards}.stars.pop span:nth-child(2){animation-delay:.3s}.stars.pop span:nth-child(3){animation-delay:.6s}.stars.pop span.off{animation:none}@keyframes starpop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}#confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:conf linear forwards}@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 .off{filter:grayscale(1) brightness(1.6);opacity:.35}
 .endbtns{display:flex;gap:calc(var(--k)*14px);justify-content:center;flex-wrap:wrap}
 #rot{position:fixed;inset:0;background:#1c2a18;color:var(--cream);display:none;place-items:center;text-align:center;z-index:9;font-size:22px;padding:24px}
@@ -355,6 +355,9 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
   <div class="ov" id="ov-about"><div class="panel about"><h1>🦖 Dino Defence</h1><p class="ver" id="about-ver"></p>
     <div class="abody">
       <p>Çiftlik hayvanları yumurtalara göz dikti! Yol kenarına dinozorlarını diz, yuvayı koru.</p>
+      <div id="pcode"><h3>İlerleme kodu</h3><p>Yıldızlarını, kalkanlarını, Kamp'ı ve gardırobunu başka bir tarayıcıya ya da telefona taşı: kodu kopyala, öbür tarafta yapıştır. Yeni koddaki ilerleme mevcut olanla birleşir, hiçbir şey silinmez.</p>
+        <div class="pcrow"><button class="btn" id="b-pc-copy">📤 Kodu kopyala</button><button class="btn" id="b-pc-use">📥 Kodu uygula</button></div>
+        <textarea id="pc-text" rows="3" spellcheck="false" placeholder="Kodu buraya yapıştır"></textarea><p id="pc-msg"></p></div>
       <h3>Yapımcı</h3><p>Keltozor — oyun tasarımı ve geliştirme</p>
       <h3>Görseller, müzik ve sesler</h3><p>Bu oyun için özel olarak üretildi. Müzik ve ses efektleri, dosya kullanılmadan oyun içinde kodla sentezlenir.</p>
       <h3>Kullanılan açık kaynak</h3><p>Phaser 3 oyun motoru — MIT Lisansı, © Richard Davey, Phaser Studio Inc.<br>Baloo 2 yazı tipi — SIL Open Font License 1.1, © The Baloo 2 Project Authors (Ek Type)</p>
@@ -1444,6 +1447,18 @@ const EN_DICT = {
   "Çok dayanıklı; geçerken yakındaki dinoya pati atıp 1,5 sn sersemletir": "Very tough; swipes a nearby dino in passing and stuns it for 1.5 s",
   "Boğa": "Bull",
   "Vurulunca öfkelenip kısa süre hücum eder; geri itilemez": "Gets angry when hit and charges briefly; can't be knocked back",
+  "İlerleme kodu": "Progress code",
+  "Yıldızlarını, kalkanlarını, Kamp'ı ve gardırobunu başka bir tarayıcıya ya da telefona taşı: kodu kopyala, öbür tarafta yapıştır. Yeni koddaki ilerleme mevcut olanla birleşir, hiçbir şey silinmez.": "Move your stars, shields, Camp and wardrobe to another browser or phone: copy the code, paste it on the other side. The progress in the code is merged with what you have; nothing is deleted.",
+  "📤 Kodu kopyala": "📤 Copy code",
+  "📥 Kodu uygula": "📥 Apply code",
+  "Kodu buraya yapıştır": "Paste the code here",
+  "Kod kopyalandı! Öbür tarafta Bilgi → İlerleme kodu → yapıştır → Kodu uygula.": "Code copied! On the other side: Info → Progress code → paste → Apply code.",
+  "Kod aşağıda: seçip kopyala.": "The code is below: select and copy it.",
+  "Kod oluşturulamadı.": "Couldn't create the code.",
+  "Önce kodu kutuya yapıştır.": "Paste the code into the box first.",
+  "İlerleme yüklendi! Oyun yeniden açılıyor…": "Progress loaded! Restarting the game…",
+  "Bu koddaki ilerleme zaten sende var.": "You already have the progress in this code.",
+  "Kod okunamadı: tamamını kopyaladığından emin ol.": "Couldn't read the code: make sure you copied all of it.",
   "Gözlük": "Glasses", "▶ Oyna": "▶ Play", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
@@ -2713,6 +2728,7 @@ class Play extends Phaser.Scene {
       }
     }
     this.stormG = LV.storm ? this.add.graphics().setDepth(9300) : null;
+    this.ambG = this.add.graphics().setDepth(8780); this.amb = ambientInit(); // ortam hareketi: bulut gölgeleri, kuşlar, ateş böcekleri
     this.floodR = LV.flood ? this.add.rectangle(-MARG * U, 0, WMAX, H, 0x3f8fa8, 0).setOrigin(0).setDepth(5) : null;
     this.menu = G.running ? null : menuShow(this); // başlangıç menüsünün arka planı
     if (this.menu && !Play.warm) { this.warmN = 0; this.warmT = 0; } // ilk açılış: sahne görünür ama tarayıcı oturana kadar hareketsiz
@@ -3529,6 +3545,32 @@ function deathAnim(e) {
       onComplete: () => scene.tweens.add({ targets: g, y: g.y + 30 * U, x: g.x + (Math.random() - 0.5) * 30, alpha: 0, angle: g.angle + 120, duration: 700, ease: 'Sine.InOut', onComplete: () => g.destroy() }) });
   }
 }
+// ---- ortam hareketi (oyunu etkilemez, yalnız görüntü): gündüz bulut gölgeleri ve kuş sürüleri; gece, mağara ve uzayda süzülen ışıklar
+function ambientInit() {
+  const X0 = -MARG * U, WW = WMAX, day = !LV.cave && !LV.space, R = Math.random;
+  return { day, t: 0, birdT: 6 + R() * 6, birds: [],
+    clouds: day ? Array.from({ length: 3 }, (_, i) => ({ x: X0 + R() * WW, y: H * (0.15 + 0.3 * i), rx: 260 + R() * 160, ry: 110 + R() * 60, v: 7 + R() * 6 })) : [],
+    motes: Array.from({ length: LV.space ? 26 : 16 }, () => ({ x: X0 + R() * WW, y: R() * H, p: R() * 6.3, v: 0.4 + R() * 0.6 })) };
+}
+function ambientTick(dt) {
+  const A = scene.amb, g = scene.ambG, X0 = -MARG * U, X1 = X0 + WMAX; g.clear(); A.t += dt;
+  const dark = !A.day || G.night;
+  for (const c of A.clouds) { c.x += c.v * dt; if (c.x - c.rx > X1) c.x = X0 - c.rx; if (!dark) g.fillStyle(0x0a1a10, 0.055).fillEllipse(c.x, c.y, c.rx * 2, c.ry * 2); }
+  if (A.day && !G.night) { // kuş sürüsü: 15-25 sn'de bir ekranı boydan boya geçer
+    A.birdT -= dt;
+    if (A.birdT <= 0) { A.birdT = 15 + Math.random() * 10; const dir = Math.random() < 0.5 ? 1 : -1, y = H * (0.12 + Math.random() * 0.4), n = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) A.birds.push({ x: dir > 0 ? X0 - 40 - i * 34 : X1 + 40 + i * 34, y: y + (i % 2 ? 18 : -10) * Math.ceil(i / 2), v: dir * (110 + Math.random() * 20), p: Math.random() * 6 }); }
+    g.lineStyle(3.5, 0x2a1a12, 0.55);
+    for (const b of A.birds) { b.x += b.v * dt; b.p += dt * 9; const w = 9 + Math.sin(b.p) * 5;
+      g.beginPath().moveTo(b.x - 11, b.y - w * 0.6).lineTo(b.x, b.y).lineTo(b.x + 11, b.y - w * 0.6).strokePath(); }
+    A.birds = A.birds.filter((b) => b.x > X0 - 300 && b.x < X1 + 300);
+  }
+  if (dark) for (const m of A.motes) { // süzülen ışıklar (gece/mağara: ateş böceği, uzay: yıldız parıltısı)
+    m.p += dt * m.v * 2; if (!LV.space) { m.x += Math.sin(m.p) * 10 * dt; m.y += Math.cos(m.p * 0.7) * 8 * dt; }
+    const a = LV.space ? 0.25 + 0.5 * Math.abs(Math.sin(m.p)) : 0.35 + 0.45 * Math.abs(Math.sin(m.p * 1.3));
+    g.fillStyle(LV.space ? 0xffffff : 0xfff2a0, a * 0.5).fillCircle(m.x, m.y, LV.space ? 4 : 7).fillStyle(LV.space ? 0xffffff : 0xfff6c0, a).fillCircle(m.x, m.y, LV.space ? 1.6 : 2.6);
+  }
+}
 // js/music.js: Müzik: bölüm temasına göre kodla üretilen müzik.
 // ===================================================================== müzik: bölüm temasına göre sentezlenen döngü (sakin / dalga davulu / boss gerilimi)
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], HICAZ = [0, 1, 4, 5, 7, 8, 10], LYD = [0, 2, 4, 6, 7, 9, 11];
@@ -4115,6 +4157,7 @@ function stableTap() { // Has Ahır: atlar bahçe yollarında dörtnala koşar, 
 // js/render.js: Çizim: her karede sahne, yuvalar, menziller, harita nesneleri, yüzen yazılar.
 // ===================================================================== çizim
 function render(rdt) {
+  if (scene.ambG) ambientTick(rdt);
   const bg = scene.barG; bg.clear();
   if (LV.metro && LV.metro.line) { // teleferik kabini: içinde hayvan varken iki istasyon arasında gider
     const [[x1, y1], [x2, y2]] = LV.metro.line;
@@ -4584,7 +4627,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 21:55";
+const BUILD = "2026-12-10 22:48";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4698,7 +4741,7 @@ $('b-guide-close').onclick = () => $('ov-guide').classList.remove('open');
 $('guide-body').addEventListener('click', (ev) => { const c = ev.target.closest('.gcard'); if (c && !c.classList.contains('lock')) c.classList.toggle('open'); });
 setInterval(() => { if (G && G.running && !G.over) { saveStats(); achCheck(); } }, 8000); // oyun içinde de açılır
 setTimeout(() => achCheck(true), 1500); // eski kayıtlardan kazanılmış olanlar sessizce açılır
-$('b-about').onclick = () => { $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
+$('b-about').onclick = () => { $('pcode').style.display = YT ? 'none' : ''; $('pc-msg').textContent = ''; $('about-ver').textContent = (LANG === 'en' ? 'Version ' : 'Sürüm ') + BUILD; const fb = FB_ON && !YT; $('about-fbh').style.display = $('about-fb').style.display = $('about-fbpriv').style.display = fb ? '' : 'none'; $('ov-about').classList.add('open'); };
 $('b-about-close').onclick = () => $('ov-about').classList.remove('open');
 $('b-camp').onclick = () => { renderCamp(); $('ov-camp').classList.add('open'); };
 $('b-camp-close').onclick = () => { $('ov-camp').classList.remove('open'); };
@@ -4833,9 +4876,46 @@ function finish(win) {
       29: 'Giganotosaurus\'u lav kenarına koy; kartallara Quetzalcoatlus ve Dilophosaurus!',
       30: 'Dört yönü de koru: denize Mosa, havaya Microraptor, iki yola Giga ve Trike. Meteoru Kral Boğa\'ya sakla!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
-  setTimeout(() => $('ov-end').classList.add('open'), 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
+  $('end-stars').classList.toggle('pop', !!win && MODE !== 'endless');
+  setTimeout(() => { $('ov-end').classList.add('open'); if (win && MODE !== 'endless') { confetti(); for (let i = 0; i < (MODE === 'hero' ? 1 : stars); i++) setTimeout(() => sfx('coin'), 300 + i * 300); } }, 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
 }
 
+function confetti() { // zafer: ekrana renkli kâğıt parçaları yağar (3 sn)
+  const old = $('confetti'); if (old) old.remove(); const c = document.createElement('div'); c.id = 'confetti';
+  const col = ['#ffd34a', '#ff7ab0', '#7cd04a', '#3a8ae0', '#ff8a3a', '#b07aff'];
+  for (let i = 0; i < 60; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = col[i % col.length];
+    p.style.animationDuration = 1.6 + Math.random() * 1.6 + 's'; p.style.animationDelay = Math.random() * 0.6 + 's'; p.style.transform = `rotate(${Math.random() * 360}deg)`; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+}
+// ---- İlerleme kodu: tüm "dd" kayıtlarını sıkıştırılmış bir metne çevirir; uygularken mevcut ilerlemeyle birleştirir (hiçbir şey silinmez)
+const b64u = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (t) => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+async function pipeZ(u8, Z) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Z('deflate-raw'))).arrayBuffer()); }
+async function progressCode() {
+  saveStats(); const o = lsSnap(); delete o['dd-fbname']; const raw = new TextEncoder().encode(JSON.stringify(o));
+  if (typeof CompressionStream !== 'undefined') try { return 'DD1-' + b64u(await pipeZ(raw, CompressionStream)); } catch (e) {}
+  return 'DD0-' + b64u(raw);
+}
+async function readProgressCode(code) {
+  const m = String(code).replace(/\s+/g, '').match(/^DD([01])-([A-Za-z0-9_-]+)$/); if (!m) throw new Error('bad');
+  let u8 = unb64u(m[2]); if (m[1] === '1') u8 = await pipeZ(u8, DecompressionStream);
+  const o = JSON.parse(new TextDecoder().decode(u8)); if (!o || typeof o !== 'object') throw new Error('bad');
+  return Object.fromEntries(Object.entries(o).filter(([k, v]) => /^dd[:-][\w:-]+$/.test(k) && typeof v === 'string' && v.length < 20000));
+}
+async function applyProgressCode(code) { // dönüş: değişen kayıt sayısı
+  const o = await readProgressCode(code); let n = 0;
+  for (const [k, v] of Object.entries(o)) { const a = store.get(k), m = mergeKV(k, a, v); if (m != null && m !== a) { store.set(k, m); n++; } }
+  idbSave(true); return n;
+}
+$('b-pc-copy').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
+  try { const c = await progressCode(); t.value = c; t.select();
+    let ok = false; try { await navigator.clipboard.writeText(c); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) {} }
+    msg.textContent = tt(ok ? 'Kod kopyalandı! Öbür tarafta Bilgi → İlerleme kodu → yapıştır → Kodu uygula.' : 'Kod aşağıda: seçip kopyala.'); sfx('coin');
+  } catch (e) { msg.textContent = tt('Kod oluşturulamadı.'); } };
+$('b-pc-use').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
+  if (!t.value.trim()) { msg.textContent = tt('Önce kodu kutuya yapıştır.'); t.focus(); return; }
+  try { const n = await applyProgressCode(t.value); msg.textContent = tt(n ? 'İlerleme yüklendi! Oyun yeniden açılıyor…' : 'Bu koddaki ilerleme zaten sende var.'); sfx('up'); if (n) setTimeout(() => location.reload(), 1200); }
+  catch (e) { msg.textContent = tt('Kod okunamadı: tamamını kopyaladığından emin ol.'); } };
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';

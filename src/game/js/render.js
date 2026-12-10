@@ -1,6 +1,7 @@
 // js/render.js: Çizim: her karede sahne, yuvalar, menziller, harita nesneleri, yüzen yazılar.
 // ===================================================================== çizim
 function render(rdt) {
+  if (scene.ambG) ambientTick(rdt);
   const bg = scene.barG; bg.clear();
   if (LV.metro && LV.metro.line) { // teleferik kabini: içinde hayvan varken iki istasyon arasında gider
     const [[x1, y1], [x2, y2]] = LV.metro.line;

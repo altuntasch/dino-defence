@@ -105,6 +105,7 @@ class Play extends Phaser.Scene {
       }
     }
     this.stormG = LV.storm ? this.add.graphics().setDepth(9300) : null;
+    this.ambG = this.add.graphics().setDepth(8780); this.amb = ambientInit(); // ortam hareketi: bulut gölgeleri, kuşlar, ateş böcekleri
     this.floodR = LV.flood ? this.add.rectangle(-MARG * U, 0, WMAX, H, 0x3f8fa8, 0).setOrigin(0).setDepth(5) : null;
     this.menu = G.running ? null : menuShow(this); // başlangıç menüsünün arka planı
     if (this.menu && !Play.warm) { this.warmN = 0; this.warmT = 0; } // ilk açılış: sahne görünür ama tarayıcı oturana kadar hareketsiz
