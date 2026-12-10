@@ -107,7 +107,7 @@ function updateEnemy(e, dt) {
   if (e.def.howl) { e.howlCd = (e.howlCd ?? 5) - dt; if (e.howlCd <= 0) { e.howlCd = 7; for (const o of G.enemies) if (!o.gone && o.def.pack) o.buff = 3; ring(e.x, e.y, 120, 0x9aa0c8); popText(e.x, e.y - 70, 'AUUUU!', '#c8d0ff', 28); sfx('roar', 0.3); } }
   if (e.def.swipe && e.s >= e.route.lead) { e.swCd = (e.swCd ?? 2) - dt; if (e.swCd <= 0) { const d = G.dinos.filter((q) => q.type !== 'compy' && !FLYD(q.type) && !(q.sleepT > 0) && Math.hypot(q.x - e.x, q.y - e.y) < (e.def.boss ? 70 : 56))[0]; // ayı: pati
       if (d) { e.swCd = e.def.boss ? 4 : 6; d.sleepT = e.def.boss ? 2 : 1.5; d.zzs = '💫'; d.zz = 0; fxSlash(d.x, d.y, 0xc08a60); popText(d.x, d.y - 60, 'PAT!', '#e0a070', 24); sfx('thud'); } else e.swCd = 0.5; } }
-  if (e.def.seaOnly && e.route.waterS > 0 && e.s >= e.route.waterS) { leak(e); return; } // köpekbalığı kıyıya vardı: 1 yumurta kapıp kaçar
+  if (e.def.seaOnly && e.route.waterS > 0 && e.s >= e.route.waterS) { sharkShore(e, dt); return; } // köpekbalığı kıyıda: dinoyu ısırır, karaya çıkamaz
   if (e.def.escort) for (const o of G.enemies) if (o !== e && !o.gone && o.def.raft && Math.hypot(o.x - e.x, o.y - e.y) < 80) o.buff = Math.max(o.buff, 0.3);
   if (e.def.biter && e.s >= e.route.lead) { e.biteCd = (e.biteCd ?? 3) - dt; if (e.biteCd <= 0) { const d = G.dinos.filter((q) => q.type !== 'compy' && !(q.sleepT > 0) && Math.hypot(q.x - e.x, q.y - e.y) < 58).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
       if (d) { e.biteCd = 6; d.sleepT = 2; d.zzs = '💫'; d.zz = 0; fxBite(d.x, d.y); popText(d.x, d.y - 60, 'ŞAP!', '#9ac870', 24); sfx('chomp'); } else e.biteCd = 0.5; } }
@@ -174,7 +174,7 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.05, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 1.8, 26: 1.7, 27: 1.55, 28: 2.05, 29: 2.4, 30: 1.35 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   if (e.def.boss) buzz(90); stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');
@@ -292,6 +292,18 @@ function steal(e) { // hırsız yuvaya vardı: yumurta kapıp geri kaçar
   popText(LV.nest.x, LV.nest.y - 50, `-${n} 🥚 ${e.def.ad}`, '#ff8070', 30); hurtFlash(); ring(LV.nest.x, LV.nest.y + 3, 70, 0xff4a3a);
   const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor(G.eggs <= 8 ? '#ff8070' : '#fffaf0');
   toast(LANG === 'en' ? `${e.def.ad} grabbed ${n} 🥚! Catch it before it escapes!` : `${e.def.ad} ${n} yumurta kaptı! Kaçmadan yakala!`, 2400);
+}
+// köpekbalığı kıyıya varınca: karaya çıkamaz; kıyıdaki en yakın dinoyu ısırıp sersemletir ve suya dalıp gider (yumurta almaz).
+// Kaptan Köpekbalığı kıyıda 12 sn kalır, 3 sn'de bir ısırır; öldürülmezse herkesin göreceği bir uyarıyla yumurta kapıp gider.
+function sharkShore(e, dt) {
+  const bite = (n) => { const ds = G.dinos.filter((q) => q.type !== 'compy' && !FLYD(q.type) && Math.hypot(q.x - e.x, q.y - e.y) < 110).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y)).slice(0, n);
+    for (const d of ds) { d.sleepT = Math.max(d.sleepT || 0, e.def.boss ? 2.5 : 1.8); d.zzs = '💫'; d.zz = 0; fxBite(d.x, d.y); popText(d.x, d.y - 60, 'ŞAP!', '#7a9ab8', 24); }
+    burst(e.x, e.y, 0xbfe9f7, 10); ring(e.x, e.y, 30, 0xbfe9f7); sfx('chomp'); return ds.length; };
+  if (!e.shore) { e.shore = true; e.shoreT = e.def.boss ? 12 : 0; e.biteT = 0; if (!e.def.boss) { bite(1); popText(e.x, e.y - 50, '🦈 daldı', '#bfe9f7', 20); e.gone = true; G.waves[e.wave].alive--;
+      scene.tweens.add({ targets: e.rig.container, alpha: 0, y: '+=20', duration: 500, onComplete: () => e.rig.container.destroy() }); return; }
+    banner('🦈 ' + tt('Kaptan kıyıda!')); toast(tt('Kaptan Köpekbalığı kıyıda: 12 sn içinde yenilmezse yumurta kapıp kaçar!'), 3200); }
+  e.shoreT -= dt; e.biteT -= dt; if (e.biteT <= 0) { e.biteT = 3; bite(2); }
+  if (e.shoreT <= 0) { popText(e.x, e.y - 70, '🦈 -' + e.def.yumurtaKaybi + ' 🥚', '#ff8070', 28); leak(e); }
 }
 function leak(e) {
   const sv = Math.min(G.eggShield || 0, e.def.yumurtaKaybi); if (sv) { G.eggShield -= sv; popText(LV.nest.x, LV.nest.y - 80, `🛡️ ${sv} 🥚`, '#9ae07a', 26); }

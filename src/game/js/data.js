@@ -66,7 +66,7 @@ ENEM.altinkartal = { ad: 'Altın Kartal', can: 1300, hiz: 40, zirh: 2, odul: 260
 Object.assign(ENEM.timsah, { swim: true, submerge: true, biter: true });
 Object.assign(ENEM.kopekbaligi, { swim: true, seaOnly: true, escort: true });
 ENEM.devtimsah = { ad: 'Dev Timsah', can: 1800, hiz: 26, zirh: 5, odul: 280, yumurtaKaybi: 6, sprite: 'timsah', tint: 0x9ac870, boss: true, swim: true, submerge: true, biter: true, stampede: true, rushTxt: 'ŞAP!' };
-ENEM.kaptankb = { ad: 'Kaptan Köpekbalığı', can: 1400, hiz: 40, zirh: 3, odul: 260, yumurtaKaybi: 6, sprite: 'kopekbaligi', tint: 0x9aa0c8, boss: true, swim: true, seaOnly: true, escort: true, summon: ['kopekbaligi', 6] };
+ENEM.kaptankb = { ad: 'Kaptan Köpekbalığı', can: 1400, hiz: 40, zirh: 3, odul: 260, yumurtaKaybi: 3, sprite: 'kopekbaligi', tint: 0x9aa0c8, boss: true, swim: true, seaOnly: true, escort: true, summon: ['kopekbaligi', 6] };
 ENEM.baykus = { ad: 'Baykuş Reisi', can: 1300, hiz: 36, zirh: 2, odul: 260, yumurtaKaybi: 6, sprite: 'kartal', tint: 0x8a7ab0, boss: true, fly: true, summon: ['yarasa', 5] };
 // ---- 3. Perde paket 3 (27–30)
 Object.assign(ENEM.ayi, { swipe: true });
@@ -131,9 +131,9 @@ const INTRO = {
   lavayi: 'LAV AYISI! Yenildiğini sandığında lav püskürterek yeniden kalkar!',
   kralboga: 'KRAL BOĞA! Son boss: boğa sürüsü çağırır, hücum eder ve yenildiğini sandığında öfkeyle yeniden kalkar. Meteoru sakla!',
   timsah: 'Timsah suyun altında yüzer: suda yalnız Mosasaurus, Spinosaurus ve Baryonyx görür. Kıyıdaki dinoyu ısırıp 2 sn sersemletir!',
-  kopekbaligi: 'Köpekbalığı denizde çok hızlıdır, yanındaki tekneleri hızlandırır; kıyıya varırsa 1 yumurta kapar.',
+  kopekbaligi: 'Köpekbalığı denizde çok hızlıdır ve tekneleri hızlandırır. Karaya çıkamaz: kıyıya varınca en yakın dinoyu ısırıp sersemletir ve suya dalar.',
   devtimsah: 'DEV TİMSAH! Suyun altından gelir, zırhlıdır ve kıyıdaki dinoları ısırır.',
-  kaptankb: 'KAPTAN KÖPEKBALIĞI! Denizden köpekbalığı sürüsü çağırır.',
+  kaptankb: 'KAPTAN KÖPEKBALIĞI! Köpekbalığı sürüsü çağırır. Kıyıya varırsa 12 sn orada kalıp dinoları ısırır; o sürede yenilmezse yumurta kapıp kaçar.',
   baykus: 'BAYKUŞ REİSİ! Karanlıkta uçarak gelir ve yarasa sürüsü çağırır.',
   kurt: 'Kurtlar sürüyle gelir: yanında iki kurt daha varsa hızlanır, gece daha da hızlı koşar.',
   coban: 'Çoban köpeği sürüyü korur: yanındaki koyun ve kuzulara +2 zırh verir. Önce onu avla!',

@@ -58,37 +58,78 @@ def level24_bg():
 L25_A = "M-10 200 H160 V100 H360 V240 H480 V150 H560"
 
 
-def _coral(x, y, c):
-    return (f'<path d="M{x} {y} L{x} {y-16} M{x} {y-10} L{x-8} {y-20} M{x} {y-12} L{x+9} {y-22} M{x-8} {y-20} L{x-10} {y-26} M{x+9} {y-22} L{x+12} {y-28}" '
-            f'fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round"/>')
+def _coral(x, y, c, s=1.0):
+    """Dallı mercan (su altında, yarı saydam)."""
+    k = lambda v: f"{v*s:.1f}"
+    return (f'<g opacity=".85"><path d="M{x} {y} q-{k(3)} -{k(12)} -{k(10)} -{k(20)} M{x} {y} q{k(2)} -{k(14)} {k(10)} -{k(24)} M{x} {y} q0 -{k(10)} {k(1)} -{k(16)} '
+            f'M{x-7*s:.1f} {y-14*s:.1f} q-{k(6)} -{k(2)} -{k(9)} -{k(8)} M{x+7*s:.1f} {y-16*s:.1f} q{k(6)} -{k(1)} {k(9)} -{k(7)}" '
+            f'fill="none" stroke="{OL}" stroke-width="{7*s:.1f}" stroke-linecap="round"/>'
+            f'<path d="M{x} {y} q-{k(3)} -{k(12)} -{k(10)} -{k(20)} M{x} {y} q{k(2)} -{k(14)} {k(10)} -{k(24)} M{x} {y} q0 -{k(10)} {k(1)} -{k(16)} '
+            f'M{x-7*s:.1f} {y-14*s:.1f} q-{k(6)} -{k(2)} -{k(9)} -{k(8)} M{x+7*s:.1f} {y-16*s:.1f} q{k(6)} -{k(1)} {k(9)} -{k(7)}" '
+            f'fill="none" stroke="{c}" stroke-width="{4*s:.1f}" stroke-linecap="round"/></g>')
+
+
+def _brain(x, y, r, c):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke-width="3" opacity=".9"/><path d="M{x-r*.6:.0f} {y} q{r*.3:.0f} -{r*.5:.0f} {r*.6:.0f} 0 t{r*.6:.0f} 0" fill="none" stroke="{OL}" stroke-width="2" opacity=".5"/>'
+
+
+def _palm(x, y, s=1.0, rot=0):
+    leaves = "".join(f'<path d="M{x} {y-28*s:.0f} q{dx*s:.0f} {dy*s:.0f} {dx*1.9*s:.0f} {(dy+16)*s:.0f}" fill="none" stroke="{OL}" stroke-width="{9*s:.1f}" stroke-linecap="round"/>'
+                     f'<path d="M{x} {y-28*s:.0f} q{dx*s:.0f} {dy*s:.0f} {dx*1.9*s:.0f} {(dy+16)*s:.0f}" fill="none" stroke="#3aa04a" stroke-width="{5*s:.1f}" stroke-linecap="round"/>'
+                     for dx, dy in ((-16, -14), (16, -14), (-20, 2), (20, 2), (0, -20)))
+    return (f'<ellipse cx="{x+6}" cy="{y+2}" rx="{12*s:.0f}" ry="{4*s:.0f}" fill="#000" opacity=".15" stroke="none"/>'
+            f'<path d="M{x} {y} q{4*s:.1f} -{14*s:.0f} 0 -{28*s:.0f}" fill="none" stroke="{OL}" stroke-width="{8*s:.1f}"/>'
+            f'<path d="M{x} {y} q{4*s:.1f} -{14*s:.0f} 0 -{28*s:.0f}" fill="none" stroke="#a8743a" stroke-width="{4.5*s:.1f}"/>' + leaves
+            + f'<circle cx="{x-3}" cy="{y-27*s:.0f}" r="{3*s:.1f}" fill="#7a4a24" stroke-width="1.5"/><circle cx="{x+3}" cy="{y-26*s:.0f}" r="{3*s:.1f}" fill="#7a4a24" stroke-width="1.5"/>')
+
+
+def _star(x, y, c="#ff8a5a", r=7, rot=0):
+    import math
+    pts = " ".join(f"{x + (r if i % 2 == 0 else r*.45) * math.cos(math.radians(rot + i*36 - 90)):.1f},{y + (r if i % 2 == 0 else r*.45) * math.sin(math.radians(rot + i*36 - 90)):.1f}" for i in range(10))
+    return f'<polygon points="{pts}" fill="{c}" stroke-width="2"/>'
+
+
+def _fish(x, y, c, d=1):
+    return (f'<g opacity=".55"><ellipse cx="{x}" cy="{y}" rx="7" ry="4" fill="{c}" stroke="none"/><path d="M{x-6*d} {y} l-{5*d} -4 v8 z" fill="{c}" stroke="none"/></g>')
 
 
 def level25_bg():
     rnd = random.Random(2525)
-    o = [f'<rect x="{X0}" width="{FULLW}" height="360" fill="#3aa0c8" stroke="none"/>']
-    for _ in range(40):
+    ISL = f"M{X0} 160 H200 V60 H400 V200 H520 V110 H{R} V280 H440 V290 H120 V250 H{X0} Z"  # oynanış alanı (kum adaları) değişmedi
+    o = ['<defs><linearGradient id="sea25" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9fd0"/><stop offset="1" stop-color="#1f7fb8"/></linearGradient></defs>',
+         f'<rect x="{X0}" width="{FULLW}" height="360" fill="url(#sea25)" stroke="none"/>']
+    for _ in range(26):  # derin su gölgeleri
         x, y = rnd.uniform(X0, 740), rnd.uniform(0, 360)
-        o.append(f'<path d="M{x:.0f} {y:.0f} q10 -5 20 0 t20 0" fill="none" stroke="#8ad8f0" stroke-width="2.5" opacity=".7"/>')
-    # sığ kum adacıkları (yolun geçtiği kara)
-    sand = "#f2dca0"
-    for d in [f"M{X0} 160 H200 V60 H400 V200 H520 V110 H{R} V280 H440 V290 H120 V250 H{X0} Z"]:
-        o.append(f'<path d="{d}" fill="{sand}" stroke-width="5" stroke-linejoin="round"/>')
-    for _ in range(60):
+        o.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rnd.uniform(30, 70):.0f}" ry="{rnd.uniform(10, 22):.0f}" fill="#1a6fa8" opacity=".35" stroke="none"/>')
+    for _ in range(14):  # su altı mercan ve balıklar
+        x, y = rnd.uniform(X0, 740), rnd.choice([rnd.uniform(4, 50), rnd.uniform(305, 356)])
+        o.append(_coral(x, y + 14, rnd.choice(["#ff7a8a", "#ffb04a", "#c87aff", "#ff9ad0"]), rnd.uniform(0.8, 1.3)))
+    for _ in range(10):
+        o.append(_fish(rnd.uniform(X0, 740), rnd.choice([rnd.uniform(15, 45), rnd.uniform(315, 350)]), rnd.choice(["#ffd34a", "#ff8a5a", "#9af0ff"]), rnd.choice([1, -1])))
+    # sığ lagün halesi + köpük + kum adaları (yuvarlak köşeli)
+    o.append(f'<path d="{ISL}" fill="#6fd8e0" stroke="#6fd8e0" stroke-width="64" stroke-linejoin="round" opacity=".55"/>')
+    o.append(f'<path d="{ISL}" fill="#8fe6e4" stroke="#8fe6e4" stroke-width="34" stroke-linejoin="round" opacity=".7"/>')
+    o.append(f'<path d="{ISL}" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-dasharray="3 9" stroke-linecap="round" opacity=".8"/>')
+    o.append(f'<path d="{ISL}" fill="#f2dca0" stroke="{OL}" stroke-width="14" stroke-linejoin="round"/>')
+    o.append(f'<path d="{ISL}" fill="#f2dca0" stroke="#f2dca0" stroke-width="8" stroke-linejoin="round"/>')
+    for _ in range(90):
         x, y = rnd.uniform(0, 620), rnd.uniform(70, 280)
-        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="1.5" fill="#d8c080" stroke="none"/>')
-    o.append(road(L25_A, ((40, OL), (34, "#a87a48"), (28, "#c89a62"))))
-    for d in ["M300 372 C300 330 330 300 360 250", "M650 330 C600 300 520 290 480 250"]:  # tekne rotası
-        o.append(path(d, 2.5, "#e8f8ff", extra='stroke-dasharray="6 9" opacity=".7"'))
-    o.append(_ext_roads([f"M{X0} 200 H14"], ((40, OL), (34, "#a87a48"), (28, "#c89a62"))))
-    # iskele tahtaları
-    for x in range(-10, 160, 12):
-        o.append(f'<path d="M{x} 186 V214" stroke="#8a5a2b" stroke-width="2" opacity=".6"/>')
-    for x, y in [(60, 330), (180, 320), (560, 330), (620, 60), (40, 40), (280, 30), (460, 40), (680, 300), (-60, 320)]:
-        o.append(_coral(x, y, rnd.choice(["#ff7a8a", "#ffb04a", "#c87aff"])))
-    for x, y in [(250, 140), (430, 230), (90, 230), (600, 200)]:  # palmiye benzeri küçük çalılar
-        o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#5aa84a" stroke-width="2.5"/>')
-    # büyük dalganın geldiği kıyı çizgisi
-    o.append(f'<path d="M{X0} 296 Q120 286 240 296 T480 296 T{R} 296" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>')
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice([1.2, 1.6, 2])}" fill="#d8bf7e" stroke="none"/>')
+    # iskele yolu: tahta kaplama
+    o.append(path(L25_A, 40, OL) + path(L25_A, 34, "#8a5a2b") + path(L25_A, 28, "#c89a5e") + path(L25_A, 28, "#8a5a2b", extra='stroke-dasharray="2.5 9"'))
+    o.append(path(L25_A, 2, "#e8c890", extra='stroke-dasharray="14 10" opacity=".6"'))
+    o.append(_ext_roads([f"M{X0} 200 H14"], ((40, OL), (34, "#8a5a2b"), (28, "#c89a5e"))))
+    for d in ["M300 372 C300 330 330 300 360 250", "M650 330 C600 300 520 290 480 250"]:  # tekne/köpekbalığı rotası
+        o.append(path(d, 3, "#e8f8ff", extra='stroke-dasharray="7 9" opacity=".75"'))
+    for x in (120, 470):  # iskele kazıkları
+        o.append(f'<rect x="{x-3}" y="296" width="6" height="14" fill="#6e4620" stroke-width="2"/>')
+    for x, y, sc in [(250, 274, 0.9), (232, 196, 0.85), (612, 252, 1.0), (548, 268, 0.8)]:  # yoldan ve yuvalardan uzak
+        o.append(_palm(x, y, sc))
+    for x, y, c in [(170, 260, "#ff8a5a"), (380, 270, "#ffb04a"), (540, 250, "#ff7a8a"), (230, 90, "#ffd34a")]:
+        o.append(_star(x, y, c, 6, rnd.uniform(0, 72)))
+    for x, y in [(140, 70), (580, 330), (-60, 120), (700, 60)]:  # kayalar
+        o.append(f'<path d="M{x-14} {y+6} Q{x-12} {y-10} {x} {y-12} Q{x+14} {y-10} {x+15} {y+6} Z" fill="#8c8a94" stroke-width="3"/>')
+    o.append(f'<path d="M{X0} 300 Q120 292 240 300 T480 300 T{R} 300" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>')  # büyük dalganın kıyı çizgisi
     return svg("".join(o), vb="0 0 640 360", shadow=None, w=640, h=360)
 
 
