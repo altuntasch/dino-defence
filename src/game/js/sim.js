@@ -174,7 +174,7 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.1, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.05, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   if (e.def.boss) buzz(90); stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');

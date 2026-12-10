@@ -181,6 +181,9 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
       return { abil: hit(t, R('abil')), next: hit(t, R('next')), top: hit(t, R('stats')), live: __dd.S.children.list.filter((x) => x.type === 'Text' && x.depth === 9800 && x.alpha > 0.05).length }; });
     !o.abil && !o.next && !o.top ? ok('telefon: ipucu kutusu düğmelerle çakışmıyor') : bad('telefon ipucu', JSON.stringify(o));
     o.live <= 3 ? ok(`telefon: yüzen yazı sınırı (${o.live} ≤ 3)`) : bad('yüzen yazı', 'aynı anda ' + o.live);
+    await p.evaluate(() => { __dd.sheet(0); toast('Kart açıkken ipucu: kartın üstünde durmalı.', 4000); }); await p.waitForTimeout(400);
+    const k = await p.evaluate(() => { const a = document.getElementById('toast').getBoundingClientRect(), c = document.getElementById('sheet').getBoundingClientRect(); return { over: !(a.bottom <= c.top || c.bottom <= a.top), open: document.getElementById('sheet').classList.contains('open') }; });
+    k.open && !k.over ? ok('telefon: dino kartı açıkken ipucu kartın üstünde') : bad('telefon ipucu/kart', JSON.stringify(k));
     await ctx.close(); }
 
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)

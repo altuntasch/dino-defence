@@ -2,7 +2,7 @@
 // ===================================================================== arayüz
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function openSheet() {
-  const s = G.sel, sh = $('sheet'); sh.classList.add('open');
+  const s = G.sel, sh = $('sheet'); sh.classList.add('open'); requestAnimationFrame(placeToast);
   if (!s.dino) {
     const list = LV.dinos.filter((k) => fits(s, k) && hrule().ban !== k);
     sh.innerHTML = list.map((k) => { const d = DINOS[k];
@@ -27,7 +27,7 @@ function nextGain(d) { // yükseltmenin sayısal kazancı: "⚔ 8→12 · ⏱ 0,
   const a = dstats(d), b = dstats(d, d.level + 1);
   return `⚔ ${Math.round(a.dmg)}→${Math.round(b.dmg)}` + (b.rate < a.rate ? ` · ⏱ ${a.rate}→${b.rate}s` : '') + (Math.round(b.range) > Math.round(a.range) ? ` · 📏 ${Math.round(a.range)}→${Math.round(b.range)}` : '');
 }
-function closeSheet() { if (!G) return; G.sel = null; G.pick = null; G.specPick = null; $('sheet').classList.remove('open'); if (scene && scene.slotG) drawSlots(); }
+function closeSheet() { if (!G) return; G.sel = null; G.pick = null; G.specPick = null; $('sheet').classList.remove('open'); placeToast(); if (scene && scene.slotG) drawSlots(); }
 $('sheet').addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b || !G.sel) return;
   if (b.hasAttribute('data-close')) return closeSheet();

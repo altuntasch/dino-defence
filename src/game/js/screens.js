@@ -183,10 +183,7 @@ let toastT;
 let toastAt = 0;
 function toast(msg, ms = 2400, img, extra) { const t = $('toast'); msg = tt(msg); if (img || extra) t.innerHTML = `${img ? `<img alt="" class="ti" src="${img}">` : ''}${esc(msg)}${extra || ''}`; else t.textContent = msg;
   ms = Math.min(ms, 1400 + 30 * msg.length + (extra ? 1200 : 0), extra ? 5200 : 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
-  if (!document.body.classList.contains('portrait')) { // yatay: üst çubukla sağ düğmeler arasındaki boşluğa ortala
-    const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
-    if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; } else { t.style.left = ''; t.style.maxWidth = ''; }
-  } else { t.style.left = ''; t.style.maxWidth = ''; }
+  placeToast();
   t.classList.add('show'); toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(hideToast, ms); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('show'); }
 $('toast').addEventListener('pointerdown', (ev) => { ev.stopPropagation(); hideToast(); }); // bildirime dokun: kapanır
@@ -307,3 +304,10 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
   const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
+function placeToast() { // yatay: yetenek düğmeleriyle dalga düğmesi arasına ortala; dino kartı açıksa kartın hemen üstüne çık
+  const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = '';
+  if (document.body.classList.contains('portrait')) return;
+  const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
+  if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; }
+  const sh = $('sheet'); if (sh.classList.contains('open')) { const r = sh.getBoundingClientRect(); t.style.bottom = (innerHeight - r.top + 8) + 'px'; t.style.left = ''; t.style.maxWidth = ''; }
+}

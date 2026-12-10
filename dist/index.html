@@ -2928,7 +2928,7 @@ function damage(e, amt, src = {}) {
   return amt;
 }
 const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
-const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.1, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
+const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.05, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
   if (e.def.boss) buzz(90); stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');
@@ -4453,7 +4453,7 @@ function clearLog() {
 // ===================================================================== arayüz
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function openSheet() {
-  const s = G.sel, sh = $('sheet'); sh.classList.add('open');
+  const s = G.sel, sh = $('sheet'); sh.classList.add('open'); requestAnimationFrame(placeToast);
   if (!s.dino) {
     const list = LV.dinos.filter((k) => fits(s, k) && hrule().ban !== k);
     sh.innerHTML = list.map((k) => { const d = DINOS[k];
@@ -4478,7 +4478,7 @@ function nextGain(d) { // yükseltmenin sayısal kazancı: "⚔ 8→12 · ⏱ 0,
   const a = dstats(d), b = dstats(d, d.level + 1);
   return `⚔ ${Math.round(a.dmg)}→${Math.round(b.dmg)}` + (b.rate < a.rate ? ` · ⏱ ${a.rate}→${b.rate}s` : '') + (Math.round(b.range) > Math.round(a.range) ? ` · 📏 ${Math.round(a.range)}→${Math.round(b.range)}` : '');
 }
-function closeSheet() { if (!G) return; G.sel = null; G.pick = null; G.specPick = null; $('sheet').classList.remove('open'); if (scene && scene.slotG) drawSlots(); }
+function closeSheet() { if (!G) return; G.sel = null; G.pick = null; G.specPick = null; $('sheet').classList.remove('open'); placeToast(); if (scene && scene.slotG) drawSlots(); }
 $('sheet').addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b || !G.sel) return;
   if (b.hasAttribute('data-close')) return closeSheet();
@@ -4627,7 +4627,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 23:00";
+const BUILD = "2026-12-10 23:07";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4807,10 +4807,7 @@ let toastT;
 let toastAt = 0;
 function toast(msg, ms = 2400, img, extra) { const t = $('toast'); msg = tt(msg); if (img || extra) t.innerHTML = `${img ? `<img alt="" class="ti" src="${img}">` : ''}${esc(msg)}${extra || ''}`; else t.textContent = msg;
   ms = Math.min(ms, 1400 + 30 * msg.length + (extra ? 1200 : 0), extra ? 5200 : 4000); // okuma süresi kadar; uzun ipuçları en çok 4 sn
-  if (!document.body.classList.contains('portrait')) { // yatay: üst çubukla sağ düğmeler arasındaki boşluğa ortala
-    const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
-    if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; } else { t.style.left = ''; t.style.maxWidth = ''; }
-  } else { t.style.left = ''; t.style.maxWidth = ''; }
+  placeToast();
   t.classList.add('show'); toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(hideToast, ms); }
 function hideToast() { clearTimeout(toastT); $('toast').classList.remove('show'); }
 $('toast').addEventListener('pointerdown', (ev) => { ev.stopPropagation(); hideToast(); }); // bildirime dokun: kapanır
@@ -4931,6 +4928,13 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
   const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
+function placeToast() { // yatay: yetenek düğmeleriyle dalga düğmesi arasına ortala; dino kartı açıksa kartın hemen üstüne çık
+  const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = '';
+  if (document.body.classList.contains('portrait')) return;
+  const a = $('abil').getBoundingClientRect(), b = [$('next'), $('wprev')].map((e) => e.getBoundingClientRect()).filter((r) => r.width).reduce((m, r) => Math.min(m, r.left), innerWidth), g = 12;
+  if (a.width && b - a.right > 200) { t.style.left = (a.right + b) / 2 + 'px'; t.style.maxWidth = (b - a.right - 2 * g) + 'px'; }
+  const sh = $('sheet'); if (sh.classList.contains('open')) { const r = sh.getBoundingClientRect(); t.style.bottom = (innerHeight - r.top + 8) + 'px'; t.style.left = ''; t.style.maxWidth = ''; }
+}
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';

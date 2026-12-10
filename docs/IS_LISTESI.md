@@ -11,6 +11,15 @@ Güncel durum: **v1 içerik olarak tamam.**
 
 Ayrıntılı değerlendirme: [V1_DEGERLENDIRME.md](V1_DEGERLENDIRME.md)
 
+## Aralık 2026 son tur (yapıldı)
+- **Görsel cila:** Bulut gölgeleri, kuş sürüleri, gece ateş böcekleri, zaferde fırlayan yıldızlar ve konfeti.
+- **İlerleme kodu:** Bilgi ekranından kopyala, başka tarayıcıda ya da telefonda uygula.
+- **Bölüm sonu anketi:** Kolay / tam iyi / zor oyu geri bildirim tablosuna gider.
+- **Yer adları:** Londra metro logosu ve marka adları kaldırıldı. Anıtkabir ve Beylerbeyi için karar bekleniyor (YER_ADLARI.md).
+- **Android:** Capacitor projesi; GitHub her push'ta test APK'sı derliyor.
+- **Playables paketi:** 30 bölümlük yeni ekran görüntüleri, 22 sn video, güncel form metni.
+- **Testler:** `tools/test.cjs` 32 kontrol. 30 bölüm botla iki stratejiyle oynandı, 60/60 kazanıldı. 28. bölüm biraz yumuşatıldı.
+
 ## Kalan işler
 
 | Sıra | İş | Kapsam | Kimde |
