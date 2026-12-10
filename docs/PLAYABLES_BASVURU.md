@@ -21,7 +21,7 @@ Sahte SDK ile denendi (Aralık 2026): sıra loadData → firstFrameReady → gam
 | Kayıt `saveData` / `loadData`, < 3 MiB | ✓ küçük anahtar-değer kaydı |
 | Dış istek yok (Google/YouTube API'leri hariç) | ✓ Phaser ve yazı tipi gömülü; geri bildirim düğmesi bu sürümde kapalı |
 | Dışarıya tıklanabilir link, paylaşım, çıkış düğmesi yok | ✓ tam ekran düğmesi gizli; link yok |
-| İlk paket < 30 MiB (tercihen < 15 MiB), toplam < 250 MiB | ✓ 7,1 MB tek dosya |
+| İlk paket < 30 MiB (tercihen < 15 MiB), toplam < 250 MiB | ✓ 8,7 MB tek dosya |
 | Her en-boy oranında oynanır, otomatik yeniden boyutlanır | ✓ yatay + dik düzen |
 | Skor (`sendScore`) | ✓ yıldız + sonsuz dalga toplamı |
 | Dil `getLanguage()` ile; buluta kaydedilmez | ✓ Playables'ta dil düğmesi gizli, dil her açılışta YouTube'dan |

@@ -52,3 +52,11 @@ Ayrıntılı değerlendirme: [V1_DEGERLENDIRME.md](V1_DEGERLENDIRME.md)
 
 Her bölüm paketi aynı kalıpla yapılır: karakter çizimleri → iskelet/animasyon → harita → oyun mantığı → dalgalar → denge botu ölçümü
 (dino koymayan kaybeder, yalnız raptor zor kazanır ya da kaybeder, akıllı oyuncu kazanır) → İngilizce metinler → yayın.
+
+## Android uygulaması (APK)
+- Android projesi `android/` klasöründe (Capacitor); oyunun kendisi yine `dist/index.html`.
+- Her push'ta GitHub otomatik olarak bir APK derler:
+  1. GitHub'da depo sayfasını aç → **Actions** → **Android APK** → en son çalışmayı aç.
+  2. Alttaki **dino-defence-apk** ekini indir; içinde `app-debug.apk` var.
+  3. Dosyayı Android telefona at ve kur ("bilinmeyen kaynaklardan yükleme" izni istenir).
+- Bu bir **test (debug) APK'sıdır**. Google Play'e yüklemek için ayrıca imzalı sürüm (release) ve Play Console hesabı (tek seferlik 25 $) gerekir.
