@@ -75,12 +75,6 @@ class Play extends Phaser.Scene {
       const m = this.add.graphics().setDepth(y * U);
       if (LV.metro.style === 'portal' || LV.metro.style === 'tomb') continue; // girdap drawProps'ta; mezar kapıları arka planda
       if (LV.metro.style === 'cable') { this.add.text(x * U, y * U, '🚡', { fontSize: '40px' }).setOrigin(0.5).setDepth(y * U + 1); continue; }
-      if (LV.metro.tube) { // Londra metrosu yuvarlak tabelası
-        m.fillStyle(0xffffff).fillCircle(x * U, y * U, 17).lineStyle(9, 0xd6262b).strokeCircle(x * U, y * U, 14).lineStyle(3, 0x2a1a12).strokeCircle(x * U, y * U, 19);
-        m.fillStyle(0x1f3f9a).lineStyle(3, 0x2a1a12).fillRect(x * U - 26, y * U - 7, 52, 14).strokeRect(x * U - 26, y * U - 7, 52, 14);
-        this.add.text(x * U, y * U, 'METRO', TXT(12)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#1f3f9a', 0);
-        continue;
-      }
       m.fillStyle(0x2b5fd9).lineStyle(4, 0x2a1a12).fillRoundedRect(x * U - 18, y * U - 18, 36, 36, 6).strokeRoundedRect(x * U - 18, y * U - 18, 36, 36, 6);
       this.add.text(x * U, y * U, 'M', TXT(26)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#2b5fd9', 0);
     }

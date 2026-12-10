@@ -13,14 +13,14 @@ const LEVELS = [
       { start: 70, groups: [['tavuk', 'A', 10, 0.9, 0], ['horoz', 'A', 2, 4, 2], ['koyun', 'B', 4, 2.8, 1]] },
       { start: 95, name: 'Kümes İsyanı!', groups: [['tavuk', 'A', 8, 0.8, 0], ['tavuk', 'B', 8, 0.8, 3], ['hindi', 'A', 3, 3, 4], ['koyun', 'B', 4, 2.4, 6], ['devhoroz', 'A', 1, 0, 10]] },
     ] },
-  { id: 2, lead: false, name: 'Londra', sub: 'Big Ben, London Eye, metro (Tube)', bg: 'level2_bg', start: 400, hpMul: 0.85,
+  { id: 2, lead: false, name: 'Londra', sub: 'Saat kulesi, dönme dolap, metro', bg: 'level2_bg', start: 400, hpMul: 0.85,
     routes: { A: 'M-10 102 H340 V212 H460 V322 H612', B: { d: 'M460 -10 V212', join: 'A' } },
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 172], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
     nest: { x: 612, y: 326 }, hintSlot: 0,
     dinos: ['raptor', 'trex', 'stego', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 340, y: 102, ix: 357, iy: 84 }, { x: 460, y: 212, ix: 478, iy: 196 }],
-    metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3, tube: true },
+    metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3 },
     startTip: 'Yeni: çatılara Pteranodon! Uçanları ve hızlıları vurur. 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 10, 1.1, 0], ['kuzu', 'A', 4, 1.6, 6]] },

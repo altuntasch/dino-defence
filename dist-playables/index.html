@@ -848,7 +848,7 @@ const EN_DICT = {
   "Düüüt!": "Toot-toot!", "Herkes hızlansın!": "Speed up, everyone!", "Buradan geçemezsin!": "You shall not pass!", "Zırhım sağlam!": "My armor holds!", "Pençelerim keskin!": "Sharp claws!", "Kim yün istedi?": "Who wants wool?", "Hücuuum!": "Chaaarge!", "Boynuzlar hazır!": "Horns ready!",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
-  "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
+  "Londra": "London", "Saat kulesi, dönme dolap, metro": "Clock tower, Ferris wheel, metro", "Rodeo!": "Rodeo!",
   "Volkan Adası": "Volcano Island", "Deniz saldırısı, gelgit, volkan": "Sea raid, tide, volcano", "Kaptan Bizon!": "Captain Bison!",
   "Ankara": "Ankara", "Anıtkabir, Atakule, Kızılay, ayaz": "Anıtkabir, Atakule, Kızılay, frost", "Dev Tiftik!": "Giant Angora!", "Atakule seyir terası": "Atakule viewing deck",
   "İstanbul": "Istanbul", "Boğaz, köprü, vapur, simit": "Bosphorus, bridge, ferries, simit", "Galata Kulesi": "Galata Tower", "Boğaz Mandası!": "Bosphorus Buffalo!",
@@ -1593,14 +1593,14 @@ const LEVELS = [
       { start: 70, groups: [['tavuk', 'A', 10, 0.9, 0], ['horoz', 'A', 2, 4, 2], ['koyun', 'B', 4, 2.8, 1]] },
       { start: 95, name: 'Kümes İsyanı!', groups: [['tavuk', 'A', 8, 0.8, 0], ['tavuk', 'B', 8, 0.8, 3], ['hindi', 'A', 3, 3, 4], ['koyun', 'B', 4, 2.4, 6], ['devhoroz', 'A', 1, 0, 10]] },
     ] },
-  { id: 2, lead: false, name: 'Londra', sub: 'Big Ben, London Eye, metro (Tube)', bg: 'level2_bg', start: 400, hpMul: 0.85,
+  { id: 2, lead: false, name: 'Londra', sub: 'Saat kulesi, dönme dolap, metro', bg: 'level2_bg', start: 400, hpMul: 0.85,
     routes: { A: 'M-10 102 H340 V212 H460 V322 H612', B: { d: 'M460 -10 V212', join: 'A' } },
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 172], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
     nest: { x: 612, y: 326 }, hintSlot: 0,
     dinos: ['raptor', 'trex', 'stego', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 340, y: 102, ix: 357, iy: 84 }, { x: 460, y: 212, ix: 478, iy: 196 }],
-    metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3, tube: true },
+    metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3 },
     startTip: 'Yeni: çatılara Pteranodon! Uçanları ve hızlıları vurur. 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 10, 1.1, 0], ['kuzu', 'A', 4, 1.6, 6]] },
@@ -2703,12 +2703,6 @@ class Play extends Phaser.Scene {
       const m = this.add.graphics().setDepth(y * U);
       if (LV.metro.style === 'portal' || LV.metro.style === 'tomb') continue; // girdap drawProps'ta; mezar kapıları arka planda
       if (LV.metro.style === 'cable') { this.add.text(x * U, y * U, '🚡', { fontSize: '40px' }).setOrigin(0.5).setDepth(y * U + 1); continue; }
-      if (LV.metro.tube) { // Londra metrosu yuvarlak tabelası
-        m.fillStyle(0xffffff).fillCircle(x * U, y * U, 17).lineStyle(9, 0xd6262b).strokeCircle(x * U, y * U, 14).lineStyle(3, 0x2a1a12).strokeCircle(x * U, y * U, 19);
-        m.fillStyle(0x1f3f9a).lineStyle(3, 0x2a1a12).fillRect(x * U - 26, y * U - 7, 52, 14).strokeRect(x * U - 26, y * U - 7, 52, 14);
-        this.add.text(x * U, y * U, 'METRO', TXT(12)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#1f3f9a', 0);
-        continue;
-      }
       m.fillStyle(0x2b5fd9).lineStyle(4, 0x2a1a12).fillRoundedRect(x * U - 18, y * U - 18, 36, 36, 6).strokeRoundedRect(x * U - 18, y * U - 18, 36, 36, 6);
       this.add.text(x * U, y * U, 'M', TXT(26)).setOrigin(0.5).setDepth(y * U + 1).setStroke('#2b5fd9', 0);
     }
@@ -4632,7 +4626,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 22:49";
+const BUILD = "2026-12-10 22:50";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;

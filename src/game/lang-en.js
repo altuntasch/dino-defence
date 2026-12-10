@@ -139,7 +139,7 @@ const EN_DICT = {
   "Düüüt!": "Toot-toot!", "Herkes hızlansın!": "Speed up, everyone!", "Buradan geçemezsin!": "You shall not pass!", "Zırhım sağlam!": "My armor holds!", "Pençelerim keskin!": "Sharp claws!", "Kim yün istedi?": "Who wants wool?", "Hücuuum!": "Chaaarge!", "Boynuzlar hazır!": "Horns ready!",
   // ---- bölümler
   "Balta Girmemiş Orman": "Untouched Forest", "Öğretici · iki patika, nehir köprüsü": "Tutorial · two trails, river bridge", "Kümes İsyanı!": "Coop Revolt!",
-  "Londra": "London", "Big Ben, London Eye, metro (Tube)": "Big Ben, London Eye, the Tube", "Rodeo!": "Rodeo!",
+  "Londra": "London", "Saat kulesi, dönme dolap, metro": "Clock tower, Ferris wheel, metro", "Rodeo!": "Rodeo!",
   "Volkan Adası": "Volcano Island", "Deniz saldırısı, gelgit, volkan": "Sea raid, tide, volcano", "Kaptan Bizon!": "Captain Bison!",
   "Ankara": "Ankara", "Anıtkabir, Atakule, Kızılay, ayaz": "Anıtkabir, Atakule, Kızılay, frost", "Dev Tiftik!": "Giant Angora!", "Atakule seyir terası": "Atakule viewing deck",
   "İstanbul": "Istanbul", "Boğaz, köprü, vapur, simit": "Bosphorus, bridge, ferries, simit", "Galata Kulesi": "Galata Tower", "Boğaz Mandası!": "Bosphorus Buffalo!",
