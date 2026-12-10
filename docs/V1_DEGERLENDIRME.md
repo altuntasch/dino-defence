@@ -28,11 +28,53 @@ Otomatik oyuncu her bölümü üç farklı oyun tarzıyla oynadı. Sayılar kurt
 - **Akıllı:** Bölüme uygun dinoları seçer, meteoru, kükremeyi ve dokunma nesnelerini kullanır.
 - **Yükseltmeli:** Akıllı oyuncu gibi oynar ama 5 dinodan sonra yenilerini almak yerine eldekileri yükseltir.
 
-SONUC_TABLOSU
+| Bölüm | Yalnız raptor | Akıllı | Yükseltmeli | Süre |
+|---|---|---|---|---|
+| 1 | 11 | 20 | 20 | 2.2 dk |
+| 2 | 11 | 18 | 18 | 2.2 dk |
+| 3 | 14 | 20 | 20 | 2.0 dk |
+| 4 | 2 | 16 | 20 | 2.3 dk |
+| 5 | 10 | 20 | 16 | 2.2 dk |
+| 6 | 6 | 14 | 20 | 2.1 dk |
+| 7 | 7 | 20 | 20 | 2.1 dk |
+| 8 | 10 | 20 | 14 | 2.2 dk |
+| 9 | 10 | 20 | 14 | 2.2 dk |
+| 10 | 10 | 20 | 20 | 2.1 dk |
+| 11 | 8 | 20 | 20 | 2.0 dk |
+| 12 | 6 | 20 | 20 | 2.1 dk |
+| 13 | 6 | 19 | 19 | 2.0 dk |
+| 14 | 10 | 20 | 18 | 2.1 dk |
+| 15 | 14 | 20 | 20 | 2.0 dk |
+| 16 | 14 | 20 | 14 | 2.0 dk |
+| 17 | 12 | 19 | 20 | 2.1 dk |
+| 18 | 10 | 20 | 20 | 2.1 dk |
+| 19 | 1 | 19 | 13 | 2.1 dk |
+| 20 | ❌ 0 | 20 | 20 | 2.2 dk |
+| 21 | ❌ 0 | 18 | 14 | 2.0 dk |
+| 22 | ❌ 0 | 20 | 20 | 2.2 dk |
+| 23 | ❌ 0 | 18 | 20 | 1.9 dk |
+| 24 | ❌ 0 | 17 | 20 | 2.0 dk |
+| 25 | ❌ 0 | 3 | 16 | 1.9 dk |
+| 26 | ❌ 0 | 18 | 8 | 1.9 dk |
+| 27 | ❌ 0 | 20 | 15 | 2.1 dk |
+| 28 | ❌ 0 | 12 | 11 | 2.2 dk |
+| 29 | ❌ 0 | 10 | 14 | 2.2 dk |
+| 30 | ❌ 0 | 13 | 8 | 2.4 dk |
 
 **Hedef:** Düşünmeden oynayan kaybetsin, düşünerek oynayan kazansın ("zor ama yenilebilir").
 
-ZORLUK_YORUMU
+**Ne görüyoruz?**
+- **Toplam süre:** Akıllı oyuncu 30 bölümü toplam **63 dakikada** kazandı (bölüm başına ortalama 2.1 dk). Hedeflenen "her bölüm ~2 dk" tutuyor.
+- **1–19. bölümler kolay:** Yalnız raptor dizen oyuncu bile kazanıyor (genelde 6–14 yumurtayla). Akıllı oyuncu neredeyse hep 20/20 alıyor. Bu, "zorluğa gerek yok, kolay geçilsin" kararınla uyumlu; çocuklar için iyi bir giriş.
+- **20. bölümden sonra basamak var:** Yalnız raptor her bölümde kaybediyor; akıllı oyuncu 10–20 arası yumurtayla kazanıyor. Yani 3. Perde gerçekten düşünmeyi istiyor.
+- **Sivri noktalar:**
+  - **25 Mercan Resifi:** Akıllı oyuncu 3 yumurtayla zor kazanıyor; yükseltme yapan rahat geçiyor.
+  - **26 Ay Işığı Vadisi:** Yükseltmeli oyuncu 8 yumurtayla zorlanıyor.
+  - **30 Final:** 13 ve 8 yumurta; final için uygun bir zorluk.
+- **Öneri:**
+  - 2. Perde'nin sonunu (15–19) biraz zorlaştırmak, 20'deki basamağı yumuşatır. Böylece oyuncu 3. Perde'ye "hazırlanmış" gelir.
+  - 25. bölümü biraz kolaylaştırmak.
+  - Bu ayarları insan testlerinden sonra yapmak daha doğru.
 
 Bot insan değil: dinoları hep aynı sırada koyar, Anne Dino'yu yönetmez. Gerçek oyuncu biraz daha iyi ya da biraz daha kötü oynayabilir. Asıl ölçüm insan testlerinden gelecek (bölüm 5).
 
