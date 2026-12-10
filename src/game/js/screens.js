@@ -253,6 +253,7 @@ function finish(win) {
       30: 'Dört yönü de koru: denize Mosa, havaya Microraptor, iki yola Giga ve Trike. Meteoru Kral Boğa\'ya sakla!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
   $('end-stars').classList.toggle('pop', !!win && MODE !== 'endless');
+  pollShow(win);
   setTimeout(() => { $('ov-end').classList.add('open'); if (win && MODE !== 'endless') { confetti(); for (let i = 0; i < (MODE === 'hero' ? 1 : stars); i++) setTimeout(() => sfx('coin'), 300 + i * 300); } }, 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
 }
 
@@ -292,3 +293,16 @@ $('b-pc-use').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
   if (!t.value.trim()) { msg.textContent = tt('Önce kodu kutuya yapıştır.'); t.focus(); return; }
   try { const n = await applyProgressCode(t.value); msg.textContent = tt(n ? 'İlerleme yüklendi! Oyun yeniden açılıyor…' : 'Bu koddaki ilerleme zaten sende var.'); sfx('up'); if (n) setTimeout(() => location.reload(), 1200); }
   catch (e) { msg.textContent = tt('Kod okunamadı: tamamını kopyaladığından emin ol.'); } };
+// ---- bölüm sonu anketi: tek dokunuşla "kolay / tam iyi / zor"; her bölüm ve mod için bir kez; geri bildirim tablosuna gider (Playables'ta kapalı)
+let pollCtx = null;
+function pollShow(win) {
+  const el = $('end-poll'), k = 'dd-poll:' + MODE + LV.id; el.classList.remove('done'); el.querySelector('span').textContent = tt('Bu bölüm nasıldı?');
+  const on = FB_ON && !YT && !!FB_URL && MODE !== 'endless' && !store.get(k); el.classList.toggle('on', on);
+  pollCtx = on ? { k, level: LV.id, levelName: LV.name, mode: MODE, win: !!win, eggs: G.eggs, time: Math.round(G.time), wave: G.waves.filter((w) => w.started).length,
+    dinos: G.dinos.map((d) => d.type + d.level + (d.spec || '')).join(' '), amber: G.amber } : null;
+}
+$('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[data-poll]'); if (!b || !pollCtx) return; const c = pollCtx; pollCtx = null;
+  store.set(c.k, b.dataset.poll); $('end-poll').classList.add('done'); $('end-poll').querySelector('span').textContent = tt('Teşekkürler! 🦖'); sfx('coin');
+  const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
+    wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
+  fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });

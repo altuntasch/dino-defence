@@ -3,7 +3,7 @@
 // "Dino Defence geri bildirim" klasörüne kaydedilir (dosyalar yalnız sizde, herkese açılmaz).
 const SHEET = 'Geri bildirim';
 const COLS = ['Zaman', 'Tür', 'İsim', 'Yazı', 'Bölüm', 'Dalga', 'Süre (sn)', 'Yumurta', 'Kehribar', 'Dinolar', 'Mod', 'Dil', 'Ekran', 'Sürüm', 'Cihaz', 'Ekran görüntüsü'];
-const CAT = { hata: '🐞 Hata', denge: '⚖️ Zor/Kolay', fikir: '💡 Fikir', sevdim: '❤️ Beğendim' };
+const CAT = { hata: '🐞 Hata', denge: '⚖️ Zor/Kolay', fikir: '💡 Fikir', sevdim: '❤️ Beğendim', anket: '📊 Bölüm anketi' };
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);

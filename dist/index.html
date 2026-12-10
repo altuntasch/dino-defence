@@ -159,7 +159,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .gcard.lock{filter:grayscale(1);opacity:.55;cursor:default}.gcard.lock img{filter:brightness(0)}.gcard .tg{display:inline-block;background:#fffaf0;border:2px solid #2a1a12;border-radius:8px;padding:0 5px;margin:1px 2px 1px 0;font-weight:800}
 .portrait .gcard.open{grid-column:auto}
 .etop{margin:.3em auto 0;border-collapse:collapse;font-size:.32em;font-weight:700;letter-spacing:0}.etop th{opacity:.6;padding:0 .7em}.etop td{padding:.1em .7em;border-top:1px solid #2a1a1222}.etop tr.me td{background:#ffe08a}
-.pcrow{display:flex;gap:10px;flex-wrap:wrap}.panel .pcrow .btn{font-size:.8em;min-width:0;min-height:0;padding:6px 16px}#pc-text{width:100%;box-sizing:border-box;margin-top:8px;font:600 .7em monospace;border:3px solid #2a1a12;border-radius:8px;padding:6px;word-break:break-all}#pc-msg{min-height:1.2em;font-weight:800;margin:.3em 0}.about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
+.pcrow{display:flex;gap:10px;flex-wrap:wrap}.panel .pcrow .btn{font-size:.8em;min-width:0;min-height:0;padding:6px 16px}#pc-text{width:100%;box-sizing:border-box;margin-top:8px;font:600 .7em monospace;border:3px solid #2a1a12;border-radius:8px;padding:6px;word-break:break-all}#pc-msg{min-height:1.2em;font-weight:800;margin:.3em 0}#end-poll{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:.2em 0 .5em;font-weight:800;font-size:.85em}#end-poll.on{display:flex}.panel #end-poll .btn{min-width:0;min-height:0;padding:4px 12px;font-size:.95em}#end-poll.done .btn{display:none}.about{max-width:calc(var(--k)*860px)!important;text-align:left}.about h1{text-align:center}.about .ver{text-align:center;opacity:.7;margin:0;font-size:.75em}.about .abody{max-height:58vh;overflow-y:auto;font-size:.8em;padding:0 calc(var(--k)*10px)}.about h3{margin:.8em 0 .2em;color:#b0561a;font-size:1em}.about p{margin:.2em 0;line-height:1.3}.about .dinofact{margin-top:1em;opacity:.8}.about .endbtns .btn,.guide .endbtns .btn{min-height:0;padding:.35em 2.4em;flex:none}.about .endbtns,.guide .endbtns{justify-content:center;margin-top:.5em}
 .fbp{max-width:calc(var(--k)*900px)!important}.fbrow{display:flex;gap:calc(var(--k)*14px);align-items:flex-start;text-align:left}
 .fbshot{flex:none;width:calc(var(--k)*300px);display:flex;flex-direction:column;gap:6px;font-size:.75em}.fbshot img{width:100%;border:3px solid #2a1a12;border-radius:10px;background:#ccc;min-height:40px}
 .fbform{flex:1;display:flex;flex-direction:column;gap:calc(var(--k)*8px)}.fbcat{display:flex;flex-wrap:wrap;gap:6px}.fbcat .btn{font-size:.8em;min-height:0;padding:.3em .7em}.fbcat .btn.sel{background:#ffd34a}
@@ -367,6 +367,7 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
     </div>
     <div class="endbtns"><button class="btn hot" id="b-about-close">Tamam</button></div></div></div>
   <div class="ov" id="ov-end"><div class="panel"><h1 id="end-title"></h1><div class="stars" id="end-stars"></div><p id="end-text"></p>
+    <div id="end-poll"><span>Bu bölüm nasıldı?</span><button class="btn" data-poll="kolay">😴 Kolay</button><button class="btn" data-poll="iyi">🙂 Tam iyi</button><button class="btn" data-poll="zor">😤 Zor</button></div>
     <div class="endbtns"><button class="btn" id="b-again">Tekrar oyna ↻</button><button class="btn hot" id="b-nextlv">Sonraki level ▶</button><button class="btn" id="b-menu">Level seçimi</button></div></div></div>
 </div>
 <div id="rot">📱↻<br>Dino Defence yatay oynanır.<br>Telefonunu çevir.</div>
@@ -1459,6 +1460,11 @@ const EN_DICT = {
   "İlerleme yüklendi! Oyun yeniden açılıyor…": "Progress loaded! Restarting the game…",
   "Bu koddaki ilerleme zaten sende var.": "You already have the progress in this code.",
   "Kod okunamadı: tamamını kopyaladığından emin ol.": "Couldn't read the code: make sure you copied all of it.",
+  "Bu bölüm nasıldı?": "How was this level?",
+  "😴 Kolay": "😴 Easy",
+  "🙂 Tam iyi": "🙂 Just right",
+  "😤 Zor": "😤 Hard",
+  "Teşekkürler! 🦖": "Thanks! 🦖",
   "Gözlük": "Glasses", "▶ Oyna": "▶ Play", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
@@ -4627,7 +4633,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 22:48";
+const BUILD = "2026-12-10 22:49";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4877,6 +4883,7 @@ function finish(win) {
       30: 'Dört yönü de koru: denize Mosa, havaya Microraptor, iki yola Giga ve Trike. Meteoru Kral Boğa\'ya sakla!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
   $('end-stars').classList.toggle('pop', !!win && MODE !== 'endless');
+  pollShow(win);
   setTimeout(() => { $('ov-end').classList.add('open'); if (win && MODE !== 'endless') { confetti(); for (let i = 0; i < (MODE === 'hero' ? 1 : stars); i++) setTimeout(() => sfx('coin'), 300 + i * 300); } }, 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
 }
 
@@ -4916,6 +4923,19 @@ $('b-pc-use').onclick = async () => { const msg = $('pc-msg'), t = $('pc-text');
   if (!t.value.trim()) { msg.textContent = tt('Önce kodu kutuya yapıştır.'); t.focus(); return; }
   try { const n = await applyProgressCode(t.value); msg.textContent = tt(n ? 'İlerleme yüklendi! Oyun yeniden açılıyor…' : 'Bu koddaki ilerleme zaten sende var.'); sfx('up'); if (n) setTimeout(() => location.reload(), 1200); }
   catch (e) { msg.textContent = tt('Kod okunamadı: tamamını kopyaladığından emin ol.'); } };
+// ---- bölüm sonu anketi: tek dokunuşla "kolay / tam iyi / zor"; her bölüm ve mod için bir kez; geri bildirim tablosuna gider (Playables'ta kapalı)
+let pollCtx = null;
+function pollShow(win) {
+  const el = $('end-poll'), k = 'dd-poll:' + MODE + LV.id; el.classList.remove('done'); el.querySelector('span').textContent = tt('Bu bölüm nasıldı?');
+  const on = FB_ON && !YT && !!FB_URL && MODE !== 'endless' && !store.get(k); el.classList.toggle('on', on);
+  pollCtx = on ? { k, level: LV.id, levelName: LV.name, mode: MODE, win: !!win, eggs: G.eggs, time: Math.round(G.time), wave: G.waves.filter((w) => w.started).length,
+    dinos: G.dinos.map((d) => d.type + d.level + (d.spec || '')).join(' '), amber: G.amber } : null;
+}
+$('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[data-poll]'); if (!b || !pollCtx) return; const c = pollCtx; pollCtx = null;
+  store.set(c.k, b.dataset.poll); $('end-poll').classList.add('done'); $('end-poll').querySelector('span').textContent = tt('Teşekkürler! 🦖'); sfx('coin');
+  const item = { t: Date.now(), cat: 'anket', name: '', img: '', text: `${b.dataset.poll} · ${c.win ? 'kazandı' : 'kaybetti'}`, level: c.level, levelName: c.levelName, mode: c.mode,
+    wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
+  fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';
