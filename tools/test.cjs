@@ -116,6 +116,87 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     !other.length && !need.length && !errs.length ? ok('Playables: yalnız SDK isteniyor, SDK çağrıları tamam') : bad('Playables', `dış=${other} eksik=${need} hata=${errs}`);
     await ctx.close(); }
 
+
+  // 10. zafer ekranı: yıldızlar fırlar, konfeti, anket (Hikâye'de var, Sonsuz'da yok) ve anket gönderimi
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3', 'dd:l2': '3' }); const posts = [];
+    await p.route('https://script.google.com/**', (r) => { posts.push(r.request().postData() || ''); r.fulfill({ body: 'ok' }); });
+    await p.evaluate(() => { __dd.setMode('story'); __dd.startLevel(2); }); await p.waitForTimeout(400); await p.evaluate(() => { __dd.G.eggs = 20; __dd.finish(true); }); await p.waitForTimeout(1200);
+    const v = await p.evaluate(() => ({ open: document.getElementById('ov-end').classList.contains('open'), pop: document.getElementById('end-stars').classList.contains('pop'),
+      stars: document.querySelectorAll('#end-stars span:not(.off)').length, conf: !!document.getElementById('confetti'), poll: document.getElementById('end-poll').classList.contains('on') }));
+    v.open && v.pop && v.stars === 3 && v.conf ? ok('zafer ekranı: 3 yıldız fırlıyor, konfeti yağıyor') : bad('zafer ekranı', JSON.stringify(v));
+    if (v.poll) { await p.click('[data-poll="iyi"]'); await p.waitForTimeout(500); }
+    const pj = posts[0] ? JSON.parse(posts[0]) : null;
+    v.poll && pj && pj.cat === 'anket' && pj.level === 2 && /^iyi/.test(pj.text) ? ok('anket: oy geri bildirim tablosuna gidiyor') : bad('anket', JSON.stringify({ poll: v.poll, pj }));
+    await p.evaluate(() => { __dd.setMode('endless'); __dd.startLevel(1); }); await p.waitForTimeout(400); await p.evaluate(() => __dd.finish(false)); await p.waitForTimeout(1000);
+    const pe = await p.evaluate(() => document.getElementById('end-poll').classList.contains('on'));
+    !pe ? ok('anket: Sonsuz modda sorulmuyor') : bad('anket', 'Sonsuz modda göründü');
+    p.errs.length ? bad('zafer ekranı hataları', p.errs.join(' | ')) : 0;
+    await ctx.close(); }
+
+  // 11. ilerleme kodu: bir tarayıcıda kopyala, boş tarayıcıda uygula, ilerleme birleşir
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3', 'dd:l2': '2', 'dd:l3': '1', 'dd:h1': '1', 'dd-perks': 'meteor:2', 'dd-ach': 'win1', 'dd-skins': 's_trex' });
+    await p.click('#b-about'); await p.click('#b-pc-copy'); await p.waitForTimeout(600);
+    const code = await p.evaluate(() => document.getElementById('pc-text').value); await ctx.close();
+    const { p: q, ctx: c2 } = await page(b, {}, { 'dd:l5': '3' });
+    await q.click('#b-about'); await q.fill('#pc-text', code); await q.click('#b-pc-use'); await q.waitForTimeout(3500);
+    const st = await q.evaluate(() => ['dd:l1', 'dd:l2', 'dd:l3', 'dd:l5', 'dd:h1', 'dd-perks', 'dd-ach', 'dd-skins'].map((k) => localStorage.getItem(k)).join('|'));
+    st === '3|2|1|3|1|meteor:2|win1|s_trex' ? ok(`ilerleme kodu: ${code.length} harf, başka tarayıcıda birleşerek yüklendi`) : bad('ilerleme kodu', st);
+    await q.click('#b-about'); await q.fill('#pc-text', 'yanlis-kod'); await q.click('#b-pc-use'); await q.waitForTimeout(400);
+    const m = await q.evaluate(() => document.getElementById('pc-msg').textContent);
+    /okunamadı|Couldn/.test(m) ? ok('ilerleme kodu: bozuk kod reddediliyor') : bad('ilerleme kodu', 'bozuk kod mesajı: ' + m);
+    await c2.close(); }
+
+  // 12. gardırop: renkler dokuya işleniyor, şapka ve gözlük kafaya bağlanıyor (tüm dinolar)
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3', 'dd-hat': 'h_crown', 'dd-mhat': 'h_tophat', 'dd-mface': 'f_sun',
+      'dd-skins': 's_trex,s_brachio,s_stego,s_ptera,s_raptor,s_spino,s_maia,s_trike,s_carno,s_ankylo,s_mosa,s_nest,s_pachy,s_dilo,s_allo,s_theri,s_quetz,s_giga' });
+    const types = SEEN.split(',').filter((t) => t !== 'compy' && t !== 'micro'); // Kompi yuvaya sürü kurar, Microraptor sürüdür: ikisinde şapka yok
+    const r = await p.evaluate((types) => { const out = { placed: 0, hats: 0, skinned: 0, miss: [] };
+      for (let i = 0; i < types.length; i += 6) { __dd.startLevel(30); const D = __dd, G = D.G; G.amber = 99999; const used = new Set();
+        for (const t of types.slice(i, i + 6)) { let okp = false; for (let s = 0; s < D.LV.slots.length && !okp; s++) if (!used.has(s) && D.place(s, t)) { used.add(s); okp = true; } if (!okp) out.miss.push(t); }
+        for (let k = 0; k < 20; k++) D.step(1 / 60);
+        for (const d of G.dinos) { out.placed++; if (d.hat) out.hats++; if (/_[0-9a-f]+$/.test(d.rig.images.find(Boolean).texture.key)) out.skinned++; } }
+      const h = __dd.G.hero; out.hero = !!(h && h.hat); out.heroSkin = h ? /_[0-9a-f]+$/.test(h.rig.images.find(Boolean).texture.key) : false; return out; }, types);
+    const expHats = types.length, expSkin = 16; // 18 rengin ikisi dino değil: Anne Dino ve yuva
+    r.placed === types.length && r.hats >= expHats && r.skinned >= expSkin && r.hero && r.heroSkin ? ok(`gardırop: ${r.placed} dino, ${r.hats} şapka, ${r.skinned} renk, Anne Dino şapka+gözlük+renk`) : bad('gardırop', JSON.stringify(r));
+    p.errs.length ? bad('gardırop hataları', p.errs.join(' | ')) : 0;
+    await ctx.close(); }
+
+  // 13. Anne Dino: seçim, yola gitme, yoldan uzak dokunuşu reddetme, saldırı çeşitliliği
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3' });
+    await p.evaluate(() => __dd.startLevel(2)); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const D = __dd, G = D.G, h = G.hero; const o = {};
+      D.tap(h.x, h.y - 16); o.sel = h.sel; D.tap(4, 355); o.stillSel = h.sel; D.tap(320, 60); o.dest = !!h.dest; o.selAfter = h.sel;
+      const P = D.R && Object.values(D.R); const onRoad = h.dest ? Object.values(D.R).some((r) => r.pts.some((q) => Math.hypot(q.x - h.dest.x, q.y - h.dest.y) < 1)) : false; o.onRoad = onRoad;
+      const moves = new Set(); G.amber = 0; h.dest = null; for (let i = 0; i < 60 * 70; i++) { D.step(1 / 60); if (h.lastMove) moves.add(h.lastMove); } o.moves = [...moves]; return o; });
+    r.sel && r.stillSel && r.dest && !r.selAfter && r.onRoad ? ok('Anne Dino: seçiliyor, yoldan uzağa gitmiyor, hedefi yolda') : bad('Anne Dino hareket', JSON.stringify(r));
+    r.moves.length >= 3 ? ok(`Anne Dino: ${r.moves.length} farklı saldırı kullandı (${r.moves.join(', ')})`) : bad('Anne Dino saldırı', JSON.stringify(r.moves));
+    await ctx.close(); }
+
+  // 14. telefon (yatay): ipucu kutusu alttaki düğmelerin üstüne binmiyor; yüzen yazı sınırı
+  { const { p, ctx } = await page(b, { device: 'iPhone 13 landscape' }, { 'dd:l1': '3' });
+    await p.evaluate(() => __dd.startLevel(27)); await p.waitForTimeout(500);
+    await p.evaluate(() => { const D = __dd, G = D.G; G.amber = 9999; [0, 1, 2, 3, 4, 5, 7, 8].forEach((i) => D.place(i, 'raptor')); for (let i = 0; i < 60 * 40; i++) D.step(1 / 60); });
+    await p.evaluate(() => toast('Deneme ipucu: hindi kabarır, Triceratops ve T-Rex iyi gelir.', 4000)); await p.waitForTimeout(400);
+    const o = await p.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), t = R('toast'), hit = (a, c) => !(a.right <= c.left || c.right <= a.left || a.bottom <= c.top || c.bottom <= a.top);
+      return { abil: hit(t, R('abil')), next: hit(t, R('next')), top: hit(t, R('stats')), live: __dd.S.children.list.filter((x) => x.type === 'Text' && x.depth === 9800 && x.alpha > 0.05).length }; });
+    !o.abil && !o.next && !o.top ? ok('telefon: ipucu kutusu düğmelerle çakışmıyor') : bad('telefon ipucu', JSON.stringify(o));
+    o.live <= 3 ? ok(`telefon: yüzen yazı sınırı (${o.live} ≤ 3)`) : bad('yüzen yazı', 'aynı anda ' + o.live);
+    await ctx.close(); }
+
+  // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
+  { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
+    const bads = [];
+    for (const mode of ['hero', 'endless']) for (let id = 1; id <= 30; id++) { p.errs = [];
+      const r = await p.evaluate(([m, id]) => { __dd.setMode(m); __dd.startLevel(id); const D = __dd, G = D.G; G.amber = 5000; for (let i = 0; i < 4; i++) D.place(i, 'raptor');
+        for (let i = 0; i < 60 * 15; i++) D.step(1 / 60); return { n: G.waves.length, s: G.waves[0].started }; }, [mode, id]);
+      if (p.errs.length || !r.s || !r.n) bads.push(`${mode} ${id}: ${p.errs[0] || JSON.stringify(r)}`); }
+    bads.length ? bad('Kahramanlık/Sonsuz 30 bölüm', bads.slice(0, 4).join(' ; ')) : ok('Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız');
+    const e = await p.evaluate(() => { __dd.setMode('endless'); __dd.startLevel(30); const G = __dd.G; G.amber = 99999; for (let i = 0; i < 14; i++) __dd.place(i, i > 11 ? 'mosa' : 'giga');
+      for (let i = 0; i < 60 * 260; i++) { __dd.step(1 / 60); G.eggs = 20; if (G.over) break; } return { waves: G.waves.filter((w) => w.started).length, boss: G.waves.some((w) => w.name) }; });
+    e.waves >= 6 ? ok(`Sonsuz final: ${e.waves} dalga oynandı, hata yok`) : bad('Sonsuz final', JSON.stringify(e));
+    p.errs.length ? bad('Sonsuz final hataları', p.errs.join(' | ')) : 0;
+    await ctx.close(); }
+
   await b.close();
 
   // 9. (isteğe bağlı) denge parmak izi: akıllı oyuncu bilinen aralıkta kazanıyor

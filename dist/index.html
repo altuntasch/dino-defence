@@ -4627,7 +4627,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 22:50";
+const BUILD = "2026-12-10 23:00";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4825,6 +4825,7 @@ function hideHint() { $('hint').style.display = 'none'; }
 let buzzT = -1e9; function buzz(pat, force) { try { const n = performance.now(); if (!navigator.vibrate || (!force && n - buzzT < 150000)) return; buzzT = n; navigator.vibrate(pat); } catch (e) {} } // titreşim: seyrek (en çok 2,5 dk'da bir; zafer her zaman)
 function finish(win) {
   if (G.over) return; G.over = true; if (win) buzz([60, 50, 140], true);
+  $('end-poll').classList.remove('on'); $('end-stars').classList.remove('pop'); pollCtx = null; // önceki bölümden kalmasın (Sonsuz'un kendi bitiş ekranı var)
   if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
