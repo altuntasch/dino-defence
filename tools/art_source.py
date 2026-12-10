@@ -2230,6 +2230,67 @@ def _tower_bridge(x, y):
     return "".join(o)
 
 
+_NUM = r"-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?"
+
+
+def _path_ends(d):
+    """SVG yolunun ilk ve son noktası (mutlak ve göreli komutlar)."""
+    import re
+    toks = re.findall(r"[MmLlHhVvCcSsQqTtAaZz]|" + _NUM, d)
+    x = y = sx = sy = 0.0; first = None; cmd = None; i = 0
+    n = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
+    while i < len(toks):
+        t = toks[i]
+        if t.isalpha():
+            cmd = t; i += 1
+            if cmd in "Zz": x, y = sx, sy; continue
+        k = n[cmd.upper()]; a = [float(v) for v in toks[i:i + k]]; i += k
+        rel = cmd.islower(); U = cmd.upper()
+        if U == "H": x = a[0] + (x if rel else 0)
+        elif U == "V": y = a[0] + (y if rel else 0)
+        else:
+            nx, ny = a[-2], a[-1]
+            x, y = (x + nx, y + ny) if rel else (nx, ny)
+        if U == "M":
+            sx, sy = x, y; cmd = "l" if rel else "L"
+        if first is None: first = (x, y)
+    return first, (x, y)
+
+
+def _extend_edge_roads(s):
+    """Geniş ekran kenarındaki ayrı 'uzantı yol' parçalarını kaldırır; bunun yerine asıl yolu (aynı renk, kalınlık ve kesik çizgiyle)
+    kenara kadar uzatır. Böylece harita ile kenar arasında kayıklık/ek yeri kalmaz ve yol hayvanların yatay giriş çizgisiyle hizalanır."""
+    import re
+    X0, X1 = -MARG - 10, 640 + MARG + 10
+    ext = []  # (kenar, y, eleman metni)
+    for m in re.finditer(r'<path d="(M' + _NUM + r' ' + _NUM + r' H' + _NUM + r')"[^>]*stroke-linecap="butt"[^>]*/>', s):
+        (fx, fy), (lx, ly) = _path_ends(m.group(1))
+        if abs(fx - X0) < 1 and lx > -40: ext.append(("L", fy, m.group(0)))
+        elif abs(lx - X1) < 1 and fx < 680: ext.append(("R", fy, m.group(0)))
+    if not ext: return s
+    used = set()
+    def fix(m):
+        el, d = m.group(0), m.group(1)
+        if 'fill="none"' not in el or ('stroke-linecap="butt"' in el and re.match(r'M' + _NUM + r' ' + _NUM + r' H' + _NUM + r'$', d)): return el
+        w = re.search(r'stroke-width="(' + _NUM + r')"', el)
+        if not w or float(w.group(1)) < 2: return el  # çim tutamı gibi ince süsler değil, yalnız yollar
+        try: (fx, fy), (lx, ly) = _path_ends(d)
+        except Exception: return el
+        nd = d
+        for side, at_start, x, y in (("L", True, fx, fy), ("R", True, fx, fy), ("L", False, lx, ly), ("R", False, lx, ly)):
+            edge = x <= 2 if side == "L" else x >= 638
+            hits = [e for sd, ey, e in ext if sd == side and abs(ey - y) <= 6]
+            if not edge or not hits: continue
+            X = X0 if side == "L" else X1
+            if at_start: nd = f"M{X} {y:g} L{x:g} {y:g} " + re.sub(r"^M\s*" + _NUM + r"[ ,]+" + _NUM, "", nd).lstrip()
+            else: nd = nd + f" L{X} {y:g}"
+            used.update(hits)
+        return el.replace(f'd="{d}"', f'd="{nd}"', 1) if nd != d else el
+    s = re.sub(r'<path d="([^"]+)"[^>]*/>', fix, s)
+    for e in used: s = s.replace(e, "", 1)
+    return s
+
+
 def widen(svg_text, over="", fixes=()):
     s = svg_text.replace('viewBox="0 0 640 360" width="640" height="360"', f'viewBox="{-MARG} 0 {640 + 2 * MARG} 360" width="{640 + 2 * MARG}" height="360"')
     s = s.replace('<rect width="640" height="360"', f'<rect x="{-MARG-10}" width="{640 + 2 * MARG + 20}" height="360"')
@@ -2239,7 +2300,7 @@ def widen(svg_text, over="", fixes=()):
         i = s.rfind("</g></svg>")
         i = i if i >= 0 else s.rfind("</svg>")
         s = s[:i] + over + s[i:]
-    return s
+    return _extend_edge_roads(s)
 
 
 def wide_all():
