@@ -106,6 +106,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .info h3{margin:0;font-size:1.3em;line-height:1}
 .info .row{display:flex;gap:calc(var(--k)*10px);flex-wrap:wrap}
 .info .btn{min-height:calc(var(--k)*72px);font-size:1em;white-space:nowrap}
+@media (max-height:520px){body:not(.portrait) #toast{top:calc(var(--k)*96px);max-width:52%;font-size:max(12px,calc(var(--k)*18px));line-height:1.2}}
 #toast{position:absolute;left:50%;top:calc(var(--k)*120px);transform:translateX(-50%);padding:max(6px,calc(var(--k)*10px)) max(12px,calc(var(--k)*26px));max-width:70%;text-align:center;font-size:max(13px,calc(var(--k)*24px));
  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;line-height:1.15}
 #toast.show{pointer-events:auto;cursor:pointer;opacity:1;transform:translateX(-50%) translateY(calc(var(--k)*6px))}
@@ -199,7 +200,7 @@ body.menu #ui{visibility:hidden}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--k)*200px),1fr));gap:calc(var(--k)*8px)}.ach{background:#fffaf033;border:2px solid #ffd34a55;border-radius:10px;padding:5px 7px;display:flex;flex-direction:column;gap:2px;font-size:.72em;line-height:1.1;color:#fffaf0;text-align:left;opacity:.75}
 .ach.ok{background:linear-gradient(180deg,#fff4c8,#f2d88a);color:#2a1a12;border-color:#2a1a12;opacity:1}.ach .ai{font-size:1.6em}.ach small{opacity:.8}.ach .abar{height:6px;border-radius:4px;background:#0004;overflow:hidden}.ach .abar i{display:block;height:100%;background:#ffb43a}.ach .arw{font-weight:800;color:#ffd34a}.ach.ok .arw{color:#8a4a10}
 .wsub{margin:.4em 0 .2em;color:#d8e0ff;font-weight:800;font-size:.8em;text-align:left}.wgrid{display:flex;flex-wrap:wrap;gap:calc(var(--k)*8px)}.panel .wd{flex:0 0 auto;width:calc(var(--k)*112px);flex-direction:column;min-width:0;font-size:.7em;min-height:0;padding:4px 6px;gap:2px;font-size:.7em;line-height:1}.wd .wi{font-size:2.8em;line-height:1.1}.wd.sel{outline:calc(var(--k)*5px) solid #ffd34a;background:#fff4c8}.wd.lk{opacity:.45}
-.wimg{display:block;position:relative}.panel .wd .wi img{height:calc(var(--k)*40px);min-height:26px;width:auto;display:block}.wimg img{height:calc(var(--k)*46px);min-height:30px;width:auto;transform:scaleX(-1)}.wimg::after{content:"";position:absolute;right:-2px;bottom:0;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #2a1a12}
+#ov-title.newbie [data-mode=hero],#ov-title.newbie [data-mode=endless]{display:none}#ov-title.newbie [data-mode=story]{font-size:1.35em;padding:.55em 2.2em}.wimg{display:block;position:relative}.panel .wd .wi img{height:calc(var(--k)*40px);min-height:26px;width:auto;display:block}.wimg img{height:calc(var(--k)*46px);min-height:30px;width:auto;transform:scaleX(-1)}.wimg::after{content:"";position:absolute;right:-2px;bottom:0;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #2a1a12}
 .camp .pips{display:flex;gap:4px;justify-content:center}.camp .pips i{width:.8em;height:.8em;border-radius:50%;border:2px solid #2a1a12;background:#d8cdb4}.camp .pips i.on{background:#ff8a1a;box-shadow:0 0 0 2px #ffd34a}.camp .endbtns .btn{min-height:max(26px,calc(var(--k)*58px))}
 .camp .perk .i{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c8,#ffb43a);border:3px solid var(--ink);font-size:1.6em}
 .camp .perk .c{background:#2a1a12;color:#ffd34a;border-radius:99px;padding:.05em .7em;margin-top:.2em}
@@ -1442,7 +1443,7 @@ const EN_DICT = {
   "Çok dayanıklı; geçerken yakındaki dinoya pati atıp 1,5 sn sersemletir": "Very tough; swipes a nearby dino in passing and stuns it for 1.5 s",
   "Boğa": "Bull",
   "Vurulunca öfkelenip kısa süre hücum eder; geri itilemez": "Gets angry when hit and charges briefly; can't be knocked back",
-  "Gözlük": "Glasses", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
+  "Gözlük": "Glasses", "▶ Oyna": "▶ Play", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
   "Zümrüt Stego": "Emerald Stego",
@@ -1956,7 +1957,7 @@ const LEVELS = [
     },
     slots: [[90, 130], [200, 170], [210, 310], [285, 190], [370, 216], [400, 70], [520, 170], [530, 270], [100, 55], [460, 265]],
     nest: { x: 585, y: 230 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'theri'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'theri', 'compy'],
     traffic: [{ x: 240, y: 200, ix: 240, iy: 160, r: 90, kind: 'torch' }, { x: 420, y: 190, ix: 420, iy: 150, r: 90, kind: 'torch' }],
     startTip: 'Kurt Ormanı! 🐺 Kurtlar sürüyle hızlanır. Yeni: Allosaurus art arda ısırır ve kanatır. 🔥 Meşalelere dokun!',
     waves: [
@@ -1973,7 +1974,7 @@ const LEVELS = [
     },
     slots: [[560, 120], [506, 258], [355, 80], [430, 290], [260, 140], [199, 270], [120, 180], [92, 300], [610, 114], [520, 200]],
     nest: { x: 50, y: 260 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'pachy'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'pachy', 'brachio'],
     traffic: [{ x: 400, y: 190, ix: 400, iy: 150, r: 95, kind: 'bell' }, { x: 240, y: 210, ix: 240, iy: 175, r: 95, kind: 'bell' }],
     startTip: 'Çoban Yaylası! 🐕 Çoban köpekleri koyunlara zırh verir: önce köpeği avla. 🔔 Çanlara dokun, sürü dağılsın!',
     waves: [
@@ -2008,7 +2009,7 @@ const LEVELS = [
     },
     slots: [[80, 82], [60, 160], [112, 190], [190, 222], [250, 298], [290, 200], [370, 180], [430, 180], [510, 210], [520, 290], [540, 62, 'water']],
     nest: { x: 585, y: 250 }, hintSlot: 2,
-    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino'],
+    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino', 'brachio'],
     storm: { t: [38, 82], dur: 9, kind: 'fog', mul: 0.75 },
     startTip: 'Timsah Bataklığı! 🐊 Timsahlar nehirde suyun altından gelir: yalnız Baryonyx, Spinosaurus ve Mosasaurus görür. Yeni: Baryonyx kıyıdan suya yetişir!',
     waves: [
@@ -2046,7 +2047,7 @@ const LEVELS = [
     slots: [[560, 262], [462, 230], [420, 122], [378, 222], [300, 252], [220, 200], [300, 328], [140, 180], [100, 82], [300, 80], [540, 200],
       [620, 175, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }], [420, 312, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }]],
     nest: { x: 40, y: 120 }, hintSlot: 0,
-    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro'],
+    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro', 'compy'],
     traffic: [{ x: 420, y: 220, ix: 420, iy: 220, r: 120, kind: 'firefly' }, { x: 260, y: 200, ix: 260, iy: 200, r: 120, kind: 'firefly' }],
     startTip: 'Ay Işığı Vadisi! 🌙 Yeni: Troodon karanlıkta daha uzağa ve sert vurur. ✨ Ateş böceklerine dokun, 🦇 yarasalara Microraptor koy!',
     waves: [
@@ -2063,7 +2064,7 @@ const LEVELS = [
     },
     slots: [[100, 140], [140, 200], [220, 230], [270, 310], [320, 200], [400, 180], [470, 70], [540, 200], [460, 220], [300, 80], [560, 100, 'land', { rangeMul: 1.2, name: 'Dev kafatası' }]],
     nest: { x: 585, y: 260 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo', 'carno', 'pachy'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo', 'carno', 'pachy', 'brachio'],
     traffic: [{ x: 270, y: 270, ix: 270, iy: 250, r: 62, kind: 'ribs' }, { x: 500, y: 190, ix: 500, iy: 170, r: 62, kind: 'ribs' }],
     startTip: 'Dev Kemikler Vadisi! 🦴 Dev kaburgalara dokun: devrilip yoldaki hayvanları ezer ve tutar. 🐂 Boğalar vurulunca öfkelenip hücum eder: Ankylo ve Trike koy!',
     waves: [
@@ -2081,7 +2082,7 @@ const LEVELS = [
     },
     slots: [[100, 210], [180, 160], [220, 70], [260, 180], [180, 300], [340, 270], [420, 190], [500, 160], [510, 60], [340, 120, 'water'], [620, 200, 'roof', { rangeMul: 1.3, name: 'Dev ağaç' }]],
     nest: { x: 585, y: 110 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'bary', 'spino', 'mosa', 'allo', 'trike', 'micro'],
+    dinos: ['raptor', 'trex', 'bary', 'spino', 'mosa', 'allo', 'trike', 'micro', 'para'],
     traffic: [{ x: 380, y: 230, ix: 380, iy: 230, r: 30, kind: 'bridge' }],
     startTip: 'Kayıp Vadi! 🐻 Ayılar çok dayanıklı ve yakındaki dinoya pati atar. 🌊 Şelaleden sallar ve timsahlar iner: nehre Mosa ve Baryonyx! Asma köprüye dokun, yolu kapatsın.',
     waves: [
@@ -2121,7 +2122,7 @@ const LEVELS = [
     slots: [[80, 130], [160, 180], [80, 230], [200, 230], [210, 140], [290, 240], [560, 130], [480, 180], [560, 230], [440, 230], [430, 140], [350, 240],
       [120, 330, 'water'], [520, 330, 'water'], [320, 96, 'roof', { rangeMul: 1.3, name: 'Yuva Kayası' }]],
     nest: { x: 320, y: 180 }, hintSlot: 1,
-    dinos: ['raptor', 'giga', 'trex', 'bary', 'mosa', 'trike', 'micro', 'stego'],
+    dinos: ['raptor', 'giga', 'trex', 'bary', 'mosa', 'trike', 'micro', 'stego', 'brachio'],
     startTip: 'BÜYÜK FİNAL! 🥚 Yuva adanın ortasında: hayvanlar iki yandan, denizden ve havadan gelir. 6 dalga, sonunda Kral Boğa! Meteoru ve kükremeyi sona sakla.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 8, 0.8, 1], ['kopekbaligi', 'S1', 2, 2, 4]] },
@@ -2904,7 +2905,7 @@ const ECON = 1.3; // daha çok kehribar: pahalı dinolar da alınsın
 const HPKL = { 2: 1.08, 3: 1, 4: 1.27, 5: 1.18, 8: 1.35, 9: 1.32, 10: 1.08, 11: 1.75, 13: 1.6, 14: 1.6, 15: 1.5, 16: 1.45, 17: 1.15, 18: 1.75, 19: 1.5, 20: 1.45, 21: 2.1, 22: 2.6, 23: 2.5, 24: 1.8, 25: 0.85, 26: 1.7, 27: 1.55, 28: 2.1, 29: 2.4, 30: 1.2 }; // düşman canı kehribar artışına göre (bölüm bazında; varsayılan 1,15)
 const HPK_ = () => HPKL[LV.id] ?? 1.15;
 function kill(e) {
-  stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');
+  if (e.def.boss) buzz(90); stat('kills'); if (CHICK.test(e.type)) stat('chick'); if (WOOL.test(e.type)) stat('wool'); if (e.def.boss) stat('boss'); if (e.def.fly) stat('fly'); if (e.def.raft) stat('raft'); if (e.def.pack) stat('wolf');
   const gain = Math.round(e.def.odul * (globalThis.__econ || ECON)); // ödül çarpanı: pahalı dinolar da alınabilsin
   e.gone = true; G.kills++; G.amber += gain; G.waves[e.wave].alive--;
   if (e.carryAmber) { G.amber += e.carryAmber; popText(e.x, e.y - 76, `+${e.carryAmber} 🟠`, '#ffd34a', 28); e.carryAmber = 0; }
@@ -3621,6 +3622,7 @@ const LINES = {
 let sayT = 0, enemySayT = 0, lastLine = '';
 function say(x, y, list, opt = {}) {
   const now = G.time; if (!opt.force && now < sayT) return false;
+  if (!opt.force && G.enemies.some((e) => !e.gone && Math.hypot(e.x - x, e.y - y) < 150)) return false; // savaş sırasında konuşmazlar: yalnız sakin anlarda
   const pool = Array.isArray(list) ? list : [list]; let txt = pool[Math.floor(Math.random() * pool.length)];
   if (txt === lastLine && pool.length > 1) txt = pool[(pool.indexOf(txt) + 1) % pool.length];
   lastLine = txt; sayT = now + (opt.gap || 9); txt = tt(txt);
@@ -4331,10 +4333,15 @@ function line(x1, y1, x2, y2, col) {
   const g = scene.add.graphics().setDepth(8500);
   scene.tweens.addCounter({ from: 0, to: 1, duration: 300, onUpdate: (tw) => { const k = tw.getValue(); g.clear().lineStyle(14 * (1 - k) + 2, col, 1 - k).lineBetween(x1 * U, y1 * U, (x1 + (x2 - x1) * Math.min(1, k * 2)) * U, (y1 + (y2 - y1) * Math.min(1, k * 2)) * U); }, onComplete: () => g.destroy() });
 }
+// yüzen yazılar: ekranda aynı anda en çok birkaç tane (telefonda daha az); aynı yazı yakında tekrar edilmez; büyük olanlar (boss, kükreme) her zaman çıkar
+let popLive = 0; const popRecent = [];
 function popText(x, y, t, col, size) {
-  t = tt(t);
+  t = tt(t); const now = performance.now(), big = size >= 28, cap = innerHeight < 520 || document.documentElement.classList.contains('small') ? 3 : 5;
+  if (!big) { if (popLive >= cap) return; while (popRecent.length && now - popRecent[0].t > 900) popRecent.shift();
+    if (popRecent.some((r) => r.s === t && Math.abs(r.x - x) < 90 && Math.abs(r.y - y) < 90)) return; }
+  popRecent.push({ t: now, s: t, x, y }); popLive++;
   const o = scene.add.text(x * U, y * U, t, TXT(size * 1.5, col)).setOrigin(0.5).setDepth(9800);
-  scene.tweens.add({ targets: o, y: '-=50', alpha: 0, duration: 900, ease: 'Cubic.Out', onComplete: () => o.destroy() });
+  scene.tweens.add({ targets: o, y: '-=50', alpha: 0, duration: 900, ease: 'Cubic.Out', onComplete: () => { popLive--; o.destroy(); } });
 }
 function burst(x, y, col, n) {
   for (let i = 0; i < n; i++) {
@@ -4559,7 +4566,7 @@ const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
 const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
-const BUILD = "2026-12-10 00:13";
+const BUILD = "2026-12-10 21:10";
 const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
@@ -4642,8 +4649,13 @@ function renderLevels() {
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
   if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
   startLevel(id); });
-document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon') && !ALLOPEN) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); renderLevels(); $('ov-intro').classList.add('open'); }; });
-$('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); };
+document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon') && !ALLOPEN) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); if ($('ov-title').classList.contains('newbie')) { startLevel(1); return; } renderLevels(); $('ov-intro').classList.add('open'); }; });
+$('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); titleMode(); };
+function titleMode() { // ilk kez oynayan: menüde yalnız büyük "Oyna", doğrudan 1. bölüm; ilk zaferden sonra tüm modlar
+  const nb = !ALLOPEN && totalStars() === 0 && !LEVELS.some((l) => heroDone(l.id) || endlessBest(l.id));
+  $('ov-title').classList.toggle('newbie', nb); document.querySelector('#ov-title [data-mode="story"]').textContent = tt(nb ? '▶ Oyna' : '▶ Hikâye');
+}
+titleMode(); store.ready.then(titleMode);
 // ---- Rehber: tüm dinolar ve hayvanlar, kim kime iyi gelir, hayvanların neler yapabildiği
 function seenEn(t) { const s = new Set((store.get('dd-seen-en') || '').split(',').filter(Boolean)); if (!s.has(t)) { s.add(t); store.set('dd-seen-en', [...s].join(',')); } }
 const TINTC = {};
@@ -4780,8 +4792,9 @@ function showHint() {
 }
 function hideHint() { $('hint').style.display = 'none'; }
 
+let buzzT = -1e9; function buzz(pat, force) { try { const n = performance.now(); if (!navigator.vibrate || (!force && n - buzzT < 150000)) return; buzzT = n; navigator.vibrate(pat); } catch (e) {} } // titreşim: seyrek (en çok 2,5 dk'da bir; zafer her zaman)
 function finish(win) {
-  if (G.over) return; G.over = true;
+  if (G.over) return; G.over = true; if (win) buzz([60, 50, 140], true);
   if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
