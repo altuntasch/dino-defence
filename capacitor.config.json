@@ -1,0 +1,6 @@
+{
+  "appId": "com.keltozor.dinodefence",
+  "appName": "Dino Defence",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#1c2a18" }
+}

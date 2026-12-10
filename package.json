@@ -1,0 +1,16 @@
+{
+  "name": "dino-defence",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dino Defence: dinozorlu kule savunma oyunu. Oyun tek dosya (dist/index.html); bu paket yalnız Android/iOS uygulama sarmalayıcısı (Capacitor) için.",
+  "scripts": {
+    "build": "node tools/build-game.cjs",
+    "test": "node tools/test.cjs",
+    "android:sync": "node tools/build-game.cjs && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/cli": "9.1.1",
+    "@capacitor/core": "9.1.1"
+  }
+}
