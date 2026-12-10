@@ -178,7 +178,7 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     await p.evaluate(() => { const D = __dd, G = D.G; G.amber = 9999; [0, 1, 2, 3, 4, 5, 7, 8].forEach((i) => D.place(i, 'raptor')); for (let i = 0; i < 60 * 40; i++) D.step(1 / 60); });
     await p.evaluate(() => toast('Deneme ipucu: hindi kabarır, Triceratops ve T-Rex iyi gelir.', 4000)); await p.waitForTimeout(400);
     const o = await p.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), t = R('toast'), hit = (a, c) => !(a.right <= c.left || c.right <= a.left || a.bottom <= c.top || c.bottom <= a.top);
-      return { abil: hit(t, R('abil')), next: hit(t, R('next')), top: hit(t, R('stats')), live: __dd.S.children.list.filter((x) => x.type === 'Text' && x.depth === 9800 && x.alpha > 0.05).length }; });
+      return { abil: hit(t, R('abil')), next: hit(t, R('next')), top: hit(t, R('stats')), live: __dd.S.children.list.filter((x) => x.type === 'Text' && x.depth === 9800 && x.alpha > 0.05 && parseInt(x.style.fontSize) < 42).length }; // büyük yazılar (boss, kükreme) sınıra dahil değil });
     !o.abil && !o.next && !o.top ? ok('telefon: ipucu kutusu düğmelerle çakışmıyor') : bad('telefon ipucu', JSON.stringify(o));
     o.live <= 3 ? ok(`telefon: yüzen yazı sınırı (${o.live} ≤ 3)`) : bad('yüzen yazı', 'aynı anda ' + o.live);
     await p.evaluate(() => { __dd.sheet(0); toast('Kart açıkken ipucu: kartın üstünde durmalı.', 4000); }); await p.waitForTimeout(400);
