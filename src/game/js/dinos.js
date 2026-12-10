@@ -473,6 +473,7 @@ function trafficTap(t) {
   const [nm, red, cd, txt] = TK[t.kind || 'light'];
   if (t.cd > 0) return toast(`${nm} ${Math.ceil(t.cd)} sn sonra hazır`);
   t.cd = cd;
+  propFx(t);
   if (TFX[t.kind]) { popText(t.ix, t.iy - 30, txt, '#ffd34a', 28); return TFX[t.kind](t); }
   t.red = red; sfx(TSND[t.kind || 'light'] || 'light'); popText(t.x, t.y - 30, txt, '#ff6a4a', 28); ring(t.x, t.y, t.r || 32, 0xff4a3a);
 }

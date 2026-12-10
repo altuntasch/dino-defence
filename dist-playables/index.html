@@ -4154,6 +4154,7 @@ function trafficTap(t) {
   const [nm, red, cd, txt] = TK[t.kind || 'light'];
   if (t.cd > 0) return toast(`${nm} ${Math.ceil(t.cd)} sn sonra hazır`);
   t.cd = cd;
+  propFx(t);
   if (TFX[t.kind]) { popText(t.ix, t.iy - 30, txt, '#ffd34a', 28); return TFX[t.kind](t); }
   t.red = red; sfx(TSND[t.kind || 'light'] || 'light'); popText(t.x, t.y - 30, txt, '#ff6a4a', 28); ring(t.x, t.y, t.r || 32, 0xff4a3a);
 }
@@ -4274,8 +4275,11 @@ function drawProps() {
     const tt = scene.time.now / 400;
     for (let k = 0; k < 4; k++) { const rr = 46 - k * 10, a = tt * (k % 2 ? -1 : 1) + k; g.lineStyle(6, [0xb07aff, 0x5fd0ff, 0xe08aff, 0xffffff][k], 0.9).beginPath(); g.arc(px * U, py * U, rr, a, a + 4.2); g.strokePath(); }
   }
+  for (const e of G.enemies) if (e.wait && !e.gone && !e.def.fly && targetable(e)) { // durdurulan hayvanın üstünde küçük "dur" tabelası
+    const sx = e.x * U, sy = (e.y - 52) * U; g.fillStyle(0xe03a2a).lineStyle(3, 0x2a1a12).fillCircle(sx, sy, 10).strokeCircle(sx, sy, 10); g.fillStyle(0xffffff).fillRect(sx - 6, sy - 2, 12, 4); }
   for (const t of G.traffic) {
     const x = t.ix * U, y = t.iy * U, cdMax = TK[t.kind || 'light'][2];
+    propOverlay(g, t, x, y);
     const cdRing = (rad) => { if (t.cd > 0 && t.red <= 0) { g.lineStyle(5, 0xfffaf0, 0.9).beginPath(); g.arc(x, y, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - t.cd / cdMax)); g.strokePath(); } else if (t.cd <= 0) g.lineStyle(4, 0xffd34a, 0.6 + 0.4 * Math.sin(scene.time.now / 200)).strokeCircle(x, y, rad); };
     if (t.kind === 'whistle') { // cankurtaran bayrağı: kırmızı-sarı
       g.lineStyle(5, 0x2a1a12).lineBetween(x - 10, y + 22, x - 10, y - 30);
@@ -4361,11 +4365,39 @@ function drawProps() {
     }
     g.fillStyle(0x000000, 0.25).fillEllipse(x + 4, y + 30, 30, 10);
     g.fillStyle(0x2a2a2e).lineStyle(4, 0x2a1a12).fillRoundedRect(x - 14, y - 30, 28, 58, 6).strokeRoundedRect(x - 14, y - 30, 28, 58, 6);
+    if (t.red > 0) g.fillStyle(0xff4a3a, 0.35 + 0.15 * Math.sin(scene.time.now / 100)).fillCircle(x, y - 14, 20);
     g.fillStyle(t.red > 0 ? 0xff4a3a : 0x55251f).fillCircle(x, y - 14, 9);
     g.fillStyle(t.red > 0 ? 0x1f4a2a : 0x4ade80).fillCircle(x, y + 12, 9);
     if (t.cd > 0 && t.red <= 0) { g.lineStyle(5, 0xfffaf0, 0.9).beginPath(); g.arc(x, y, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - t.cd / 15)); g.strokePath(); }
     else if (t.cd <= 0) g.lineStyle(4, 0xffd34a, 0.6 + 0.4 * Math.sin(scene.time.now / 200)).strokeCircle(x, y, 38);
   }
+}
+// ---- harita nesneleri: ne işe yaradığını gösteren rozet, etki alanı ve etkin süre göstergesi
+const TCAT = { light: 'stop', barrier: 'stop', door: 'stop', painting: 'stop', whistle: 'stop', taxi: 'stop', bridge: 'stop', avalanche: 'hit', catapult: 'hit', cart: 'hit', ribs: 'hit',
+  mushroom: 'push', bell: 'push', grav: 'push', torch: 'slow', crystal: 'light', firefly: 'light' };
+const TCOL = { stop: 0xff4a3a, hit: 0xff8a2a, push: 0x5fd0ff, slow: 0xffb040, light: 0xfff2a0 }, TICON = { stop: '✋', hit: '💥', push: '💨', slow: '🔥', light: '✨' };
+const propArea = (t) => t.zone ? [t.zone[0], t.zone[1], t.zone[2]] : t.kind === 'catapult' ? null : [t.x, t.y, t.r || 32];
+function propOverlay(g, t, x, y) {
+  const cat = TCAT[t.kind || 'light'], col = TCOL[cat], A = propArea(t), now = scene.time.now, ready = t.cd <= 0 && !(t.red > 0);
+  if (A) { const ax = A[0] * U, ay = A[1] * U, ar = A[2] * U;
+    if (t.red > 0) { const k = t.red / Math.max(0.1, TK[t.kind || 'light'][1]); // etkin: dolu alan + kalan süre yayı
+      g.fillStyle(col, 0.12 + 0.05 * Math.sin(now / 120)).fillCircle(ax, ay, ar); g.lineStyle(5, col, 0.85).strokeCircle(ax, ay, ar);
+      g.lineStyle(7, 0xfffaf0, 0.9).beginPath(); g.arc(ax, ay, ar + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.strokePath(); }
+    else if (ready) { g.fillStyle(col, 0.06).fillCircle(ax, ay, ar); g.lineStyle(4, col, 0.7 + 0.25 * Math.sin(now / 300)); for (let i = 0; i < 24; i += 2) { g.beginPath(); g.arc(ax, ay, ar, i * Math.PI / 12 + now / 4000, (i + 1) * Math.PI / 12 + now / 4000); g.strokePath(); } } }
+  if (!t.badge) { t.badge = scene.add.text(0, 0, TICON[cat], { fontSize: '30px' }).setOrigin(0.5).setDepth(9500); t.badgeG = scene.add.graphics().setDepth(9499); }
+  const bx = x + 34, by = y - 46 + Math.sin(now / 260) * 4; t.badge.setVisible(ready).setPosition(bx, by); t.badgeG.clear();
+  if (ready) t.badgeG.fillStyle(0xfffaf0).lineStyle(4, 0x2a1a12).fillCircle(bx, by, 23).strokeCircle(bx, by, 23).lineStyle(4, col, 0.95).strokeCircle(bx, by, 28 + 3 * Math.sin(now / 200));
+}
+function propFx(t) { // dokununca: etki alanına yayılan şok dalgası + etkilenen hayvanlarda işaret
+  const cat = TCAT[t.kind || 'light'], col = TCOL[cat], A = propArea(t) || [t.x, t.y, 60];
+  const w = scene.add.graphics().setDepth(9300).setPosition(A[0] * U, A[1] * U);
+  w.fillStyle(col, 0.25).fillCircle(0, 0, A[2] * U).lineStyle(10, col, 1).strokeCircle(0, 0, A[2] * U); w.setScale(0.15);
+  scene.tweens.add({ targets: w, scale: 1, alpha: 0, duration: 650, ease: 'Cubic.Out', onComplete: () => w.destroy() });
+  if (cat === 'light') for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, r = scene.add.graphics().setDepth(9300).setPosition(t.ix * U, t.iy * U); r.lineStyle(6, 0xfff6c0, 0.9).lineBetween(0, 0, Math.cos(a) * 40, Math.sin(a) * 40);
+    scene.tweens.add({ targets: r, scale: 3, alpha: 0, duration: 600, onComplete: () => r.destroy() }); }
+  let n = 0; for (const e of G.enemies) if (n < 8 && !e.gone && targetable(e) && !e.def.fly && Math.hypot(e.x - A[0], e.y - A[1]) < A[2]) { n++;
+    const s = scene.add.text(e.x * U, (e.y - 40) * U, TICON[cat], { fontSize: '30px' }).setOrigin(0.5).setDepth(9700);
+    scene.tweens.add({ targets: s, y: s.y - 40, alpha: 0, duration: 900, ease: 'Cubic.Out', onComplete: () => s.destroy() }); }
 }
 function drawStable(g) {
   const S = LV.stable, x = S.x * U, y = S.y * U;
@@ -4643,7 +4675,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 23:42";
+const BUILD = "2026-12-10 23:46";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
