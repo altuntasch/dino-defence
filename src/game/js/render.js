@@ -1,3 +1,4 @@
+// js/render.js: Çizim: her karede sahne, yuvalar, menziller, harita nesneleri, yüzen yazılar.
 // ===================================================================== çizim
 function render(rdt) {
   const bg = scene.barG; bg.clear();

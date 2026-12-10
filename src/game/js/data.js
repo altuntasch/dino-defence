@@ -1,3 +1,4 @@
+// js/data.js: Ekran ölçüleri, dino ve hayvan verilerine ekler (ölçek, tanıtım metinleri, etiketler), İngilizce sözlük yeri. Oyun kodu tek bir { ... } bloğu içindedir: blok burada açılır, js/boot.js sonunda kapanır.
 {
 // ===================================================================== veri
 const W = 1280, H = 720, U = 2; // harita birimi (640x360) -> mantıksal piksel

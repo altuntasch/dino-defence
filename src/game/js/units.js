@@ -1,3 +1,4 @@
+// js/units.js: Yolu kesen birimler: Kompsognatus sürüsü ve kahraman Anne Dino.
 // ===================================================================== Kompsognatus sürüsü: yolu kesen birim
 const COMPY = { hp: [70, 105, 120], dmg: [7, 10.5, 12], n: [3, 3, 4, 4], resp: [8, 8, 5, 5], rate: 0.8 };
 const POSTS = [[-9, -4], [9, -4], [0, 8], [0, -14]];

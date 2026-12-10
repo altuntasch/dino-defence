@@ -1,3 +1,4 @@
+// js/meta.js: Başarımlar ve gardırop: istatistikler, renk değiştirme, şapka/gözlük yerleştirme.
 // ===================================================================== başarımlar ve gardırop (kozmetik: güç vermez)
 let STATS = (() => { try { return JSON.parse(store.get('dd-stats') || '{}') || {}; } catch (e) { return {}; } })();
 const stat = (k, n = 1) => { STATS[k] = (STATS[k] || 0) + n; };

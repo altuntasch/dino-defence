@@ -1,3 +1,4 @@
+// js/routes.js: Rotalar: SVG yol tanımlarından örneklenmiş yollar ve yol üstü konum hesapları.
 // ===================================================================== rotalar
 const svgNS = 'http://www.w3.org/2000/svg', hidden = document.createElementNS(svgNS, 'svg');
 hidden.setAttribute('style', 'position:absolute;width:0;height:0'); document.body.appendChild(hidden);

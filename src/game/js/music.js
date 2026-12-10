@@ -1,3 +1,4 @@
+// js/music.js: Müzik: bölüm temasına göre kodla üretilen müzik.
 // ===================================================================== müzik: bölüm temasına göre sentezlenen döngü (sakin / dalga davulu / boss gerilimi)
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], DOR = [0, 2, 3, 5, 7, 9, 10], HICAZ = [0, 1, 4, 5, 7, 8, 10], LYD = [0, 2, 4, 6, 7, 9, 11];
 const THEMES = {

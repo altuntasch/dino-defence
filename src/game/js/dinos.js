@@ -1,3 +1,4 @@
+// js/dinos.js: Dino davranışları: konuşma balonları, saldırılar, yetenekler, meteor/kükreme, haritadaki dokunma nesneleri.
 // ===================================================================== tek tük replikler (konuşma balonu)
 const LINES = {
   raptor: ['Hızlıyım, avlanıyorum!', 'Pençelerim hazır!'], trex: ['Acıktım!', 'Büyük ısırık geliyor!'], stego: ['Dikenlerime dikkat!', 'Kuyruğum sallanıyor!'],

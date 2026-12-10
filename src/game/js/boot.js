@@ -1,3 +1,4 @@
+// js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';
 function viewport() { // iOS ana ekran uygulamasında döndürme sonrası innerWidth geç güncellenir: en güvenilir ölçüyü al

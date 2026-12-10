@@ -1,3 +1,4 @@
+// js/scene.js: Phaser sahnesi: bölüm başına görsel yükleme ve sahne kurulumu.
 // ===================================================================== Phaser sahnesi
 const RIGDATA = {}, ATL = {};
 for (const [k, c] of Object.entries(ASSETS.chars)) { RIGDATA[k] = DinoRig.parse(c.json); ATL[k] = DinoRig.parseAtlas(c.atlas); }

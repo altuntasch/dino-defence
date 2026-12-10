@@ -1,3 +1,4 @@
+// js/levelup.js: Dino seviye atlama: büyüme ve seviye süsleri.
 // ===================================================================== seviye atlama: büyüme, aksesuarlar, animasyon
 // Aksesuarlar karakterin SVG koordinatlarında (256x256, ayak 128,232) çizilir ve rig kemiğine bağlanır (animasyonla birlikte oynar).
 const GOLD = 0xf0c040, STEEL = 0xc9d2dc, OLC = 0x2a1a12;

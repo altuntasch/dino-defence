@@ -1,3 +1,4 @@
+// levels/act3.js: 3. Perde: bölüm 21–30. LEVELS dizisi burada kapanır; ardından bölüm verisinin son işlemleri.
   { id: 21, name: 'Kurt Ormanı', sub: 'Dolunay, meşaleler, kurt sürüleri', bg: 'level21_bg', start: 640, hpMul: 0.55, cave: true, night: 1,
     nightBanner: '🌕 Dolunay', nightTip: 'Gece kurtlar daha hızlı! Meşalelere dokun: yakındaki hayvanlar yavaşlar, kurtlar korkup geri kaçar.',
     routes: {

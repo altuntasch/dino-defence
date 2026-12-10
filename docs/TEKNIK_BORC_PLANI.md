@@ -1,5 +1,11 @@
 # Teknik borç planı: kodu bölmek ve testleri genişletmek
 
+> **Durum (Aralık 2026): 1. ve 2. adım tamamlandı, 3. adımın ilk kısmı yapıldı.**
+> - **Testler:** `tools/test.cjs` (48 sn; `BAL=1` ile denge parmak izi).
+> - **Kod:** `src/game/` altında parçalar (bkz. `src/game/README.md`). Birleşik metin eski `game.html` ile harfi harfine aynı çıktı.
+> - **Silinen ölü kod:** Claude geri bildirim yolu, "Yakında" mod notu.
+> - **Kalan:** Sabitleri adlandırmak, bölüm verisini saf veriye yaklaştırmak (v2 ve 50 bölüm için).
+
 ## Sorun ne?
 Oyunun tamamı tek bir dosyada:
 - `src/game/game.html`: ~3.800 satır, içinde HTML, CSS, oyun verileri, oyun mantığı, ses, müzik ve arayüz.

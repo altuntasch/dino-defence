@@ -1,3 +1,4 @@
+// js/input.js: Dokunma: haritaya dokunulduğunda ne olacağı.
 // ===================================================================== dokunma
 function onTap(p) {
   if (!G.running || G.paused || G.over) return;

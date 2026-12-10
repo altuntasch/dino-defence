@@ -1,3 +1,4 @@
+// js/state.js: Oyun durumu, kayıt (localStorage/IndexedDB/YouTube), dil, modlar (Hikâye/Kahramanlık/Sonsuz), Dino Kampı.
 // ===================================================================== durum
 const $ = (id) => document.getElementById(id);
 let G, scene, LV = LEVELS[0], ROUTES = buildRoutes(LV);

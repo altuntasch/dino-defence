@@ -1,3 +1,4 @@
+// js/ui.js: Arayüz: dino kartı, menü, yol göstergesi, hayvan bilgi kartı, öğretici, dalga düğmesi.
 // ===================================================================== arayüz
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function openSheet() {

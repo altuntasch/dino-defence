@@ -1,10 +1,9 @@
-// ===================================================================== geri bildirim (Claude sayfasının veritabanına yazılır; Playables sürümünde kapalı)
+// js/screens.js: Ekranlar: geri bildirim, duraklatma, bölüm listesi, ana menü, Rehber, bölüm başlatma, üst çubuk, bildirimler, bölüm sonu.
+// ===================================================================== geri bildirim (sahibin Google E-Tablosuna gider; Playables sürümünde kapalı)
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const FB_CLAUDE = false; // eski yol: Claude sayfasının veritabanı (kapalı; açmak için true)
 const BUILD = '__BUILD__';
-const cap = (n) => (window.claude && window.claude.use ? Promise.race([window.claude.use(n), new Promise((r) => setTimeout(() => r(null), 10000))]).catch(() => null) : Promise.resolve(null));
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -27,50 +26,16 @@ async function fbSend() {
   const text = $('fb-text').value.trim(), name = $('fb-name').value.trim(), msg = $('fb-msg');
   $('b-fb-send').disabled = true; msg.textContent = tt('Gönderiliyor…'); store.set('dd-fbname', name);
   const item = { t: Date.now(), cat: fbCat, text: text.slice(0, 600), name: name.slice(0, 40), img: $('fb-useimg').checked ? fbShot : '', ...fbContext() };
-  if (!FB_CLAUDE) {
-    if (!FB_URL) { msg.textContent = tt('Geri bildirim henüz kurulmadı.'); $('b-fb-send').disabled = false; return; }
-    try { // no-cors: yanıt okunamaz; ağ hatası yoksa ulaştı sayılır
-      await fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
-      msg.textContent = tt('Teşekkürler! Geri bildirimin ulaştı. 🦖'); sfx('coin'); setTimeout(fbClose, 1400);
-    } catch (e) { msg.textContent = tt('Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?'); $('b-fb-send').disabled = false; }
-    return;
-  }
-  const db = await cap('db'), user = await cap('user');
-  if (!db || !user) { msg.textContent = tt('Gönderilemedi: geri bildirim yalnız Claude bağlantısından açınca çalışır (oturum açık olmalı).'); $('b-fb-send').disabled = false; return; }
-  try {
-    const id = await user.id(), ref = db.doc('fb/' + id), snap = await ref.get(); // önce oku, sonra ekle (aynı kişinin önceki bildirimleri korunur)
-    const items = snap.exists ? [...(snap.data().items || [])] : [];
-    items.push(item);
-    while (items.length > 15) items.shift(); // belge boyutu sınırı: kişi başı son 15 bildirim
-    await ref.set({ items, updated: Date.now() });
+  if (!FB_URL) { msg.textContent = tt('Geri bildirim henüz kurulmadı.'); $('b-fb-send').disabled = false; return; }
+  try { // no-cors: yanıt okunamaz; ağ hatası yoksa ulaştı sayılır
+    await fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
     msg.textContent = tt('Teşekkürler! Geri bildirimin ulaştı. 🦖'); sfx('coin'); setTimeout(fbClose, 1400);
-  } catch (e) { msg.textContent = tt('Gönderilemedi, birazdan tekrar dener misin?'); $('b-fb-send').disabled = false; }
-}
-async function fbList() { // yalnız oyun sahibi: tüm bildirimler, en yeni üstte
-  const el = $('fbl-list'); el.textContent = tt('Yükleniyor…'); $('ov-fbl').classList.add('open');
-  const db = await cap('db'); if (!db) { el.textContent = tt('Veritabanına ulaşılamadı.'); return; }
-  try {
-    const qs = await db.collection('fb').get(), all = [];
-    for (const d of qs.docs) for (const it of (d.data().items || [])) all.push(it);
-    all.sort((a, b) => b.t - a.t); el.textContent = '';
-    if (!all.length) { el.textContent = tt('Henüz geri bildirim yok.'); return; }
-    const CAT = { hata: '🐞', denge: '⚖️', fikir: '💡', sevdim: '❤️' };
-    for (const it of all) {
-      const row = document.createElement('div'); row.className = 'fbi';
-      if (typeof it.img === 'string' && it.img.startsWith('data:image/jpeg;base64,')) { const im = document.createElement('img'); im.src = it.img; im.onclick = () => im.classList.toggle('big'); row.appendChild(im); }
-      const tx = document.createElement('div'), b = document.createElement('b'), p = document.createElement('span'), sm = document.createElement('small');
-      b.textContent = `${CAT[it.cat] || '💬'} ${it.name || '?'} · ${new Date(it.t).toLocaleString()}`;
-      p.textContent = it.text || '';
-      sm.textContent = [it.level ? `B${it.level} ${it.levelName || ''}` : 'Menü', it.wave != null ? `dalga ${it.wave}` : '', it.time != null ? `${it.time} sn` : '', it.eggs != null ? `🥚${it.eggs}` : '', it.mode, it.screen, it.build].filter(Boolean).join(' · ');
-      tx.append(b, p, sm); row.appendChild(tx); el.appendChild(row);
-    }
-  } catch (e) { el.textContent = tt('Okunamadı.'); }
+  } catch (e) { msg.textContent = tt('Gönderilemedi: internet bağlantını kontrol edip tekrar dener misin?'); $('b-fb-send').disabled = false; }
 }
 if (FB_ON && !YT) {
   $('b-fb-t').onclick = fbOpen; $('b-fb-p').onclick = () => { $('ov-pause').classList.remove('open'); fbFromPause = true; fbOpen(); };
-  $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend; $('b-fbl-close').onclick = () => $('ov-fbl').classList.remove('open'); $('b-fb-list').onclick = fbList;
+  $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend;
   $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = fbCat === b.dataset.c ? '' : b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x.dataset.c === fbCat)); }); // isteğe bağlı; tekrar dokununca kalkar
-  if (FB_CLAUDE) cap('user').then(async (u) => { if (u && (await u.isOwner().catch(() => false))) $('b-fb-list').style.display = ''; });
 } else { $('b-fb-t').style.display = 'none'; $('b-fb-p').style.display = 'none'; }
 function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
 if (!YT) document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); }); // Playables'ta yasak: orada YT.system.onPause kullanılır
@@ -86,7 +51,7 @@ function renderLevels() {
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
   if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
   startLevel(id); });
-document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { if (b.classList.contains('soon') && !ALLOPEN) { const n = $('soonnote'); n.textContent = tt('Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show'); return; } MODE = b.dataset.mode; $('ov-title').classList.remove('open'); if ($('ov-title').classList.contains('newbie')) { startLevel(1); return; } renderLevels(); $('ov-intro').classList.add('open'); }; });
+document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { MODE = b.dataset.mode; $('ov-title').classList.remove('open'); if ($('ov-title').classList.contains('newbie')) { startLevel(1); return; } renderLevels(); $('ov-intro').classList.add('open'); }; });
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); titleMode(); };
 function titleMode() { // ilk kez oynayan: menüde yalnız büyük "Oyna", doğrudan 1. bölüm; ilk zaferden sonra tüm modlar
   const nb = !ALLOPEN && totalStars() === 0 && !LEVELS.some((l) => heroDone(l.id) || endlessBest(l.id));

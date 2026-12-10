@@ -330,7 +330,6 @@ const EN_DICT = {
   "KARNAVAL BOĞASI! 9 sn'de bir maske takıp kısa süre görünmez olur ve hücum eder.": "CARNIVAL BULL! Every 9 s it puts on a mask, turns invisible briefly and charges.",
   "İyi gelir:": "Good against it:",
   "Şunlara karşı iyi:": "Good against:",
-  "Bu mod çok yakında geliyor! Şimdilik Hikâye modunu oyna.": "This mode is coming soon! Play Story mode for now.",
   "Yakında": "Soon",
   "Danalara T-Rex, antiloplara Pteranodon dene; trafik ışıklarını unutma!": "Try T-Rex against calves and Pteranodon against antelopes; don't forget the traffic lights!",
   "Salları denizde Mosasaurus ile batır; zırhlı bizonlara T-Rex'in güçlü ısırığını kullan!": "Sink the rafts at sea with Mosasaurus; use T-Rex's strong bite on armored bison!",

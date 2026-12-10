@@ -1,3 +1,4 @@
+// js/sim.js: Simülasyon: zaman adımı, dalgalar, hayvan hareketi ve davranışları, hasar, dino yerleştirme.
 // ===================================================================== simülasyon
 function later(sec, fn) { (G.later || (G.later = [])).push({ t: G.time + sec, fn }); } // oyun zamanıyla gecikme (duraklatma ve hızla uyumlu)
 function step(dt) {

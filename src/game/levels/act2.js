@@ -1,3 +1,4 @@
+// levels/act2.js: 2. Perde: bölüm 11–20.
   // ===================================================================== 2. PERDE
   { id: 11, name: 'Piramitler', sub: 'Çöl, Nil, gizli geçit, kum fırtınası', bg: 'level11_bg', start: 600, hpMul: 0.5,
     routes: {

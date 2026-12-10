@@ -1,3 +1,4 @@
+// js/audio.js: Ses efektleri (Web Audio ile kodla üretilir).
 // ===================================================================== ses
 let AC = null, muted = false;
 function unlockAudio() { // iOS: ses ancak dokunuşla açılır; ana ekran uygulamasında arka plandan dönünce yeniden askıya alınır

@@ -1,3 +1,4 @@
+// js/fx.js: Vuruş efektleri ve ölüm animasyonu.
 // ===================================================================== vuruş efektleri ve ölüm animasyonu
 function fxSlash(x, y, col = 0xffffff) {
   const g = scene.add.graphics().setPosition(x * U, (y - 16) * U).setDepth(9300);

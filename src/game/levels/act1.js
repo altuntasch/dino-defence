@@ -1,3 +1,4 @@
+// levels/act1.js: 1. Perde: bölüm 1–10 (harita rotaları, yuvalar, dalgalar). LEVELS dizisi burada başlar.
 const LEVELS = [
   { id: 1, name: 'Balta Girmemiş Orman', sub: 'Öğretici · iki patika, nehir köprüsü', bg: 'level1_bg', start: 250, hpMul: 1,
     routes: { A: 'M-10 70 C80 70 120 150 200 150 S300 60 380 90 S440 250 520 240 S600 180 610 180', B: { d: 'M-10 300 C70 300 130 240 200 150', join: 'A' } },
