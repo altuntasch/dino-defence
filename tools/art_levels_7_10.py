@@ -1,7 +1,7 @@
 """Dino Defence — Level 7-10 arka planları (Kumsal, Dağ, Şato, Satürn/Titan).
 
 Oyun alanı 640x360 birim; geniş ekran için iki yanda 100 birimlik manzara (840x360).
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
   python3 tools/art_levels_7_10.py && node tools/render-backgrounds.cjs
 """
 import math

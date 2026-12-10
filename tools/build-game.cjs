@@ -1,4 +1,4 @@
-// Oyunun tamamını (Level 1-6) tek bir HTML dosyası olarak derler -> dist/index.html
+// Oyunun tamamını tek bir HTML dosyası olarak derler -> dist/index.html (kaynak: src/game/parts.json'daki parçalar)
 // Tüm görseller, rig verileri ve oyun verisi gömülür; yalnızca Phaser CDN'den yüklenir.
 // Çalıştır: node tools/build-game.cjs  (önce export-rig.cjs, render-assets.cjs, render-backgrounds.cjs)
 const fs = require('fs');
@@ -21,7 +21,9 @@ const assets = {
   enemies: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'enemies.json'), 'utf8')),
   chars, thumbs, bgs, cosm,
 };
-const tpl = fs.readFileSync(path.join(ROOT, 'src', 'game', 'game.html'), 'utf8');
+// Kaynak parçalar (src/game/parts.json sırasıyla) birleştirilip tek sayfa olur: sayfa iskeleti, görünüm, oyun kodu, bölümler
+const GAME = path.join(ROOT, 'src', 'game');
+const tpl = JSON.parse(fs.readFileSync(path.join(GAME, 'parts.json'), 'utf8')).map((f) => fs.readFileSync(path.join(GAME, f), 'utf8')).join('');
 // Dış istek yok: Phaser ve yazı tipi dosyanın içine gömülür (çevrimdışı çalışır, YouTube Playables kuralı)
 const V = (f) => path.join(ROOT, 'vendor', f);
 const phaser = fs.readFileSync(V('phaser-3.90.0.min.js'), 'utf8').replace(/<\/script/gi, '<\\/script');

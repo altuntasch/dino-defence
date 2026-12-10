@@ -1,6 +1,6 @@
 """Dino Defence — 2. Perde paket 3 arka planları: 17 Mantar Ormanı, 18 Yüzen Adalar, 19 Kristal Mağaralar, 20 Ateş Dağı Demirhanesi.
 
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
   python3 tools/art_levels_17_20.py  (sonra arka planı webp'ye çevir)
 """
 import random

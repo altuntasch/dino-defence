@@ -1,6 +1,6 @@
 """Dino Defence — 3. Perde paket 3 arka planları: 27 Dev Kemikler Vadisi, 28 Kayıp Vadi, 29 Volkan Zirvesi, 30 Büyük Final.
 
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_27_30.py
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_27_30.py
 """
 import random
 

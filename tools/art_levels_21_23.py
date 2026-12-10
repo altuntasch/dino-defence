@@ -1,6 +1,6 @@
 """Dino Defence — 3. Perde paket 1 arka planları: 21 Kurt Ormanı, 22 Çoban Yaylası, 23 Kartal Kayalıkları.
 
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_21_23.py
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_21_23.py
 """
 import random
 

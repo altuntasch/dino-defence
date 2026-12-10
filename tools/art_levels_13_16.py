@@ -1,6 +1,6 @@
 """Dino Defence — 2. Perde paket 2 arka planları: 13 Balon Vadisi, 14 Fener Limanı, 15 Yağmur Ormanı, 16 Kuzey Buzulu.
 
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
   python3 tools/art_levels_13_16.py && node tools/render-backgrounds.cjs
 """
 import math

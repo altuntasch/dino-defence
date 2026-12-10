@@ -1,6 +1,6 @@
 """Dino Defence — 3. Perde paket 2 arka planları: 24 Timsah Bataklığı, 25 Mercan Resifi, 26 Ay Işığı Vadisi.
 
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_24_26.py
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır: python3 tools/art_levels_24_26.py
 """
 import random
 

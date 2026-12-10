@@ -1,7 +1,7 @@
 """Dino Defence — 2. Perde arka planları: Level 11 Piramitler, Level 12 Venedik.
 
 Oyun alanı 640x360 birim; geniş ekran için iki yanda 100 birimlik manzara.
-Yollar game.html'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
+Yollar src/game/levels/act*.js'deki LEVELS rotalarıyla birebir aynı çizilir. Çalıştır:
   python3 tools/art_levels_11_12.py && node tools/render-backgrounds.cjs
 """
 import math
@@ -10,7 +10,7 @@ import random
 from art_source import ROOT, OL, svg, widen, MARG, _palm, _ext_roads
 from art_levels_7_10 import X0, FULLW, path, sh_ellipse
 
-# ------------------------------------------------------------------ L11 · PİRAMİTLER (rotalar game.html ile aynı)
+# ------------------------------------------------------------------ L11 · PİRAMİTLER (rotalar src/game/levels/act2.js ile aynı)
 L11_A = "M650 300 H430 V210 H300 V250 H180 V200 H130"
 L11_B = "M260 -10 V110 H360 V210"
 NILE_X = 500

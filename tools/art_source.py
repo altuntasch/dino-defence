@@ -1484,7 +1484,7 @@ if __name__ == "__main__":
 
 
 # --------------------------------------------------------------------------- LEVEL 3 · VOLKAN ADASI arka planı
-# Rotalar oyunla aynı (src/game/game.html LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
+# Rotalar oyunla aynı (src/game/levels/act1.js LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
 def _cr(pts):
     """Catmull-Rom noktaları -> yumuşak kübik SVG yolu (oyun da aynı yolu kullanır)."""
     P = [pts[0]] + pts + [pts[-1]]
@@ -1497,7 +1497,7 @@ def _cr(pts):
     return d
 
 
-# Rotalar oyunla aynı (src/game/game.html LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
+# Rotalar oyunla aynı (src/game/levels/act1.js LEVELS[2].routes). Deniz kısmı: başlangıçtan iniş noktasına kadar.
 L3_W = _cr([(-10, 236), (40, 236), (80, 232), (118, 228), (165, 258), (240, 284), (330, 284), (420, 278), (495, 250), (530, 196),
             (518, 140), (470, 112), (428, 140), (392, 176), (330, 192), (262, 182), (222, 152), (205, 138)])
 L3_S = _cr([(150, 372), (190, 360), (240, 354), (282, 352), (302, 350), (302, 326), (302, 302), (318, 288), (330, 284)])
