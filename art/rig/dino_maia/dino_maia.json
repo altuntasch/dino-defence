@@ -422,6 +422,314 @@
      ]
     }
    }
+  },
+  "claw": {
+   "bones": {
+    "arm": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.14,
+       "value": 55
+      },
+      {
+       "time": 0.24,
+       "value": -70
+      },
+      {
+       "time": 0.5,
+       "value": 0
+      }
+     ]
+    },
+    "body": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.14,
+       "value": 5
+      },
+      {
+       "time": 0.24,
+       "value": -6
+      },
+      {
+       "time": 0.5,
+       "value": 0
+      }
+     ]
+    },
+    "neck": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.14,
+       "value": 6
+      },
+      {
+       "time": 0.24,
+       "value": -4
+      },
+      {
+       "time": 0.5,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.24,
+     "name": "hit"
+    }
+   ]
+  },
+  "tail": {
+   "bones": {
+    "tail": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": -35
+      },
+      {
+       "time": 0.34,
+       "value": 50
+      },
+      {
+       "time": 0.7,
+       "value": 0
+      }
+     ]
+    },
+    "body": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 6
+      },
+      {
+       "time": 0.34,
+       "value": -8
+      },
+      {
+       "time": 0.7,
+       "value": 0
+      }
+     ]
+    },
+    "leg_back": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 10
+      },
+      {
+       "time": 0.34,
+       "value": -8
+      },
+      {
+       "time": 0.7,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.34,
+     "name": "hit"
+    }
+   ]
+  },
+  "stomp": {
+   "bones": {
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.25,
+       "x": -4,
+       "y": 16
+      },
+      {
+       "time": 0.4,
+       "x": 4,
+       "y": -6
+      },
+      {
+       "time": 0.75,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "leg_front": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.25,
+       "value": -30
+      },
+      {
+       "time": 0.4,
+       "value": 6
+      },
+      {
+       "time": 0.75,
+       "value": 0
+      }
+     ]
+    },
+    "neck": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.25,
+       "value": 10
+      },
+      {
+       "time": 0.4,
+       "value": -8
+      },
+      {
+       "time": 0.75,
+       "value": 0
+      }
+     ]
+    },
+    "head": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.25,
+       "value": 8
+      },
+      {
+       "time": 0.4,
+       "value": -10
+      },
+      {
+       "time": 0.75,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.4,
+     "name": "hit"
+    }
+   ]
+  },
+  "butt": {
+   "bones": {
+    "body": {
+     "translate": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "time": 0.2,
+       "x": -10,
+       "y": 0
+      },
+      {
+       "time": 0.32,
+       "x": 16,
+       "y": -2
+      },
+      {
+       "time": 0.62,
+       "x": 0,
+       "y": 0
+      }
+     ]
+    },
+    "neck": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 14
+      },
+      {
+       "time": 0.32,
+       "value": -20
+      },
+      {
+       "time": 0.62,
+       "value": 0
+      }
+     ]
+    },
+    "head": {
+     "rotate": [
+      {
+       "value": 0
+      },
+      {
+       "time": 0.2,
+       "value": 10
+      },
+      {
+       "time": 0.32,
+       "value": -28
+      },
+      {
+       "time": 0.62,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "time": 0.32,
+     "name": "hit"
+    }
+   ]
   }
+ },
+ "anchors": {
+  "bone": "head",
+  "hat": [
+   31.2,
+   -46.5
+  ],
+  "eye": [
+   33,
+   -31,
+   9
+  ],
+  "w": 84
  }
 }

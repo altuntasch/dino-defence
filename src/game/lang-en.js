@@ -739,7 +739,7 @@ const EN_DICT = {
   "Çok dayanıklı; geçerken yakındaki dinoya pati atıp 1,5 sn sersemletir": "Very tough; swipes a nearby dino in passing and stuns it for 1.5 s",
   "Boğa": "Bull",
   "Vurulunca öfkelenip kısa süre hücum eder; geri itilemez": "Gets angry when hit and charges briefly; can't be knocked back",
-  "Gözlük": "Glasses", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
+  "Gözlük": "Glasses", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Anne başarımı": "Strong Mother achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
   "Zümrüt Stego": "Emerald Stego",

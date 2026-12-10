@@ -61,6 +61,16 @@ const ATTACK = {
   quetz:   { body: tr([[0, 0, 0], [0.3, 34, -56], [0.45, 34, -56], [0.8, 0, 0]]), head: rot([[0, 0], [0.3, -30], [0.8, 0]]) },
 };
 
+// Ek saldırılar (Anne Dino): ad -> [kemik animasyonları, vuruş anı]
+const EXTRA = {
+  maia: {
+    claw: [{ arm: rot([[0, 0], [0.14, 55], [0.24, -70], [0.5, 0]]), body: rot([[0, 0], [0.14, 5], [0.24, -6], [0.5, 0]]), neck: rot([[0, 0], [0.14, 6], [0.24, -4], [0.5, 0]]) }, 0.24],
+    tail: [{ tail: rot([[0, 0], [0.2, -35], [0.34, 50], [0.7, 0]]), body: rot([[0, 0], [0.2, 6], [0.34, -8], [0.7, 0]]), leg_back: rot([[0, 0], [0.2, 10], [0.34, -8], [0.7, 0]]) }, 0.34],
+    stomp: [{ body: tr([[0, 0, 0], [0.25, -4, 16], [0.4, 4, -6], [0.75, 0, 0]]), leg_front: rot([[0, 0], [0.25, -30], [0.4, 6], [0.75, 0]]), neck: rot([[0, 0], [0.25, 10], [0.4, -8], [0.75, 0]]), head: rot([[0, 0], [0.25, 8], [0.4, -10], [0.75, 0]]) }, 0.4],
+    butt: [{ body: tr([[0, 0, 0], [0.2, -10, 0], [0.32, 16, -2], [0.62, 0, 0]]), neck: rot([[0, 0], [0.2, 14], [0.32, -20], [0.62, 0]]), head: rot([[0, 0], [0.2, 10], [0.32, -28], [0.62, 0]]) }, 0.32],
+  },
+};
+
 function walk(parts) {
   const b = {};
   if (parts.includes('body')) b.body = tr([[0, 0, 0], [0.15, 0, 4], [0.3, 0, 0], [0.45, 0, 4], [0.6, 0, 0]]);
@@ -138,6 +148,25 @@ async function exportChar(page, file) {
     bones.push({ name: p.id, parent: par, x: +(piv.x - pw.x).toFixed(2), y: +(pw.y - piv.y).toFixed(2) });
   }
 
+  // Kozmetik bağlantı noktaları (kafa kemiğine göre, y aşağı): şapka tepesi, göz merkezi ve yarıçapı, kafa genişliği
+  let anchors = null;
+  const hb = has('head') ? 'head' : null;
+  if (hb) {
+    const A = await page.evaluate(() => {
+      const H = document.getElementById('head'); if (!H) return null;
+      const own = (el) => el.closest('g[id]') === H;
+      const eyes = [...H.querySelectorAll('circle')].filter((c) => own(c) && /^#fff(6a0)?$/i.test(c.getAttribute('fill') || '') && +c.getAttribute('r') >= 4)
+        .sort((a, b) => b.getAttribute('r') - a.getAttribute('r'));
+      if (!eyes.length) return null;
+      const e = eyes[0], ex = +e.getAttribute('cx'), ey = +e.getAttribute('cy'), er = +e.getAttribute('r');
+      const geo = [...H.querySelectorAll('path,ellipse,circle,rect')].filter((q) => own(q) && (q.getAttribute('fill') || '') !== 'none');
+      const bb = H.getBBox(), inside = (x, y) => geo.some((q) => { try { return q.isPointInFill(new DOMPoint(x, y)); } catch (err) { return false; } });
+      let top = ey - er;
+      for (let y = Math.floor(bb.y); y < ey; y += 0.5) if (inside(ex - er * 0.2, y)) { top = y; break; }
+      return { ex, ey, er, hx: ex - er * 0.2, hy: top, w: bb.width };
+    });
+    if (A) { const w = world[hb]; anchors = { bone: hb, hat: [+(A.hx - w.x).toFixed(1), +(A.hy - w.y).toFixed(1)], eye: [+(A.ex - w.x).toFixed(1), +(A.ey - w.y).toFixed(1), A.er], w: +A.w.toFixed(1) }; }
+  }
   const slots = parts.map((p) => ({ name: p.id, bone: p.id, attachment: p.id }));
   const attachments = {};
   for (const p of parts) {
@@ -152,9 +181,11 @@ async function exportChar(page, file) {
   if (group === 'dino' && ATTACK[key]) animations.attack = { bones: Object.fromEntries(Object.entries(ATTACK[key]).filter(([b]) => has(b))),
     events: [{ time: HIT_AT[key], name: 'hit' }] };
   if (group === 'enemy' || key === 'compy' || key === 'maia') animations.walk = walk(ids);
+  if (group === 'dino' && EXTRA[key]) for (const [an, [bonesA, at]] of Object.entries(EXTRA[key]))
+    animations[an] = { bones: Object.fromEntries(Object.entries(bonesA).filter(([b]) => has(b))), events: [{ time: at, name: 'hit' }] };
 
   const skel = { skeleton: { spine: '4.2.00', x: -128, y: -24, width: 256, height: 256, images: './images/' },
-    bones, slots, skins: [{ name: 'default', attachments }], events: { hit: {} }, animations };
+    bones, slots, skins: [{ name: 'default', attachments }], events: { hit: {} }, animations, ...(anchors ? { anchors } : {}) };
   fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify(skel, null, 1));
 
   // Runtime atlası: raf (shelf) paketleme

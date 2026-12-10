@@ -14,11 +14,12 @@ for (const n of NEED) {
   chars[n] = { json: JSON.parse(fs.readFileSync(path.join(d, `${n}.json`), 'utf8')), atlas: fs.readFileSync(path.join(d, `${n}.atlas`), 'utf8'), png: b64(path.join(d, `${n}.png`)) };
   thumbs[n] = b64(path.join(ROOT, 'art', 'export', 'png', `${n}@1x.png`));
 }
+const cosm = {}; for (const f of fs.readdirSync(path.join(ROOT, 'art', 'cosmetics')).filter((f) => f.endsWith('.png'))) cosm[f.slice(0, -4)] = b64(path.join(ROOT, 'art', 'cosmetics', f));
 for (const n of BGS) bgs[n] = b64(path.join(ROOT, 'art', 'backgrounds', `${n}.webp`), 'image/webp');
 const assets = {
   dinos: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'dinos.json'), 'utf8')),
   enemies: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'enemies.json'), 'utf8')),
-  chars, thumbs, bgs,
+  chars, thumbs, bgs, cosm,
 };
 const tpl = fs.readFileSync(path.join(ROOT, 'src', 'game', 'game.html'), 'utf8');
 // Dış istek yok: Phaser ve yazı tipi dosyanın içine gömülür (çevrimdışı çalışır, YouTube Playables kuralı)
