@@ -101,7 +101,7 @@ function sfx(kind, arg) {
       if (arg) roarV(t + 0.5, 60, 1.4, 0.45, { sub: true }); break; }
     case 'honk': // Parasaurolophus: tepesindeki borudan derin, yankılı dino böğürmesi
       roarV(t, 118 * r(), 0.75, 0.3, { bright: 0.65, growl: 7, breath: 0.25, sub: true }); roarV(t + 0.05, 236 * r(), 0.6, 0.1, { bright: 0.8, growl: 7, breath: 0.1 }); break;
-    case 'maia': // Anne Dino: raptor benzeri kısa çağrı
+    case 'maia': // Yuva Bekçisi: raptor benzeri kısa çağrı
       roarV(t, 190 * r(), 0.34, 0.3, { bright: 1.5, growl: 34, breath: 0.7 }); roarV(t + 0.22, 240 * r(), 0.22, 0.2, { bright: 1.7, growl: 40 }); break;
     case 'whistle': { const o = AC.createOscillator(), v = AC.createOscillator(), vg = AC.createGain(), g = envG(t, 0.02, 0.12, 0.45, 0.12); // cankurtaran düdüğü (titreşimli)
       o.type = 'sine'; o.frequency.value = 2900; v.frequency.value = 38; vg.gain.value = 260; v.connect(vg); vg.connect(o.frequency); o.connect(g); g.connect(MST); o.start(t); v.start(t); o.stop(t + 0.62); v.stop(t + 0.62);

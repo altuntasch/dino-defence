@@ -157,7 +157,7 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
         for (const d of G.dinos) { out.placed++; if (d.hat) out.hats++; if (/_[0-9a-f]+$/.test(d.rig.images.find(Boolean).texture.key)) out.skinned++; } }
       const h = __dd.G.hero; out.hero = !!(h && h.hat); out.heroSkin = h ? /_[0-9a-f]+$/.test(h.rig.images.find(Boolean).texture.key) : false; return out; }, types);
     const expHats = types.length, expSkin = 16; // 18 rengin ikisi dino değil: Anne Dino ve yuva
-    r.placed === types.length && r.hats >= expHats && r.skinned >= expSkin && r.hero && r.heroSkin ? ok(`gardırop: ${r.placed} dino, ${r.hats} şapka, ${r.skinned} renk, Anne Dino şapka+gözlük+renk`) : bad('gardırop', JSON.stringify(r));
+    r.placed === types.length && r.hats >= expHats && r.skinned >= expSkin && r.hero && r.heroSkin ? ok(`gardırop: ${r.placed} dino, ${r.hats} şapka, ${r.skinned} renk, Yuva Bekçisi şapka+gözlük+renk`) : bad('gardırop', JSON.stringify(r));
     p.errs.length ? bad('gardırop hataları', p.errs.join(' | ')) : 0;
     await ctx.close(); }
 
@@ -168,8 +168,8 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
       D.tap(h.x, h.y - 16); o.sel = h.sel; D.tap(4, 355); o.stillSel = h.sel; D.tap(320, 60); o.dest = !!h.dest; o.selAfter = h.sel;
       const P = D.R && Object.values(D.R); const onRoad = h.dest ? Object.values(D.R).some((r) => r.pts.some((q) => Math.hypot(q.x - h.dest.x, q.y - h.dest.y) < 1)) : false; o.onRoad = onRoad;
       const moves = new Set(); G.amber = 0; h.dest = null; for (let i = 0; i < 60 * 70; i++) { D.step(1 / 60); if (h.lastMove) moves.add(h.lastMove); } o.moves = [...moves]; return o; });
-    r.sel && r.stillSel && r.dest && !r.selAfter && r.onRoad ? ok('Anne Dino: seçiliyor, yoldan uzağa gitmiyor, hedefi yolda') : bad('Anne Dino hareket', JSON.stringify(r));
-    r.moves.length >= 3 ? ok(`Anne Dino: ${r.moves.length} farklı saldırı kullandı (${r.moves.join(', ')})`) : bad('Anne Dino saldırı', JSON.stringify(r.moves));
+    r.sel && r.stillSel && r.dest && !r.selAfter && r.onRoad ? ok('Yuva Bekçisi: seçiliyor, yoldan uzağa gitmiyor, hedefi yolda') : bad('Yuva Bekçisi hareket', JSON.stringify(r));
+    r.moves.length >= 3 ? ok(`Yuva Bekçisi: ${r.moves.length} farklı saldırı kullandı (${r.moves.join(', ')})`) : bad('Yuva Bekçisi saldırı', JSON.stringify(r.moves));
     await ctx.close(); }
 
   // 14. telefon (yatay): ipucu kutusu alttaki düğmelerin üstüne binmiyor; yüzen yazı sınırı

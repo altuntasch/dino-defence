@@ -15,7 +15,7 @@
    "name": "body",
    "parent": "root",
    "x": -14,
-   "y": 82
+   "y": 82.5
   },
   {
    "name": "shadow",
@@ -32,14 +32,14 @@
   {
    "name": "leg_back",
    "parent": "body",
-   "x": -23,
-   "y": -18
+   "x": -24,
+   "y": -16.5
   },
   {
    "name": "leg_front",
    "parent": "body",
    "x": 12,
-   "y": -4
+   "y": -3.5
   },
   {
    "name": "neck",
@@ -50,14 +50,14 @@
   {
    "name": "arm",
    "parent": "body",
-   "x": 31,
-   "y": -1
+   "x": 29,
+   "y": -1.5
   },
   {
    "name": "head",
    "parent": "neck",
    "x": 30,
-   "y": 33
+   "y": 32.5
   }
  ],
  "slots": [
@@ -119,21 +119,21 @@
     "tail": {
      "tail": {
       "x": -42.5,
-      "y": 12,
+      "y": 12.5,
       "scaleX": 0.5,
       "scaleY": 0.5,
       "width": 170,
-      "height": 132
+      "height": 136
      }
     },
     "leg_back": {
      "leg_back": {
       "x": 0,
-      "y": -25,
+      "y": -29.5,
       "scaleX": 0.5,
       "scaleY": 0.5,
-      "width": 96,
-      "height": 136
+      "width": 108,
+      "height": 154
      }
     },
     "body": {
@@ -142,24 +142,24 @@
       "y": 0,
       "scaleX": 0.5,
       "scaleY": 0.5,
-      "width": 240,
-      "height": 184
+      "width": 248,
+      "height": 194
      }
     },
     "leg_front": {
      "leg_front": {
       "x": 0,
-      "y": -32,
+      "y": -36,
       "scaleX": 0.5,
       "scaleY": 0.5,
-      "width": 100,
-      "height": 164
+      "width": 108,
+      "height": 180
      }
     },
     "neck": {
      "neck": {
       "x": 30,
-      "y": 22,
+      "y": 21.5,
       "scaleX": 0.5,
       "scaleY": 0.5,
       "width": 120,
@@ -168,22 +168,22 @@
     },
     "arm": {
      "arm": {
-      "x": 18,
-      "y": -14,
+      "x": 22,
+      "y": -17,
       "scaleX": 0.5,
       "scaleY": 0.5,
-      "width": 72,
-      "height": 56
+      "width": 88,
+      "height": 68
      }
     },
     "head": {
      "head": {
       "x": 43,
-      "y": 31.5,
+      "y": 35.5,
       "scaleX": 0.5,
       "scaleY": 0.5,
       "width": 188,
-      "height": 126
+      "height": 142
      }
     }
    }
@@ -722,13 +722,13 @@
  "anchors": {
   "bone": "head",
   "hat": [
-   31.2,
+   31.4,
    -46.5
   ],
   "eye": [
    33,
    -31,
-   9
+   8
   ],
   "w": 84
  }

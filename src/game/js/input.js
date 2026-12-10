@@ -4,7 +4,7 @@ function onTap(p) {
   if (!G.running || G.paused || G.over) return;
   const x = p.worldX / U, y = p.worldY / U;
   if (G.aiming) return castMeteor(x, y);
-  if (!G.rallyPick && !(G.hero && G.hero.sel)) { // düşmana dokun: bilgi kartı (yuva ya da Anne Dino daha yakınsa onlar seçilir)
+  if (!G.rallyPick && !(G.hero && G.hero.sel)) { // düşmana dokun: bilgi kartı (yuva ya da Yuva Bekçisi daha yakınsa onlar seçilir)
     let ed = 22, en = null; for (const e of G.enemies) { if (!targetable(e)) continue; const k = Math.hypot(x - e.x, y - (e.y - 10)); if (k < ed) { ed = k; en = e; } }
     const sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y))), h = G.hero, hd = h && !h.dead ? Math.hypot((x - h.x) * 0.8, y - (h.y - 16)) : 1e9;
     if (en && sd > ed && hd > ed) { enemyInfo(en); return; }

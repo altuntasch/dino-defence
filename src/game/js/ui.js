@@ -159,7 +159,7 @@ $('next').onclick = () => {
     if (bonus && G.time > 9) { stat('early'); G.amber += bonus; popText(LV.nest.x - 40, LV.nest.y - 60, `Erken çağrı +${bonus} 🟠`, '#ffd34a', 24); } }
   step(0);
 };
-$('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) sfx('maia'); if (h.sel) toast('Anne Dino: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
+$('b-hero').onclick = () => { const h = G && G.hero; if (!G.running || !h || h.dead) return; h.sel = !h.sel; if (h.sel) sfx('maia'); if (h.sel) toast('Yuva Bekçisi: haritada gideceği yere dokun', 2000); heroBtnSig = ''; updateHeroBtn(); };
 $('b-meteor').onclick = () => { if (hrule().noMeteor) return toast(ruleText(hrule())); if (!G.running || G.meteorT > 0) return; G.aiming = !G.aiming; scene.aimG.clear(); if (G.aiming) toast('Meteorun düşeceği yere dokun'); updateUI(); };
 $('b-roar').onclick = roar;
 $('b-egg').onclick = buyEgg;

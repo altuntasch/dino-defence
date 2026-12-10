@@ -20,7 +20,7 @@ const ACH = [
   ['k1000', '🦖', 'Bin Hayvan', 'Toplam 1000 hayvan püskürt', () => STATS.kills || 0, 1000, 's_raptor'],
   ['k5000', '🦕', 'Beş Bin Hayvan', 'Toplam 5000 hayvan püskürt', () => STATS.kills || 0, 5000, 's_spino'],
   ['meteor', '☄️', 'Meteor Ustası', '50 meteor düşür', () => STATS.meteor || 0, 50, 'h_cowboy'],
-  ['roar', '📣', 'Kükreyen Anne', '50 kez kükre', () => STATS.roar || 0, 50, 's_maia'],
+  ['roar', '📣', 'Kükreyen Bekçi', '50 kez kükre', () => STATS.roar || 0, 50, 's_maia'],
   ['spec', '🎖️', 'Usta Eğitmen', '20 dinoyu 4. seviyeye çıkar', () => STATS.spec || 0, 20, 'h_grad'],
   ['army', '🪖', 'Kalabalık Ordu', 'Bir bölümde 10 dino diz', () => STATS.army || 0, 10, 's_trike'],
   ['mini', '🎯', 'Az ve Öz', 'Bir bölümü en çok 4 dinoyla kazan', () => STATS.mini || 0, 1, 'h_glasses'],
@@ -36,19 +36,19 @@ const ACH = [
   ['wolf', '🐺', 'Kurt Avcısı', '100 kurt püskürt', () => STATS.wolf || 0, 100, 's_allo'],
   ['collect', '📖', 'Dino Koleksiyoncusu', '18 farklı dinoyu sahaya koy', () => (STATS.types || '').split(',').filter(Boolean).length, 18, 's_theri'],
   ['camp', '🏕️', 'Kamp Lideri', 'Dino Kampı\'nda 50 yıldız harca', () => perkSpent(), 50, 'h_bow'],
-  ['mother', '🦕', 'Güçlü Anne', 'Anne Dino\'yu bir bölümde 3. seviyeye çıkar', () => STATS.mother || 0, 1, 's_quetz'],
+  ['mother', '🦕', 'Güçlü Bekçi', 'Yuva Bekçisi\'ni bir bölümde 3. seviyeye çıkar', () => STATS.mother || 0, 1, 's_quetz'],
 ];
 const HATS = { h_cap: ['🧢', 'Şapka'], h_tophat: ['🎩', 'Silindir'], h_flower: ['🌸', 'Çiçek'], h_helmet: ['⛑️', 'Kask'], h_pirate: ['🏴‍☠️', 'Korsan bayrağı'], h_cowboy: ['🤠', 'Kovboy'],
   h_grad: ['🎓', 'Mezuniyet kepi'], h_glasses: ['🕶️', 'Güneş gözlüğü'], h_crown: ['👑', 'Taç'], h_santa: ['🎅', 'Noel şapkası'], h_bow: ['🎀', 'Fiyonk'] };
 // renkler gövdenin asıl rengini (en baskın ton) hedef renge çevirir; ağız, göz, karın ve süsler kendi renginde kalır
 const SKINS = { s_trex: ['trex', 0xf2b630, 'Altın T-Rex'], s_brachio: ['brachio', 0xff7ec0, 'Pembe Brachio'], s_stego: ['stego', 0x22c87a, 'Zümrüt Stego'], s_ptera: ['ptera', 0x7cd4ff, 'Buz Ptera'],
-  s_raptor: ['raptor', 0xe0362c, 'Kızıl Raptor'], s_spino: ['spino', 0x4a50c8, 'Gece Spino'], s_maia: ['maia', 0x9a5ad8, 'Kraliyet Anne'], s_trike: ['trike', 0xff6a1a, 'Lav Trike'],
+  s_raptor: ['raptor', 0xe0362c, 'Kızıl Raptor'], s_spino: ['spino', 0x4a50c8, 'Gece Spino'], s_maia: ['maia', 0x9a5ad8, 'Kraliyet Bekçi'], s_trike: ['trike', 0xff6a1a, 'Lav Trike'],
   s_carno: ['carno', 0x8a4ad8, 'Mor Carno'], s_ankylo: ['ankylo', 0x9aa6b8, 'Çelik Ankylo'], s_mosa: ['mosa', 0x1ec8b8, 'Turkuaz Mosa'], s_nest: ['nest', 0xf2b630, 'Altın Yuva'],
   s_pachy: ['pachy', 0xc07a30, 'Bronz Pachy'], s_dilo: ['dilo', 0xf2e030, 'Limon Dilo'], s_allo: ['allo', 0xc4ccd8, 'Gümüş Allo'], s_theri: ['theri', 0x8ad8ff, 'Buz Theri'], s_quetz: ['quetz', 0xff8a3a, 'Gün Batımı Quetzal'], s_giga: ['giga', 0x7a8698, 'Kül Giga'] };
 const achHave = () => new Set((store.get('dd-ach') || '').split(',').filter(Boolean));
 const hatOn = () => store.get('dd-hat') || '';
-const FACES = { f_reading: ['👓', 'Gözlük'], f_sun: ['🕶️', 'Güneş gözlüğü'], f_mono: ['🧐', 'Tek gözlük'] }; // Anne Dino'nun yüz aksesuarları
-const mHatOn = () => store.get('dd-mhat') ?? 'h_bow', mFaceOn = () => store.get('dd-mface') ?? 'f_reading';
+const FACES = { f_reading: ['👓', 'Gözlük'], f_sun: ['🕶️', 'Güneş gözlüğü'], f_mono: ['🧐', 'Tek gözlük'] }; // Yuva Bekçisi'nin yüz aksesuarları
+const mHatOn = () => store.get('dd-mhat') ?? '', mFaceOn = () => store.get('dd-mface') ?? ''; // varsayılan: aksesuarsız Yuva Bekçisi
 const faceOwn = (k) => !k || k === 'f_reading' || (k === 'f_sun' && hatOwn('h_glasses')) || (k === 'f_mono' && achHave().has('mother'));
 const hatOwn = (k) => !k || ACH.some((a) => a[6] === k && achHave().has(a[0]));
 const skinsOn = () => new Set((store.get('dd-skins') || '').split(',').filter(Boolean));
@@ -87,7 +87,7 @@ function skinThumb(src, hex, cb) { const k = src.length + ':' + src.slice(-40) +
 const ANCH = Object.fromEntries(Object.entries(ASSETS.chars).filter(([, c]) => c.json.anchors).map(([k, c]) => [k, c.json.anchors]));
 const ANCHFIX = { trike: { eyeHat: -6 } }; // dino başına ince ayar: hat [dx, dy], s ölçek, eyeHat: şapkayı gözün hemen üstüne koy (yaka/ibik önünde)
 const FACEKEYS = { h_glasses: 1, f_sun: 1, f_reading: 1, f_mono: 1 };
-function dressDino(d, hk = hatOn(), fk = '') { // gardırop: şapka ve (Anne Dino'da) gözlük; renk dokuyla gelir
+function dressDino(d, hk = hatOn(), fk = '') { // gardırop: şapka ve (Yuva Bekçisi'nde) gözlük; renk dokuyla gelir
   if (d.type === 'compy' || d.type === 'micro') return;
   const A = ANCH['dino_' + d.type]; if (!A) return;
   const items = [hk, fk].filter((x) => x && ASSETS.cosm[x] && scene.textures.exists('cosm_' + x)); if (!items.length) return;

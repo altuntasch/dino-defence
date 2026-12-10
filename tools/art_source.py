@@ -125,28 +125,35 @@ DINOS["compy"] = svg(
         '<path d="M178 138 L182 150 L186 140 L190 150 L192 138 Z" fill="#f2e6c8" stroke-width="3"/>'),
 )
 
-DINOS["maia"] = svg(
-    g("tail", '<path d="M76 140 C48 134 22 126 4 110 C18 140 44 160 80 166 Z" fill="#f2846a"/>'
-        '<path d="M24 126 L32 142 M42 132 L48 148 M60 138 L64 154" fill="none" stroke="#b04a38" stroke-width="5"/>')
-    + g("leg_back", '<path d="M86 164 L80 200 L72 222 L104 222 L102 202 L110 168 Z" fill="#d8664e"/>')
-    + g("body", '<ellipse cx="114" cy="150" rx="50" ry="34" transform="rotate(-8 114 150)" fill="#f2846a"/>'
-        '<ellipse cx="122" cy="170" rx="34" ry="10" fill="#f2e6c0" stroke="none"/>'
-        f'<ellipse cx="104" cy="128" rx="26" ry="8" {HL}/>'
-        '<path d="M86 126 L90 142 M104 120 L106 136 M122 118 L122 132" fill="none" stroke="#b04a38" stroke-width="6"/>'
-        '<path d="M126 122 Q140 138 132 164 L120 160 Q126 140 116 126 Z" fill="#2aa89a"/>'
-        '<path d="M120 160 L112 178 L124 172 L130 182 L132 164 Z" fill="#2aa89a"/>')
-    + g("leg_front", '<ellipse cx="126" cy="172" rx="20" ry="22" fill="#f2846a"/>'
-        '<path d="M128 186 L122 206 L114 222 L146 222 L140 206 L144 188 Z" fill="#f2846a"/>')
-    + g("neck", '<path d="M146 136 Q160 110 172 100 L190 112 Q174 128 162 156 Z" fill="#f2846a"/>'
-        '<path d="M140 132 Q156 122 168 104" fill="none" stroke="#2aa89a" stroke-width="9"/>')
-    + g("arm", '<path d="M152 156 Q170 158 176 170 L168 174 Q162 166 150 166 Z" fill="#f2846a"/>')
-    + g("head", '<path d="M170 72 Q178 56 192 60 Q186 70 188 82 Z" fill="#f0c040"/>'
-        '<path d="M166 96 Q170 70 198 70 Q222 72 232 88 L248 92 Q252 104 238 108 L200 112 Q170 112 166 96 Z" fill="#f2846a"/>'
+DINOS["maia"] = svg(  # Yuva Bekçisi: yumurtaları koruyan savaşçı Maiasaura (koyu turkuaz, sırt dikenleri, savaş boyası, diş kolye)
+    g("tail", '<path d="M76 140 C48 134 22 126 4 110 C18 140 44 160 80 166 Z" fill="#2f6a72"/>'
+        '<path d="M24 126 L32 142 M42 132 L48 148 M60 138 L64 154" fill="none" stroke="#173c44" stroke-width="6"/>'
+        '<path d="M14 116 L20 108 L24 120 M34 124 L42 114 L44 128 M54 130 L62 120 L64 134" fill="#173c44" stroke-width="2.5"/>')
+    + g("leg_back", '<path d="M84 162 L78 200 L70 222 L106 222 L104 202 L112 166 Z" fill="#265a62"/>'
+        '<path d="M72 222 L68 228 M84 222 L82 229 M96 222 L96 229" fill="none" stroke-width="3.5"/>')
+    + g("body", '<path d="M76 128 L84 112 L92 126 L100 108 L108 124 L118 106 L126 122 L136 110 L140 126" fill="#173c44" stroke-width="3"/>'
+        '<ellipse cx="114" cy="150" rx="52" ry="36" transform="rotate(-8 114 150)" fill="#2f6a72"/>'
+        '<ellipse cx="122" cy="171" rx="34" ry="10" fill="#e6d3a0" stroke="none"/>'
+        f'<ellipse cx="104" cy="130" rx="24" ry="7" {HL}/>'
+        '<path d="M84 128 L90 146 M102 122 L106 140 M120 120 L122 136" fill="none" stroke="#173c44" stroke-width="7"/>'
+        '<path d="M150 150 L156 160" fill="none" stroke="#8ac0c4" stroke-width="3" opacity=".8"/>')
+    + g("leg_front", '<ellipse cx="126" cy="172" rx="22" ry="23" fill="#2f6a72"/>'
+        '<path d="M126 186 L120 206 L112 222 L148 222 L142 206 L146 188 Z" fill="#2f6a72"/>'
+        '<path d="M114 222 L110 229 M126 222 L124 229 M138 222 L138 229" fill="none" stroke-width="3.5"/>')
+    + g("neck", '<path d="M146 136 Q160 110 172 100 L190 112 Q174 128 162 156 Z" fill="#2f6a72"/>'
+        '<path d="M140 134 Q158 126 172 108" fill="none" stroke="#6e4620" stroke-width="3.5"/>'
+        '<path d="M146 131 l-2 10 l6 -8 z M154 126 l-1 11 l6 -9 z M162 119 l1 11 l5 -10 z M168 112 l2 10 l4 -10 z" fill="#f4ecd8" stroke-width="2"/>')
+    + g("arm", '<path d="M150 156 Q170 156 178 170 L170 175 Q162 166 148 166 Z" fill="#2f6a72"/>'
+        '<path d="M176 170 L182 174 M172 174 L176 180" fill="none" stroke-width="3"/>')
+    + g("head", '<path d="M168 74 Q172 50 194 52 Q186 64 190 82 Z" fill="#e8d9b0"/>'
+        '<path d="M176 70 Q180 60 188 58" fill="none" stroke="#b8a070" stroke-width="2.5"/>'
+        '<path d="M166 96 Q170 70 198 70 Q222 72 232 88 L248 92 Q252 104 238 108 L200 112 Q170 112 166 96 Z" fill="#2f6a72"/>'
         '<path d="M222 98 L248 98" fill="none" stroke-width="3.5"/>'
-        '<path d="M232 88 Q244 84 250 92" fill="none" stroke="#b04a38" stroke-width="3"/>'
-        f'<ellipse cx="190" cy="78" rx="12" ry="5" {HL}/>'
-        + eye(198, 86, 9, 2, 0, "M186 74 L210 78", iris="#5a3a1a")
-        + '<path d="M184 80 L180 74 M190 77 L188 70 M196 76 L196 69" fill="none" stroke-width="2.5"/>'),
+        '<path d="M232 88 Q244 84 250 92" fill="none" stroke="#173c44" stroke-width="3"/>'
+        '<path d="M182 96 L204 92 M184 104 L206 100" fill="none" stroke="#c8402a" stroke-width="4.5" stroke-linecap="round"/>'
+        '<path d="M214 78 L222 86" fill="none" stroke="#8ac0c4" stroke-width="2.5"/>'
+        f'<ellipse cx="190" cy="78" rx="10" ry="4" {HL}/>'
+        + eye(198, 86, 8, 2, 1, "M184 74 Q198 74 212 82", iris="#c88a10")),
 )
 
 _plates = [(64, 124, 30, "#e06c3c"), (90, 108, 42, "#f0a04a"), (118, 102, 50, "#e06c3c"),

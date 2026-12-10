@@ -166,7 +166,7 @@
     "level": 1
   },
   "maia": {
-    "ad": "Anne Dino",
+    "ad": "Yuva Bekçisi",
     "rol": "Kahraman (Maiasaura): dokun ve yürüt",
     "maliyet": 0,
     "hasar": 18,
@@ -178,8 +178,8 @@
     "slot": "kahraman",
     "ozel": "Her bölümde yuvanın yanında başlar; dokunup haritada bir yere dokununca oraya yürür, hayvanları durdurup ısırır. Yenilirse 15 sn sonra yuvada doğar.",
     "yukseltme": [
-      "Güçlü Anne: can ve hasar +%35",
-      "Koruyucu Anne: can ve hasar +%35, kükreme"
+      "Güçlü Bekçi: can ve hasar +%35",
+      "Sert Bekçi: can ve hasar +%35, kükreme"
     ],
     "level": 1
   },

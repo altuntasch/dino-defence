@@ -97,7 +97,7 @@ function ruleText(r) { const EN = LANG === 'en', o = [];
   if (r.max) o.push(EN ? `Max ${r.max} dinos` : `En çok ${r.max} dino`);
   if (r.noMeteor) o.push(EN ? 'No meteor' : 'Meteor yok');
   if (r.noRoar) o.push(EN ? 'No roar' : 'Kükreme yok');
-  if (r.noHero) o.push(EN ? 'No Mother Dino' : 'Anne Dino yok');
+  if (r.noHero) o.push(EN ? 'No Nest Guardian' : 'Yuva Bekçisi yok');
   if (r.maxLv) o.push(EN ? `Dinos max Lv ${r.maxLv}` : `Dinolar en çok Sv ${r.maxLv}`);
   if (r.eggs) o.push(EN ? `Start with ${r.eggs} eggs` : `${r.eggs} yumurtayla başla`);
   if (r.amber) o.push(EN ? `${Math.round((1 - r.amber) * 100)}% less amber` : `%${Math.round((1 - r.amber) * 100)} az kehribar`);
@@ -143,7 +143,7 @@ const PERKS = [
   { k: 'amber', g: 'temel', i: '🟠', ad: 'Kehribar Kesesi', t: [['+40 başlangıç kehribarı', 3], ['+80 başlangıç kehribarı', 5], ['+120 başlangıç kehribarı', 7]] },
   { k: 'meteor', g: 'temel', i: '☄️', ad: 'Büyük Meteor', t: [['Meteor %30 güçlü, 5 sn erken', 3], ['Meteor %60 güçlü, 8 sn erken', 5], ['Meteor %90 güçlü, 10 sn erken', 7]] },
   { k: 'roar', g: 'temel', i: '📣', ad: 'Güçlü Kükreme', t: [['Kükreme 10 sn erken hazır', 2], ['Kükreme 18 sn erken hazır', 4], ['Kükreme 25 sn erken hazır', 6]] },
-  { k: 'hero', g: 'temel', i: '🦕', ad: 'Güçlü Anne', t: [['Anne Dino canı ve hasarı +%25', 3], ['Anne Dino canı ve hasarı +%50', 5], ['Anne Dino canı ve hasarı +%75', 7]] },
+  { k: 'hero', g: 'temel', i: '🦕', ad: 'Güçlü Bekçi', t: [['Yuva Bekçisi canı ve hasarı +%25', 3], ['Yuva Bekçisi canı ve hasarı +%50', 5], ['Yuva Bekçisi canı ve hasarı +%75', 7]] },
   { k: 'train', g: 'temel', i: '🎓', ad: 'Usta Eğitmen', t: [['Yükseltmeler %10 ucuz', 4], ['Yükseltmeler %18 ucuz', 6], ['Yükseltmeler %25 ucuz', 8]] },
   { k: 'carn', g: 'aile', i: '🦖', ad: 'Etçiller', t: [['Raptor, T-Rex, Carno, Dilo, Spino: +%10 hasar', 8]] },
   { k: 'armor', g: 'aile', i: '🛡️', ad: 'Zırhlılar', t: [['Stego, Ankylo, Trike, Pachy: sersemletme ve geri itme +%25', 8]] },
@@ -184,11 +184,11 @@ function renderCamp() {
   const mhats = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(HATS).filter(([k]) => k !== 'h_glasses')].map(([k, [ic, nm]]) => { const own = hatOwn(k);
     return `<button class="btn wd ${mh === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-mhat="${k}" ${own ? '' : 'disabled'}><span class="wi">${!own ? '🔒' : k ? `<img alt="" src="${ASSETS.cosm[k]}">` : ic}</span><small>${esc(tt(nm))}</small></button>`; }).join('');
   const mfaces = [['', ['🚫', EN ? 'None' : 'Yok']], ...Object.entries(FACES)].map(([k, [ic, nm]]) => { const own = faceOwn(k);
-    return `<button class="btn wd ${mf === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-mface="${k}" ${own ? '' : 'disabled'}><span class="wi">${!own ? '🔒' : k ? `<img alt="" src="${ASSETS.cosm[k]}">` : ic}</span><small>${esc(tt(nm))}${own || !k ? '' : '<br>' + esc(tt(k === 'f_sun' ? 'Az ve Öz başarımı' : 'Güçlü Anne başarımı'))}</small></button>`; }).join('');
+    return `<button class="btn wd ${mf === k ? 'sel' : ''} ${own ? '' : 'lk'}" data-mface="${k}" ${own ? '' : 'disabled'}><span class="wi">${!own ? '🔒' : k ? `<img alt="" src="${ASSETS.cosm[k]}">` : ic}</span><small>${esc(tt(nm))}${own || !k ? '' : '<br>' + esc(tt(k === 'f_sun' ? 'Az ve Öz başarımı' : 'Güçlü Bekçi başarımı'))}</small></button>`; }).join('');
   const skins = Object.entries(SKINS).map(([k, [ty, col, nm]]) => { const own = ACH.some((a) => a[6] === k && have.has(a[0])), src0 = ty === 'nest' ? ASSETS.thumbs.prop_yuva : ASSETS.thumbs['dino_' + ty], img = skinThumb(src0, col, (u) => { const e = document.querySelector(`[data-skin="${k}"] img`); if (e) e.src = u; }), hex = '#' + col.toString(16).padStart(6, '0');
     return `<button class="btn wd ${on.has(k) ? 'sel' : ''} ${own ? '' : 'lk'}" data-skin="${k}" ${own ? '' : 'disabled'}><span class="wimg" style="--c:${hex}"><img alt="" src="${img}"></span><small>${own ? esc(tt(nm)) : '🔒 ' + esc(tt(nm))}</small></button>`; }).join('');
   $('perks').innerHTML = PGROUPS.map(([g, n]) => `<div class="psec"><h3>${esc(tt(n))}</h3><div class="pgrid">${PERKS.filter((p) => p.g === g).map(card).join('')}</div></div>`).join('')
     + `<div class="psec"><h3>🏆 ${EN ? 'Achievements' : 'Başarımlar'} <small>${have.size}/${ACH.length}</small></h3><div class="agrid">${achs}</div></div>`
-    + `<div class="psec"><h3>👕 ${EN ? 'Wardrobe' : 'Gardırop'} <small>${EN ? 'looks only, no power' : 'yalnız görünüm, güç vermez'}</small></h3><p class="wsub">🦕 ${EN ? 'Mother Dino: hat' : 'Anne Dino: şapka'}</p><div class="wgrid">${mhats}</div><p class="wsub">🦕 ${EN ? 'Mother Dino: glasses' : 'Anne Dino: gözlük'}</p><div class="wgrid">${mfaces}</div><p class="wsub">${EN ? 'Hat (other dinos)' : 'Şapka (diğer dinolar)'}</p><div class="wgrid">${hats}</div><p class="wsub">${EN ? 'Colors' : 'Renkler'}</p><div class="wgrid">${skins}</div></div>`;
+    + `<div class="psec"><h3>👕 ${EN ? 'Wardrobe' : 'Gardırop'} <small>${EN ? 'looks only, no power' : 'yalnız görünüm, güç vermez'}</small></h3><p class="wsub">🦕 ${EN ? 'Nest Guardian: hat' : 'Yuva Bekçisi: şapka'}</p><div class="wgrid">${mhats}</div><p class="wsub">🦕 ${EN ? 'Nest Guardian: glasses' : 'Yuva Bekçisi: gözlük'}</p><div class="wgrid">${mfaces}</div><p class="wsub">${EN ? 'Hat (other dinos)' : 'Şapka (diğer dinolar)'}</p><div class="wgrid">${hats}</div><p class="wsub">${EN ? 'Colors' : 'Renkler'}</p><div class="wgrid">${skins}</div></div>`;
 }
 const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);

@@ -7,7 +7,7 @@ const LINES = {
   theri: ['Pençelerim keskin!', 'Kim yün istedi?'], carno: ['Hücuuum!', 'Boynuzlar hazır!'], dilo: ['Tısss!', 'Zehrim hazır!'],
   ptera: ['Gökyüzü benim!', 'Tepeden dalıyorum!'], quetz: ['Kanatlarımı gördün mü?', 'Seni uzaklara götüreyim!'], allo: ['Av başladı!', 'Dişlerim keskin!'], giga: ['Ben en büyüğüm!', 'Yer titresin!'], bary: ['Balık mı dedin?', 'Pençem suya yetişir!'], troo: ['Karanlıkta görürüm!', 'Gece benim!'], micro: ['Biz üç kişiyiz!', 'Süzülüyoruz!'], mosa: ['Su benim bölgem!', 'Derinlerden geliyorum!'], compy: ['Sürü, toplanın!', 'Kimse geçemez!'],
   up: ['Güçlendim!', 'Daha büyük, daha güçlü!', 'Bunu hissettim!'],
-  hero: ['Geliyorum yavrularım!', 'Yumurtalarıma dokunma!', 'Annenize sorun!'], heroHit: ['Hayır! Yumurtam!', 'Bir daha olmayacak!'],
+  hero: ['Geliyorum!', 'Yumurtalara dokunma!', 'Önce beni geç!'], heroHit: ['Hayır! Bir yumurta!', 'Bir daha olmayacak!'],
   boss: ['O da ne öyle?!', 'Dev bir şey geliyor!', 'Hep birlikte!'],
   enemy: { tavuk: 'Gıdak!', horoz: 'Ü-ürü-üüü!', kuzu: 'Mee!', koyun: 'Meee!', dana: 'Mööö!', ordek: 'Vak vak!', hindi: 'Glu glu!', bizon: 'Hörrr!', antilop: 'Hop!' },
 };
@@ -397,7 +397,7 @@ function castMeteor(x, y) {
 function roar() {
   if (G.roarT > 0 || !G.running || hrule().noRoar) return;
   G.roarT = 50 - [0, 10, 18, 25][perkLv('roar')]; stat('roar'); sfx('roar'); scene.cameras.main.shake(400, 0.008);
-  ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('ANNE DİNO KÜKREDİ!');
+  ring(LV.nest.x, LV.nest.y, 160, 0xffd34a); banner('YUVA BEKÇİSİ KÜKREDİ!');
   for (const e of G.enemies) { e.stun = Math.max(e.stun, 2); if (!e.def.boss) e.s = back(e, 30); }
   updateUI();
 }

@@ -1,4 +1,4 @@
-// js/units.js: Yolu kesen birimler: Kompsognatus sürüsü ve kahraman Anne Dino.
+// js/units.js: Yolu kesen birimler: Kompsognatus sürüsü ve kahraman Yuva Bekçisi.
 // ===================================================================== Kompsognatus sürüsü: yolu kesen birim
 const COMPY = { hp: [70, 105, 120], dmg: [7, 10.5, 12], n: [3, 3, 4, 4], resp: [8, 8, 5, 5], rate: 0.8 };
 const POSTS = [[-9, -4], [9, -4], [0, 8], [0, -14]];
@@ -68,10 +68,10 @@ function enemyBlocked(e, dt) { // updateEnemy içinden: durdurulan hayvan kompiy
   return true;
 }
 function killUnits(d) { if (!d.units) return; for (const u of d.units) { freeUnit(u); u.rig && u.rig.container.destroy(); } d.units = []; d.hpG && d.hpG.destroy(); }
-// ===================================================================== kahraman: Anne Dino (Maiasaura)
+// ===================================================================== kahraman: Yuva Bekçisi (Maiasaura)
 // kahraman eklendi: bölüm başına hayvan canı çarpanı (otomatik oyuncuyla eski zorluğa ayarlandı)
 const HADJ = { 1: 1, 2: 1.15, 3: 1.08, 4: 1.15, 5: 1.08, 6: 1.1, 7: 1.2, 8: 1.22, 9: 1.14, 10: 1.28 };
-const HERO_SC = 0.56; // Anne Dino diğer dinolardan belirgin biçimde büyük
+const HERO_SC = 0.56; // Yuva Bekçisi diğer dinolardan belirgin biçimde büyük
 const HERO = { hp: [200, 260, 340], dmg: [11, 14, 18], rate: 1.0, speed: 62, resp: 15, xp: [0, 260, 760] };
 function heroHome() {
   const n = LV.nest; let best = null, bd = 1e9;
@@ -87,9 +87,9 @@ function initHero() {
   h.aura = scene.add.graphics().setDepth(5); h.g = scene.add.graphics().setDepth(9060); h.at = 0;
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
   const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
-  if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Anne Dino! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
+  if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Yuva Bekçisi! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
 }
-// Anne Dino'nun saldırıları: sırayla değişir (ısırık, pençe, kuyruk, yere vurma, kafa atma)
+// Yuva Bekçisi'nin saldırıları: sırayla değişir (ısırık, pençe, kuyruk, yere vurma, kafa atma)
 const HMOVES = ['attack', 'claw', 'tail', 'stomp', 'butt'];
 function heroMove(h, e, base) {
   const near = G.enemies.filter((q) => q !== e && targetable(q) && !q.def.fly && Math.hypot(q.x - h.x, q.y - h.y) < 55);
@@ -107,12 +107,12 @@ function heroMove(h, e, base) {
 }
 function heroDown() {
   const h = G.hero; freeUnit(h); h.dead = true; h.t = HERO.resp; h.sel = false; poof(h.x, h.y); burst(h.x, h.y - 20, 0x4fa38a, 10);
-  h.rig.container.setVisible(false); h.aura.clear(); toast('Anne Dino yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
+  h.rig.container.setVisible(false); h.aura.clear(); toast('Yuva Bekçisi yaralandı! 15 sn sonra yuvada iyileşip döner.', 2600); updateHeroBtn();
 }
 function heroLevel() {
   const h = G.hero; h.lv++; if (h.lv >= 3) STATS.mother = 1; const k = h.hp / h.max; h.max = HERO.hp[h.lv - 1] * (1 + 0.25 * perkLv('hero')); h.hp = Math.max(h.hp, h.max * k);
   sfx('up'); setTimeout(() => sfx('roar', 0.5), 150); ring(h.x, h.y, 50, 0xffd34a);
-  popText(h.x, h.y - 80, 'ANNE DİNO SV ' + h.lv + '!', '#ffd34a', 28);
+  popText(h.x, h.y - 80, 'YUVA BEKÇİSİ SV ' + h.lv + '!', '#ffd34a', 28);
 }
 function updateHero(dt) {
   if (hrule().noHero) return;
@@ -136,7 +136,7 @@ function updateHero(dt) {
     if (h.cd <= 0) { h.cd = HERO.rate; const dm = heroMove(h, e, HERO.dmg[h.lv - 1] * (1 + 0.25 * perkLv('hero')));
       h.xp += dm; if (h.lv < 3 && h.xp >= HERO.xp[h.lv]) heroLevel(); }
   } else { h.idleT += dt; if (h.idleT > 2 && h.hp < h.max) h.hp = Math.min(h.max, h.hp + 12 * dt); }
-  if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YAVRULARIMA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
+  if (h.lv >= 3) { h.roar -= dt; if (h.roar <= 0) { const near = G.enemies.filter((q) => targetable(q) && Math.hypot(q.x - h.x, q.y - h.y) < 70); if (near.length) { h.roar = 12; near.forEach((q) => { q.stun = Math.max(q.stun, 1); }); ring(h.x, h.y, 70, 0x7cd04a); popText(h.x, h.y - 70, 'YUVAYA DOKUNMA!', '#ffd34a', 22); sfx('roar', 0.6); } } }
   h.rig.update(dt); hatFollow(h); const sc = HERO_SC * (1 + 0.07 * (h.lv - 1));
   c.setPosition(h.x * U, h.y * U).setDepth(h.y * U + 1); c.scaleX = sc * h.face; c.scaleY = sc;
   h.at += dt; const pu = 0.5 + 0.5 * Math.sin(h.at * 3), ax = h.x * U, ay = (h.y + 3) * U;
@@ -164,7 +164,7 @@ function updateHeroBtn() {
 function heroTap(x, y) { // true: dokunuş kahramanla ilgiliydi
   const h = G.hero; if (!h || h.dead) return false;
   const hd = Math.hypot((x - h.x) * 0.8, y - (h.y - 16)), sd = Math.min(...G.slots.map((s) => Math.hypot(x - s.x, y - s.y)));
-  if (!h.sel && hd < 28 && !(sd < 22 && sd < hd)) { h.sel = true; if (h.sel) { sfx('maia'); toast('Anne Dino: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
+  if (!h.sel && hd < 28 && !(sd < 22 && sd < hd)) { h.sel = true; if (h.sel) { sfx('maia'); toast('Yuva Bekçisi: haritada gideceği yere dokun', 2000); closeSheet(); say(h.x, h.y, LINES.hero, { h: 66, gap: 6 }); } updateHeroBtn(); return true; }
   if (h.sel) {
     if (hd < 28) { h.sel = false; updateHeroBtn(); return true; } // kendine yeniden dokun: vazgeç
     let p = null, bd = 1e9; for (const q of landPts()) { const k = Math.hypot(q.x - x, q.y - y); if (k < bd) { bd = k; p = q; } }
