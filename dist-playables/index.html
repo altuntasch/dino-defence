@@ -245,6 +245,7 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
+#b-tips.off{opacity:.5;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:3px;background:#2a1a12;transform:rotate(-40deg)}#b-tips{position:relative}
 /* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
@@ -275,6 +276,7 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
       <button class="btn" id="b-speed" aria-label="Oyun hızı">1×</button>
       <button class="btn" id="b-fs" aria-label="Tam ekran">⛶</button>
       <button class="btn" id="b-mute" aria-label="Sesi aç/kapat">🔊</button>
+      <button class="btn" id="b-tips" aria-label="İpuçlarını aç/kapat">💡</button>
       <button class="btn" id="b-pause" aria-label="Duraklat">❚❚</button>
     </div>
     <div id="abil">
@@ -1469,6 +1471,11 @@ const EN_DICT = {
   "Kaptan kıyıda!": "Captain on the shore!",
   "Kaptan Köpekbalığı kıyıda: 12 sn içinde yenilmezse yumurta kapıp kaçar!": "Captain Shark is on the shore: beat it within 12 s or it snatches eggs!",
   "🦈 daldı": "🦈 dove away",
+  "İpuçlarını aç/kapat": "Tips on/off",
+  "İpuçları açık": "Tips on",
+  "İpuçları kapalı": "Tips off",
+  "💡 İpuçları açık": "💡 Tips on",
+  "💡 İpuçları kapalı: hayvan tanıtımları ve ipuçları gösterilmeyecek": "💡 Tips off: animal intros and tips won't be shown",
   "Gözlük": "Glasses", "▶ Oyna": "▶ Play", "KUYRUK!": "TAIL!", "GÜM!": "STOMP!", "Tek gözlük": "Monocle", "Az ve Öz başarımı": "Few but Fine achievement", "Güçlü Bekçi başarımı": "Mighty Guardian achievement", "Yola yakın bir yere dokun": "Tap near a road",
   "Altın T-Rex": "Golden T-Rex",
   "Pembe Brachio": "Pink Brachio",
@@ -1731,7 +1738,7 @@ const LEVELS = [
     slots: [[198, 282], [160, 215], [180, 148], [480, 280], [480, 215], [460, 148], [320, 150, 'big', { rangeMul: 1.1, name: 'Yayla' }], [40, 250], [600, 250],
       [42, 122, 'roof', { rangeMul: 1.3, name: 'Kayalık' }], [600, 122, 'roof', { rangeMul: 1.3, name: 'Kayalık' }], [251, 75], [389, 75]],
     nest: { x: 320, y: 80 }, hintSlot: 0, roofName: 'Kayalığa',
-    dinos: ['raptor', 'trex', 'compy', 'stego', 'pachy', 'trike', 'brachio'], keep: [0, 1, 2, 3, 4, 5, 6, 11, 12], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'trike', 'brachio', 'compy', 'pachy'], keep: [0, 1, 2, 3, 4, 5, 6, 11, 12], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 36, y: 192, ix: 36, iy: 192, kind: 'avalanche', zone: [150, 215, 80] }, { x: 604, y: 192, ix: 604, iy: 192, kind: 'avalanche', zone: [490, 215, 80] }],
     metro: { route: 'A', inPt: [150, 310], outPt: [250, 145], sign1: [150, 258], sign2: [262, 102], time: 3, style: 'cable', line: [[162, 290], [252, 138]],
       msg: 'Bazı hayvanlar teleferiğe bindi! Üst istasyona dikkat.', pop: 'Teleferik!' },
@@ -1754,7 +1761,7 @@ const LEVELS = [
     slots: [[100, 130], [200, 180], [290, 96], [280, 190], [369, 235], [369, 155], [110, 275], [285, 300, 'big', { rangeMul: 1.15, name: 'Turnuva alanı' }],
       [450, 112, 'roof', { rangeMul: 1.3, name: 'Şato kulesi' }], [450, 290, 'roof', { rangeMul: 1.3, name: 'Şato kulesi' }], [436, 160, 'water'], [540, 84, 'water']],
     nest: { x: 520, y: 198 }, hintSlot: 1, roofName: 'Kuleye',
-    dinos: ['raptor', 'stego', 'trex', 'trike', 'ptera', 'mosa', 'brachio', 'compy'], keep: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'trex', 'trike', 'ptera', 'mosa', 'brachio'], keep: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 436, y: 195, ix: 436, iy: 195, r: 30, kind: 'bridge' }, { x: 486, y: 252, ix: 486, iy: 252, kind: 'catapult', range: 330 }],
     startTip: 'Krallık Şatosu! 🌉 Asma köprüye dokun: köprü kalkar, hayvanlar 5 sn bekler. 🪨 Mancınığa dokun: en kalabalık sürüye kaya atar! Kulelere Pteranodon, hendeğe Mosasaurus.',
     waves: [
@@ -1798,7 +1805,7 @@ const LEVELS = [
     },
     slots: [[188, 161], [220, 290], [272, 182], [330, 160], [400, 250], [300, 290], [560, 260], [500, 130, 'water'], [500, 235, 'water'], [312, 46, 'roof', { rangeMul: 1.3, name: 'Piramit tepesi' }]],
     nest: { x: 110, y: 200 }, hintSlot: 0, fruits: [{ x: 40, y: 280 }],
-    dinos: ['raptor', 'trex', 'spino', 'stego', 'trike', 'ptera', 'mosa', 'brachio'],
+    dinos: ['raptor', 'trex', 'spino', 'stego', 'trike', 'ptera', 'mosa'],
     metro: { route: 'B', inPt: [260, 70], outPt: [360, 150], sign1: [262, 76], sign2: [360, 146], time: 3, style: 'tomb', msg: 'Bazı hayvanlar piramidin gizli geçidine girdi! Doğudaki çıkışa dikkat.', pop: 'GİZLİ GEÇİT!' },
     storm: { t: [45, 92], dur: 8 },
     startTip: 'Piramitler! Spinosaurus hem karaya hem Nil\'e konur. 🌪️ Kum fırtınası menzilleri kısaltır; tilkiler yumurta çalar, kaçmadan yakala!',
@@ -1818,7 +1825,7 @@ const LEVELS = [
     },
     slots: [[100, 142], [200, 205], [194, 290], [180, 120], [461, 136], [560, 110], [425, 300], [310, 166, 'water'], [590, 178, 'water'], [320, 200, 'roof', { rangeMul: 1.3, name: 'Çan kulesi' }]],
     nest: { x: 320, y: 290 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'dilo', 'trike', 'ptera', 'mosa', 'spino', 'compy'],
+    dinos: ['raptor', 'trex', 'dilo', 'trike', 'ptera', 'mosa', 'spino'],
     traffic: [{ x: 140, y: 170, ix: 140, iy: 170, r: 30, kind: 'bridge' }, { x: 500, y: 168, ix: 500, iy: 168, r: 30, kind: 'bridge' }],
     flood: { t: 60 },
     startTip: 'Venedik! 🕊️ Güvercinler ve kartallar uçarak düz gelir: Dilophosaurus, Raptor ve Pteranodon vurur. Köprülere dokun: kalkar, hayvanlar bekler!',
@@ -1839,7 +1846,7 @@ const LEVELS = [
     slots: [[190, 190, 'land', { rangeMul: 1.3, name: 'Peri bacası' }], [180, 270], [330, 140], [320, 210], [450, 210, 'land', { rangeMul: 1.3, name: 'Peri bacası' }], [450, 290], [538, 160], [80, 180], [560, 250],
       [240, 62, 'roof', { rangeMul: 1.3, name: 'Kaya kulesi' }]],
     nest: { x: 585, y: 195 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'para', 'stego', 'trike', 'ptera', 'dilo', 'pachy'],
+    dinos: ['raptor', 'trex', 'para', 'stego', 'trike', 'ptera', 'dilo'],
     startTip: 'Balon Vadisi! 🎈 Balonlar havadan gelip kuzu indirir: Dilophosaurus, Raptor ve Pteranodon patlatır. Peri bacası yuvaları menzil kazandırır!',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 6, 1, 2], ['balon', 'BL1', 1, 0, 4]] },
@@ -1858,7 +1865,7 @@ const LEVELS = [
     slots: [[120, 120], [260, 160], [300, 240], [420, 160], [400, 300], [520, 190], [548, 290], [150, 300, 'water'], [420, 60, 'roof', { rangeMul: 1.2, name: 'Gökdelen' }],
       [70, 300, 'roof', { rangeMul: 1.5, name: 'Meşale' }]],
     nest: { x: 590, y: 250 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'ankylo', 'trike', 'ptera', 'dilo', 'spino', 'brachio'],
+    dinos: ['raptor', 'trex', 'ankylo', 'trike', 'ptera', 'dilo', 'spino'],
     traffic: [{ x: 200, y: 200, ix: 200, iy: 170, r: 34, kind: 'taxi' }, { x: 480, y: 250, ix: 452, iy: 226, r: 34, kind: 'taxi' }],
     startTip: 'Fener Limanı! 🚕 Taksilere dokun: kornaya basıp kavşağı tıkar. Martılar kehribar çalar, kaçmadan düşür! Ankylosaurus yanından geçenleri yavaşlatır.',
     waves: [
@@ -1876,7 +1883,7 @@ const LEVELS = [
     },
     slots: [[80, 260], [200, 240], [260, 130], [330, 240], [450, 140], [560, 160], [330, 320], [450, 240], [520, 300, 'water'], [130, 120, 'roof', { rangeMul: 1.3, name: 'Ağaç tepesi' }]],
     nest: { x: 590, y: 100 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'theri', 'para', 'trike', 'ptera', 'spino', 'compy'],
+    dinos: ['raptor', 'trex', 'theri', 'para', 'trike', 'ptera', 'spino'],
     storm: { t: [42, 90], dur: 9, kind: 'rain', mul: 0.8 },
     startTip: 'Yağmur Ormanı! 🌧️ Sağanak menzilleri kısaltır. Kapibaralar nehirden de gelir; Therizinosaurus pençeleriyle sürüleri keser!',
     waves: [
@@ -1894,7 +1901,7 @@ const LEVELS = [
     },
     slots: [[580, 260], [460, 240], [330, 260], [220, 260], [200, 160], [330, 160], [100, 190], [460, 160], [610, 150, 'roof', { rangeMul: 1.3, name: 'Buz kayalığı' }]],
     nest: { x: 60, y: 110 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'carno', 'stego', 'trike', 'ankylo', 'ptera', 'brachio'],
+    dinos: ['raptor', 'trex', 'carno', 'trike', 'ankylo', 'ptera'],
     geysers: [{ x: 330, y: 300, every: 7, first: 20 }, { x: 140, y: 160, every: 9, first: 26 }],
     startTip: 'Kuzey Buzulu! ♨️ Gayzerler fışkırınca üstündeki hayvanları geri fırlatır. Ren geyikleri çok hızlı: Carnotaurus hızlılara 2 kat vurur!',
     waves: [
@@ -1911,7 +1918,7 @@ const LEVELS = [
     },
     slots: [[100, 170], [236, 220], [230, 300], [292, 92], [400, 210], [400, 80], [540, 210], [450, 290], [80, 262, 'roof', { rangeMul: 1.3, name: 'Dev mantar' }]],
     nest: { x: 585, y: 250 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'stego', 'theri', 'para', 'trike', 'ptera', 'compy'],
+    dinos: ['raptor', 'trex', 'theri', 'para', 'trike', 'ptera'],
     traffic: [{ x: 230, y: 260, ix: 200, iy: 226, r: 55, kind: 'mushroom' }, { x: 470, y: 190, ix: 486, iy: 168, r: 55, kind: 'mushroom' }],
     spores: [{ x: 310, y: 200, r: 85, every: 13, first: 24 }, { x: 520, y: 210, r: 80, every: 15, first: 38 }],
     startTip: 'Mantar Ormanı! 🍄 Mor dev mantarlara dokun: üstündeki hayvanları geri zıplatır. 💤 Mor sporlar yakındaki dinoları kısa süre uyutur!',
@@ -1949,7 +1956,7 @@ const LEVELS = [
     },
     slots: [[560, 110], [420, 160], [420, 240], [260, 130], [260, 50], [100, 180], [120, 260], [322, 235], [430, 342, 'water'], [562, 236, 'roof', { rangeMul: 1.3, name: 'Kristal sütun' }]],
     nest: { x: 55, y: 220 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'quetz', 'stego', 'trike', 'dilo', 'spino', 'pachy'],
+    dinos: ['raptor', 'trex', 'quetz', 'stego', 'trike', 'dilo', 'spino'],
     traffic: [{ x: 390, y: 150, ix: 390, iy: 132, r: 120, kind: 'crystal' }, { x: 120, y: 112, ix: 120, iy: 94, r: 120, kind: 'crystal' }],
     startTip: 'Kristal Mağaralar! 🦇 Yarasalar uçarak gelir: Dilophosaurus ve Quetzalcoatlus yetişir. Nehirdeki salları Spinosaurus ile batır!',
     waves: [
@@ -1967,7 +1974,7 @@ const LEVELS = [
     slots: [[60, 260, 'land', { lava: true, name: 'Ocak başı' }], [194, 220], [196, 140], [300, 230], [436, 244, 'land', { lava: true, name: 'Ocak başı' }], [559, 178, 'land', { lava: true, name: 'Ocak başı' }],
       [380, 90], [510, 71], [121, 84, 'roof', { rangeMul: 1.3, name: 'Demirhane bacası' }]],
     nest: { x: 615, y: 110 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'stego', 'trike', 'ankylo', 'carno', 'quetz', 'brachio'],
+    dinos: ['raptor', 'trex', 'carno', 'trike', 'ankylo', 'quetz'],
     traffic: [{ x: 330, y: 300, ix: 330, iy: 290, r: 75, kind: 'cart' }, { x: 410, y: 130, ix: 410, iy: 120, r: 100, kind: 'cart' }],
     startTip: 'Ateş Dağı Demirhanesi! 🛒 Maden arabalarına dokun: raydaki hayvanları ezer. 🔥 Lav kenarındaki yuvalarda dinolar %20 hızlı saldırır. Demir miğferlere Triceratops!',
     waves: [
@@ -1986,7 +1993,7 @@ const LEVELS = [
     },
     slots: [[90, 130], [200, 170], [210, 310], [285, 190], [370, 216], [400, 70], [520, 170], [530, 270], [100, 55], [460, 265]],
     nest: { x: 585, y: 230 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'theri', 'compy'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'theri'],
     traffic: [{ x: 240, y: 200, ix: 240, iy: 160, r: 90, kind: 'torch' }, { x: 420, y: 190, ix: 420, iy: 150, r: 90, kind: 'torch' }],
     startTip: 'Kurt Ormanı! 🐺 Kurtlar sürüyle hızlanır. Yeni: Allosaurus art arda ısırır ve kanatır. 🔥 Meşalelere dokun!',
     waves: [
@@ -2003,7 +2010,7 @@ const LEVELS = [
     },
     slots: [[560, 120], [506, 258], [355, 80], [430, 290], [260, 140], [199, 270], [120, 180], [92, 300], [610, 114], [520, 200]],
     nest: { x: 50, y: 260 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'pachy', 'brachio'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'pachy'],
     traffic: [{ x: 400, y: 190, ix: 400, iy: 150, r: 95, kind: 'bell' }, { x: 240, y: 210, ix: 240, iy: 175, r: 95, kind: 'bell' }],
     startTip: 'Çoban Yaylası! 🐕 Çoban köpekleri koyunlara zırh verir: önce köpeği avla. 🔔 Çanlara dokun, sürü dağılsın!',
     waves: [
@@ -2038,7 +2045,7 @@ const LEVELS = [
     },
     slots: [[80, 82], [60, 160], [112, 190], [190, 222], [250, 298], [290, 200], [370, 180], [430, 180], [510, 210], [520, 290], [540, 62, 'water']],
     nest: { x: 585, y: 250 }, hintSlot: 2,
-    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino', 'brachio'],
+    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino'],
     storm: { t: [38, 82], dur: 9, kind: 'fog', mul: 0.75 },
     startTip: 'Timsah Bataklığı! 🐊 Timsahlar nehirde suyun altından gelir: yalnız Baryonyx, Spinosaurus ve Mosasaurus görür. Yeni: Baryonyx kıyıdan suya yetişir!',
     waves: [
@@ -2054,7 +2061,7 @@ const LEVELS = [
       S1: { d: 'M300 372 C300 330 330 300 360 250', join: 'A', land: [345, 280] },
       S2: { d: 'M650 330 C600 300 520 290 480 250', join: 'A', land: [505, 284] },
     },
-    slots: [[90, 238], [200, 140], [280, 140], [320, 200], [400, 200], [420, 278], [540, 190], [250, 330, 'water'], [440, 330, 'water']],
+    slots: [[90, 238], [200, 140], [280, 140], [320, 200], [400, 200], [420, 278], [540, 190], [250, 330, 'water'], [440, 330, 'water'], [570, 330, 'water']],
     nest: { x: 590, y: 150 }, hintSlot: 1,
     dinos: ['raptor', 'bary', 'mosa', 'spino', 'trike', 'stego', 'dilo'],
     surf: { first: 36, every: 24, y: 250 },
@@ -2076,7 +2083,7 @@ const LEVELS = [
     slots: [[560, 262], [462, 230], [420, 122], [378, 222], [300, 252], [220, 200], [300, 328], [140, 180], [100, 82], [300, 80], [540, 200],
       [620, 175, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }], [420, 312, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }]],
     nest: { x: 40, y: 120 }, hintSlot: 0,
-    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro', 'compy'],
+    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro'],
     traffic: [{ x: 420, y: 220, ix: 420, iy: 220, r: 120, kind: 'firefly' }, { x: 260, y: 200, ix: 260, iy: 200, r: 120, kind: 'firefly' }],
     startTip: 'Ay Işığı Vadisi! 🌙 Yeni: Troodon karanlıkta daha uzağa ve sert vurur. ✨ Ateş böceklerine dokun, 🦇 yarasalara Microraptor koy!',
     waves: [
@@ -2093,7 +2100,7 @@ const LEVELS = [
     },
     slots: [[100, 140], [140, 200], [220, 230], [270, 310], [320, 200], [400, 180], [470, 70], [540, 200], [460, 220], [300, 80], [560, 100, 'land', { rangeMul: 1.2, name: 'Dev kafatası' }]],
     nest: { x: 585, y: 260 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo', 'carno', 'pachy', 'brachio'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo'],
     traffic: [{ x: 270, y: 270, ix: 270, iy: 250, r: 62, kind: 'ribs' }, { x: 500, y: 190, ix: 500, iy: 170, r: 62, kind: 'ribs' }],
     startTip: 'Dev Kemikler Vadisi! 🦴 Dev kaburgalara dokun: devrilip yoldaki hayvanları ezer ve tutar. 🐂 Boğalar vurulunca öfkelenip hücum eder: Ankylo ve Trike koy!',
     waves: [
@@ -2109,9 +2116,9 @@ const LEVELS = [
       B: 'M220 372 V230 H300',
       R: { d: 'M380 -10 V40 C380 100 380 150 380 200', join: 'A', land: [380, 214] },
     },
-    slots: [[100, 210], [180, 160], [220, 70], [260, 180], [180, 300], [340, 270], [420, 190], [500, 160], [510, 60], [340, 120, 'water'], [620, 200, 'roof', { rangeMul: 1.3, name: 'Dev ağaç' }]],
+    slots: [[100, 210], [180, 160], [220, 70], [260, 180], [180, 300], [340, 270], [420, 190], [500, 160], [510, 60], [340, 120, 'water'], [620, 200, 'roof', { rangeMul: 1.3, name: 'Dev ağaç' }], [380, 300, 'water']],
     nest: { x: 585, y: 110 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'bary', 'spino', 'mosa', 'allo', 'trike', 'micro', 'para'],
+    dinos: ['raptor', 'trex', 'bary', 'mosa', 'allo', 'trike', 'micro'],
     traffic: [{ x: 380, y: 230, ix: 380, iy: 230, r: 30, kind: 'bridge' }],
     startTip: 'Kayıp Vadi! 🐻 Ayılar çok dayanıklı ve yakındaki dinoya pati atar. 🌊 Şelaleden sallar ve timsahlar iner: nehre Mosa ve Baryonyx! Asma köprüye dokun, yolu kapatsın.',
     waves: [
@@ -2130,7 +2137,7 @@ const LEVELS = [
     slots: [[560, 120, 'land', { lava: true, name: 'Lav kenarı' }], [460, 170], [540, 220, 'land', { lava: true, name: 'Lav kenarı' }], [420, 290], [380, 180], [260, 70], [300, 200, 'land', { lava: true, name: 'Lav kenarı' }],
       [140, 180], [220, 220], [110, 310], [300, 320], [620, 180, 'roof', { rangeMul: 1.3, name: 'Bazalt sütunu' }]],
     nest: { x: 38, y: 270 }, hintSlot: 1,
-    dinos: ['raptor', 'giga', 'trex', 'stego', 'trike', 'ankylo', 'dilo', 'quetz'],
+    dinos: ['raptor', 'giga', 'stego', 'trike', 'ankylo', 'dilo', 'quetz'],
     geysers: [{ x: 420, y: 250, every: 8, first: 22, lava: true }, { x: 180, y: 200, every: 10, first: 30, lava: true }],
     startTip: 'Volkan Zirvesi! 🌋 Lav fışkırmaları yoldaki hayvanları yakar. Yeni: Giganotosaurus! En büyük ısırık, çevresine de hasar verir. Lav kenarındaki dinolar %20 hızlı!',
     waves: [
@@ -2149,9 +2156,9 @@ const LEVELS = [
       F1: 'M640 10 C520 0 440 60 500 110 C560 160 470 200 400 190 C370 186 345 180 330 170',
     },
     slots: [[80, 130], [160, 180], [80, 230], [200, 230], [210, 140], [290, 240], [560, 130], [480, 180], [560, 230], [440, 230], [430, 140], [350, 240],
-      [120, 330, 'water'], [520, 330, 'water'], [320, 96, 'roof', { rangeMul: 1.3, name: 'Yuva Kayası' }]],
+      [205, 342, 'water'], [520, 330, 'water'], [300, 338, 'water'], [400, 336, 'water'], [320, 96, 'roof', { rangeMul: 1.3, name: 'Yuva Kayası' }]],
     nest: { x: 320, y: 180 }, hintSlot: 1,
-    dinos: ['raptor', 'giga', 'trex', 'bary', 'mosa', 'trike', 'micro', 'stego', 'brachio'],
+    dinos: ['raptor', 'giga', 'trex', 'mosa', 'trike', 'micro', 'stego'],
     startTip: 'BÜYÜK FİNAL! 🥚 Yuva adanın ortasında: hayvanlar iki yandan, denizden ve havadan gelir. 6 dalga, sonunda Kral Boğa! Meteoru ve kükremeyi sona sakla.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 8, 0.8, 1], ['kopekbaligi', 'S1', 2, 2, 4]] },
@@ -2769,7 +2776,7 @@ function step(dt) {
   G.stableCd = Math.max(0, G.stableCd - dt);
   if (LV.night && !G.night && G.time >= LV.night) startNight();
   if (LV.storm) { G.stormT = Math.max(0, (G.stormT || 0) - dt); for (const t0 of LV.storm.t) if (!G.seen['storm' + t0] && G.time >= t0) { G.seen['storm' + t0] = true; G.stormT = LV.storm.dur;
-    if (LV.storm.kind === 'fog') { banner('🌫️ Sis çöktü!'); toast('Sis: dinoların menzili kısa süre %25 düşük.', 3000); } else if (LV.storm.kind === 'rain') { banner('🌧️ Sağanak!'); toast('Sağanak: dinoların menzili kısa süre %20 düşük.', 3000); sfx('splash'); } else { banner('🌪️ Kum fırtınası!'); toast('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } } }
+    if (LV.storm.kind === 'fog') { banner('🌫️ Sis çöktü!'); tip('Sis: dinoların menzili kısa süre %25 düşük.', 3000); } else if (LV.storm.kind === 'rain') { banner('🌧️ Sağanak!'); tip('Sağanak: dinoların menzili kısa süre %20 düşük.', 3000); sfx('splash'); } else { banner('🌪️ Kum fırtınası!'); tip('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } } }
   if (LV.spores) for (const [i, sp] of LV.spores.entries()) { const k = 'sp' + i; G[k] = (G[k] ?? sp.first) - dt; if (G[k] <= 0) { G[k] = sp.every; spores(sp); } }
   if (LV.wind) { G.windT = (G.windT ?? LV.wind.first) - dt; if (G.windT <= 0) { G.windT = LV.wind.every; gust(); } }
   if (LV.geysers) for (const [i, gz] of LV.geysers.entries()) { const k = 'gz' + i; G[k] = (G[k] ?? gz.first) - dt; if (G[k] <= 0) { G[k] = gz.every; geyser(gz); } }
@@ -2801,11 +2808,11 @@ function step(dt) {
   else if (G.waves.every((w) => w.cleared)) finish(true);
 }
 function startNight() {
-  G.night = true; banner(LV.nightBanner || '🌙 Gece çöktü'); if (LV.nightTip) toast(LV.nightTip, 3800);
+  G.night = true; banner(LV.nightBanner || '🌙 Gece çöktü'); if (LV.nightTip) tip(LV.nightTip, 3800);
   if (scene.dark) { scene.tweens.add({ targets: scene.dark, alpha: LV.cave ? 0.22 : 0.16, duration: 3500 }); if (scene.lightImg) scene.tweens.add({ targets: scene.lightImg, alpha: 0.7, duration: 3500 }); }
 }
 function startSnow() {
-  G.snow = true; banner(LV.snowBanner || '❄️ Ankara ayazı!'); toast(LV.snowTip || 'Kar yağıyor: hayvanlar %20 yavaş. Tiftik keçileri ayaza alışık!', 3500);
+  G.snow = true; banner(LV.snowBanner || '❄️ Ankara ayazı!'); tip(LV.snowTip || 'Kar yağıyor: hayvanlar %20 yavaş. Tiftik keçileri ayaza alışık!', 3500);
   scene.tweens.add({ targets: scene.snowRect, alpha: 0.16, duration: 3000 });
 }
 function startWave(i) {
@@ -2833,7 +2840,7 @@ function spawn(type, rt, wave, s) {
   G.enemies.push(e); G.waves[wave].spawned++; G.waves[wave].alive++;
   if (def.boss) setTimeout(() => { const d = G.dinos[Math.floor(Math.random() * G.dinos.length)], h = G.hero; if (h && !h.dead && Math.random() < 0.5) say(h.x, h.y, LINES.hero, { h: 66, force: true }); else if (d) say(d.x, d.y, LINES.boss, { force: true }); }, 1200);
   else if (LINES.enemy[type] && G.time > enemySayT && Math.random() < 0.06) { enemySayT = G.time + 14; setTimeout(() => !e.gone && say(e.x, e.y, LINES.enemy[type], { h: 46, gap: 4 }), 2500); }
-  if (!G.seen[type]) { G.seen[type] = true; seenEn(type); if (INTRO[type]) { const ct = (COUNTER[type] || []).filter((t) => LV.dinos.includes(t)); toast(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key], ct.length ? `<span class="tg">${tt('İyi gelir:')} ${dThumbs(ct)}</span>` : ''); } }
+  if (!G.seen[type]) { G.seen[type] = true; seenEn(type); if (INTRO[type]) { const ct = (COUNTER[type] || []).filter((t) => LV.dinos.includes(t)); tip(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key], ct.length ? `<span class="tg">${tt('İyi gelir:')} ${dThumbs(ct)}</span>` : ''); } }
   return e;
 }
 function updateEnemy(e, dt) {
@@ -2880,7 +2887,7 @@ function updateEnemy(e, dt) {
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
     e.metroDone = true; e.tunnel = LV.metro.time; e.rig.container.setVisible(false); ring(e.x, e.y, 20, 0x2b5fd9);
     if (LV.metro.style === 'portal') sfx('warp');
-    if (!G.seen.metro) { G.seen.metro = true; toast(LV.metro.msg || 'Bazı hayvanlar metroya girdi! Tünel çıkışına (M) dikkat.', 3500); }
+    if (!G.seen.metro) { G.seen.metro = true; tip(LV.metro.msg || 'Bazı hayvanlar metroya girdi! Tünel çıkışına (M) dikkat.', 3500); }
     return;
   }
   if (e.type === 'horoz' || e.type === 'devhoroz') {
@@ -3423,7 +3430,7 @@ function initHero() {
   h.aura = scene.add.graphics().setDepth(5); h.g = scene.add.graphics().setDepth(9060); h.at = 0;
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
   const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
-  if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Yuva Bekçisi! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
+  if (n < 3) setTimeout(() => G && G.hero === h && tip('🦕 Kahramanın Yuva Bekçisi! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
 }
 // Yuva Bekçisi'nin saldırıları: sırayla değişir (ısırık, pençe, kuyruk, yere vurma, kafa atma)
 const HMOVES = ['attack', 'claw', 'tail', 'stomp', 'butt'];
@@ -4675,7 +4682,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-10 23:46";
+const BUILD = "2026-12-10 23:53";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4819,7 +4826,7 @@ function startLevel(id) {
   G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
     $('b-meteor').classList.toggle('ban', !!hr.noMeteor); $('b-roar').classList.toggle('ban', !!hr.noRoar); $('b-hero').style.display = hr.noHero ? 'none' : ''; }
-  setTimeout(() => { updateUI(); showHint(); toast(MODE === 'hero' && HRULE[LV.id] ? '🛡️ ' + ruleText(HRULE[LV.id]) : LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
+  setTimeout(() => { updateUI(); showHint(); if (MODE === 'hero' && HRULE[LV.id]) toast('🛡️ ' + ruleText(HRULE[LV.id]), 4200); else tip(LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
 }
 
 let lastUI = '';
@@ -4977,6 +4984,12 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
 function placeToast() { const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = ''; } // ipucu kutusu: üstte ortada (CSS)
+// ---- ipuçları (hayvan tanıtımları, bölüm başı ve hava ipuçları): sağ üstteki 💡 ile kapatılabilir; önemli uyarılar her zaman çıkar
+const tipsOn = () => store.get('dd-tips') !== '0';
+function tip(msg, ms, img, extra) { if (tipsOn()) toast(msg, ms, img, extra); }
+function tipsBtn() { const b = $('b-tips'); b.classList.toggle('off', !tipsOn()); b.title = tt(tipsOn() ? 'İpuçları açık' : 'İpuçları kapalı'); }
+$('b-tips').onclick = () => { store.set('dd-tips', tipsOn() ? '0' : '1'); tipsBtn(); hideToast(); toast(tt(tipsOn() ? '💡 İpuçları açık' : '💡 İpuçları kapalı: hayvan tanıtımları ve ipuçları gösterilmeyecek'), 2200); sfx('coin'); };
+tipsBtn();
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';

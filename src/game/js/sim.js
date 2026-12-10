@@ -11,7 +11,7 @@ function step(dt) {
   G.stableCd = Math.max(0, G.stableCd - dt);
   if (LV.night && !G.night && G.time >= LV.night) startNight();
   if (LV.storm) { G.stormT = Math.max(0, (G.stormT || 0) - dt); for (const t0 of LV.storm.t) if (!G.seen['storm' + t0] && G.time >= t0) { G.seen['storm' + t0] = true; G.stormT = LV.storm.dur;
-    if (LV.storm.kind === 'fog') { banner('🌫️ Sis çöktü!'); toast('Sis: dinoların menzili kısa süre %25 düşük.', 3000); } else if (LV.storm.kind === 'rain') { banner('🌧️ Sağanak!'); toast('Sağanak: dinoların menzili kısa süre %20 düşük.', 3000); sfx('splash'); } else { banner('🌪️ Kum fırtınası!'); toast('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } } }
+    if (LV.storm.kind === 'fog') { banner('🌫️ Sis çöktü!'); tip('Sis: dinoların menzili kısa süre %25 düşük.', 3000); } else if (LV.storm.kind === 'rain') { banner('🌧️ Sağanak!'); tip('Sağanak: dinoların menzili kısa süre %20 düşük.', 3000); sfx('splash'); } else { banner('🌪️ Kum fırtınası!'); tip('Kum fırtınası: dinoların menzili kısa süre %25 düşük.', 3000); sfx('avalanche', 0.4); } } }
   if (LV.spores) for (const [i, sp] of LV.spores.entries()) { const k = 'sp' + i; G[k] = (G[k] ?? sp.first) - dt; if (G[k] <= 0) { G[k] = sp.every; spores(sp); } }
   if (LV.wind) { G.windT = (G.windT ?? LV.wind.first) - dt; if (G.windT <= 0) { G.windT = LV.wind.every; gust(); } }
   if (LV.geysers) for (const [i, gz] of LV.geysers.entries()) { const k = 'gz' + i; G[k] = (G[k] ?? gz.first) - dt; if (G[k] <= 0) { G[k] = gz.every; geyser(gz); } }
@@ -43,11 +43,11 @@ function step(dt) {
   else if (G.waves.every((w) => w.cleared)) finish(true);
 }
 function startNight() {
-  G.night = true; banner(LV.nightBanner || '🌙 Gece çöktü'); if (LV.nightTip) toast(LV.nightTip, 3800);
+  G.night = true; banner(LV.nightBanner || '🌙 Gece çöktü'); if (LV.nightTip) tip(LV.nightTip, 3800);
   if (scene.dark) { scene.tweens.add({ targets: scene.dark, alpha: LV.cave ? 0.22 : 0.16, duration: 3500 }); if (scene.lightImg) scene.tweens.add({ targets: scene.lightImg, alpha: 0.7, duration: 3500 }); }
 }
 function startSnow() {
-  G.snow = true; banner(LV.snowBanner || '❄️ Ankara ayazı!'); toast(LV.snowTip || 'Kar yağıyor: hayvanlar %20 yavaş. Tiftik keçileri ayaza alışık!', 3500);
+  G.snow = true; banner(LV.snowBanner || '❄️ Ankara ayazı!'); tip(LV.snowTip || 'Kar yağıyor: hayvanlar %20 yavaş. Tiftik keçileri ayaza alışık!', 3500);
   scene.tweens.add({ targets: scene.snowRect, alpha: 0.16, duration: 3000 });
 }
 function startWave(i) {
@@ -75,7 +75,7 @@ function spawn(type, rt, wave, s) {
   G.enemies.push(e); G.waves[wave].spawned++; G.waves[wave].alive++;
   if (def.boss) setTimeout(() => { const d = G.dinos[Math.floor(Math.random() * G.dinos.length)], h = G.hero; if (h && !h.dead && Math.random() < 0.5) say(h.x, h.y, LINES.hero, { h: 66, force: true }); else if (d) say(d.x, d.y, LINES.boss, { force: true }); }, 1200);
   else if (LINES.enemy[type] && G.time > enemySayT && Math.random() < 0.06) { enemySayT = G.time + 14; setTimeout(() => !e.gone && say(e.x, e.y, LINES.enemy[type], { h: 46, gap: 4 }), 2500); }
-  if (!G.seen[type]) { G.seen[type] = true; seenEn(type); if (INTRO[type]) { const ct = (COUNTER[type] || []).filter((t) => LV.dinos.includes(t)); toast(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key], ct.length ? `<span class="tg">${tt('İyi gelir:')} ${dThumbs(ct)}</span>` : ''); } }
+  if (!G.seen[type]) { G.seen[type] = true; seenEn(type); if (INTRO[type]) { const ct = (COUNTER[type] || []).filter((t) => LV.dinos.includes(t)); tip(INTRO[type], 4600, def.raft ? null : ASSETS.thumbs[key], ct.length ? `<span class="tg">${tt('İyi gelir:')} ${dThumbs(ct)}</span>` : ''); } }
   return e;
 }
 function updateEnemy(e, dt) {
@@ -122,7 +122,7 @@ function updateEnemy(e, dt) {
   if (e.metro && !e.metroDone && G.metro && e.rt === G.metro.route && e.s >= G.metro.inS) {
     e.metroDone = true; e.tunnel = LV.metro.time; e.rig.container.setVisible(false); ring(e.x, e.y, 20, 0x2b5fd9);
     if (LV.metro.style === 'portal') sfx('warp');
-    if (!G.seen.metro) { G.seen.metro = true; toast(LV.metro.msg || 'Bazı hayvanlar metroya girdi! Tünel çıkışına (M) dikkat.', 3500); }
+    if (!G.seen.metro) { G.seen.metro = true; tip(LV.metro.msg || 'Bazı hayvanlar metroya girdi! Tünel çıkışına (M) dikkat.', 3500); }
     return;
   }
   if (e.type === 'horoz' || e.type === 'devhoroz') {

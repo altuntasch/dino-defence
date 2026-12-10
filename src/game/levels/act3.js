@@ -7,7 +7,7 @@
     },
     slots: [[90, 130], [200, 170], [210, 310], [285, 190], [370, 216], [400, 70], [520, 170], [530, 270], [100, 55], [460, 265]],
     nest: { x: 585, y: 230 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'theri', 'compy'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'theri'],
     traffic: [{ x: 240, y: 200, ix: 240, iy: 160, r: 90, kind: 'torch' }, { x: 420, y: 190, ix: 420, iy: 150, r: 90, kind: 'torch' }],
     startTip: 'Kurt Ormanı! 🐺 Kurtlar sürüyle hızlanır. Yeni: Allosaurus art arda ısırır ve kanatır. 🔥 Meşalelere dokun!',
     waves: [
@@ -24,7 +24,7 @@
     },
     slots: [[560, 120], [506, 258], [355, 80], [430, 290], [260, 140], [199, 270], [120, 180], [92, 300], [610, 114], [520, 200]],
     nest: { x: 50, y: 260 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ptera', 'pachy', 'brachio'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'pachy'],
     traffic: [{ x: 400, y: 190, ix: 400, iy: 150, r: 95, kind: 'bell' }, { x: 240, y: 210, ix: 240, iy: 175, r: 95, kind: 'bell' }],
     startTip: 'Çoban Yaylası! 🐕 Çoban köpekleri koyunlara zırh verir: önce köpeği avla. 🔔 Çanlara dokun, sürü dağılsın!',
     waves: [
@@ -59,7 +59,7 @@
     },
     slots: [[80, 82], [60, 160], [112, 190], [190, 222], [250, 298], [290, 200], [370, 180], [430, 180], [510, 210], [520, 290], [540, 62, 'water']],
     nest: { x: 585, y: 250 }, hintSlot: 2,
-    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino', 'brachio'],
+    dinos: ['raptor', 'trex', 'bary', 'stego', 'trike', 'mosa', 'spino'],
     storm: { t: [38, 82], dur: 9, kind: 'fog', mul: 0.75 },
     startTip: 'Timsah Bataklığı! 🐊 Timsahlar nehirde suyun altından gelir: yalnız Baryonyx, Spinosaurus ve Mosasaurus görür. Yeni: Baryonyx kıyıdan suya yetişir!',
     waves: [
@@ -75,7 +75,7 @@
       S1: { d: 'M300 372 C300 330 330 300 360 250', join: 'A', land: [345, 280] },
       S2: { d: 'M650 330 C600 300 520 290 480 250', join: 'A', land: [505, 284] },
     },
-    slots: [[90, 238], [200, 140], [280, 140], [320, 200], [400, 200], [420, 278], [540, 190], [250, 330, 'water'], [440, 330, 'water']],
+    slots: [[90, 238], [200, 140], [280, 140], [320, 200], [400, 200], [420, 278], [540, 190], [250, 330, 'water'], [440, 330, 'water'], [570, 330, 'water']],
     nest: { x: 590, y: 150 }, hintSlot: 1,
     dinos: ['raptor', 'bary', 'mosa', 'spino', 'trike', 'stego', 'dilo'],
     surf: { first: 36, every: 24, y: 250 },
@@ -97,7 +97,7 @@
     slots: [[560, 262], [462, 230], [420, 122], [378, 222], [300, 252], [220, 200], [300, 328], [140, 180], [100, 82], [300, 80], [540, 200],
       [620, 175, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }], [420, 312, 'roof', { rangeMul: 1.3, name: 'Yaşlı çam' }]],
     nest: { x: 40, y: 120 }, hintSlot: 0,
-    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro', 'compy'],
+    dinos: ['raptor', 'troo', 'allo', 'stego', 'trike', 'dilo', 'micro'],
     traffic: [{ x: 420, y: 220, ix: 420, iy: 220, r: 120, kind: 'firefly' }, { x: 260, y: 200, ix: 260, iy: 200, r: 120, kind: 'firefly' }],
     startTip: 'Ay Işığı Vadisi! 🌙 Yeni: Troodon karanlıkta daha uzağa ve sert vurur. ✨ Ateş böceklerine dokun, 🦇 yarasalara Microraptor koy!',
     waves: [
@@ -114,7 +114,7 @@
     },
     slots: [[100, 140], [140, 200], [220, 230], [270, 310], [320, 200], [400, 180], [470, 70], [540, 200], [460, 220], [300, 80], [560, 100, 'land', { rangeMul: 1.2, name: 'Dev kafatası' }]],
     nest: { x: 585, y: 260 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo', 'carno', 'pachy', 'brachio'],
+    dinos: ['raptor', 'trex', 'allo', 'stego', 'trike', 'ankylo'],
     traffic: [{ x: 270, y: 270, ix: 270, iy: 250, r: 62, kind: 'ribs' }, { x: 500, y: 190, ix: 500, iy: 170, r: 62, kind: 'ribs' }],
     startTip: 'Dev Kemikler Vadisi! 🦴 Dev kaburgalara dokun: devrilip yoldaki hayvanları ezer ve tutar. 🐂 Boğalar vurulunca öfkelenip hücum eder: Ankylo ve Trike koy!',
     waves: [
@@ -130,9 +130,9 @@
       B: 'M220 372 V230 H300',
       R: { d: 'M380 -10 V40 C380 100 380 150 380 200', join: 'A', land: [380, 214] },
     },
-    slots: [[100, 210], [180, 160], [220, 70], [260, 180], [180, 300], [340, 270], [420, 190], [500, 160], [510, 60], [340, 120, 'water'], [620, 200, 'roof', { rangeMul: 1.3, name: 'Dev ağaç' }]],
+    slots: [[100, 210], [180, 160], [220, 70], [260, 180], [180, 300], [340, 270], [420, 190], [500, 160], [510, 60], [340, 120, 'water'], [620, 200, 'roof', { rangeMul: 1.3, name: 'Dev ağaç' }], [380, 300, 'water']],
     nest: { x: 585, y: 110 }, hintSlot: 1,
-    dinos: ['raptor', 'trex', 'bary', 'spino', 'mosa', 'allo', 'trike', 'micro', 'para'],
+    dinos: ['raptor', 'trex', 'bary', 'mosa', 'allo', 'trike', 'micro'],
     traffic: [{ x: 380, y: 230, ix: 380, iy: 230, r: 30, kind: 'bridge' }],
     startTip: 'Kayıp Vadi! 🐻 Ayılar çok dayanıklı ve yakındaki dinoya pati atar. 🌊 Şelaleden sallar ve timsahlar iner: nehre Mosa ve Baryonyx! Asma köprüye dokun, yolu kapatsın.',
     waves: [
@@ -151,7 +151,7 @@
     slots: [[560, 120, 'land', { lava: true, name: 'Lav kenarı' }], [460, 170], [540, 220, 'land', { lava: true, name: 'Lav kenarı' }], [420, 290], [380, 180], [260, 70], [300, 200, 'land', { lava: true, name: 'Lav kenarı' }],
       [140, 180], [220, 220], [110, 310], [300, 320], [620, 180, 'roof', { rangeMul: 1.3, name: 'Bazalt sütunu' }]],
     nest: { x: 38, y: 270 }, hintSlot: 1,
-    dinos: ['raptor', 'giga', 'trex', 'stego', 'trike', 'ankylo', 'dilo', 'quetz'],
+    dinos: ['raptor', 'giga', 'stego', 'trike', 'ankylo', 'dilo', 'quetz'],
     geysers: [{ x: 420, y: 250, every: 8, first: 22, lava: true }, { x: 180, y: 200, every: 10, first: 30, lava: true }],
     startTip: 'Volkan Zirvesi! 🌋 Lav fışkırmaları yoldaki hayvanları yakar. Yeni: Giganotosaurus! En büyük ısırık, çevresine de hasar verir. Lav kenarındaki dinolar %20 hızlı!',
     waves: [
@@ -170,9 +170,9 @@
       F1: 'M640 10 C520 0 440 60 500 110 C560 160 470 200 400 190 C370 186 345 180 330 170',
     },
     slots: [[80, 130], [160, 180], [80, 230], [200, 230], [210, 140], [290, 240], [560, 130], [480, 180], [560, 230], [440, 230], [430, 140], [350, 240],
-      [120, 330, 'water'], [520, 330, 'water'], [320, 96, 'roof', { rangeMul: 1.3, name: 'Yuva Kayası' }]],
+      [205, 342, 'water'], [520, 330, 'water'], [300, 338, 'water'], [400, 336, 'water'], [320, 96, 'roof', { rangeMul: 1.3, name: 'Yuva Kayası' }]],
     nest: { x: 320, y: 180 }, hintSlot: 1,
-    dinos: ['raptor', 'giga', 'trex', 'bary', 'mosa', 'trike', 'micro', 'stego', 'brachio'],
+    dinos: ['raptor', 'giga', 'trex', 'mosa', 'trike', 'micro', 'stego'],
     startTip: 'BÜYÜK FİNAL! 🥚 Yuva adanın ortasında: hayvanlar iki yandan, denizden ve havadan gelir. 6 dalga, sonunda Kral Boğa! Meteoru ve kükremeyi sona sakla.',
     waves: [
       { start: 12, groups: [['tavuk', 'A', 8, 0.8, 0], ['kuzu', 'B', 8, 0.8, 1], ['kopekbaligi', 'S1', 2, 2, 4]] },

@@ -146,7 +146,7 @@ const LEVELS = [
     slots: [[198, 282], [160, 215], [180, 148], [480, 280], [480, 215], [460, 148], [320, 150, 'big', { rangeMul: 1.1, name: 'Yayla' }], [40, 250], [600, 250],
       [42, 122, 'roof', { rangeMul: 1.3, name: 'Kayalık' }], [600, 122, 'roof', { rangeMul: 1.3, name: 'Kayalık' }], [251, 75], [389, 75]],
     nest: { x: 320, y: 80 }, hintSlot: 0, roofName: 'Kayalığa',
-    dinos: ['raptor', 'trex', 'compy', 'stego', 'pachy', 'trike', 'brachio'], keep: [0, 1, 2, 3, 4, 5, 6, 11, 12], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'trike', 'brachio', 'compy', 'pachy'], keep: [0, 1, 2, 3, 4, 5, 6, 11, 12], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 36, y: 192, ix: 36, iy: 192, kind: 'avalanche', zone: [150, 215, 80] }, { x: 604, y: 192, ix: 604, iy: 192, kind: 'avalanche', zone: [490, 215, 80] }],
     metro: { route: 'A', inPt: [150, 310], outPt: [250, 145], sign1: [150, 258], sign2: [262, 102], time: 3, style: 'cable', line: [[162, 290], [252, 138]],
       msg: 'Bazı hayvanlar teleferiğe bindi! Üst istasyona dikkat.', pop: 'Teleferik!' },
@@ -169,7 +169,7 @@ const LEVELS = [
     slots: [[100, 130], [200, 180], [290, 96], [280, 190], [369, 235], [369, 155], [110, 275], [285, 300, 'big', { rangeMul: 1.15, name: 'Turnuva alanı' }],
       [450, 112, 'roof', { rangeMul: 1.3, name: 'Şato kulesi' }], [450, 290, 'roof', { rangeMul: 1.3, name: 'Şato kulesi' }], [436, 160, 'water'], [540, 84, 'water']],
     nest: { x: 520, y: 198 }, hintSlot: 1, roofName: 'Kuleye',
-    dinos: ['raptor', 'stego', 'trex', 'trike', 'ptera', 'mosa', 'brachio', 'compy'], keep: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'trex', 'trike', 'ptera', 'mosa', 'brachio'], keep: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 436, y: 195, ix: 436, iy: 195, r: 30, kind: 'bridge' }, { x: 486, y: 252, ix: 486, iy: 252, kind: 'catapult', range: 330 }],
     startTip: 'Krallık Şatosu! 🌉 Asma köprüye dokun: köprü kalkar, hayvanlar 5 sn bekler. 🪨 Mancınığa dokun: en kalabalık sürüye kaya atar! Kulelere Pteranodon, hendeğe Mosasaurus.',
     waves: [

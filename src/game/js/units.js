@@ -87,7 +87,7 @@ function initHero() {
   h.aura = scene.add.graphics().setDepth(5); h.g = scene.add.graphics().setDepth(9060); h.at = 0;
   h.hurt = (amt) => { if (h.dead) return; h.hp -= amt; h.idleT = 0; if (h.hp <= 0) heroDown(); };
   const n = +store.get('dd-hero-tip') || 0; store.set('dd-hero-tip', n + 1);
-  if (n < 3) setTimeout(() => G && G.hero === h && toast('🦕 Kahramanın Yuva Bekçisi! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
+  if (n < 3) setTimeout(() => G && G.hero === h && tip('🦕 Kahramanın Yuva Bekçisi! Ona (ya da sol alttaki düğmesine) dokun, sonra gideceği yere dokun.', 5000, ASSETS.thumbs.dino_maia), 5200);
 }
 // Yuva Bekçisi'nin saldırıları: sırayla değişir (ısırık, pençe, kuyruk, yere vurma, kafa atma)
 const HMOVES = ['attack', 'claw', 'tail', 'stomp', 'butt'];

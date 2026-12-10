@@ -147,7 +147,7 @@ function startLevel(id) {
   G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
     $('b-meteor').classList.toggle('ban', !!hr.noMeteor); $('b-roar').classList.toggle('ban', !!hr.noRoar); $('b-hero').style.display = hr.noHero ? 'none' : ''; }
-  setTimeout(() => { updateUI(); showHint(); toast(MODE === 'hero' && HRULE[LV.id] ? '🛡️ ' + ruleText(HRULE[LV.id]) : LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
+  setTimeout(() => { updateUI(); showHint(); if (MODE === 'hero' && HRULE[LV.id]) toast('🛡️ ' + ruleText(HRULE[LV.id]), 4200); else tip(LV.startTip, 4200); if (!newDinoCard() && LV.id === 1 && typeof tutStart === 'function') tutStart(); }, 50);
 }
 
 let lastUI = '';
@@ -305,3 +305,9 @@ $('end-poll').addEventListener('click', (ev) => { const b = ev.target.closest('[
     wave: c.wave, time: c.time, eggs: c.eggs, amber: c.amber, dinos: c.dinos, lang: LANG, screen: `${innerWidth}x${innerHeight}`, ua: navigator.userAgent.slice(0, 160), build: BUILD };
   fetch(FB_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) }).catch(() => {}); });
 function placeToast() { const t = $('toast'); t.style.left = ''; t.style.maxWidth = ''; t.style.bottom = ''; } // ipucu kutusu: üstte ortada (CSS)
+// ---- ipuçları (hayvan tanıtımları, bölüm başı ve hava ipuçları): sağ üstteki 💡 ile kapatılabilir; önemli uyarılar her zaman çıkar
+const tipsOn = () => store.get('dd-tips') !== '0';
+function tip(msg, ms, img, extra) { if (tipsOn()) toast(msg, ms, img, extra); }
+function tipsBtn() { const b = $('b-tips'); b.classList.toggle('off', !tipsOn()); b.title = tt(tipsOn() ? 'İpuçları açık' : 'İpuçları kapalı'); }
+$('b-tips').onclick = () => { store.set('dd-tips', tipsOn() ? '0' : '1'); tipsBtn(); hideToast(); toast(tt(tipsOn() ? '💡 İpuçları açık' : '💡 İpuçları kapalı: hayvan tanıtımları ve ipuçları gösterilmeyecek'), 2200); sfx('coin'); };
+tipsBtn();

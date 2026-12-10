@@ -194,6 +194,17 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     Math.abs(r[0] - r[1]) <= 3 ? ok(`döndürme (${delay} ms): oyun alanı çerçeveyi dolduruyor`) : bad(`döndürme (${delay} ms)`, `tuval ${r[0]} / çerçeve ${r[1]}`);
     await ctx.close(); }
 
+  // 14c. ipuçları düğmesi: kapatınca hayvan tanıtımı ve bölüm ipucu çıkmaz, önemli uyarılar çıkar
+  { const { p, ctx } = await page(b, { device: 'iPhone 13 landscape' }, { 'dd:l1': '3' });
+    await p.evaluate(() => __dd.startLevel(2)); await p.waitForTimeout(500); await p.click('#b-tips'); await p.waitForTimeout(300);
+    const off = await p.evaluate(() => localStorage.getItem('dd-tips') === '0' && document.getElementById('b-tips').classList.contains('off'));
+    await p.evaluate(() => { localStorage.setItem('dd-seen-en', ''); __dd.startLevel(3); }); await p.waitForTimeout(4600);
+    await p.evaluate(() => { const D = __dd; document.getElementById('next').click(); for (let i = 0; i < 60 * 6; i++) D.step(1 / 60); }); await p.waitForTimeout(200);
+    const shown = await p.evaluate(() => document.getElementById('toast').classList.contains('show'));
+    const r = await p.evaluate(() => { const a = document.getElementById('top').getBoundingClientRect(); return a.right <= innerWidth + 1; });
+    off && !shown && r ? ok('ipuçları düğmesi: kapalıyken tanıtım ve ipucu çıkmıyor, üst çubuk sığıyor') : bad('ipuçları düğmesi', JSON.stringify({ off, shown, r }));
+    await ctx.close(); }
+
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
   { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
     const bads = [];

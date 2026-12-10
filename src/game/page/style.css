@@ -200,6 +200,7 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
+#b-tips.off{opacity:.5;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:3px;background:#2a1a12;transform:rotate(-40deg)}#b-tips{position:relative}
 /* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
 .portrait #wprev{bottom:calc(var(--k)*130px)}
