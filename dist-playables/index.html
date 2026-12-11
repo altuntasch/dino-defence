@@ -4222,14 +4222,15 @@ function render(rdt) {
     if (e.def.submerge) e.rig.container.setAlpha(inWater(e) ? 0.4 : 1);
     const tint = e.flash > 0 ? -1 : e.def.tint || (e.poison > 0 ? 0xa8f090 : e.bleed > 0 ? 0xffa0a0 : e.shred > 0 ? 0xc8c8ff : 0);
     if (tint !== e.lastTint) { e.lastTint = tint; e.rig.images.forEach((im) => { if (!im) return; if (tint === -1) im.setTintFill(0xffffff); else if (tint) im.setTint(tint); else im.clearTint(); }); }
+    if (e.headH === undefined) { const b = c.getBounds(); e.headH = Math.max(28, Math.min(e.def.boss ? 200 : 120, c.y - b.top)); } /* kafa yüksekliği: can barı ve durum işaretleri hayvanın hemen üstünde dursun, küçük hayvanlarda havada asılı kalmasın */
     if (e.hp < e.max || e.shield > 0) {
-      const w = (e.def.boss ? 70 : 34) * U, x = e.x * U - w / 2, y = (e.y - (e.def.boss ? 92 : 56) - (e.def.fly ? 30 : 0)) * U - hop * U;
+      const w = (e.def.boss ? 56 : e.headH < 60 ? 22 : 28) * U, x = e.x * U - w / 2, y = c.y - e.headH - 22;
       bg.fillStyle(0x2a1a12).fillRoundedRect(x - 3, y - 3, w + 6, 16, 6);
       bg.fillStyle(e.dr > 0 ? 0xe0a050 : 0x6ad04a).fillRoundedRect(x, y, w * Math.max(0, e.hp / e.max), 10, 4);
       if (e.shield > 0) bg.fillStyle(0xffffff).fillRoundedRect(x, y - 8, w * (e.shield / e.woolMax), 6, 3);
       if (e.shred > 0) bg.fillStyle(0x8fb8ff).fillRoundedRect(x + w + 6, y - 2, 12, 12, 3);
     }
-    if (e.stun > 0 || e.wait) { bg.fillStyle(e.wait ? (e.admire ? 0xff8aa8 : 0xff4a3a) : 0xffd34a); for (let k = 0; k < 3; k++) { const a = scene.time.now / 200 + k * 2.1; bg.fillCircle(e.x * U + Math.cos(a) * 22, (e.y - 52) * U + Math.sin(a) * 6, 5); } }
+    if (e.stun > 0 || e.wait) { bg.fillStyle(e.wait ? (e.admire ? 0xff8aa8 : 0xff4a3a) : 0xffd34a); for (let k = 0; k < 3; k++) { const a = scene.time.now / 200 + k * 2.1; bg.fillCircle(e.x * U + Math.cos(a) * 22, c.y - e.headH * 0.8 + Math.sin(a) * 6, 5); } }
   }
   for (const d of G.dinos) d.rig.container.setDepth(FLYD(d.type) ? 8700 : (d.y + 8) * U);
   if (scene.stormG) { const g = scene.stormG; g.clear(); if (G.stormT > 0) { // kum fırtınası
@@ -4291,7 +4292,7 @@ function drawProps() {
     for (let k = 0; k < 4; k++) { const rr = 46 - k * 10, a = tt * (k % 2 ? -1 : 1) + k; g.lineStyle(6, [0xb07aff, 0x5fd0ff, 0xe08aff, 0xffffff][k], 0.9).beginPath(); g.arc(px * U, py * U, rr, a, a + 4.2); g.strokePath(); }
   }
   for (const e of G.enemies) if (e.wait && !e.gone && !e.def.fly && targetable(e)) { // durdurulan hayvanın üstünde küçük "dur" tabelası
-    const sx = e.x * U, sy = (e.y - 52) * U; g.fillStyle(0xe03a2a).lineStyle(3, 0x2a1a12).fillCircle(sx, sy, 10).strokeCircle(sx, sy, 10); g.fillStyle(0xffffff).fillRect(sx - 6, sy - 2, 12, 4); }
+    const sx = e.x * U + (e.hp < e.max ? 34 : 0), sy = e.y * U - (e.headH || 100) - 16; g.fillStyle(0xe03a2a).lineStyle(3, 0x2a1a12).fillCircle(sx, sy, 10).strokeCircle(sx, sy, 10); g.fillStyle(0xffffff).fillRect(sx - 6, sy - 2, 12, 4); }
   for (const t of G.traffic) {
     const x = t.ix * U, y = t.iy * U, cdMax = TK[t.kind || 'light'][2];
     propOverlay(g, t, x, y);
@@ -4690,7 +4691,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-11 06:47";
+const BUILD = "2026-12-11 06:53";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
