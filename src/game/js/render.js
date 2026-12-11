@@ -210,7 +210,7 @@ function propOverlay(g, t, x, y) {
     if (t.red > 0) { const k = t.red / Math.max(0.1, TK[t.kind || 'light'][1]); // etkin: dolu alan + kalan süre yayı
       g.fillStyle(col, 0.12 + 0.05 * Math.sin(now / 120)).fillCircle(ax, ay, ar); g.lineStyle(5, col, 0.85).strokeCircle(ax, ay, ar);
       g.lineStyle(7, 0xfffaf0, 0.9).beginPath(); g.arc(ax, ay, ar + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.strokePath(); }
-    else if (ready) { g.fillStyle(col, 0.06).fillCircle(ax, ay, ar); g.lineStyle(4, col, 0.7 + 0.25 * Math.sin(now / 300)); for (let i = 0; i < 24; i += 2) { g.beginPath(); g.arc(ax, ay, ar, i * Math.PI / 12 + now / 4000, (i + 1) * Math.PI / 12 + now / 4000); g.strokePath(); } } }
+    else if (ready && A[2] <= 60) { g.lineStyle(3, col, 0.45 + 0.15 * Math.sin(now / 300)); /* büyük alanlar hazırken çizilmez; dokununca görünür */ for (let i = 0; i < 24; i += 2) { g.beginPath(); g.arc(ax, ay, ar, i * Math.PI / 12 + now / 4000, (i + 1) * Math.PI / 12 + now / 4000); g.strokePath(); } } }
   if (!t.badge) { t.badge = scene.add.text(0, 0, TICON[cat], { fontSize: '30px' }).setOrigin(0.5).setDepth(9500); t.badgeG = scene.add.graphics().setDepth(9499); }
   const bx = x + 34, by = y - 46 + Math.sin(now / 260) * 4; t.badge.setVisible(ready).setPosition(bx, by); t.badgeG.clear();
   if (ready) t.badgeG.fillStyle(0xfffaf0).lineStyle(4, 0x2a1a12).fillCircle(bx, by, 23).strokeCircle(bx, by, 23).lineStyle(4, col, 0.95).strokeCircle(bx, by, 28 + 3 * Math.sin(now / 200));

@@ -88,9 +88,9 @@ function updateGuides(dt) {
   for (const k of Object.keys(S.guideMk)) if (!active[k]) S.guideMk[k].setVisible(false);
   for (const [k, a] of Object.entries(active)) {
     const r = ROUTES[k]; if (!r) continue;
-    const s0 = r.lead || 0, s1 = a.full ? r.len : Math.min(r.len, s0 + 150), col = a.air ? 0xffffff : a.water ? 0x7fd0f5 : 0xffd34a, step = 26, ph = (G.guideT * 45) % step;
+    const s0 = r.lead || 0, s1 = a.full ? r.len : Math.min(r.len, s0 + 150), col = a.air ? 0xffffff : a.water ? 0x7fd0f5 : 0xffd34a, step = 38, ph = (G.guideT * 45) % step;
     for (let s = s0 + ph; s < s1; s += step) { // akan V okları
-      const p = posAt(r, s), q = posAt(r, s + 3), ang = Math.atan2(q.y - p.y, q.x - p.x), fade = a.full ? 0.55 : 0.85 * (1 - (s - s0) / 150);
+      const p = posAt(r, s), q = posAt(r, s + 3), ang = Math.atan2(q.y - p.y, q.x - p.x), fade = a.full ? 0.42 : 0.8 * (1 - (s - s0) / 150);
       const c = Math.cos(ang), sn = Math.sin(ang), x = p.x * U, y = p.y * U, L = 12;
       g.lineStyle(9, 0x2a1a12, fade * 0.55).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
       g.lineStyle(5, col, fade).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
