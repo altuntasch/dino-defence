@@ -194,18 +194,24 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 .portrait #top{flex-wrap:wrap;row-gap:calc(var(--k)*10px);justify-content:flex-end}
 .portrait #stats{flex:1 1 100%;justify-content:space-around}
 .portrait #top .sp{display:none}
-.portrait #abil{bottom:calc(var(--k)*24px)}
-.portrait #next{bottom:calc(var(--k)*24px)}
+.portrait #abil,.portrait #next{bottom:calc(100% - var(--ctlB))}
+#pbg{display:none}
+.portrait #pbg{display:block;position:absolute;inset:-40px;background:#1c2a18 center/cover no-repeat;filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.15);pointer-events:none}
+#rotpill{display:none}
+.portrait.roomy:not(.menu) #rotpill{display:block;position:absolute;left:50%;transform:translateX(-50%);top:calc((var(--ctlB) + 100%) / 2 + calc(var(--k)*10px));pointer-events:auto;cursor:pointer;white-space:nowrap;font-weight:800;font-size:max(12px,calc(var(--k)*20px));color:var(--cream);background:#0006;border:2px solid #fff3;border-radius:999px;padding:.45em 1em}
+#rotpill .rot{display:inline-block;animation:rot 2.4s ease-in-out infinite}
+body.norot #rotpill,#ui:has(#sheet.open) #rotpill{display:none!important}
+.portrait.sheetlow #sheet{top:calc(var(--ctlB) + calc(var(--k)*64px))}
 /* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
-#b-tips.off{opacity:.5;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:3px;background:#2a1a12;transform:rotate(-40deg)}#b-tips{position:relative}
+#b-tips.off{opacity:1;filter:none}#b-tips.off .ic{opacity:.65;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:22%;right:22%;top:50%;height:max(3px,calc(var(--k)*5px));margin-top:calc(var(--k)*-2px);border-radius:3px;background:#d93b2b;box-shadow:0 0 0 max(1px,calc(var(--k)*2px)) #fff6e0;transform:rotate(-45deg)}#b-tips{position:relative}
 /* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
-.portrait #wprev{bottom:calc(var(--k)*130px)}
-.portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
-.portrait #toast{max-width:92%;top:calc(var(--k)*200px)}
+.portrait #wprev{bottom:auto;top:calc(var(--ctlB) + calc(var(--k)*14px))}
+.portrait #sheet{bottom:auto;top:calc(var(--mapB) + 8px);max-width:96%;flex-wrap:wrap;justify-content:center}
+.portrait #toast{max-width:92%;top:calc(var(--hudB) + calc(var(--k)*10px))}
 .portrait .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .portrait .panel{max-width:94vw}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}

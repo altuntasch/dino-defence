@@ -143,6 +143,7 @@ function startLevel(id) {
   document.body.classList.toggle('nest-br', LV.nest.x > 470 && LV.nest.y > 280); document.body.classList.toggle('nest-top', LV.nest.y < 120);
   ['ov-title', 'ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open')); document.body.classList.remove('menu');
   if (G) closeSheet();
+  $('pbg').style.backgroundImage = ASSETS.bgs[LV.bg] ? `url(${ASSETS.bgs[LV.bg]})` : '';
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
   G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
@@ -311,3 +312,5 @@ function tip(msg, ms, img, extra) { if (tipsOn()) toast(msg, ms, img, extra); }
 function tipsBtn() { const b = $('b-tips'); b.classList.toggle('off', !tipsOn()); b.title = tt(tipsOn() ? 'İpuçları açık' : 'İpuçları kapalı'); }
 $('b-tips').onclick = () => { store.set('dd-tips', tipsOn() ? '0' : '1'); tipsBtn(); hideToast(); toast(tt(tipsOn() ? '💡 İpuçları açık' : '💡 İpuçları kapalı: hayvan tanıtımları ve ipuçları gösterilmeyecek'), 2200); sfx('coin'); };
 tipsBtn();
+$('rotpill').onclick = () => { store.set('dd-norot', '1'); document.body.classList.add('norot'); sfx('coin'); }; /* dik ekranda 'yan çevir' notu: bir kez kapatınca bir daha çıkmaz */
+if (store.get('dd-norot') === '1') document.body.classList.add('norot');

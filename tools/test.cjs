@@ -205,6 +205,14 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     off && !shown && r ? ok('ipuçları düğmesi: kapalıyken tanıtım ve ipucu çıkmıyor, üst çubuk sığıyor') : bad('ipuçları düğmesi', JSON.stringify({ off, shown, r }));
     await ctx.close(); }
 
+  // 14d. dik ekran: düğmeler haritanın hemen altında, dino kartı ekrana sığıyor, boşlukta bulanık manzara var
+  for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 548 }]) { const { p, ctx } = await page(b, { viewport: vp, isMobile: true, hasTouch: true }, { 'dd:l1': '3' });
+    await p.evaluate(() => __dd.startLevel(2)); await p.waitForTimeout(600); await p.evaluate(() => __dd.sheet(0)); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const q = (i) => document.getElementById(i).getBoundingClientRect(), g = q('game'), a = q('abil'), s = q('sheet'), t = q('top');
+      return { gap: Math.round(a.top - g.bottom), sheetIn: s.bottom <= innerHeight && s.top >= g.top, hud: t.bottom <= g.top, bg: !!document.getElementById('pbg').style.backgroundImage }; });
+    r.gap >= 0 && r.gap < 40 && r.sheetIn && r.hud && r.bg ? ok(`dik ekran ${vp.width}x${vp.height}: düğmeler haritaya yakın, kart sığıyor`) : bad('dik ekran yerleşimi ' + vp.height, JSON.stringify(r));
+    await ctx.close(); }
+
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
   { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
     const bads = [];

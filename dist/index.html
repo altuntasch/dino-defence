@@ -240,18 +240,24 @@ html:lang(en) .camp .perk.own::after{content:"✓ Max"}
 .portrait #top{flex-wrap:wrap;row-gap:calc(var(--k)*10px);justify-content:flex-end}
 .portrait #stats{flex:1 1 100%;justify-content:space-around}
 .portrait #top .sp{display:none}
-.portrait #abil{bottom:calc(var(--k)*24px)}
-.portrait #next{bottom:calc(var(--k)*24px)}
+.portrait #abil,.portrait #next{bottom:calc(100% - var(--ctlB))}
+#pbg{display:none}
+.portrait #pbg{display:block;position:absolute;inset:-40px;background:#1c2a18 center/cover no-repeat;filter:blur(16px) brightness(.5) saturate(1.15);transform:scale(1.15);pointer-events:none}
+#rotpill{display:none}
+.portrait.roomy:not(.menu) #rotpill{display:block;position:absolute;left:50%;transform:translateX(-50%);top:calc((var(--ctlB) + 100%) / 2 + calc(var(--k)*10px));pointer-events:auto;cursor:pointer;white-space:nowrap;font-weight:800;font-size:max(12px,calc(var(--k)*20px));color:var(--cream);background:#0006;border:2px solid #fff3;border-radius:999px;padding:.45em 1em}
+#rotpill .rot{display:inline-block;animation:rot 2.4s ease-in-out infinite}
+body.norot #rotpill,#ui:has(#sheet.open) #rotpill{display:none!important}
+.portrait.sheetlow #sheet{top:calc(var(--ctlB) + calc(var(--k)*64px))}
 /* yuva köşede kalınca arayüz onu örtmesin (yalnız yatay ekran) */
 body.nest-br:not(.portrait) #next{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-br:not(.portrait) #wprev{right:auto;left:50%;transform:translateX(-50%)}
 body.nest-top:not(.portrait) #toast{top:auto;bottom:calc(var(--k)*190px)}
-#b-tips.off{opacity:.5;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:3px;background:#2a1a12;transform:rotate(-40deg)}#b-tips{position:relative}
+#b-tips.off{opacity:1;filter:none}#b-tips.off .ic{opacity:.65;filter:grayscale(1)}#b-tips.off::after{content:'';position:absolute;left:22%;right:22%;top:50%;height:max(3px,calc(var(--k)*5px));margin-top:calc(var(--k)*-2px);border-radius:3px;background:#d93b2b;box-shadow:0 0 0 max(1px,calc(var(--k)*2px)) #fff6e0;transform:rotate(-45deg)}#b-tips{position:relative}
 /* sağ üst düğmeler küçük */
 body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:calc(var(--k)*8px) calc(var(--k)*13px)}
-.portrait #wprev{bottom:calc(var(--k)*130px)}
-.portrait #sheet{bottom:calc(var(--k)*150px);max-width:96%;flex-wrap:wrap;justify-content:center}
-.portrait #toast{max-width:92%;top:calc(var(--k)*200px)}
+.portrait #wprev{bottom:auto;top:calc(var(--ctlB) + calc(var(--k)*14px))}
+.portrait #sheet{bottom:auto;top:calc(var(--mapB) + 8px);max-width:96%;flex-wrap:wrap;justify-content:center}
+.portrait #toast{max-width:92%;top:calc(var(--hudB) + calc(var(--k)*10px))}
 .portrait .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .portrait .panel{max-width:94vw}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}
@@ -263,6 +269,7 @@ body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:c
 <script>(function(){var en=/[?&]lang=en/.test(location.search)||(function(){try{var l=localStorage.getItem('dd-lang');return l?l==='en':!/^tr/i.test(navigator.language||'tr')}catch(e){return false}})();if(en)document.getElementById('boottx').textContent='Loading…';
 var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(function(){p+=(92-p)*0.06;f.style.width=p+'%'},60);})();</script>
 <div id="stage">
+  <div id="pbg"></div>
   <div id="game"></div>
   <div id="vig"></div>
   <div id="ui">
@@ -277,9 +284,10 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
       <button class="btn" id="b-speed" aria-label="Oyun hızı">1×</button>
       <button class="btn" id="b-fs" aria-label="Tam ekran">⛶</button>
       <button class="btn" id="b-mute" aria-label="Sesi aç/kapat">🔊</button>
-      <button class="btn" id="b-tips" aria-label="İpuçlarını aç/kapat">💡</button>
+      <button class="btn" id="b-tips" aria-label="İpuçlarını aç/kapat"><span class="ic">💡</span></button>
       <button class="btn" id="b-pause" aria-label="Duraklat">❚❚</button>
     </div>
+    <div id="rotpill" role="button" aria-label="Telefonu yan çevir"><span class="rot">📱</span> Yan çevir, harita büyüsün ✕</div>
     <div id="abil">
       <button class="btn" id="b-meteor" aria-label="Meteor Yağmuru"><i>☄️</i>Meteor</button>
       <button class="btn" id="b-roar" aria-label="Yuva Bekçisi Kükremesi"><i>📣</i>Kükreme</button>
@@ -752,7 +760,7 @@ const EN_DICT = {
   "TİRAN!": "TYRANT!", "STRIKE!": "STRIKE!",
   "YAKALADI!": "GOTCHA!", "KAMÇI!": "WHIP!",
   // ---- ilerleme
-  "⭐ Dino Kampı": "⭐ Dino Camp", "Dino Kampı": "Dino Camp", "Sıfırla": "Reset", "Tamam": "OK", "Yeni dino!": "New dino!", "Hadi başlayalım ▶": "Let's go ▶",
+  "⭐ Dino Kampı": "⭐ Dino Camp", "Dino Kampı": "Dino Camp", "Sıfırla": "Reset", "Tamam": "OK", "Yeni dino!": "New dino!", " Yan çevir, harita büyüsün ✕": " Turn sideways for a bigger map ✕", "Yan çevir, harita büyüsün ✕": "Turn sideways for a bigger map ✕", "Telefonu yan çevir": "Turn your phone sideways", "Hadi başlayalım ▶": "Let's go ▶",
   "Kehribar Kesesi": "Amber Pouch", "Her bölüme +40 kehribarla başla.": "Start every level with +40 amber.",
   "Büyük Meteor": "Big Meteor", "Meteor %30 daha güçlü, 5 sn daha erken hazır.": "Meteor is 30% stronger and ready 5 s sooner.",
   "Güçlü Ses Telleri": "Mighty Lungs", "Kükreme 10 sn daha erken hazır.": "Roar is ready 10 s sooner.",
@@ -4683,7 +4691,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = true;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-11 00:27";
+const BUILD = "2026-12-11 06:47";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -4823,6 +4831,7 @@ function startLevel(id) {
   document.body.classList.toggle('nest-br', LV.nest.x > 470 && LV.nest.y > 280); document.body.classList.toggle('nest-top', LV.nest.y < 120);
   ['ov-title', 'ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open')); document.body.classList.remove('menu');
   if (G) closeSheet();
+  $('pbg').style.backgroundImage = ASSETS.bgs[LV.bg] ? `url(${ASSETS.bgs[LV.bg]})` : '';
   G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
   G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
@@ -4991,6 +5000,8 @@ function tip(msg, ms, img, extra) { if (tipsOn()) toast(msg, ms, img, extra); }
 function tipsBtn() { const b = $('b-tips'); b.classList.toggle('off', !tipsOn()); b.title = tt(tipsOn() ? 'İpuçları açık' : 'İpuçları kapalı'); }
 $('b-tips').onclick = () => { store.set('dd-tips', tipsOn() ? '0' : '1'); tipsBtn(); hideToast(); toast(tt(tipsOn() ? '💡 İpuçları açık' : '💡 İpuçları kapalı: hayvan tanıtımları ve ipuçları gösterilmeyecek'), 2200); sfx('coin'); };
 tipsBtn();
+$('rotpill').onclick = () => { store.set('dd-norot', '1'); document.body.classList.add('norot'); sfx('coin'); }; /* dik ekranda 'yan çevir' notu: bir kez kapatınca bir daha çıkmaz */
+if (store.get('dd-norot') === '1') document.body.classList.add('norot');
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat
 let lastVP = '';
@@ -5011,8 +5022,14 @@ function fit() {
   SW = portrait ? W : Math.round(Math.max(W, Math.min(WMAX, H * pw / ph)) / 2) * 2; // uzun ekranda sahne yanlara genişler
   let k = Math.min(pw / SW, ph / H); const st = $('stage'), gm = $('game');
   if (portrait) {
-    const mk = pw / SW, mh = H * mk, my = Math.round(Math.max(pw * 0.2, (ph - mh) / 2 - pw * 0.04));
-    MAPK = mk; MAPY = my; k = Math.min(pw / 860, ph / 1100);
+    const mk = pw / SW, mh = H * mk; k = Math.min(pw / 860, ph / 1100);
+    /* dik ekran: üstte durum çubuğu, altında ipucu alanı, sonra harita; yetenek düğmeleri haritanın hemen altında, kalan boşlukta bulanık manzara */
+    const rs = document.documentElement.style; rs.setProperty('--k', k);
+    const g = Math.round(pw * 0.03), hudB = Math.round(k * 16) + ($('top').offsetHeight || Math.round(k * 150)), ctlH = $('abil').offsetHeight || Math.round(k * 70), wpH = Math.round(k * 44);
+    const zone = Math.max(g, Math.min(Math.round(ph * 0.15), (ph - hudB - mh - ctlH - wpH - g * 3) * 0.45)), my = Math.round(hudB + zone), ctlB = Math.round(my + mh + g + ctlH);
+    rs.setProperty('--hudB', hudB + 'px'); rs.setProperty('--mapB', Math.round(my + mh) + 'px'); rs.setProperty('--ctlB', ctlB + 'px');
+    document.body.classList.toggle('roomy', ph - ctlB - wpH > Math.max(70, ph * 0.12)); document.body.classList.toggle('sheetlow', ph - ctlB - wpH > k * 330);
+    MAPK = mk; MAPY = my;
     st.style.width = pw + 'px'; st.style.height = ph + 'px'; gm.style.top = my + 'px'; gm.style.height = mh + 'px'; gm.style.bottom = 'auto';
   } else {
     MAPK = k; MAPY = 0; st.style.width = SW * k + 'px'; st.style.height = H * k + 'px'; gm.style.top = gm.style.height = gm.style.bottom = '';

@@ -6,6 +6,7 @@
 <script>(function(){var en=/[?&]lang=en/.test(location.search)||(function(){try{var l=localStorage.getItem('dd-lang');return l?l==='en':!/^tr/i.test(navigator.language||'tr')}catch(e){return false}})();if(en)document.getElementById('boottx').textContent='Loading…';
 var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(function(){p+=(92-p)*0.06;f.style.width=p+'%'},60);})();</script>
 <div id="stage">
+  <div id="pbg"></div>
   <div id="game"></div>
   <div id="vig"></div>
   <div id="ui">
@@ -20,9 +21,10 @@ var f=document.getElementById('bootfill'),p=0;window.__bootT=setInterval(functio
       <button class="btn" id="b-speed" aria-label="Oyun hızı">1×</button>
       <button class="btn" id="b-fs" aria-label="Tam ekran">⛶</button>
       <button class="btn" id="b-mute" aria-label="Sesi aç/kapat">🔊</button>
-      <button class="btn" id="b-tips" aria-label="İpuçlarını aç/kapat">💡</button>
+      <button class="btn" id="b-tips" aria-label="İpuçlarını aç/kapat"><span class="ic">💡</span></button>
       <button class="btn" id="b-pause" aria-label="Duraklat">❚❚</button>
     </div>
+    <div id="rotpill" role="button" aria-label="Telefonu yan çevir"><span class="rot">📱</span> Yan çevir, harita büyüsün ✕</div>
     <div id="abil">
       <button class="btn" id="b-meteor" aria-label="Meteor Yağmuru"><i>☄️</i>Meteor</button>
       <button class="btn" id="b-roar" aria-label="Yuva Bekçisi Kükremesi"><i>📣</i>Kükreme</button>

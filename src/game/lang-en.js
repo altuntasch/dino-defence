@@ -42,7 +42,7 @@ const EN_DICT = {
   "TİRAN!": "TYRANT!", "STRIKE!": "STRIKE!",
   "YAKALADI!": "GOTCHA!", "KAMÇI!": "WHIP!",
   // ---- ilerleme
-  "⭐ Dino Kampı": "⭐ Dino Camp", "Dino Kampı": "Dino Camp", "Sıfırla": "Reset", "Tamam": "OK", "Yeni dino!": "New dino!", "Hadi başlayalım ▶": "Let's go ▶",
+  "⭐ Dino Kampı": "⭐ Dino Camp", "Dino Kampı": "Dino Camp", "Sıfırla": "Reset", "Tamam": "OK", "Yeni dino!": "New dino!", " Yan çevir, harita büyüsün ✕": " Turn sideways for a bigger map ✕", "Yan çevir, harita büyüsün ✕": "Turn sideways for a bigger map ✕", "Telefonu yan çevir": "Turn your phone sideways", "Hadi başlayalım ▶": "Let's go ▶",
   "Kehribar Kesesi": "Amber Pouch", "Her bölüme +40 kehribarla başla.": "Start every level with +40 amber.",
   "Büyük Meteor": "Big Meteor", "Meteor %30 daha güçlü, 5 sn daha erken hazır.": "Meteor is 30% stronger and ready 5 s sooner.",
   "Güçlü Ses Telleri": "Mighty Lungs", "Kükreme 10 sn daha erken hazır.": "Roar is ready 10 s sooner.",

@@ -18,8 +18,14 @@ function fit() {
   SW = portrait ? W : Math.round(Math.max(W, Math.min(WMAX, H * pw / ph)) / 2) * 2; // uzun ekranda sahne yanlara genişler
   let k = Math.min(pw / SW, ph / H); const st = $('stage'), gm = $('game');
   if (portrait) {
-    const mk = pw / SW, mh = H * mk, my = Math.round(Math.max(pw * 0.2, (ph - mh) / 2 - pw * 0.04));
-    MAPK = mk; MAPY = my; k = Math.min(pw / 860, ph / 1100);
+    const mk = pw / SW, mh = H * mk; k = Math.min(pw / 860, ph / 1100);
+    /* dik ekran: üstte durum çubuğu, altında ipucu alanı, sonra harita; yetenek düğmeleri haritanın hemen altında, kalan boşlukta bulanık manzara */
+    const rs = document.documentElement.style; rs.setProperty('--k', k);
+    const g = Math.round(pw * 0.03), hudB = Math.round(k * 16) + ($('top').offsetHeight || Math.round(k * 150)), ctlH = $('abil').offsetHeight || Math.round(k * 70), wpH = Math.round(k * 44);
+    const zone = Math.max(g, Math.min(Math.round(ph * 0.15), (ph - hudB - mh - ctlH - wpH - g * 3) * 0.45)), my = Math.round(hudB + zone), ctlB = Math.round(my + mh + g + ctlH);
+    rs.setProperty('--hudB', hudB + 'px'); rs.setProperty('--mapB', Math.round(my + mh) + 'px'); rs.setProperty('--ctlB', ctlB + 'px');
+    document.body.classList.toggle('roomy', ph - ctlB - wpH > Math.max(70, ph * 0.12)); document.body.classList.toggle('sheetlow', ph - ctlB - wpH > k * 330);
+    MAPK = mk; MAPY = my;
     st.style.width = pw + 'px'; st.style.height = ph + 'px'; gm.style.top = my + 'px'; gm.style.height = mh + 'px'; gm.style.bottom = 'auto';
   } else {
     MAPK = k; MAPY = 0; st.style.width = SW * k + 'px'; st.style.height = H * k + 'px'; gm.style.top = gm.style.height = gm.style.bottom = '';
