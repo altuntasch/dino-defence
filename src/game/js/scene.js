@@ -22,6 +22,7 @@ class Play extends Phaser.Scene {
   preload() { // yalnız bu bölümün gördüğü görseller (hepsini birden çözmek açılışta takılmaya yol açıyordu); yüklenmiş olanlar atlanır
     for (const k of levelBgs(LV)) if (ASSETS.bgs[k] && !this.textures.exists(k)) this.load.image(k, ASSETS.bgs[k]);
     for (const k of levelChars(LV)) if (ASSETS.chars[k] && !this.textures.exists(tex(k))) this.load.image(tex(k), ASSETS.chars[k].png);
+    for (const w of LV.waves) for (const g of w.groups) { const d = ENEM[g[0]]; if (!d || d.raft) continue; const key = 'enemy_' + (d.sprite || g[0]); if (ASSETS.thumbs[key] && !this.textures.exists('th_' + key)) this.load.image('th_' + key, ASSETS.thumbs[key]); } // giriş rozetleri için küçük resimler
     for (const [k, v] of Object.entries(ASSETS.cosm)) if (!this.textures.exists('cosm_' + k)) this.load.image('cosm_' + k, v);
   }
   create() {

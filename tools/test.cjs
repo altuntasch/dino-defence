@@ -213,6 +213,17 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     r.gap >= 0 && r.gap < 40 && r.sheetIn && r.hud && r.bg ? ok(`dik ekran ${vp.width}x${vp.height}: düğmeler haritaya yakın, kart sığıyor`) : bad('dik ekran yerleşimi ' + vp.height, JSON.stringify(r));
     await ctx.close(); }
 
+  // 14e. giriş rozetleri: dalga öncesi her girişte gelen hayvanın resmi ve sayısı, ekran içinde ve üst çubuğun altında değil
+  { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
+    const bads = [];
+    for (const id of [1, 5, 12, 18, 25, 30]) { await p.evaluate((id) => __dd.startLevel(id), id); await p.waitForTimeout(900); const r = await p.evaluate((id) => {
+      const S = __dd.S, ms = Object.values(S.guideMk || {}).filter((m) => m.visible); const cam = S.cameras.main;
+      return { n: ms.length, out: ms.filter((m) => { const x = m.x - cam.scrollX; return x - m.bw / 2 < -2 || x + m.bw / 2 > cam.width + 2 || m.y - m.bh / 2 < 0 || m.y + m.bh / 2 > 720; }).length,
+        cnt: ms.every((m) => m.list.some((o) => o.text && /^×\d+$/.test(o.text))) }; }, id);
+      if (!r.n || r.out || !r.cnt) bads.push(id + ':' + JSON.stringify(r)); }
+    bads.length ? bad('giriş rozetleri', bads.join(' ; ')) : ok('giriş rozetleri: her girişte ne geldiği ve kaç tane, ekran içinde');
+    await ctx.close(); }
+
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
   { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
     const bads = [];

@@ -82,10 +82,11 @@ function updateGuides(dt) {
   const S = scene; if (!S || !S.sys || !G) return;
   if (!S.guideG) { S.guideG = S.add.graphics().setDepth(3); S.guideMk = {}; }
   const g = S.guideG; g.clear(); G.guideT = (G.guideT || 0) + dt;
-  const n = nextWave(), active = {}; // rota -> { full, water }
-  if (n && !G.enemies.some((e) => !e.gone)) for (const gr of n.groups) { const a = active[gr[1]] || (active[gr[1]] = { full: true, water: false }); a.full = true; a.water = a.water || WATERY(gr[0]); a.air = a.air || AIRY(gr[0]); }
-  for (const q of G.queue) { if (q.t - G.time > 3) break; const a = active[q.route] || (active[q.route] = { full: false, water: false, soon: true }); a.soon = true; a.water = a.water || WATERY(q.type); a.air = a.air || AIRY(q.type); }
-  for (const k of Object.keys(S.guideMk)) if (!active[k]) S.guideMk[k].setVisible(false);
+  const n = nextWave(), active = {}; // rota -> { full, water, air, soon, cnt: {tür: sayı} }
+  const put = (rt, type, k, full) => { const a = active[rt] || (active[rt] = { full: false, water: false, cnt: {} }); a.full = a.full || full; a.soon = a.soon || !full; a.water = a.water || WATERY(type); a.air = a.air || AIRY(type); a.cnt[type] = (a.cnt[type] || 0) + k; };
+  if (n && !G.enemies.some((e) => !e.gone)) for (const gr of n.groups) put(gr[1], gr[0], gr[2] || 1, true);
+  for (const q of G.queue) { if (q.t - G.time > 3) break; put(q.route, q.type, 1, false); }
+  const marks = {}; // aynı yerden başlayan rotalar tek rozette birleşir
   for (const [k, a] of Object.entries(active)) {
     const r = ROUTES[k]; if (!r) continue;
     const s0 = r.lead || 0, s1 = a.full ? r.len : Math.min(r.len, s0 + 150), col = a.air ? 0xffffff : a.water ? 0x7fd0f5 : 0xffd34a, step = 38, ph = (G.guideT * 45) % step;
@@ -95,13 +96,47 @@ function updateGuides(dt) {
       g.lineStyle(9, 0x2a1a12, fade * 0.55).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
       g.lineStyle(5, col, fade).beginPath().moveTo(x - c * L - sn * L, y - sn * L + c * L).lineTo(x, y).lineTo(x - c * L + sn * L, y - sn * L - c * L).strokePath();
     }
-    const e0 = posAt(r, s0 + 8), ex = Math.max(34, Math.min(606, e0.x)), ey = Math.max(56, Math.min(300, e0.y)); // giriş işareti (arayüzün arkasında kalmasın)
-    let mk = S.guideMk[k];
-    if (!mk) { mk = S.guideMk[k] = S.add.container(0, 0).setDepth(9500); const rg = S.add.graphics(); const t = S.add.text(0, 0, '', { fontSize: '30px' }).setOrigin(0.5); mk.add([rg, t]); mk.rg = rg; mk.t = t; }
-    const pulse = 1 + 0.15 * Math.sin(G.guideT * 6);
-    mk.setVisible(true).setPosition(ex * U, ey * U).setScale(pulse); mk.t.setText(a.air ? '🕊️' : a.water ? '⛵' : '⚠️');
-    mk.rg.clear().fillStyle(a.air ? 0x6a7a9a : a.water ? 0x2b6fa8 : 0xb0561a, 0.85).lineStyle(4, 0x2a1a12, 1).fillCircle(0, 0, 26).strokeCircle(0, 0, 26).lineStyle(4, col, 0.9).strokeCircle(0, 0, 34);
+    const e0 = posAt(r, s0 + 8), e1 = posAt(r, s0 + 40), key = Math.round(e0.x / 30) + ',' + Math.round(e0.y / 30);
+    const m = marks[key] || (marks[key] = { x: e0.x, y: e0.y, ang: Math.atan2(e1.y - e0.y, e1.x - e0.x), air: false, water: false, soon: false, cnt: {} });
+    m.air = m.air || a.air; m.water = m.water || a.water; m.soon = m.soon || a.soon; for (const [t, c] of Object.entries(a.cnt)) m.cnt[t] = (m.cnt[t] || 0) + c;
   }
+  for (const k of Object.keys(S.guideMk)) if (!marks[k]) S.guideMk[k].setVisible(false);
+  if (Object.keys(marks).length && LV.id >= 2 && store.get('dd-gtip') !== '1' && typeof tip === 'function') { store.set('dd-gtip', '1'); tip(tt('Kenardaki kartlar hayvanların nereden geleceğini gösterir: resim ne geldiğini, sayı kaç tane olduğunu söyler. Turuncu kara, mavi su, açık mavi hava.'), 5200); }
+  const placed = [];
+  for (const [k, m] of Object.entries(marks)) { const mk = guideBadge(S, k, m); // üst üste binen rozetler aşağı kayar
+    for (let i = 0; i < 4; i++) { const hit = placed.find((o) => Math.abs(o.x - mk.x) < (o.bw + mk.bw) / 2 + 6 && Math.abs(o.y - mk.y) < (o.bh + mk.bh) / 2 + 6); if (!hit) break; mk.y = hit.y + (hit.bh + mk.bh) / 2 + 8; }
+    placed.push(mk); }
+}
+// giriş rozeti: "buradan ne geliyor" — hayvanın resmi + sayısı, türe göre renk (kara turuncu, hava açık mavi, su mavi), yola doğru ok; 3 sn kala nabız atar
+function guideBadge(S, k, m) {
+  const types = Object.entries(m.cnt).sort((p, q) => q[1] - p[1]), show = types.slice(0, 2), more = types.length - show.length;
+  const sig = types.map(([t, c]) => t + c).join('|') + (m.air ? 'A' : m.water ? 'W' : 'L') + more;
+  const col = m.air ? 0x8fd8ff : m.water ? 0x2f8fd8 : 0xf08a2a;
+  let mk = S.guideMk[k];
+  if (!mk) { mk = S.guideMk[k] = S.add.container(0, 0).setDepth(9500); mk.bg = S.add.graphics(); mk.add(mk.bg); mk.items = []; }
+  if (mk.sig !== sig) { mk.sig = sig;
+    for (const it of mk.items) it.destroy(); mk.items = [];
+    const parts = []; let w = 0; const IH = 54, GAP = 8;
+    for (const [t, c] of show) { const d = ENEM[t], key = 'th_enemy_' + (d.sprite || t);
+      const im = !d.raft && S.textures.exists(key) ? S.add.image(0, 0, key) : S.add.text(0, 0, t === 'roket' ? '🚀' : '⛵', { fontSize: '34px' }).setOrigin(0.5);
+      if (im.setDisplaySize && im.type === 'Image') { const sc = IH / Math.max(im.height, im.width * 0.8); im.setScale(sc); if (d.tint) im.setTint(d.tint); }
+      const tx = S.add.text(0, 0, '×' + c, { fontFamily: '"Baloo 2", sans-serif', fontSize: '30px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0, 0.5);
+      parts.push([im, tx]); w += im.displayWidth + tx.width + 2 + GAP; }
+    if (more) { const tx = S.add.text(0, 0, '+' + more, { fontFamily: '"Baloo 2", sans-serif', fontSize: '28px', fontStyle: '800', color: '#2a1a12' }).setOrigin(0, 0.5); parts.push([null, tx]); w += tx.width + GAP; }
+    const icon = S.add.text(0, 0, m.air ? '🪽' : m.water ? '🌊' : '', { fontSize: '20px' }).setOrigin(0.5); if (icon.text) w += 22;
+    w = Math.max(80, w + 16); const h = 68; mk.bw = w; mk.bh = h;
+    let x = -w / 2 + 10; if (icon.text) { icon.setPosition(x + 8, 0); x += 22; }
+    for (const [im, tx] of parts) { if (im) { im.setPosition(x + im.displayWidth / 2, 0); x += im.displayWidth + 2; } tx.setPosition(x, 2); x += tx.width + GAP; }
+    mk.items = [icon, ...parts.flat().filter(Boolean)]; mk.add(mk.items);
+    mk.bg.clear().fillStyle(0x2a1a12, 0.35).fillRoundedRect(-w / 2 + 3, -h / 2 + 5, w, h, 16).fillStyle(0xfff6e0, 0.97).fillRoundedRect(-w / 2, -h / 2, w, h, 16).lineStyle(5, col, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 16);
+    const ca = Math.cos(m.ang), sa = Math.sin(m.ang), R = Math.min(w, h) / 2 + 6; // yola doğru küçük ok
+    mk.arrow = mk.arrow || S.add.graphics(); mk.add(mk.arrow); mk.arrow.clear().fillStyle(col, 1).lineStyle(3, 0x2a1a12, 1);
+    const ax = ca * (Math.abs(ca) > 0.5 ? w / 2 + 6 : 0), ay = sa * (Math.abs(sa) > 0.5 ? h / 2 + 6 : 0), L = 14;
+    mk.arrow.beginPath().moveTo(ax + ca * L, ay + sa * L).lineTo(ax - sa * L * 0.8, ay + ca * L * 0.8).lineTo(ax + sa * L * 0.8, ay - ca * L * 0.8).closePath().fillPath().strokePath(); void R;
+  }
+  const hw = mk.bw / 2 / U + 6, hh = mk.bh / 2 / U + 6, ex = Math.max(hw, Math.min(640 - hw, m.x)), ey = Math.max((document.body.classList.contains('portrait') ? 6 : 50) + hh, Math.min(300 - hh, m.y)); // üst çubuğun ve düğmelerin arkasında kalmasın
+  const pulse = m.soon ? 1 + 0.08 * Math.sin(G.guideT * 8) : 1;
+  mk.setVisible(true).setPosition(ex * U, ey * U).setScale(pulse); return mk;
 }
 // ---- düşman bilgi kartı
 const COUNTER = { ayi: ['giga', 'trex', 'trike'], boga: ['ankylo', 'trike', 'giga'], kemikboga: ['trike', 'giga', 'ankylo'], devayi: ['giga', 'trex', 'trike'], lavayi: ['giga', 'trike', 'trex'], kralboga: ['giga', 'trike', 'trex', 'ankylo'], timsah: ['bary', 'mosa', 'spino'], kopekbaligi: ['mosa', 'bary', 'spino'], devtimsah: ['bary', 'mosa', 'trike'], kaptankb: ['mosa', 'bary', 'spino'], baykus: ['micro', 'dilo', 'quetz', 'troo'], kurt: ['allo', 'stego', 'theri', 'raptor'], coban: ['raptor', 'carno', 'allo'], kurtreis: ['allo', 'trex', 'trike'], devcoban: ['trike', 'trex', 'allo'], altinkartal: ['micro', 'dilo', 'quetz', 'ptera'], domuz: ['theri', 'trike', 'trex'], yabandomuz: ['trike', 'trex', 'theri'], ucankeci: ['quetz', 'dilo', 'raptor', 'ptera', 'micro'], bulutkoc: ['stego', 'trike'], yarasa: ['dilo', 'quetz', 'raptor', 'micro'], kaplumbaga: ['stego', 'trike', 'trex'], okuz: ['trike', 'ankylo', 'trex'], ocakbizon: ['trike', 'trex', 'ankylo'], balon: ['dilo', 'raptor', 'ptera', 'micro'], balonkoc: ['stego', 'trike'], marti: ['dilo', 'raptor', 'ptera', 'micro'], liman: ['spino', 'mosa'], borsa: ['ankylo', 'trike'], kapibara: ['theri', 'raptor'], ormanmanda: ['theri', 'trike'], rengeyigi: ['carno', 'ankylo'], misk: ['stego', 'trike'], deve: ['trex', 'trike', 'spino'], tilki: ['raptor', 'ptera', 'spino'], kartal: ['dilo', 'raptor', 'ptera', 'micro'], guvercin: ['dilo', 'raptor', 'ptera', 'micro'], firavun: ['stego', 'trike'], karnaval: ['trike', 'trex'], feluka: ['spino', 'mosa'], gondol: ['mosa', 'spino'], tavuk: ['raptor', 'stego', 'compy'], horoz: ['raptor', 'trex', 'ptera'], hindi: ['trex', 'raptor'], koyun: ['stego', 'theri'], kuzu: ['stego', 'brachio', 'compy', 'theri'], dana: ['trike', 'trex', 'ankylo'],
