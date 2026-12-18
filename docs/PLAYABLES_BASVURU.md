@@ -27,7 +27,7 @@ Sahte SDK ile denendi (Aralık 2026): sıra loadData → firstFrameReady → gam
 | Dil `getLanguage()` ile; buluta kaydedilmez | ✓ Playables'ta dil düğmesi gizli, dil her açılışta YouTube'dan |
 | Hata bildirimi `health.logError()` (önerilen) | ✓ yakalanmamış hata ve reddedilen sözlerde |
 | Test aracı (test suite) | ⏳ Portal erişimi gelince `dist-playables/index.html` ile denenecek |
-| Reklam (`ads`) | — kullanılmıyor (isteğe bağlı) |
+| Reklam (`ads`) | ✓ YouTube'un kendi reklamları: bölüm arası `requestInterstitialAd` (3. bölümden sonra, 2 bölüm/3 dk'da bir), ödüllü `requestRewardedAd` (`start-100-amber`, `revive-5-eggs`); dış reklam servisi yok. Bkz. PLATFORMLAR.md |
 | İçerik güvenliği (şiddet, gerçek marka/yer adları) | Kontrol edilecek: gerçek yer adları ve tabelalar (Atakule, Galata vb.) — bkz. TELIF_NOTU.md |
 | Kahramanlık / Sonsuz "Yakında" | Kapalı düğmeler sorun değil; skor tablosu için Sonsuz açılırsa daha iyi |
 

@@ -11,7 +11,7 @@ const PLAT = (() => {
   // --- portal bağdaştırıcıları: hepsi aynı 5 işi yapar
   const A = {
     web: {},
-    youtube: { // Playables: reklam ayarları geliştirici portalında; SDK çağrıları varsa kullanılır (DD_ADS kapalıyken çağrılmaz)
+    youtube: { // Playables: YouTube'un kendi reklamları (açılış reklamı otomatik; geçiş ve ödüllü SDK ile). Dış reklam servisi yasak, kullanılmıyor.
       interstitial: () => (ytgame.ads && ytgame.ads.requestInterstitialAd ? ytgame.ads.requestInterstitialAd() : Promise.resolve()),
       rewarded: (k) => (ytgame.ads && ytgame.ads.requestRewardedAd ? ytgame.ads.requestRewardedAd(k).then((r) => r !== false) : Promise.resolve(false)),
     },

@@ -2550,7 +2550,7 @@ const totalStars = () => LEVELS.reduce((a, l) => a + best.get(l.id), 0);
 // js/platform.js: Platform katmanı. Oyun yalnız PLAT'ı çağırır; her portalın (YouTube, CrazyGames, Poki, GameDistribution, mobil) kendi
 // SDK'sı burada. Paket derlenirken DD_PLATFORM ve DD_ADS değiştirilir (tools/build-game.cjs). Reklam kapalıysa hiçbir şey göstermez.
 // ===================================================================== platform
-const DD_PLATFORM = 'web', DD_ADS = false; // derleme bunları pakete göre değiştirir
+const DD_PLATFORM = 'web', DD_ADS = true; // derleme bunları pakete göre değiştirir
 const PLAT = (() => {
   const id = YT ? 'youtube' : DD_PLATFORM === 'web' && window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? 'mobile' : DD_PLATFORM;
   let sdk = null, ready = Promise.resolve(), inAd = false;
@@ -2560,7 +2560,7 @@ const PLAT = (() => {
   // --- portal bağdaştırıcıları: hepsi aynı 5 işi yapar
   const A = {
     web: {},
-    youtube: { // Playables: reklam ayarları geliştirici portalında; SDK çağrıları varsa kullanılır (DD_ADS kapalıyken çağrılmaz)
+    youtube: { // Playables: YouTube'un kendi reklamları (açılış reklamı otomatik; geçiş ve ödüllü SDK ile). Dış reklam servisi yasak, kullanılmıyor.
       interstitial: () => (ytgame.ads && ytgame.ads.requestInterstitialAd ? ytgame.ads.requestInterstitialAd() : Promise.resolve()),
       rewarded: (k) => (ytgame.ads && ytgame.ads.requestRewardedAd ? ytgame.ads.requestRewardedAd(k).then((r) => r !== false) : Promise.resolve(false)),
     },
@@ -4831,7 +4831,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-18 13:38";
+const BUILD = "2026-12-18 13:42";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -5146,10 +5146,10 @@ $('rotpill').onclick = () => { store.set('dd-norot', '1'); document.body.classLi
 if (store.get('dd-norot') === '1') document.body.classList.add('norot');
 
 // ---- ödüllü reklamlar (yalnız reklamlı paketlerde görünür; oyuncu isterse)
-$('b-revive').onclick = () => { $('b-revive').disabled = true; PLAT.reward('revive').then((ok) => { $('b-revive').disabled = false; if (!ok || !G.over) return;
+$('b-revive').onclick = () => { $('b-revive').disabled = true; PLAT.reward('revive-5-eggs').then((ok) => { $('b-revive').disabled = false; if (!ok || !G.over) return;
   G.over = false; G.revived = true; G.eggs = 5; $('ov-end').classList.remove('open'); $('b-revive').style.display = 'none'; $('end-poll').classList.remove('on');
   const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor('#ff8070'); lastUI = ''; updateUI(); PLAT.start(); toast(tt('Devam! +5 yumurta 🥚'), 1800); }); };
-$('b-adbonus').onclick = () => { if (G.adBonus) return; $('b-adbonus').disabled = true; PLAT.reward('start').then((ok) => { $('b-adbonus').disabled = false; if (!ok) return;
+$('b-adbonus').onclick = () => { if (G.adBonus) return; $('b-adbonus').disabled = true; PLAT.reward('start-100-amber').then((ok) => { $('b-adbonus').disabled = false; if (!ok) return;
   G.adBonus = true; G.amber += 100; lastUI = ''; updateUI(); popText(LV.nest.x, LV.nest.y - 60, '+100 🟠', '#ffd34a', 34); sfx('coin'); }); };
 // js/boot.js: Ölçekleme (yatay/dik ekran, tam ekran) ve oyunun başlatılması. Oyun kodu bloğu burada kapanır.
 // ===================================================================== ölçekleme + başlat

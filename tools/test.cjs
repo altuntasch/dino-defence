@@ -113,13 +113,16 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
   { const ctx = await b.newContext({ viewport: { width: 844, height: 390 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     const ext = []; p.on('request', (r) => { const u = r.url(); if (!/^(file|data|blob):/.test(u) && !u.startsWith(new globalThis.URL(PURL).origin)) ext.push(u); }); // kendi paketimizin dosyaları dış istek sayılmaz
     const MOCK = `window.__log=[];const L=(m)=>window.__log.push(m);window.ytgame={IN_PLAYABLES_ENV:true,game:{firstFrameReady(){L('firstFrameReady')},gameReady(){L('gameReady')},loadData(){L('loadData');return Promise.resolve('')},saveData(d){L('saveData');return Promise.resolve()}},
-      system:{isAudioEnabled(){return true},onAudioEnabledChange(){},onPause(){},onResume(){},getLanguage(){return Promise.resolve('en-US')}},engagement:{sendScore(s){L('sendScore');return Promise.resolve()}},health:{logError(){L('logError')},logWarning(){}}};`;
+      system:{isAudioEnabled(){return true},onAudioEnabledChange(){},onPause(){},onResume(){},getLanguage(){return Promise.resolve('en-US')}},engagement:{sendScore(s){L('sendScore');return Promise.resolve()}},ads:{requestInterstitialAd(){L('inter');return Promise.resolve()},requestRewardedAd(id){L('rew:'+id);return Promise.resolve(true)}},health:{logError(){L('logError')},logWarning(){}}};`;
     await p.route('https://www.youtube.com/game_api/v1', (r) => r.fulfill({ body: MOCK, contentType: 'application/javascript' }));
     await p.goto(PURL); await p.waitForTimeout(2500);
-    await p.evaluate(() => { __dd.startLevel(1); }); await p.waitForTimeout(600); await p.evaluate(() => __dd.finish(true)); await p.waitForTimeout(600);
+    await p.evaluate(() => { __dd.startLevel(1); }); await p.waitForTimeout(600);
+    const yb = await p.evaluate(async () => { const a = __dd.G.amber; document.getElementById('b-adbonus').click(); await new Promise((x) => setTimeout(x, 200)); return __dd.G.amber - a; });
+    if (yb !== 100) errs.push('ödüllü reklam bonusu ' + yb);
+    await p.evaluate(() => __dd.finish(true)); await p.waitForTimeout(600);
     const log = await p.evaluate(() => window.__log);
     const other = ext.filter((u) => u !== 'https://www.youtube.com/game_api/v1');
-    const need = ['firstFrameReady', 'gameReady', 'saveData', 'sendScore'].filter((k) => !log.includes(k));
+    const need = ['firstFrameReady', 'gameReady', 'saveData', 'sendScore', 'rew:start-100-amber'].filter((k) => !log.includes(k));
     !other.length && !need.length && !errs.length ? ok('Playables: yalnız SDK isteniyor, SDK çağrıları tamam') : bad('Playables', `dış=${other} eksik=${need} hata=${errs}`);
     await ctx.close(); }
 
@@ -235,9 +238,9 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
   { const { p, ctx } = await page(b, {}, { 'dd-seen-dinos': '' });
     const camp0 = await p.evaluate(() => getComputedStyle(document.getElementById('b-camp')).display === 'none');
     const l1 = await p.evaluate(() => __dd.LEVELS[0].dinos.length);
-    await p.evaluate(() => { localStorage.setItem('dd-seen-mech', ''); __dd.startLevel(3); }); await p.waitForTimeout(900);
+    await p.evaluate(() => { localStorage.setItem('dd-seen-mech', ''); __dd.startLevel(3); }); await p.waitForFunction(() => __dd.S.fsTx, null, { timeout: 8000 }).catch(() => {});
     const lab = await p.evaluate(() => (__dd.S.fsTx || []).map((t) => t.text));
-    await p.evaluate(() => __dd.startLevel(3)); await p.waitForTimeout(900);
+    await p.evaluate(() => __dd.startLevel(3)); await p.waitForFunction(() => __dd.S.fsTx, null, { timeout: 8000 }).catch(() => {});
     const lab2 = await p.evaluate(() => (__dd.S.fsTx || []).length);
     camp0 && l1 === 2 && lab.length >= 1 && lab2 === 0 ? ok('yeni oyuncu: Kamp gizli, 1. bölümde 2 dino, yeni yuva türü bir kez etiketleniyor') : bad('yeni oyuncu sadeliği', JSON.stringify({ camp0, l1, lab, lab2 }));
     await ctx.close(); }

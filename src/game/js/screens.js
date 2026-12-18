@@ -318,8 +318,8 @@ $('rotpill').onclick = () => { store.set('dd-norot', '1'); document.body.classLi
 if (store.get('dd-norot') === '1') document.body.classList.add('norot');
 
 // ---- ödüllü reklamlar (yalnız reklamlı paketlerde görünür; oyuncu isterse)
-$('b-revive').onclick = () => { $('b-revive').disabled = true; PLAT.reward('revive').then((ok) => { $('b-revive').disabled = false; if (!ok || !G.over) return;
+$('b-revive').onclick = () => { $('b-revive').disabled = true; PLAT.reward('revive-5-eggs').then((ok) => { $('b-revive').disabled = false; if (!ok || !G.over) return;
   G.over = false; G.revived = true; G.eggs = 5; $('ov-end').classList.remove('open'); $('b-revive').style.display = 'none'; $('end-poll').classList.remove('on');
   const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor('#ff8070'); lastUI = ''; updateUI(); PLAT.start(); toast(tt('Devam! +5 yumurta 🥚'), 1800); }); };
-$('b-adbonus').onclick = () => { if (G.adBonus) return; $('b-adbonus').disabled = true; PLAT.reward('start').then((ok) => { $('b-adbonus').disabled = false; if (!ok) return;
+$('b-adbonus').onclick = () => { if (G.adBonus) return; $('b-adbonus').disabled = true; PLAT.reward('start-100-amber').then((ok) => { $('b-adbonus').disabled = false; if (!ok) return;
   G.adBonus = true; G.amber += 100; lastUI = ''; updateUI(); popText(LV.nest.x, LV.nest.y - 60, '+100 🟠', '#ffd34a', 34); sfx('coin'); }); };

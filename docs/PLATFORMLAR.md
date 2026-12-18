@@ -8,7 +8,7 @@ her portalın SDK'sı orada küçük bir "bağdaştırıcı" olarak durur. Yeni 
 | Paket | Klasör | Kimin için | Reklam | Notlar |
 |---|---|---|---|---|
 | Web | `dist/` | GitHub Pages, iPhone ana ekran, Android APK (Capacitor) | Kapalı | Çevrimdışı çalışır (servis çalışanı), geri bildirim formu açık |
-| YouTube Playables | `dist-playables/` | YouTube | Kapalı (Playables'ta para kazanma belirsiz; açılırsa tek satır) | SDK ilk sırada, bulut kayıt, dış istek yok |
+| YouTube Playables | `dist-playables/` | YouTube | Açık (yalnız YouTube'un kendi reklamları) | SDK ilk sırada, bulut kayıt, dış istek yok |
 | CrazyGames | `dist-portals/crazygames/` | crazygames.com | Açık | SDK v3: yükleniyor/oynanıyor sinyalleri, `midgame` ve `rewarded` reklam, zaferde `happytime` |
 | Poki | `dist-portals/poki/` | poki.com | Açık | Poki SDK v2: `gameLoadingFinished`, `gameplayStart/Stop`, `commercialBreak`, `rewardedBreak` |
 | GameDistribution | `dist-portals/gamedistribution/` | gamedistribution.com (binlerce siteye dağıtım) | Açık | Oyun kimliği hesap açılınca: `GD_ID=... node tools/build-game.cjs` |
@@ -42,8 +42,10 @@ Portala yüklemek için ilgili klasörün **içindekiler** (index.html + a/) zip
 ### YouTube Playables
 - Erişim **davetle** (ilgi formu). Ayrıntılı kural tablosu: `PLAYABLES_BASVURU.md`.
 - İlk paket < 30 MiB zorunlu (< 15 MiB önerilir) → bizde açılışta ~2,8 MB. Dosya başına < 512 KiB önerilir → en büyük dosya 0,7 MB (HTML), diğerleri < 110 KB.
-- Reklam: SDK'da geçiş/ödüllü çağrıları anlatılıyor ama sertifikasyon sayfası "para kazanma desteklenmiyor" diyor. Bu yüzden Playables paketinde reklam **kapalı**;
-  kabul edilir ve portal reklamı açarsa `platform.js`'teki YouTube bağdaştırıcısı hazır (çağrı adları portalda doğrulanmalı).
+- Reklam (resmî belgeyle doğrulandı): YouTube'un **kendi** reklamları var: açılış reklamı (otomatik), geçiş reklamı (`ytgame.ads.requestInterstitialAd()`,
+  bölüm arası gibi doğal duraklarda) ve ödüllü reklam (`ytgame.ads.requestRewardedAd(id)`, okunabilir ödül kimliğiyle: `revive-5-eggs`, `start-100-amber`).
+  "Oyun içi reklam yasak" kuralı **dış reklam servislerini** kapsıyor; bunları kullanmıyoruz. Gelir YouTube'dan, oranı açıklanmıyor.
+  Para kazanma incelemesini geçemezse reklamlar kapanır, oyun çalışmaya devam eder.
 - Kopya içerik yasağı (Ağustos 2026): bizim oyun özgün.
 
 ### CrazyGames

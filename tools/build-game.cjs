@@ -80,7 +80,7 @@ self.addEventListener('fetch', (e) => {
 });
 `);
 // YouTube Playables paketi: SDK betiği ilk sırada; manifest/servis çalışanı yok
-const pl = html.replace('const FB_ON = true;', 'const FB_ON = false;').replace('<head>', '<head>\n<script src="https://www.youtube.com/game_api/v1"></script>')
+const pl = html.replace('const FB_ON = true;', 'const FB_ON = false;').replace("DD_ADS = false;", 'DD_ADS = true;') /* YouTube'un kendi reklamları */.replace('<head>', '<head>\n<script src="https://www.youtube.com/game_api/v1"></script>')
   .replace(/<link rel="manifest"[^>]*>\s*/, '').replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
 fs.mkdirSync(path.join(ROOT, 'dist-playables'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist-playables', 'index.html'), pl);
