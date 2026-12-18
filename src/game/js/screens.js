@@ -55,7 +55,7 @@ document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = 
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); titleMode(); };
 function titleMode() { // ilk kez oynayan: menüde yalnız büyük "Oyna", doğrudan 1. bölüm; ilk zaferden sonra tüm modlar
   const nb = !ALLOPEN && totalStars() === 0 && !LEVELS.some((l) => heroDone(l.id) || endlessBest(l.id));
-  $('ov-title').classList.toggle('newbie', nb); document.querySelector('#ov-title [data-mode="story"]').textContent = tt(nb ? '▶ Oyna' : '▶ Hikâye');
+  $('ov-title').classList.toggle('newbie', nb); $('ov-title').classList.toggle('early', !ALLOPEN && !best.get(3)); /* Kamp (ve içindeki Gardırop) 3. bölümden sonra görünür */ document.querySelector('#ov-title [data-mode="story"]').textContent = tt(nb ? '▶ Oyna' : '▶ Hikâye');
 }
 titleMode(); store.ready.then(titleMode);
 // ---- Rehber: tüm dinolar ve hayvanlar, kim kime iyi gelir, hayvanların neler yapabildiği
@@ -132,7 +132,7 @@ $('perks').addEventListener('click', (ev) => {
 function newDinoCard() {
   const seen = new Set((store.get('dd-seen-dinos') || '').split(',').filter(Boolean)), fresh = LV.dinos.filter((t) => !seen.has(t));
   if (!fresh.length) return false;
-  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t], gv = goodVs(t).slice(0, 5); return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)} <span class="c">🟠 ${d.maliyet}</span></b><span class="r">${esc(d.rol.split('(')[0].trim())}</span><span class="o">${(TRAITS[t] || []).slice(0, 3).map((x) => esc(tt(x))).join(' · ')}</span>${gv.length ? `<span class="vs">✓ ${gv.map(eThumb).join('')}</span>` : ''}</div>`; }).join('');
+  $('newdinos').innerHTML = fresh.map((t) => { const d = DINOS[t], gv = goodVs(t).slice(0, 5); return `<div class="perk"><img alt="" src="${ASSETS.thumbs['dino_' + t]}"><b>${esc(t === 'pachy' ? 'Pachy' : d.ad)} <span class="c">🟠 ${d.maliyet}</span></b><span class="r">${esc(d.rol.split('(')[0].trim())}</span>${gv.length ? `<span class="vs">✓ ${gv.map(eThumb).join('')}</span>` : ''}</div>`; }).join('');
   fresh.forEach((t) => seen.add(t)); store.set('dd-seen-dinos', [...seen].join(','));
   G.paused = true; $('ov-newdino').classList.add('open'); return true;
 }

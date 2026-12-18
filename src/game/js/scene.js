@@ -26,9 +26,10 @@ class Play extends Phaser.Scene {
     for (const [k, v] of Object.entries(ASSETS.cosm)) if (!this.textures.exists('cosm_' + k)) this.load.image('cosm_' + k, v);
   }
   create() {
-    scene = this; this.guideG = null; this.guideMk = null; // yeni bölüm: yol göstergesi yeniden kurulur
+    scene = this; this.guideG = null; this.guideMk = null; this.fsTx = null; this.fsShow = null; // yeni bölüm: yol göstergesi yeniden kurulur
     if (YT && !Play.ready) { Play.ready = 1; try { YT.game.firstFrameReady(); } catch (e) {} store.ready.then(() => { try { YT.game.gameReady(); } catch (e) {} }); }
-    this.add.image(-MARG * U, 0, LV.bg).setOrigin(0).setDisplaySize(WMAX, H);
+    { const bgi = this.add.image(-MARG * U, 0, LV.bg).setOrigin(0).setDisplaySize(WMAX, H); // arka plan biraz sakin: dinolar ve hayvanlar öne çıksın
+      if (bgi.preFX) { const cm = bgi.preFX.addColorMatrix(); cm.saturate(-0.18); cm.contrast(-0.06, true); } }
     this.cameras.main.setScroll(-OFFX(), 0);
     const g = this.add.graphics();
     if (!this.textures.exists('claw')) {
@@ -88,15 +89,15 @@ class Play extends Phaser.Scene {
       const rg = this.add.graphics().setPosition(nx, ny + 6).setDepth(ny - 1);
       rg.lineStyle(8, 0x2a1a12, 0.5).strokeEllipse(0, 0, 160, 60).lineStyle(5, 0xffd34a, 1).strokeEllipse(0, 0, 160, 60);
       this.tweens.add({ targets: [glow, rg], scaleX: 1.12, scaleY: 1.12, alpha: { from: 1, to: 0.55 }, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
-      const up = LV.nest.y < 110; // yuva üst kenara yakınsa etiket sağda, ok solda (yana bakar)
-      const tag = this.add.text(nx + (up ? 130 : 0), ny + (up ? 0 : -80), '🥚 ' + G.eggs, TXT(36, '#fffaf0')).setOrigin(0.5).setDepth(9600);
+      const up = LV.nest.y < 150, rs = up && nx < 640; // yuva üst kenara yakınsa (üst çubuğun altında kalmasın) etiket yanda; yuva soldaysa sağda etiket sağda, ok solda (yana bakar)
+      const tb = rs || (up && nx > 1100); /* sağda yer yoksa sayaç yuvanın altına */ const tag = this.add.text(nx + (up && !tb ? 130 : 0), ny + (tb ? 80 : up ? 0 : -80), '🥚 ' + G.eggs, TXT(36, '#fffaf0')).setOrigin(0.5).setDepth(9600);
       this.nestFx = { glow, rg, tag }; if (!G.running) tag.setVisible(false);
       if (G.running) {
-      const arrow = this.add.container(up ? nx - 120 : nx, up ? ny : ny - 156).setDepth(9650);
-      const at = this.add.text(up ? -110 : Math.max(220, Math.min(1060, nx)) - nx, up ? 0 : -34, tt('Yumurtaları koru!'), TXT(30, '#ffd34a')).setOrigin(up ? 1 : 0.5, 0.5);
-      const ag = this.add.graphics(); ag.fillStyle(0xffd34a, 1).lineStyle(5, 0x2a1a12, 1); if (up) ag.setRotation(-Math.PI / 2).setPosition(-26, 0);
+      const arrow = this.add.container(up ? nx + (rs ? 120 : -120) : nx, up ? ny : ny - 156).setDepth(9650);
+      const at = this.add.text(up ? (rs ? 110 : -110) : Math.max(220, Math.min(1060, nx)) - nx, up ? 0 : -34, tt('Yumurtaları koru!'), TXT(30, '#ffd34a')).setOrigin(up ? (rs ? 0 : 1) : 0.5, 0.5);
+      const ag = this.add.graphics(); ag.fillStyle(0xffd34a, 1).lineStyle(5, 0x2a1a12, 1); if (up) ag.setRotation(rs ? Math.PI / 2 : -Math.PI / 2).setPosition(rs ? 26 : -26, 0);
       ag.fillTriangle(-20, 0, 20, 0, 0, 26).strokeTriangle(-20, 0, 20, 0, 0, 26);
-      arrow.add([ag, at]); this.tweens.add({ targets: arrow, [up ? 'x' : 'y']: (up ? arrow.x : arrow.y) + 14, duration: 420, yoyo: true, repeat: 6, ease: 'Sine.InOut', onComplete: () => this.tweens.add({ targets: arrow, alpha: 0, duration: 300, onComplete: () => arrow.destroy() }) });
+      arrow.add([ag, at]); this.tweens.add({ targets: arrow, [up ? 'x' : 'y']: (up ? arrow.x : arrow.y) + (rs ? -14 : 14), duration: 420, yoyo: true, repeat: 6, ease: 'Sine.InOut', onComplete: () => this.tweens.add({ targets: arrow, alpha: 0, duration: 300, onComplete: () => arrow.destroy() }) });
       }
     }
     this.stormG = LV.storm ? this.add.graphics().setDepth(9300) : null;

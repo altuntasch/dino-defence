@@ -1724,16 +1724,27 @@ def _anitkabir(x, y):
 
 
 def _atakule(x, y):
-    """Atakule: gövde + seyir terası diski + kubbe. (x,y) = gövde dibi; terasın merkezi y-58."""
-    t = y - 58
-    return (f'<ellipse cx="{x+10}" cy="{y+4}" rx="34" ry="9" fill="#000" opacity=".22" stroke="none"/>'
-            f'<ellipse cx="{x}" cy="{y}" rx="22" ry="8" fill="#c9c3b6" stroke-width="3.5"/>'
-            f'<path d="M{x-9} {y} L{x-7} {t+6} L{x+7} {t+6} L{x+9} {y} Z" fill="#f2f0ea" stroke-width="3.5"/>'
-            f'<path d="M{x-2} {y-4} V{t+10}" fill="none" stroke="#bfc6cc" stroke-width="3"/>'
-            f'<ellipse cx="{x}" cy="{t+6}" rx="30" ry="10" fill="#8fb8d8" stroke-width="3.5"/>'
-            f'<ellipse cx="{x}" cy="{t}" rx="32" ry="11" fill="#dfe7ee" stroke-width="3.5"/>'
-            f'<path d="M{x-24} {t-6} Q{x} {t-34} {x+24} {t-6}" fill="#9fc9e8" stroke-width="3.5"/>'
-            f'<path d="M{x} {t-26} V{t-40}" fill="none" stroke="{OL}" stroke-width="3"/><circle cx="{x}" cy="{t-41}" r="2.5" fill="#e04a3a" stroke-width="1.5"/>')
+    """Atakule: ince, yukarı doğru incelen gövde + cam bantlı seyir başı; düz terasın üstü çatı yuvası (y-52). (x,y) = gövde dibi."""
+    T = y - 52
+    o = [f'<ellipse cx="{x+16}" cy="{y+6}" rx="42" ry="10" fill="#000" opacity=".2" stroke="none"/>',
+         f'<ellipse cx="{x}" cy="{y}" rx="30" ry="10" fill="#e4ddcc" stroke-width="3.5"/>',
+         f'<ellipse cx="{x}" cy="{y-1}" rx="19" ry="5.5" fill="#7aa85e" stroke-width="2.5"/>',
+         f'<path d="M{x-10} {y} C{x-7} {y-14} {x-6} {T+44} {x-6} {T+30} L{x+6} {T+30} C{x+6} {T+44} {x+7} {y-14} {x+10} {y} Z" fill="#f6f3ec" stroke-width="3.5"/>',
+         f'<path d="M{x-3} {y-5} V{T+30}" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>',
+         f'<path d="M{x+3} {y-6} V{T+30}" fill="none" stroke="#8fc3e0" stroke-width="2.4"/>',
+         # anten + küçük başlık terasın arkasında
+         f'<path d="M{x} {T-8} V{T-30}" fill="none" stroke="{OL}" stroke-width="3"/>',
+         f'<path d="M{x-4} {T-18} H{x+4} M{x-3} {T-24} H{x+3}" fill="none" stroke="{OL}" stroke-width="2.4"/>',
+         f'<circle cx="{x}" cy="{T-31}" r="3" fill="#e04a3a" stroke-width="1.8"/>',
+         f'<path d="M{x-8} {T-1} V{T-9} Q{x} {T-13} {x+8} {T-9} V{T-1} Z" fill="#f6f3ec" stroke-width="2.8"/>',
+         # silindir baş: düz yanlar, yuvarlak alt
+         f'<path d="M{x-31} {T+3} V{T+15} Q{x-31} {T+31} {x} {T+32} Q{x+31} {T+31} {x+31} {T+15} V{T+3} Z" fill="#d3dbe0" stroke-width="3.5"/>',
+         f'<path d="M{x-31} {T+5} Q{x} {T+15} {x+31} {T+5} V{T+15} Q{x} {T+25} {x-31} {T+15} Z" fill="#4f9fd0" stroke-width="3"/>']
+    for k in range(-26, 27, 9):
+        cy = T + 10 + 5 * (1 - (k / 31) ** 2)
+        o.append(f'<path d="M{x+k} {cy-3.5:.1f} V{cy+3:.1f}" fill="none" stroke="#dff1fb" stroke-width="2.2"/>')
+    o.append(f'<ellipse cx="{x}" cy="{T+3}" rx="31" ry="9" fill="#f1f5f7" stroke-width="3.5"/>')
+    return "".join(o)
 
 
 def level4_bg():

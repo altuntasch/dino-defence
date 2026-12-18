@@ -4,7 +4,7 @@ const LEVELS = [
     routes: { A: 'M-10 70 C80 70 120 150 200 150 S300 60 380 90 S440 250 520 240 S600 180 610 180', B: { d: 'M-10 300 C70 300 130 240 200 150', join: 'A' } },
     slots: [[150, 110], [160, 200], [250, 110], [245, 182], [363, 127], [475, 273], [560, 230], [440, 200], [455, 152, 'big', { locked: 'log', rangeMul: 2 }]],
     nest: { x: 605, y: 186 }, log: { x: 455, y: 126, cost: 50 }, fruits: [{ x: 40, y: 190 }, { x: 380, y: 300 }], hintSlot: 1,
-    dinos: ['raptor', 'trex', 'stego'],
+    dinos: ['raptor', 'stego'], // ilk bölüm: iki dino, yeni oyuncu boğulmasın
     startTip: 'Hazırlık: ilk dalga 10 sn sonra. İstersen hemen başlat ▶',
     waves: [
       { start: 10, groups: [['tavuk', 'A', 12, 1.2, 0]] },
@@ -18,7 +18,7 @@ const LEVELS = [
     slots: [[60, 131], [170, 74], [260, 131], [310, 182], [400, 172], [432, 285], [530, 294], [585, 294],
       [166, 176, 'roof'], [403, 84, 'roof'], [561, 146, 'roof'], [296, 238, 'big', { rangeMul: 1.2 }]],
     nest: { x: 612, y: 326 }, hintSlot: 0,
-    dinos: ['raptor', 'trex', 'stego', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
+    dinos: ['raptor', 'stego', 'ptera'], keep: [0, 2, 3, 4, 5, 6, 9, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 340, y: 102, ix: 357, iy: 84 }, { x: 460, y: 212, ix: 478, iy: 196 }],
     metro: { route: 'A', inPt: [100, 102], outPt: [340, 170], sign1: [100, 72], sign2: [357, 150], time: 3 },
     startTip: 'Yeni: çatılara Pteranodon! Uçanları ve hızlıları vurur. 🚦 Trafik ışıklarına dokun, hayvanları durdur.',
@@ -41,7 +41,7 @@ const LEVELS = [
     nest: { x: 205, y: 138 }, hintSlot: 1, roofName: 'Uçuruma',
     dinos: ['raptor', 'trex', 'ptera', 'mosa'], keep: [0, 1, 2, 3, 4, 8, 9, 10, 11, 12], // sade bölüm: anlamlı yuvalar
     tide: { t: 60, img: 'level3_tide' }, volcano: { t: 90, x: 334, y: 74, n: 3, again: 110 },
-    startTip: 'Yeni: su yuvalarına Mosasaurus! 🌊 60. sn gelgit kum yolu açar, 🌋 90. sn volkan patlar.',
+    startTip: 'Yeni: su yuvalarına Mosasaurus, karaya güçlü T-Rex! 🌊 60. sn gelgit kum yolu açar, 🌋 90. sn volkan patlar.',
     waves: [
       { start: 12, groups: [['ordek', 'NE', 8, 1.2, 0], ['tavuk', 'S', 8, 1.1, 3]] },
       { start: 32, groups: [['sal', 'W', 2, 6, 0], ['antilop', 'S', 3, 3, 3]] },
@@ -52,7 +52,7 @@ const LEVELS = [
   { id: 4, name: 'Ankara', sub: 'Anıtkabir, Atakule, Kızılay, ayaz', bg: 'level4_bg', start: 420, hpMul: 0.9, snow: 60,
     routes: { A: 'M-10 262 H110 V200 H240 V250 H360 V170 H450 V262 H560', B: { d: 'M560 -10 V80 H360 V170', join: 'A' } },
     slots: [[70, 232], [175, 232], [300, 218], [330, 140], [410, 140], [480, 120], [500, 226], [415, 282],
-      [600, 120, 'roof'], [200, 300, 'roof'], [300, 286, 'roof', { rangeMul: 1.4, name: 'Atakule seyir terası' }], [405, 215, 'big']],
+      [600, 120, 'roof'], [200, 300, 'roof'], [300, 290, 'roof', { rangeMul: 1.4, name: 'Atakule seyir terası' }], [405, 215, 'big']],
     nest: { x: 560, y: 262 }, hintSlot: 1,
     dinos: ['raptor', 'stego', 'trike', 'ptera'], keep: [0, 1, 2, 4, 6, 7, 8, 10, 11], // sade bölüm: anlamlı yuvalar
     traffic: [{ x: 360, y: 170, ix: 378, iy: 152 }, { x: 240, y: 200, ix: 258, iy: 184 }],

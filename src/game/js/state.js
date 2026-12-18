@@ -33,7 +33,7 @@ function mergeKV(k, a, b) { // a: localStorage, b: yedek
   if (/^dd:(l|e)\d+$/.test(k)) return String(Math.max(+a || 0, +b || 0));
   if (/^dd:h\d+$/.test(k)) return a === '1' || b === '1' ? '1' : a;
   if (/^dd:et\d+$/.test(k)) { try { const all = [...JSON.parse(a), ...JSON.parse(b)], seen = new Set(); return JSON.stringify(all.filter((r) => !seen.has(r.d) && seen.add(r.d)).sort((x, y) => y.w - x.w || y.k - x.k).slice(0, 5)); } catch (e) { return a; } }
-  if (k === 'dd-ach' || k === 'dd-seen-dinos' || k === 'dd-seen-en' || k === 'dd-skins') return uni();
+  if (k === 'dd-ach' || k === 'dd-seen-dinos' || k === 'dd-seen-en' || k === 'dd-seen-mech' || k === 'dd-skins') return uni();
   if (k === 'dd-perks') { const m = new Map(); for (const x of [...csv(a), ...csv(b)]) { const [p, l] = x.split(':'); m.set(p, Math.max(m.get(p) || 0, +l || 1)); } return [...m].map(([p, l]) => p + ':' + l).join(','); }
   if (k === 'dd-stats') { try { const x = JSON.parse(a), y = JSON.parse(b); for (const [q, v] of Object.entries(y)) x[q] = q === 'types' ? [...new Set([...(x.types || '').split(','), ...String(v).split(',')].filter(Boolean))].join(',') : Math.max(+x[q] || 0, +v || 0); return JSON.stringify(x); } catch (e) { return a; } }
   return a;

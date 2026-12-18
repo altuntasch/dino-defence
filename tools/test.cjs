@@ -26,7 +26,7 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
   const T0 = Date.now();
 
   // 1. açılış ve menüler
-  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3' });
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3', 'dd:l2': '3', 'dd:l3': '3' });
     const st = await p.evaluate(() => ({ title: document.getElementById('ov-title').classList.contains('open'), boot: !document.getElementById('boot') || document.getElementById('boot').classList.contains('go') }));
     st.title ? ok('açılış: ana menü açık') : bad('açılış', 'ana menü açılmadı');
     for (const [btn, ov] of [['b-camp', 'ov-camp'], ['b-guide', 'ov-guide'], ['b-about', 'ov-about'], ['b-fb-t', 'ov-fb']]) {
@@ -222,6 +222,17 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
         cnt: ms.every((m) => m.list.some((o) => o.text && /^×\d+$/.test(o.text))) }; }, id);
       if (!r.n || r.out || !r.cnt) bads.push(id + ':' + JSON.stringify(r)); }
     bads.length ? bad('giriş rozetleri', bads.join(' ; ')) : ok('giriş rozetleri: her girişte ne geldiği ve kaç tane, ekran içinde');
+    await ctx.close(); }
+
+  // 14f. yeni oyuncu: Kamp 3. bölüm bitmeden gizli; 1. bölümde iki dino; ilk kez görülen yuva türü etiketlenir (bir kez)
+  { const { p, ctx } = await page(b, {}, { 'dd-seen-dinos': '' });
+    const camp0 = await p.evaluate(() => getComputedStyle(document.getElementById('b-camp')).display === 'none');
+    const l1 = await p.evaluate(() => __dd.LEVELS[0].dinos.length);
+    await p.evaluate(() => { localStorage.setItem('dd-seen-mech', ''); __dd.startLevel(3); }); await p.waitForTimeout(900);
+    const lab = await p.evaluate(() => (__dd.S.fsTx || []).map((t) => t.text));
+    await p.evaluate(() => __dd.startLevel(3)); await p.waitForTimeout(900);
+    const lab2 = await p.evaluate(() => (__dd.S.fsTx || []).length);
+    camp0 && l1 === 2 && lab.length >= 1 && lab2 === 0 ? ok('yeni oyuncu: Kamp gizli, 1. bölümde 2 dino, yeni yuva türü bir kez etiketleniyor') : bad('yeni oyuncu sadeliği', JSON.stringify({ camp0, l1, lab, lab2 }));
     await ctx.close(); }
 
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
