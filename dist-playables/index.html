@@ -260,6 +260,7 @@ body:not(.portrait) #top>.btn{font-size:.78em;min-width:0;min-height:0;padding:c
 .portrait .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
 .portrait .panel{max-width:94vw}
 @media (prefers-reduced-motion:reduce){#hint,#banner.go{animation:none}#banner.go{opacity:1}}
+body:not(.portrait) .landnote{display:none}
 </style>
 </head>
 <body class="menu">
@@ -4727,7 +4728,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-18 10:51";
+const BUILD = "2026-12-18 11:00";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
