@@ -85,5 +85,14 @@ const pl = html.replace('const FB_ON = true;', 'const FB_ON = false;').replace('
 fs.mkdirSync(path.join(ROOT, 'dist-playables'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist-playables', 'index.html'), pl);
 writeAssets(path.join(ROOT, 'dist-playables'));
+// Portal paketleri (dist-portals/<ad>/): platform SDK'sı + reklam açık; geri bildirim formu, servis çalışanı ve manifest yok.
+// GameDistribution oyun kimliği hesap açılınca GD_ID ortam değişkeniyle verilir.
+const PORTALS = { crazygames: {}, poki: {}, gamedistribution: { pre: `const DD_GD_ID = ${JSON.stringify(process.env.GD_ID || '')};` } };
+for (const [name, o] of Object.entries(PORTALS)) {
+  const ph = html.replace('const FB_ON = true;', 'const FB_ON = false;').replace("const DD_PLATFORM = 'web', DD_ADS = false;", () => `${o.pre || ''}const DD_PLATFORM = '${name}', DD_ADS = true;`)
+    .replace(/<link rel="manifest"[^>]*>\s*/, '').replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
+  if (!ph.includes(`DD_PLATFORM = '${name}'`)) throw new Error('platform ayarı yazılamadı: ' + name);
+  const dir = path.join(ROOT, 'dist-portals', name); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), ph); writeAssets(dir);
+}
 const asz = FILES.reduce((t, f) => t + fs.statSync(f.abs).size, 0);
-console.log(`✓ dist/index.html (${(html.length / 1024 / 1024).toFixed(2)} MB) + a/ (${FILES.length} dosya, ${(asz / 1024 / 1024).toFixed(2)} MB) · dist-playables/`);
+console.log(`✓ dist/index.html (${(html.length / 1024 / 1024).toFixed(2)} MB) + a/ (${FILES.length} dosya, ${(asz / 1024 / 1024).toFixed(2)} MB) · dist-playables/ · dist-portals/{${Object.keys(PORTALS).join(',')}}`);

@@ -9,6 +9,7 @@
  "js/routes.js",
  "js/audio.js",
  "js/state.js",
+ "js/platform.js",
  "js/meta.js",
  "js/scene.js",
  "js/sim.js",

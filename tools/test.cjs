@@ -242,6 +242,39 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     camp0 && l1 === 2 && lab.length >= 1 && lab2 === 0 ? ok('yeni oyuncu: Kamp gizli, 1. bölümde 2 dino, yeni yuva türü bir kez etiketleniyor') : bad('yeni oyuncu sadeliği', JSON.stringify({ camp0, l1, lab, lab2 }));
     await ctx.close(); }
 
+  // 14g. portal paketleri: sahte SDK ile açılış/oyun sinyalleri, bölüm arası reklam (seyrek), ödüllü devam ve başlangıç bonusu
+  { const MOCKS = {
+      crazygames: ['https://sdk.crazygames.com/crazygames-sdk-v3.js', `window.CrazyGames={SDK:{init(){L('init');return Promise.resolve()},game:{loadingStart(){L('loadingStart')},loadingStop(){L('loaded')},gameplayStart(){L('start')},gameplayStop(){L('stop')},happytime(){L('happy')}},ad:{requestAd(t,c){L('ad:'+t);c.adStarted();setTimeout(()=>c.adFinished(),60)}}}};`],
+      poki: ['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', `window.PokiSDK={init(){L('init');return Promise.resolve()},gameLoadingFinished(){L('loaded')},gameplayStart(){L('start')},gameplayStop(){L('stop')},commercialBreak(f){L('ad:midgame');f&&f();return new Promise(r=>setTimeout(r,60))},rewardedBreak(f){L('ad:rewarded');f&&f();return new Promise(r=>setTimeout(()=>r(true),60))}};`],
+      gamedistribution: ['https://html5.api.gamedistribution.com/main.min.js', `L('init');window.gdsdk={showAd(t){L('ad:'+(t==='rewarded'?'rewarded':'midgame'));return new Promise(r=>setTimeout(r,60))}};`] };
+    const bads = [];
+    for (const [name, [src, body]] of Object.entries(MOCKS)) {
+      const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+      await p.addInitScript(() => { window.__log = []; const r = Date.now; let off = 0; Date.now = () => r() + off; window.__adv = (ms) => { off += ms; };
+        localStorage.setItem('dd-tut', 'done'); localStorage.setItem('dd-seen-dinos', 'raptor,trex,stego,ptera,mosa,trike'); localStorage.setItem('dd-seen-mech', 'water,roof,big,stop,hit,push,slow,light'); for (let i = 1; i <= 6; i++) localStorage.setItem('dd:l' + i, '3'); });
+      await p.route(src, (r) => r.fulfill({ body: 'var L=(m)=>window.__log.push(m);' + body, contentType: 'application/javascript' }));
+      await p.goto(URL.replace('/dist/index.html', `/dist-portals/${name}/index.html`)); await p.waitForTimeout(2500);
+      const r = await p.evaluate(async () => { const D = __dd, log = window.__log, wait = (ms) => new Promise((x) => setTimeout(x, ms));
+        D.startLevel(2); await wait(400); const bonusBtn = getComputedStyle(document.getElementById('b-adbonus')).display !== 'none';
+        const a0 = D.G.amber; document.getElementById('b-adbonus').click(); await wait(300); const bonus = D.G.amber - a0;
+        D.G.eggs = 0; D.finish(false); await wait(900); const rv = getComputedStyle(document.getElementById('b-revive')).display !== 'none';
+        document.getElementById('b-revive').click(); await wait(300); const revived = !D.G.over && D.G.eggs === 5;
+        D.finish(true); await wait(900); const before = log.filter((x) => x === 'ad:midgame').length;
+        document.getElementById('b-again').click(); await wait(300); D.finish(true); await wait(900); window.__adv(200000); document.getElementById('b-again').click(); await wait(400);
+        const mid = log.filter((x) => x === 'ad:midgame').length - before;
+        return { log: [...new Set(log)].join(','), bonusBtn, bonus, rv, revived, mid, adHold: !!D.G.adHold }; });
+      const need = ['init', 'loaded', 'start', 'stop', 'ad:rewarded'].filter((k) => !r.log.split(',').includes(k) && !(name === 'gamedistribution' && ['loaded', 'start', 'stop'].includes(k)));
+      if (need.length || !r.bonusBtn || r.bonus !== 100 || !r.rv || !r.revived || r.mid !== 1 || r.adHold || errs.length) bads.push(name + ' ' + JSON.stringify({ need, ...r, errs }));
+      await ctx.close(); }
+    bads.length ? bad('portal paketleri', bads.join(' ; ')) : ok('portal paketleri (CrazyGames, Poki, GameDistribution): sinyaller, seyrek bölüm arası reklam, ödüllü devam ve bonus');
+  }
+  // reklamsız sürümde reklam düğmeleri hiç görünmez
+  { const { p, ctx } = await page(b, {}, { 'dd:l1': '3' });
+    const r = await p.evaluate(async () => { __dd.startLevel(2); await new Promise((x) => setTimeout(x, 400)); const a = getComputedStyle(document.getElementById('b-adbonus')).display;
+      __dd.G.eggs = 0; __dd.finish(false); await new Promise((x) => setTimeout(x, 900)); return { a, rv: getComputedStyle(document.getElementById('b-revive')).display, ads: __dd.PLAT.adsOn }; });
+    r.a === 'none' && r.rv === 'none' && !r.ads ? ok('reklamsız sürüm: reklam düğmesi yok') : bad('reklamsız sürüm', JSON.stringify(r));
+    await ctx.close(); }
+
   // 15. Kahramanlık ve Sonsuz: 30 bölümün hepsi hatasız başlıyor (Sonsuz'da final 6 dalgalı)
   { const { p, ctx } = await page(b, {}, Object.fromEntries(Array.from({ length: 30 }, (_, i) => ['dd:l' + (i + 1), '3'])));
     const bads = [];

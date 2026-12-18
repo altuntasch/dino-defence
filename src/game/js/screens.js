@@ -37,7 +37,7 @@ if (FB_ON && !YT) {
   $('b-fb-cancel').onclick = fbClose; $('b-fb-send').onclick = fbSend;
   $('fb-cat').addEventListener('click', (ev) => { const b = ev.target.closest('[data-c]'); if (!b) return; fbCat = fbCat === b.dataset.c ? '' : b.dataset.c; $('fb-cat').querySelectorAll('.btn').forEach((x) => x.classList.toggle('sel', x.dataset.c === fbCat)); }); // isteğe bağlı; tekrar dokununca kalkar
 } else { $('b-fb-t').style.display = 'none'; $('b-fb-p').style.display = 'none'; }
-function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); }
+function pause(on) { if (!G.running || G.over) return; G.paused = on; $('ov-pause').classList.toggle('open', on); if (on) PLAT.stop(); else PLAT.start(); }
 if (!YT) document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); }); // Playables'ta yasak: orada YT.system.onPause kullanılır
 
 function renderLevels() {
@@ -50,7 +50,7 @@ function renderLevels() {
 }
 $('levels').addEventListener('click', (ev) => { const b = ev.target.closest('[data-lv]'); if (!b) return; const id = +b.dataset.lv;
   if (!modeOpen(id)) { const pv = LEVELS.find((l) => l.id === (MODE === 'story' ? id - 1 : id)); $('lvnote').textContent = MODE === 'story' ? (LANG === 'en' ? `🔒 Win "${pv.name}" first.` : `🔒 Önce "${pv.name}" bölümünü kazan.`) : (LANG === 'en' ? `🔒 Win "${pv.name}" in Story first.` : `🔒 Önce "${pv.name}" bölümünü Hikâye'de kazan.`); return; }
-  startLevel(id); });
+  PLAT.adBreak(() => startLevel(id)); });
 document.querySelectorAll('#ov-title [data-mode]').forEach((b) => { b.onclick = () => { MODE = b.dataset.mode; $('ov-title').classList.remove('open'); if ($('ov-title').classList.contains('newbie')) { startLevel(1); return; } renderLevels(); $('ov-intro').classList.add('open'); }; });
 $('b-back').onclick = () => { $('ov-intro').classList.remove('open'); $('ov-title').classList.add('open'); titleMode(); };
 function titleMode() { // ilk kez oynayan: menüde yalnız büyük "Oyna", doğrudan 1. bölüm; ilk zaferden sonra tüm modlar
@@ -144,7 +144,7 @@ function startLevel(id) {
   ['ov-title', 'ov-intro', 'ov-end', 'ov-pause'].forEach((o) => $(o).classList.remove('open')); document.body.classList.remove('menu');
   if (G) closeSheet();
   $('pbg').style.backgroundImage = ASSETS.bgs[LV.bg] ? `url(${ASSETS.bgs[LV.bg]})` : '';
-  G = freshState(); scene.scene.restart(); G.running = true; lastUI = '';
+  G = freshState(); scene.scene.restart(); G.running = true; lastUI = ''; PLAT.start();
   G.amber += 40 * perkLv('amber'); G.eggShield = hasPerk('eggshield') ? 2 : 0;
   { const hr = hrule(); if (hr.eggs) G.eggs = hr.eggs; if (hr.amber) G.amber = Math.round(G.amber * hr.amber);
     $('b-meteor').classList.toggle('ban', !!hr.noMeteor); $('b-roar').classList.toggle('ban', !!hr.noRoar); $('b-hero').style.display = hr.noHero ? 'none' : ''; }
@@ -198,7 +198,7 @@ function hideHint() { $('hint').style.display = 'none'; }
 
 let buzzT = -1e9; function buzz(pat, force) { try { const n = performance.now(); if (!navigator.vibrate || (!force && n - buzzT < 150000)) return; buzzT = n; navigator.vibrate(pat); } catch (e) {} } // titreşim: seyrek (en çok 2,5 dk'da bir; zafer her zaman)
 function finish(win) {
-  if (G.over) return; G.over = true; if (win) buzz([60, 50, 140], true);
+  if (G.over) return; G.over = true; PLAT.stop(); if (win) { buzz([60, 50, 140], true); PLAT.happy(); }
   $('end-poll').classList.remove('on'); $('end-stars').classList.remove('pop'); pollCtx = null; // önceki bölümden kalmasın (Sonsuz'un kendi bitiş ekranı var)
   if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
@@ -215,7 +215,7 @@ function finish(win) {
     $('end-text').textContent = EN ? `Best on this map: ${Math.max(n, old)} wave${Math.max(n, old) === 1 ? '' : 's'} · ${G.kills} animals driven off · ${clock}` : `Bu haritada en iyi: ${Math.max(n, old)} dalga · ${G.kills} hayvan geri püskürtüldü · ${clock}`;
     const dt = (x) => new Date(x).toLocaleDateString(EN ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short' });
     $('end-stars').innerHTML += `<table class="etop"><tr><th>#</th><th>${EN ? 'Waves' : 'Dalga'}</th><th>${EN ? 'Animals' : 'Hayvan'}</th><th>${EN ? 'Time' : 'Süre'}</th><th></th></tr>${top.map((r, i) => `<tr class="${r === me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉', '4', '5'][i]}</td><td><b>${r.w}</b></td><td>${r.k}</td><td>${Math.floor(r.t / 60)}:${String(r.t % 60).padStart(2, '0')}</td><td>${dt(r.d)}</td></tr>`).join('')}</table>`;
-    $('b-nextlv').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); saveStats(); achCheck(); return;
+    $('b-nextlv').style.display = $('b-revive').style.display = 'none'; setTimeout(() => $('ov-end').classList.add('open'), 700); sfx('leak'); saveStats(); achCheck(); return;
   }
   if (YT) try { YT.engagement.sendScore({ value: playScore() }).catch(() => {}); } catch (e) {}
   $('end-title').textContent = MODE === 'hero' && win ? (EN ? '🛡️ Heroic victory!' : '🛡️ Kahramanlık zaferi!') : tt(win ? 'Yuva kurtarıldı!' : 'Yumurtalar çalındı…');
@@ -251,6 +251,7 @@ function finish(win) {
       29: 'Giganotosaurus\'u lav kenarına koy; kartallara Quetzalcoatlus ve Dilophosaurus!',
       30: 'Dört yönü de koru: denize Mosa, havaya Microraptor, iki yola Giga ve Trike. Meteoru Kral Boğa\'ya sakla!' })[LV.id] || '');
   $('b-nextlv').style.display = MODE === 'story' && win && LEVELS.some((l) => l.id === LV.id + 1) ? '' : 'none';
+  $('b-revive').style.display = !win && PLAT.canReward && !G.revived ? '' : 'none'; // ödüllü reklam: kaybedince bir kez +5 yumurtayla devam
   $('end-stars').classList.toggle('pop', !!win && MODE !== 'endless');
   pollShow(win);
   setTimeout(() => { $('ov-end').classList.add('open'); if (win && MODE !== 'endless') { confetti(); for (let i = 0; i < (MODE === 'hero' ? 1 : stars); i++) setTimeout(() => sfx('coin'), 300 + i * 300); } }, 700); sfx(win ? 'up' : 'leak'); saveStats(); achCheck();
@@ -314,3 +315,10 @@ $('b-tips').onclick = () => { store.set('dd-tips', tipsOn() ? '0' : '1'); tipsBt
 tipsBtn();
 $('rotpill').onclick = () => { store.set('dd-norot', '1'); document.body.classList.add('norot'); sfx('coin'); }; /* dik ekranda 'yan çevir' notu: bir kez kapatınca bir daha çıkmaz */
 if (store.get('dd-norot') === '1') document.body.classList.add('norot');
+
+// ---- ödüllü reklamlar (yalnız reklamlı paketlerde görünür; oyuncu isterse)
+$('b-revive').onclick = () => { $('b-revive').disabled = true; PLAT.reward('revive').then((ok) => { $('b-revive').disabled = false; if (!ok || !G.over) return;
+  G.over = false; G.revived = true; G.eggs = 5; $('ov-end').classList.remove('open'); $('b-revive').style.display = 'none'; $('end-poll').classList.remove('on');
+  const f = scene.nestFx; if (f) f.tag.setText('🥚 ' + G.eggs).setColor('#ff8070'); lastUI = ''; updateUI(); PLAT.start(); toast(tt('Devam! +5 yumurta 🥚'), 1800); }); };
+$('b-adbonus').onclick = () => { if (G.adBonus) return; $('b-adbonus').disabled = true; PLAT.reward('start').then((ok) => { $('b-adbonus').disabled = false; if (!ok) return;
+  G.adBonus = true; G.amber += 100; lastUI = ''; updateUI(); popText(LV.nest.x, LV.nest.y - 60, '+100 🟠', '#ffd34a', 34); sfx('coin'); }); };

@@ -44,11 +44,11 @@ function healCanvas() { // tuval sahneden darsa (ör. ana ekran uygulamasında �
   if (Math.abs(c.width - s.width) > 3 || Math.abs(c.height - s.height) > 3) { game.scale.setGameSize(SW, H); game.scale.displaySize.setAspectRatio(SW / H); if (scene && scene.cameras) { scene.cameras.resize(SW, H); scene.cameras.main.setScroll(-OFFX(), 0); } game.scale.refresh(); }
 }
 // çevrimdışı oyun + otomatik güncelleme (yalnız https'te)
-if (!YT && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!YT && DD_PLATFORM === 'web' && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- tam ekran: düğme + telefonu yan çevirip ilk dokunuşta otomatik
 const FS = {
   el: document.documentElement,
-  can() { return !YT && !!(this.el.requestFullscreen || this.el.webkitRequestFullscreen); },
+  can() { return !YT && DD_PLATFORM === 'web' && !!(this.el.requestFullscreen || this.el.webkitRequestFullscreen); }, // portallar kendi tam ekran düğmesini sunar
   on() { return !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone; },
   async enter() {
     try { await (this.el.requestFullscreen ? this.el.requestFullscreen({ navigationUI: 'hide' }) : this.el.webkitRequestFullscreen()); } catch (e) { return; }
@@ -84,5 +84,5 @@ G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play], loader: { imageLoadType: 'HTMLImageElement' }, // görseller ayrı dosya: <img> ile (file:// ve her sunucuda çalışır)
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
 game.events.once('ready', () => { fit(); healCanvas(); }); // açılışta döndürme ölçüsü kaçtıysa
-window.__dd = { get G() { return G; }, LEVELS, ENEM, sample, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
+window.__dd = { get G() { return G; }, PLAT, LEVELS, ENEM, sample, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }

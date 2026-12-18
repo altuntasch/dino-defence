@@ -14,7 +14,7 @@ function levelChars(L) { // bölümde kullanılabilecek karakter atlasları: tü
   for (const t of ['tavuk', 'kuzu', 'koyun', 'dana', 'hindi', 'bizon', 'horoz', 'antilop']) add(t); // devhoroz/rodeo çağrıları ve menü sahnesi
   return out;
 }
-function bootDone() { const b = $('boot'); if (!b || b.classList.contains('go')) return; clearInterval(window.__bootT); $('bootfill').style.width = '100%';
+function bootDone() { const b = $('boot'); if (!b || b.classList.contains('go')) return; PLAT.loaded(); clearInterval(window.__bootT); $('bootfill').style.width = '100%';
   setTimeout(() => { b.classList.add('go'); setTimeout(() => b.remove(), 500); }, 180); }
 setTimeout(bootDone, 6000); // her ihtimale karşı
 class Play extends Phaser.Scene {
@@ -118,7 +118,7 @@ class Play extends Phaser.Scene {
       return;
     }
     if (this.menu) this.menu(Math.min(delta, 50) / 1000);
-    if (!G.running || G.paused || G.over) return;
+    if (!G.running || G.paused || G.adHold || G.over) return;
     let dt = Math.min(delta, 50) / 1000 * G.speed;
     while (dt > 0) { const s = Math.min(dt, 1 / 60); step(s); dt -= s; }
     render(delta / 1000 * G.speed); updateGuides(delta / 1000);

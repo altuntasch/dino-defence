@@ -105,6 +105,7 @@ function updateGuides(dt) {
   for (const k of Object.keys(S.guideMk)) if (!marks[k]) S.guideMk[k].setVisible(false);
   if (Object.keys(marks).length && LV.id >= 2 && store.get('dd-gtip') !== '1' && typeof tip === 'function') { store.set('dd-gtip', '1'); tip(tt('Kenardaki kartlar hayvanların nereden geleceğini gösterir: resim ne geldiğini, sayı kaç tane olduğunu söyler. Turuncu kara, mavi su, açık mavi hava.'), 5200); }
   firstSee(g);
+  { const on = PLAT.canReward && !G.adBonus && !G.over && G.waves[0] && !G.waves[0].started; if (on !== G.adBtn) { G.adBtn = on; $('b-adbonus').style.display = on ? '' : 'none'; } } // dalga başlamadan: ödüllü +100 kehribar
   const placed = [];
   for (const [k, m] of Object.entries(marks)) { const mk = guideBadge(S, k, m); // üst üste binen rozetler aşağı kayar
     for (let i = 0; i < 4; i++) { const hit = placed.find((o) => Math.abs(o.x - mk.x) < (o.sw + mk.sw) / 2 + 4 && Math.abs(o.y - mk.y) < (o.sh + mk.sh) / 2 + 4); if (!hit) break; mk.y = hit.y + (hit.sh + mk.sh) / 2 + 6; }
@@ -227,6 +228,6 @@ $('b-mute').onclick = () => { muted = !muted; $('b-mute').textContent = muted ? 
 $('b-pause').onclick = () => pause(true);
 $('b-resume').onclick = () => pause(false);
 $('b-restart2').onclick = () => startLevel(LV.id);
-$('b-again').onclick = () => startLevel(LV.id);
-$('b-nextlv').onclick = () => startLevel(LV.id + 1);
-$('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; document.body.classList.add('menu'); renderLevels(); $('ov-intro').classList.add('open'); };
+$('b-again').onclick = () => PLAT.adBreak(() => startLevel(LV.id)); // bölüm geçişi: platform reklamı (açıksa, seyrek)
+$('b-nextlv').onclick = () => PLAT.adBreak(() => startLevel(LV.id + 1));
+$('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remove('open'); $('ov-pause').classList.remove('open'); G.running = false; PLAT.stop(); document.body.classList.add('menu'); renderLevels(); $('ov-intro').classList.add('open'); };
