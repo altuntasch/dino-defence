@@ -178,13 +178,13 @@ Oyun **çekirdek olarak tamam**: türünde eksiksiz, cilalı, iki dilli, telefon
 **web ve mobil için kısa oturumlu, aileye uygun bir tower defense** olarak hedefine ulaştı. Sınıfı "hyper-casual" değil, **casual**: hyper-casual tek dokunuşluk oyunlardır, bizimki daha derin.
 Bu iyi bir şey: daha uzun oturum, daha sadık oyuncu.
 
-**Yayına hazır v1.1 için kalan iş listesi (öneri):**
+**Yayına hazır v1.1 için iş listesi** (1–3 Aralık 2026'da yapıldı; ayrıntı `PLATFORMLAR.md`; açılışta inen veri 9,2 MB → 2,8 MB):
 
 | # | İş | Süre tahmini |
 |---|---|---|
-| 1 | İlk açılışı sadeleştirme: ilk 3 bölümde az simge, dinoları tek tek tanıtma, menüleri ilerledikçe açma (§2.2 #2, #3, #5, #6) | 1 oturum |
-| 2 | Platform katmanı (`platform.js`) + CrazyGames adaptörü + ödüllü reklam yerleri (kapalı başlar) | 1 oturum |
-| 3 | İlk paketi bölme (çekirdek + perde paketleri), WebP görseller; hedef ilk indirme < 5 MB | 1 oturum |
+| 1 | ✅ İlk açılışı sadeleştirme: ilk 3 bölümde az simge, dinoları tek tek tanıtma, menüleri ilerledikçe açma (§2.2 #2, #3, #5, #6) | 1 oturum |
+| 2 | ✅ Platform katmanı (`platform.js`) + CrazyGames adaptörü + ödüllü reklam yerleri (kapalı başlar) | 1 oturum |
+| 3 | ✅ İlk paketi bölme (çekirdek + perde paketleri), WebP görseller; hedef ilk indirme < 5 MB | 1 oturum |
 | 4 | Ucuz Android telefonda gerçek performans testi (senin elinde) | 15 dk |
 | 5 | Anıtkabir / Beylerbeyi kararı (`YER_ADLARI.md`) | Senin kararın |
 | 6 | itch.io sayfası + CrazyGames yüklemesi + Playables ilgi formu | 1 oturum (hafta sonu) |
