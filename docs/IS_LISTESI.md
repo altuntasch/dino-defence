@@ -10,6 +10,7 @@ Güncel durum: **v1 içerik olarak tamam.**
 - GitHub Pages sürümü (iPhone ana ekran dahil) ve YouTube Playables paketi.
 
 Ayrıntılı değerlendirme: [V1_DEGERLENDIRME.md](V1_DEGERLENDIRME.md)
+Güncel denetim, platform ve gelir analizi: [V2_DENETIM.md](V2_DENETIM.md)
 
 ## Aralık 2026 son tur (yapıldı)
 - **Görsel cila:** Bulut gölgeleri, kuş sürüleri, gece ateş böcekleri, zaferde fırlayan yıldızlar ve konfeti.
