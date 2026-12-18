@@ -50,7 +50,11 @@ Portala yüklemek için ilgili klasörün **içindekiler** (index.html + a/) zip
 - Herkes yükleyebilir. **Basic Launch**: birkaç hafta test, SDK isteğe bağlı, reklam kapalı. Başarılıysa **Full Launch**: SDK zorunlu, reklam açılır.
 - Boyut: toplam ≤ 250 MB, ilk indirme ≤ 50 MB, mobil ana sayfa için ≤ 20 MB → bizde 2,8 MB.
 - Reklam yalnız SDK üzerinden. Geçiş reklamı doğal duraklarda.
-- Yapılacak (hesap açılınca): geliştirici hesabı, oyun sayfası (ad, açıklama, görseller: `store/` klasöründe hazır), zip yükleme.
+- SDK çağrıları CrazyGames'in resmî belgesiyle doğrulandı (Aralık 2026): `init`, `game.loadingStart/Stop`, `game.gameplayStart/Stop`, `ad.requestAd('midgame'|'rewarded', {adStarted, adFinished, adError})`.
+- Belgedeki ek şartlar uygulandı: sitenin **"sesi kapat"** ayarı (`game.settings.muteAudio` + değişiklik dinleyicisi) oyunun kendi ses düğmesinden önce gelir;
+  ilerleme **veri modülünde** de tutulur (`data.setItem('dd-save', …)`, giriş yapan oyuncuda cihazlar arası); `happytime` yalnız büyük anlarda (ilk 3 yıldız, perde finali).
+- Yüklerken: gönderim formunda **Progress Save** seçeneği "veri modülü" olarak işaretlenmeli (yoksa modül kapalı kalır, oyun yine tarayıcı kaydıyla çalışır).
+- Yapılacak (hesap açılınca): geliştirici hesabı, oyun sayfası (ad, açıklama, görseller: `store/` klasöründe hazır), zip yükleme, CrazyGames önizleme aracında deneme.
 
 ### Poki
 - **Poki nedir?** Dünyanın en büyük tarayıcı oyun sitelerinden biri (aylık on milyonlarca oyuncu, çoğu çocuk ve genç; mobil ve bilgisayar).
@@ -80,7 +84,6 @@ Portala yüklemek için ilgili klasörün **içindekiler** (index.html + a/) zip
 4. (Mobil) Google Play geliştirici hesabı, AdMob hesabı.
 
 ## Doğrulanacaklar
-- CrazyGames SDK v3 çağrı adları (`init`, `game.loadingStart/Stop`, `game.gameplayStart/Stop`, `game.happytime`, `ad.requestAd`) CrazyGames'in resmî belgesine göre
-  yazıldı ama bu ortamdan belge sitesine erişilemedi; yüklemeden önce CrazyGames'in SDK test aracıyla (QA aracı) denenmeli.
+- Poki gereksinim sayfası (developers.poki.com) bu ortamdan açılamadı; SDK çağrıları Poki'nin resmî npm paketinden doğrulandı, başvuruda şartlar sayfası okunmalı.
 - GameDistribution `showAd('rewarded')` imzası.
 - YouTube Playables reklam çağrı adları (reklam açılırsa).

@@ -2595,7 +2595,7 @@ const PLAT = (() => {
   if (P.init) ready = Promise.resolve().then(() => P.init()).catch(() => { sdk = null; }); // SDK yüklenemezse (reklam engelleyici vb.) oyun reklamsız sürer
   let lastAd = Date.now(), sinceAd = 0, playing = false;
   return {
-    id, get adsOn() { return DD_ADS && !!(P.interstitial || P.rewarded); }, get inAd() { return inAd; },
+    id, get sdk() { return sdk; }, sdkReady: ready, get adsOn() { return DD_ADS && !!(P.interstitial || P.rewarded); }, get inAd() { return inAd; },
     loaded() { ready.then(() => safe(P.loaded)); },
     start() { if (!playing) { playing = true; ready.then(() => safe(P.start)); } }, // oyun oynanıyor (bölüm içi)
     stop() { if (playing) { playing = false; ready.then(() => safe(P.stop)); } }, // menü, duraklatma, bitiş
@@ -2614,6 +2614,13 @@ const PLAT = (() => {
   };
 })();
 const DD_ADMOB = { inter: '', reward: '' }; // Play Store sürümü için AdMob reklam birimi kimlikleri (henüz yok)
+// CrazyGames: ilerleme SDK'nın veri modülünde de tutulur (giriş yapan oyuncuda cihazlar arası); sitenin "sesi kapat" ayarı oyun ayarından önce gelir
+if (PLAT.id === 'crazygames') store.ready = Promise.all([store.ready, PLAT.sdkReady]).then(() => { const s = PLAT.sdk; if (!s) return;
+  try { const blob = JSON.parse(s.data.getItem('dd-save') || '{}'); for (const [k, v] of Object.entries(blob)) { const m = mergeKV(k, localStorage.getItem(k), v); if (m != null) localStorage.setItem(k, m); } } catch (e) {}
+  const push = () => { try { s.data.setItem('dd-save', JSON.stringify(lsSnap())); } catch (e) {} };
+  const set0 = store.set.bind(store); let t = 0; store.set = (k, v) => { set0(k, v); clearTimeout(t); t = setTimeout(push, 400); }; push();
+  try { const ap = (st) => { sysAudio = !(st && st.muteAudio); }; ap(s.game.settings); s.game.addSettingsChangeListener(ap); } catch (e) {}
+});
 // js/meta.js: Başarımlar ve gardırop: istatistikler, renk değiştirme, şapka/gözlük yerleştirme.
 // ===================================================================== başarımlar ve gardırop (kozmetik: güç vermez)
 let STATS = (() => { try { return JSON.parse(store.get('dd-stats') || '{}') || {}; } catch (e) { return {}; } })();
@@ -4823,7 +4830,7 @@ $('b-menu').onclick = $('b-menu2').onclick = () => { $('ov-end').classList.remov
 const FB_ON = false;
 // Bildirimler sahibin Google E-Tablosuna gider (Apps Script web uygulaması; kurulum: docs/GERI_BILDIRIM.md). Oynayanın hesabı gerekmez.
 const FB_URL = 'https://script.google.com/macros/s/AKfycbyWGEZQ4N_WdyQQH08XG4fPrDSVOQcnbxsyoMOsVVEoRp9nZ35hTwxJcUdnFSu8TwQ/exec';
-const BUILD = "2026-12-18 13:23";
+const BUILD = "2026-12-18 13:38";
 let fbCat = '', fbShot = '', fbWasPaused = false, fbFromPause = false;
 function fbContext() {
   const inGame = G && G.running && !G.over && LV;
@@ -5018,10 +5025,11 @@ function hideHint() { $('hint').style.display = 'none'; }
 
 let buzzT = -1e9; function buzz(pat, force) { try { const n = performance.now(); if (!navigator.vibrate || (!force && n - buzzT < 150000)) return; buzzT = n; navigator.vibrate(pat); } catch (e) {} } // titreşim: seyrek (en çok 2,5 dk'da bir; zafer her zaman)
 function finish(win) {
-  if (G.over) return; G.over = true; PLAT.stop(); if (win) { buzz([60, 50, 140], true); PLAT.happy(); }
+  if (G.over) return; G.over = true; PLAT.stop(); if (win) buzz([60, 50, 140], true);
   $('end-poll').classList.remove('on'); $('end-stars').classList.remove('pop'); pollCtx = null; // önceki bölümden kalmasın (Sonsuz'un kendi bitiş ekranı var)
   if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
+  if (MODE === 'story' && win && ((stars === 3 && best.get(LV.id) < 3) || LV.id % 10 === 0)) PLAT.happy(); // portal kutlaması yalnız büyük anlarda: ilk 3 yıldız, perde finali
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
   const newShield = MODE === 'hero' && win && !heroDone(LV.id);
   if (MODE === 'hero' && win) store.set('dd:h' + LV.id, '1');
@@ -5228,7 +5236,7 @@ G = freshState();
 var game = new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: SW, height: H, backgroundColor: '#3b6630', scene: [Play], loader: { imageLoadType: 'HTMLImageElement' }, // görseller ayrı dosya: <img> ile (file:// ve her sunucuda çalışır)
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, render: { antialias: true }, banner: false });
 game.events.once('ready', () => { fit(); healCanvas(); }); // açılışta döndürme ölçüsü kaçtıysa
-window.__dd = { get G() { return G; }, PLAT, LEVELS, ENEM, sample, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
+window.__dd = { get G() { return G; }, PLAT, quiet: () => quiet(), LEVELS, ENEM, sample, tap: (x, y) => onTap({ worldX: x * U, worldY: y * U }), maxLv: () => hrule().maxLv || 3, buyEgg: () => buyEgg(), setMode: (m) => { MODE = m; }, get LV() { return LV; }, get R() { return ROUTES; }, get S() { return scene; }, startLevel, finish, place: (i, t) => place(G.slots[i], t), spec: (i, k) => { const d = G.slots[i].dino; if (!d || !canSpec(d) || G.amber < specCost(d.type)) return false; G.amber -= specCost(d.type); d.spent += specCost(d.type); d.spec = k; if (d.type === 'ptera' && k === 'a') d.mode = 'guclu'; levelUp(d); return true; }, upgrade: (i) => { const d = G.slots[i].dino; if (!d || d.level >= (hrule().maxLv || 3)) return true; const c = upCost(d.type, d.level); if (G.amber < c) return false; G.amber -= c; d.spent += c; levelUp(d); return true; }, clearLog, step, roar, castMeteor, trafficTap, stableTap, game, sheet: (i) => { G.sel = G.slots[i]; G.pick = null; openSheet(); } };
 }
 </script>
 </body>

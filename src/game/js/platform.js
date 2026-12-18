@@ -47,7 +47,7 @@ const PLAT = (() => {
   if (P.init) ready = Promise.resolve().then(() => P.init()).catch(() => { sdk = null; }); // SDK yüklenemezse (reklam engelleyici vb.) oyun reklamsız sürer
   let lastAd = Date.now(), sinceAd = 0, playing = false;
   return {
-    id, get adsOn() { return DD_ADS && !!(P.interstitial || P.rewarded); }, get inAd() { return inAd; },
+    id, get sdk() { return sdk; }, sdkReady: ready, get adsOn() { return DD_ADS && !!(P.interstitial || P.rewarded); }, get inAd() { return inAd; },
     loaded() { ready.then(() => safe(P.loaded)); },
     start() { if (!playing) { playing = true; ready.then(() => safe(P.start)); } }, // oyun oynanıyor (bölüm içi)
     stop() { if (playing) { playing = false; ready.then(() => safe(P.stop)); } }, // menü, duraklatma, bitiş
@@ -66,3 +66,10 @@ const PLAT = (() => {
   };
 })();
 const DD_ADMOB = { inter: '', reward: '' }; // Play Store sürümü için AdMob reklam birimi kimlikleri (henüz yok)
+// CrazyGames: ilerleme SDK'nın veri modülünde de tutulur (giriş yapan oyuncuda cihazlar arası); sitenin "sesi kapat" ayarı oyun ayarından önce gelir
+if (PLAT.id === 'crazygames') store.ready = Promise.all([store.ready, PLAT.sdkReady]).then(() => { const s = PLAT.sdk; if (!s) return;
+  try { const blob = JSON.parse(s.data.getItem('dd-save') || '{}'); for (const [k, v] of Object.entries(blob)) { const m = mergeKV(k, localStorage.getItem(k), v); if (m != null) localStorage.setItem(k, m); } } catch (e) {}
+  const push = () => { try { s.data.setItem('dd-save', JSON.stringify(lsSnap())); } catch (e) {} };
+  const set0 = store.set.bind(store); let t = 0; store.set = (k, v) => { set0(k, v); clearTimeout(t); t = setTimeout(push, 400); }; push();
+  try { const ap = (st) => { sysAudio = !(st && st.muteAudio); }; ap(s.game.settings); s.game.addSettingsChangeListener(ap); } catch (e) {}
+});

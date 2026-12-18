@@ -198,10 +198,11 @@ function hideHint() { $('hint').style.display = 'none'; }
 
 let buzzT = -1e9; function buzz(pat, force) { try { const n = performance.now(); if (!navigator.vibrate || (!force && n - buzzT < 150000)) return; buzzT = n; navigator.vibrate(pat); } catch (e) {} } // titreşim: seyrek (en çok 2,5 dk'da bir; zafer her zaman)
 function finish(win) {
-  if (G.over) return; G.over = true; PLAT.stop(); if (win) { buzz([60, 50, 140], true); PLAT.happy(); }
+  if (G.over) return; G.over = true; PLAT.stop(); if (win) buzz([60, 50, 140], true);
   $('end-poll').classList.remove('on'); $('end-stars').classList.remove('pop'); pollCtx = null; // önceki bölümden kalmasın (Sonsuz'un kendi bitiş ekranı var)
   if (win) { stat('wins'); if (G.eggs >= 20) stat('perfect'); if (G.dinos.length <= 4 && MODE !== 'endless') stat('mini'); } closeSheet(); hideToast(); lastUI = ''; updateUI();
   const stars = win ? (G.eggs >= 20 ? 3 : G.eggs >= 15 ? 2 : 1) : 0;
+  if (MODE === 'story' && win && ((stars === 3 && best.get(LV.id) < 3) || LV.id % 10 === 0)) PLAT.happy(); // portal kutlaması yalnız büyük anlarda: ilk 3 yıldız, perde finali
   if (MODE === 'story' && stars > best.get(LV.id)) best.set(LV.id, stars);
   const newShield = MODE === 'hero' && win && !heroDone(LV.id);
   if (MODE === 'hero' && win) store.set('dd:h' + LV.id, '1');

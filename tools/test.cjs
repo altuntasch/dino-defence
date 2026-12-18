@@ -244,7 +244,7 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
 
   // 14g. portal paketleri: sahte SDK ile açılış/oyun sinyalleri, bölüm arası reklam (seyrek), ödüllü devam ve başlangıç bonusu
   { const MOCKS = {
-      crazygames: ['https://sdk.crazygames.com/crazygames-sdk-v3.js', `window.CrazyGames={SDK:{init(){L('init');return Promise.resolve()},game:{loadingStart(){L('loadingStart')},loadingStop(){L('loaded')},gameplayStart(){L('start')},gameplayStop(){L('stop')},happytime(){L('happy')}},ad:{requestAd(t,c){L('ad:'+t);c.adStarted();setTimeout(()=>c.adFinished(),60)}}}};`],
+      crazygames: ['https://sdk.crazygames.com/crazygames-sdk-v3.js', `window.CrazyGames={SDK:{init(){L('init');return Promise.resolve()},game:{loadingStart(){L('loadingStart')},loadingStop(){L('loaded')},gameplayStart(){L('start')},gameplayStop(){L('stop')},happytime(){L('happy')},settings:{muteAudio:true},addSettingsChangeListener(){L('settingsListener')}},data:{getItem(k){return k==='dd-save'?JSON.stringify({'dd:l7':'2'}):null},setItem(k,v){if(k==='dd-save')window.__cgsave=v}},ad:{requestAd(t,c){L('ad:'+t);c.adStarted();setTimeout(()=>c.adFinished(),60)}}}};`],
       poki: ['https://game-cdn.poki.com/scripts/v2/poki-sdk.js', `window.PokiSDK={init(){L('init');return Promise.resolve()},gameLoadingFinished(){L('loaded')},gameplayStart(){L('start')},gameplayStop(){L('stop')},commercialBreak(f){L('ad:midgame');f&&f();return new Promise(r=>setTimeout(r,60))},rewardedBreak(f){L('ad:rewarded');f&&f();return new Promise(r=>setTimeout(()=>r(true),60))}};`],
       gamedistribution: ['https://html5.api.gamedistribution.com/main.min.js', `L('init');window.gdsdk={showAd(t){L('ad:'+(t==='rewarded'?'rewarded':'midgame'));return new Promise(r=>setTimeout(r,60))}};`] };
     const bads = [];
@@ -262,8 +262,10 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
         D.finish(true); await wait(900); const before = log.filter((x) => x === 'ad:midgame').length;
         document.getElementById('b-again').click(); await wait(300); D.finish(true); await wait(900); window.__adv(200000); document.getElementById('b-again').click(); await wait(400);
         const mid = log.filter((x) => x === 'ad:midgame').length - before;
-        return { log: [...new Set(log)].join(','), bonusBtn, bonus, rv, revived, mid, adHold: !!D.G.adHold }; });
+        const cg = window.CrazyGames ? { pulled: localStorage.getItem('dd:l7') === '2', pushed: !!window.__cgsave && JSON.parse(window.__cgsave)['dd:l1'] === '3', mute: D.quiet() } : null;
+        return { log: [...new Set(log)].join(','), bonusBtn, bonus, rv, revived, mid, adHold: !!D.G.adHold, cg }; });
       const need = ['init', 'loaded', 'start', 'stop', 'ad:rewarded'].filter((k) => !r.log.split(',').includes(k) && !(name === 'gamedistribution' && ['loaded', 'start', 'stop'].includes(k)));
+      if (r.cg && !(r.cg.pulled && r.cg.pushed && r.cg.mute && r.log.includes('settingsListener'))) bads.push(name + ' veri/ses ' + JSON.stringify(r.cg));
       if (need.length || !r.bonusBtn || r.bonus !== 100 || !r.rv || !r.revived || r.mid !== 1 || r.adHold || errs.length) bads.push(name + ' ' + JSON.stringify({ need, ...r, errs }));
       await ctx.close(); }
     bads.length ? bad('portal paketleri', bads.join(' ; ')) : ok('portal paketleri (CrazyGames, Poki, GameDistribution): sinyaller, seyrek bölüm arası reklam, ödüllü devam ve bonus');
