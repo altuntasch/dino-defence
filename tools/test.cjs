@@ -4,8 +4,13 @@
 const { chromium, devices } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const URL = 'file://' + path.join(ROOT, 'dist', 'index.html');
-const PURL = 'file://' + path.join(ROOT, 'dist-playables', 'index.html');
+// Oyun gerçek bir sunucudaki gibi http üzerinden açılır (görseller ayrı dosyalar: a/)
+const http = require('http'), fs = require('fs');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+let URL, PURL;
 const SEEN = 'raptor,trex,stego,ptera,mosa,trike,pachy,brachio,compy,spino,dilo,para,ankylo,theri,carno,quetz,allo,micro,bary,troo,giga';
 let fails = 0;
 const ok = (n) => console.log('✓ ' + n);
@@ -22,6 +27,8 @@ async function page(b, opt = {}, init = {}) {
 const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < n; i++) D.step(1 / 60); }, Math.round(sec * 60));
 
 (async () => {
+  await new Promise((res) => server.listen(0, '127.0.0.1', res)); const base = `http://127.0.0.1:${server.address().port}`;
+  URL = base + '/dist/index.html'; PURL = base + '/dist-playables/index.html';
   const b = await chromium.launch();
   const T0 = Date.now();
 
@@ -104,7 +111,7 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
 
   // 8. YouTube Playables paketi: dış istek yok, SDK çağrıları doğru
   { const ctx = await b.newContext({ viewport: { width: 844, height: 390 } }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-    const ext = []; p.on('request', (r) => { const u = r.url(); if (!/^(file|data|blob):/.test(u)) ext.push(u); });
+    const ext = []; p.on('request', (r) => { const u = r.url(); if (!/^(file|data|blob):/.test(u) && !u.startsWith(new globalThis.URL(PURL).origin)) ext.push(u); }); // kendi paketimizin dosyaları dış istek sayılmaz
     const MOCK = `window.__log=[];const L=(m)=>window.__log.push(m);window.ytgame={IN_PLAYABLES_ENV:true,game:{firstFrameReady(){L('firstFrameReady')},gameReady(){L('gameReady')},loadData(){L('loadData');return Promise.resolve('')},saveData(d){L('saveData');return Promise.resolve()}},
       system:{isAudioEnabled(){return true},onAudioEnabledChange(){},onPause(){},onResume(){},getLanguage(){return Promise.resolve('en-US')}},engagement:{sendScore(s){L('sendScore');return Promise.resolve()}},health:{logError(){L('logError')},logWarning(){}}};`;
     await p.route('https://www.youtube.com/game_api/v1', (r) => r.fulfill({ body: MOCK, contentType: 'application/javascript' }));
@@ -261,5 +268,5 @@ const run = (p, sec) => p.evaluate((n) => { const D = __dd; for (let i = 0; i < 
     }
   }
   console.log(`\n${fails ? '✗ ' + fails + ' test başarısız' : '✓ tüm testler geçti'} (${Math.round((Date.now() - T0) / 1000)} sn)`);
-  process.exit(fails ? 1 : 0);
+  server.close(); process.exit(fails ? 1 : 0);
 })();
