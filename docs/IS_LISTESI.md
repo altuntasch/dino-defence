@@ -1,6 +1,6 @@
 # İş listesi (Aralık 2026)
 
-Güncel durum: **v1 içerik olarak tamam.**
+Güncel durum: **v1.1 yayına hazır** (içerik v1'de tamamlandı; denetim sonrası sadeleştirme, küçük paket ve platform katmanı eklendi).
 - 30 bölüm (3 perde).
 - 21 dino ve kahraman Anne Dino.
 - 28 hayvan türü ve 30 boss.
@@ -13,29 +13,28 @@ Ayrıntılı değerlendirme: [V1_DEGERLENDIRME.md](V1_DEGERLENDIRME.md)
 Güncel denetim, platform ve gelir analizi: [V2_DENETIM.md](V2_DENETIM.md)
 Platform paketleri ve reklam yerleri: [PLATFORMLAR.md](PLATFORMLAR.md)
 
-## Aralık 2026 son tur (yapıldı)
-- **Görsel cila:** Bulut gölgeleri, kuş sürüleri, gece ateş böcekleri, zaferde fırlayan yıldızlar ve konfeti.
-- **İlerleme kodu:** Bilgi ekranından kopyala, başka tarayıcıda ya da telefonda uygula.
-- **Bölüm sonu anketi:** Kolay / tam iyi / zor oyu geri bildirim tablosuna gider.
-- **Yer adları:** Londra metro logosu ve marka adları kaldırıldı. Anıtkabir ve Beylerbeyi için karar bekleniyor (YER_ADLARI.md).
-- **Android:** Capacitor projesi; GitHub her push'ta test APK'sı derliyor.
-- **Playables paketi:** 30 bölümlük yeni ekran görüntüleri, 22 sn video, güncel form metni.
-- **Testler:** `tools/test.cjs` 32 kontrol. 30 bölüm botla iki stratejiyle oynandı, 60/60 kazanıldı. 28. bölüm biraz yumuşatıldı.
+## Aralık 2026: denetim sonrası yapılanlar (v1.1)
+- **Dik ekran:** düğmeler haritanın altında, boşlukta bulanık manzara, "yan çevir" notu; net 💡 kapalı simgesi.
+- **Okunabilirlik:** can barları hayvanın kafasında; ünlem yerine küçük "ne geliyor" rozetleri (resim + sayı + tür rengi).
+- **İlk dakikalar:** 1. bölümde 2 dino, T-Rex 3. bölümde; kısa dino kartı; Kamp/Gardırop 3. bölümden sonra; yeni yuva türü ve dokunma nesnesi ilk görüldüğünde etiketli.
+- **Sade görünüm:** akan oklar yalnız ilk dalgada tam, sakin arka plan, para yetmezken soluk yuvalar, yeni Atakule. Anıtkabir ve Beylerbeyi olduğu gibi kalıyor (karar verildi).
+- **Teknik:** açılışta inen veri 9,2 → 2,8 MB (görseller ayrı WebP); testler http üzerinden, 41 kontrol.
+- **Platform katmanı:** YouTube, CrazyGames, Poki, GameDistribution, mobil bağdaştırıcıları; `dist-portals/` paketleri; reklam yerleri (bölüm arası, "+100 kehribar", "+5 yumurtayla devam"). Web sürümü reklamsız. Bkz. PLATFORMLAR.md.
+- **Tanıtım:** 60 sn fragman ve tek sayfa oyun tanıtımı (`docs/sunum/`), eğlence projesi olarak.
 
 ## Kalan işler
 
 | Sıra | İş | Kapsam | Kimde |
 |---|---|---|---|
-| 1 | **Elle test turu** | Telefonda oynama ve 5–8 kişilik arkadaş testi (aşağıdaki kontrol listesi) | Sen |
-| 2 | **Testten çıkan düzeltmeler** | Hatalar, zorluk ayarı (özellikle 20'deki basamak, 25 ve 26), anlaşılmayan yerler | Claude |
-| 3 | **YouTube Playables başvurusu** | Form metni ve görseller hazır (PLAYABLES_FORM.md); portal test aracında deneme, gönderim | Sen + Claude |
-| 4 | **v1.1 iyileştirmeleri** | İlk açılışta doğrudan 1. bölüm · telefonda daha az yüzen yazı · titreşim · ses ve müzik ayrı ayar · ilerleme kodu (Safari ↔ ana ekran) · bölüm sonu tek dokunuşluk anket | Claude |
-| 5 | **v1.2** | Günün Meydan Okuması · "skorumu paylaş" kartı · gerçek yer adları kontrolü | Claude |
-| 6 | **Teknik bakım** | game.html'i dosyalara bölmek (çıktı yine tek dosya) · otomatik testler (düğmeler, kayıt, dil, dik ekran) | Claude |
-| 7 | **Görsel cila** | Ortam animasyonları (kuş, dalga, araba, bayrak) · zafer ekranı coşkusu | Claude |
-| 8 | **Mobil mağazalar** | Android (Capacitor) → iPhone (Mac ve Apple geliştirici hesabı gerekir) · mağaza sayfaları ve gizlilik metni | Sen + Claude |
-| 9 | **v2 (3D)** | Önce 1 bölümlük deneme: Blender + Godot ya da Three.js | Sonra |
-| 10 | **Sonraki oyun** | "Fosil Makarası" (slot + deste kurma, kumarsız) prototipi | Sonra |
+| 1 | **Elle test turu** | Telefonda oyna + 5–8 kişilik arkadaş/ekip testi (aşağıdaki liste); ucuz bir Android'de 30. bölüm performansı | Sen |
+| 2 | **Testten çıkan düzeltmeler** | Hatalar, zorluk (25, 28), anlaşılmayan yerler | Claude |
+| 3 | **Soft launch: CrazyGames** | Geliştirici hesabı aç → `dist-portals/crazygames` zip'ini yükle (Basic Launch); "Progress Save" = veri modülü | Sen (+ Claude: zip, sayfa metni, görseller) |
+| 4 | **YouTube Playables** | İlgi formunu gönder (PLAYABLES_FORM.md); erişim gelirse portal test aracında dene | Sen + Claude |
+| 5 | **itch.io sayfası** (isteğe bağlı) | Bedava vitrin ve geri bildirim | Sen + Claude |
+| 6 | **Veriye göre karar** (4–6 hafta) | İyi: reklamları aç, günlük görev, GameDistribution; çok iyi: Poki başvurusu (özel anlaşma kararı) · zayıf: ilk 5 dakikayı iyileştir | Birlikte |
+| 7 | **Google Play** | Play Console (25 $) + AdMob hesabı → imzalı paket, AdMob eklentisi, gizlilik sayfası, "Aileler" beyanı | Sen + Claude |
+| 8 | **Sonra** | Günlük görev, skor paylaşım kartı, ses/müzik ayrı ayar, 4. perde (veri isterse) | Claude |
+| 9 | **Sonraki oyun** | Park sonrası: "Fosil Makarası" ya da yeni fikir | Birlikte |
 
 ## Test kontrol listesi (telefonda)
 
@@ -59,6 +58,11 @@ Platform paketleri ve reklam yerleri: [PLATFORMLAR.md](PLATFORMLAR.md)
   - Dik ekranda oyun okunuyor mu?
   - İngilizce düğmesi her yeri çeviriyor mu?
   - Görüş düğmesi E-Tabloya yazıyor mu?
+- [ ] **v1.1 yenilikleri:**
+  - Girişlerdeki küçük rozetler (resim + sayı) ne geldiğini anlatıyor mu?
+  - 1. bölüm (2 dino) ve 2–3. bölümdeki yeni etiketler yeterince açık mı?
+  - Dik ekranda düğmeler haritanın altında, can barları hayvanların üstünde mi?
+  - Ana ekrandaki sürüm ilk açılışta hızlı mı, uçak modunda açılıyor mu?
 - [ ] **Not al:** Nerede takıldın, neyi anlamadın, hangi bölüm çok kolay ya da çok zordu?
 
 Her bölüm paketi aynı kalıpla yapılır: karakter çizimleri → iskelet/animasyon → harita → oyun mantığı → dalgalar → denge botu ölçümü
