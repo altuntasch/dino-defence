@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{--bg:#13201a;--cream:#fff6e0;--ink:#2a1a12;--org:#f39a3d;--yel:#ffd34a;--grn:#7cd04a;--blue:#5fb8f0;--mut:#b9c7b3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--cream)}
+.sc{position:absolute;inset:0;opacity:0}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h{font-family:'Baloo 2',sans-serif;font-weight:800;letter-spacing:-.5px;line-height:1.02}
+.kick{font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--yel);font-size:24px}
+.card{background:rgba(255,246,224,.97);color:var(--ink);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.shade{position:absolute;inset:0}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:28px}
+.frame{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid rgba(255,246,224,.9)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.bul{display:flex;gap:26px;align-items:flex-start;margin-bottom:34px}
+.bul .ic{width:86px;height:86px;border-radius:24px;display:grid;place-items:center;font-size:46px;flex:none}
+.bul b{display:block;font-family:'Baloo 2';font-size:44px;line-height:1;margin-bottom:8px}
+.bul span{font-size:27px;line-height:1.35;color:#dfe8da}
+.step{display:flex;align-items:center;gap:18px;padding:14px 28px 14px 14px;border-radius:999px;font-weight:800;font-size:29px;margin-bottom:14px;background:rgba(255,246,224,.08);color:var(--cream);border:3px solid transparent}
+.step i{font-style:normal;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,246,224,.15);font-family:'Baloo 2';font-size:30px}
+.step.on{background:var(--cream);color:var(--ink);border-color:var(--org)}
+.step.on i{background:var(--org);color:#fff}
+.lower{position:absolute;left:70px;bottom:70px;padding:22px 34px;border-radius:22px;background:rgba(19,32,26,.85);border-left:10px solid var(--org)}
+.lower b{font-family:'Baloo 2';font-size:52px;display:block;line-height:1}
+.lower span{font-size:26px;color:var(--mut)}
+.stat{position:absolute;width:520px;height:250px;padding:34px 38px}
+.stat b{font-family:'Baloo 2';font-size:78px;line-height:1;display:block;color:var(--ink)}
+.stat span{font-size:26px;line-height:1.3;color:#5a4a3a;display:block;margin-top:10px}
+.stat em{font-style:normal;font-size:20px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--org);display:block;margin-bottom:10px}
+.node{position:absolute;width:300px;text-align:center}
+.node .dot{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;font-size:30px;font-weight:800;border:5px solid var(--cream);background:var(--bg)}
+.node b{font-family:'Baloo 2';font-size:36px;display:block;line-height:1.05}
+.node span{font-size:22px;color:var(--mut);display:block;margin-top:8px;line-height:1.3}
+.plat{position:absolute;padding:16px 26px;border-radius:18px;font-weight:800;font-size:26px;background:rgba(255,246,224,.1);border:2px solid rgba(255,246,224,.35);white-space:nowrap}
+.tool{display:inline-block;padding:12px 22px;border-radius:14px;background:rgba(124,208,74,.16);border:2px solid rgba(124,208,74,.6);font-weight:700;font-size:24px;margin:0 12px 12px 0}
+.count{position:absolute;text-align:center;width:340px}
+.count b{font-family:'Baloo 2';font-size:120px;line-height:1;color:var(--yel);display:block}
+.count span{font-size:30px;font-weight:700}
+.logo{width:100%;height:auto}
+.logo text{font-family:'Baloo 2',sans-serif !important;font-weight:800}
+</style></head><body>
+
+<!-- S1 başlık -->
+<div class="sc" id="s1">
+  <img class="full" id="s1bg">
+  <div class="shade" style="background:linear-gradient(90deg,rgba(19,32,26,.96) 0%,rgba(19,32,26,.82) 42%,rgba(19,32,26,.15) 75%)"></div>
+  <div style="position:absolute;left:120px;top:190px;width:840px" id="s1t">
+    <div class="kick" style="margin-bottom:26px">Ürün sunumu · Aralık 2026</div>
+    <div id="logo1" style="width:760px;margin-left:-20px"></div>
+    <div class="h" style="font-size:62px;margin-top:22px;color:var(--cream)">Telefonda 2 dakikalık<br>kule savunması</div>
+    <div style="font-size:30px;color:var(--mut);margin-top:26px;line-height:1.4">Google Play ve web portallarına hazır, yeniden kullanılabilir oyun şablonu</div>
+  </div>
+</div>
+
+<!-- S2 fikir -->
+<div class="sc" id="s2" style="background:radial-gradient(1200px 800px at 80% 50%,#1f3324,#13201a)">
+  <div style="position:absolute;left:110px;top:120px;width:860px">
+    <div class="kick">Fikir</div>
+    <div class="h" style="font-size:76px;margin:14px 0 54px">Tanıdık tür,<br>ters çevrilmiş hikâye</div>
+    <div class="bul" id="b1"><div class="ic" style="background:#f39a3d">🏰</div><div><b>Kule savunması</b><span>Kanıtlanmış tür: iki dakikada öğrenilir, saatlerce oynanır. Kısa oturumlu mobil kullanıma birebir.</span></div></div>
+    <div class="bul" id="b2"><div class="ic" style="background:#7cd04a">🦖</div><div><b>Rol değişimi</b><span>Çiftlik hayvanları yumurtalara göz dikti; dinozorlar yuvayı korur. Şiddetsiz, aile dostu mizah.</span></div></div>
+    <div class="bul" id="b3"><div class="ic" style="background:#5fb8f0">🌍</div><div><b>Yerel + global</b><span>İstanbul Boğazı ve Ankara'dan Venedik'e, Satürn'e: tanıdık yerler, paylaşılabilir anlar.</span></div></div>
+  </div>
+  <div class="frame" style="left:1030px;top:250px;width:800px;height:450px"><img id="s2a" style="position:absolute;inset:0"><img id="s2b" style="position:absolute;inset:0"></div>
+  <div style="position:absolute;left:1030px;top:730px;width:800px;font-size:24px;color:var(--mut);text-align:center" id="s2cap">Oyundan gerçek görüntü: İstanbul</div>
+</div>
+
+<!-- S3 nasıl oynanır -->
+<div class="sc" id="s3" style="background:radial-gradient(1200px 800px at 70% 50%,#1f3324,#13201a)">
+  <div style="position:absolute;left:100px;top:170px;width:600px" id="s3panel">
+    <div class="kick">Oynanış</div>
+    <div class="h" style="font-size:72px;margin:12px 0 10px">Nasıl oynanır?</div><div style="font-size:28px;color:var(--mut);margin-bottom:44px">Tek parmakla, her bölüm ~2 dakika</div>
+    <div class="step" id="st1"><i>1</i>Boş yuvaya dokun</div>
+    <div class="step" id="st2"><i>2</i>Dinozoru seç ve yerleştir</div>
+    <div class="step" id="st3"><i>3</i>Dalgayı başlat, yumurtaları koru</div>
+  </div>
+  <div class="frame" style="left:740px;top:200px;width:1100px;height:619px"><img id="s3bg"></div>
+</div>
+
+<!-- S4 içerik montajı -->
+<div class="sc" id="s4">
+  <img class="full" id="s4a"><img class="full" id="s4b">
+  <div class="lower" id="s4low" style="top:170px;bottom:auto"><b id="s4name"></b><span id="s4sub"></span></div>
+  <div class="shade" id="s4dark" style="background:rgba(19,32,26,.86);opacity:0"></div>
+  <div id="s4count" style="position:absolute;inset:0;opacity:0">
+    <div class="kick" style="position:absolute;top:250px;width:100%;text-align:center">İçerik</div>
+    <div class="count" style="left:150px;top:380px"><b id="c1">0</b><span>bölüm</span></div>
+    <div class="count" style="left:550px;top:380px"><b id="c2">0</b><span>oyun modu</span></div>
+    <div class="count" style="left:950px;top:380px"><b id="c3">0</b><span>dinozor</span></div>
+    <div class="count" style="left:1350px;top:380px"><b id="c4">0</b><span>hayvan + 30 boss</span></div>
+    <div style="position:absolute;top:690px;width:100%;text-align:center;font-size:30px;color:var(--mut)">Türkçe + İngilizce · her bölümde kendine has dokunma nesnesi ya da hava olayı · ~10 saatlik deneyim</div>
+  </div>
+</div>
+
+<!-- S5 şablon -->
+<div class="sc" id="s5" style="background:radial-gradient(1100px 900px at 30% 50%,#1f3324,#13201a)">
+  <div style="position:absolute;left:110px;top:90px;width:1200px">
+    <div class="kick">Neden şablon?</div>
+    <div class="h" style="font-size:70px;margin-top:12px">Tek kod, altı platform.<br><span style="color:var(--yel)">Yeni tema = yeni çizim + bölüm verisi.</span></div>
+  </div>
+  <div class="card h" id="core" style="position:absolute;left:470px;top:470px;width:360px;height:150px;display:grid;place-items:center;font-size:44px;text-align:center;line-height:1">Tek kod<br>tabanı</div>
+  <svg id="lines" style="position:absolute;inset:0" width="1920" height="1080"></svg>
+  <div class="plat" id="p0" style="left:110px;top:380px">🌐 Web / PWA</div>
+  <div class="plat" id="p1" style="left:110px;top:520px">🤖 Google Play</div>
+  <div class="plat" id="p2" style="left:110px;top:660px">▶️ YouTube Playables</div>
+  <div class="plat" id="p3" style="left:960px;top:380px">🎮 CrazyGames</div>
+  <div class="plat" id="p4" style="left:960px;top:520px">🕹️ Poki</div>
+  <div class="plat" id="p5" style="left:960px;top:660px">📦 GameDistribution</div>
+  <div style="position:absolute;left:110px;top:820px;width:1250px" id="tools">
+    <div class="tool">🦴 İskelet animasyon motoru</div><div class="tool">🗺️ SVG → harita üretim hattı</div><div class="tool">🤖 Denge botu</div><div class="tool">✅ 39 otomatik test</div><div class="tool">💰 Platform başına reklam katmanı</div>
+  </div>
+  <div style="position:absolute;left:1440px;top:110px;width:400px;height:860px;border-radius:56px;background:#0b0f0d;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)" id="phone">
+    <div style="width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative"><img id="s5ph" style="width:100%;height:100%;object-fit:cover"></div>
+  </div>
+</div>
+
+<!-- S6 teknik + gelir -->
+<div class="sc" id="s6">
+  <img class="full" id="s6bg" style="filter:blur(14px) brightness(.45) saturate(1.1);transform:scale(1.08)">
+  <div style="position:absolute;left:120px;top:90px">
+    <div class="kick">Teknik ve gelir</div>
+    <div class="h" style="font-size:70px;margin-top:12px">Hafif, hızlı, mağazaya hazır</div>
+  </div>
+  <div class="card stat" id="t0" style="left:120px;top:300px"><em>İlk yükleme</em><b>2,8 MB</b><span>9,2 MB'tan düştü; görseller bölüm açıldıkça iner</span></div>
+  <div class="card stat" id="t1" style="left:700px;top:300px"><em>Her ekran</em><b>Dik + yatay</b><span>Telefon, tablet, masaüstü; çevrimdışı oynanır</span></div>
+  <div class="card stat" id="t2" style="left:1280px;top:300px"><em>Dil</em><b>TR · EN</b><span>Cihaz diline göre otomatik</span></div>
+  <div class="card stat" id="t3" style="left:120px;top:610px"><em>Gelir</em><b>Reklam</b><span>Bölüm arası geçiş + isteğe bağlı ödüllü; oyun sırasında asla</span></div>
+  <div class="card stat" id="t4" style="left:700px;top:610px"><em>Gizlilik</em><b>0 veri</b><span>Kişisel veri toplanmaz; çocuk dostu reklam ayarları</span></div>
+  <div class="card stat" id="t5" style="left:1280px;top:610px"><em>Kalite</em><b>39 test</b><span>Her değişiklikte tarayıcıda otomatik oynanır</span></div>
+</div>
+
+<!-- S7 yol haritası -->
+<div class="sc" id="s7" style="background:radial-gradient(1400px 900px at 50% 30%,#1f3324,#13201a)">
+  <div style="position:absolute;left:120px;top:90px">
+    <div class="kick">Yol haritası</div>
+    <div class="h" style="font-size:70px;margin-top:12px">Veriyle büyüyen yayın planı</div>
+  </div>
+  <div id="tl" style="position:absolute;left:160px;top:418px;height:8px;width:0;background:linear-gradient(90deg,var(--grn),var(--org));border-radius:4px"></div>
+  <div class="node" id="n0" style="left:40px;top:386px"><div class="dot" style="background:var(--grn);border-color:var(--grn)">✓</div><b>v1.1 hazır</b><span>30 bölüm, 6 paket<br>Aralık 2026</span></div>
+  <div class="node" id="n1" style="left:400px;top:386px"><div class="dot">2</div><b>Soft launch</b><span>CrazyGames + itch.io<br>gerçek oyuncu verisi</span></div>
+  <div class="node" id="n2" style="left:760px;top:386px"><div class="dot">3</div><b>YouTube Playables</b><span>görünürlük kanalı</span></div>
+  <div class="node" id="n3" style="left:1120px;top:386px"><div class="dot">4</div><b>Google Play</b><span>AdMob, aile politikası</span></div>
+  <div class="node" id="n4" style="left:1480px;top:386px"><div class="dot">5</div><b>Canlı operasyon</b><span>günlük görev, etkinlik bölümleri</span></div>
+  <div id="kpi" style="position:absolute;left:120px;top:720px;width:1680px;display:flex;gap:28px">
+    <div class="card" style="flex:1;padding:30px 36px"><div style="font-size:20px;font-weight:800;letter-spacing:.15em;color:var(--org)">HEDEF</div><div class="h" style="font-size:44px">1. bölümü bitiren &gt; %70</div></div>
+    <div class="card" style="flex:1;padding:30px 36px"><div style="font-size:20px;font-weight:800;letter-spacing:.15em;color:var(--org)">HEDEF</div><div class="h" style="font-size:44px">Ertesi gün dönen &gt; %25</div></div>
+    <div class="card" style="flex:1;padding:30px 36px"><div style="font-size:20px;font-weight:800;letter-spacing:.15em;color:var(--org)">HEDEF</div><div class="h" style="font-size:44px">Oturum süresi &gt; 10 dk</div></div>
+  </div>
+  <div id="ai" style="position:absolute;left:0;width:100%;top:960px;text-align:center;font-size:28px;color:var(--mut)">2 haftada sıfırdan v1.1: 112 commit · yapay zekâ destekli geliştirme</div>
+</div>
+
+<!-- S8 kapanış -->
+<div class="sc" id="s8" style="background:radial-gradient(1000px 700px at 50% 45%,#22382a,#13201a)">
+  <div style="position:absolute;left:560px;top:230px;width:800px" id="logo2"></div>
+  <div class="h" style="position:absolute;top:640px;width:100%;text-align:center;font-size:56px">Teşekkürler</div>
+  <div style="position:absolute;top:735px;width:100%;text-align:center;font-size:32px;color:var(--mut)">Şimdi oyna: <b style="color:var(--yel)">altuntasch.github.io/dino-defence</b></div>
+</div>
+<div id="black" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+
+<script>
+const CLIPS = { howto: 270, istanbul: 120, venedik: 105, bulut: 105, resif: 105, final: 165, dik: 120 };
+const fr = (c, t) => `clips/${c}/${String(Math.max(0, Math.min(CLIPS[c] - 1, Math.floor(t * 30)))).padStart(5, '0')}.jpg`;
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const win = (t, a, b, f = .5) => cl(Math.min((t - a) / f, (b - t) / f)); // sahne görünürlüğü (geçişli)
+const pop = (el, t, at, dy = 40, d = .6) => { const k = eo((t - at) / d); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+let pending = [];
+const setImg = (el, src) => { if (el.getAttribute('src') !== src) { el.setAttribute('src', src); pending.push(el.decode().catch(() => {})); } };
+fetch('logo.svg').then((r) => r.text()).then((s) => { $('logo1').innerHTML = s; $('logo2').innerHTML = s.replace(/(id="|url\(#)lg/g, '$1lgB'); });
+const S = [['s1', 0, 5.25], ['s2', 4.75, 13.25], ['s3', 12.75, 22.25], ['s4', 21.75, 32.25], ['s5', 31.75, 41.25], ['s6', 40.75, 49.25], ['s7', 48.75, 56.25], ['s8', 55.75, 61]];
+async function render(t) {
+  pending = [];
+  for (const [id, a, b] of S) { const v = win(t, a, b); $(id).style.opacity = v; $(id).style.display = v > 0 ? '' : 'none'; }
+  // S1
+  if (t < 5.5) { setImg($('s1bg'), fr('final', t)); $('s1bg').style.transform = `scale(${1.06 - t * .008})`; pop($('s1t'), t, .2, 30, .9); }
+  // S2
+  if (t > 4.5 && t < 13.5) { const lt = t - 5; setImg($('s2a'), fr('istanbul', lt)); setImg($('s2b'), fr('venedik', lt - 3.9)); $('s2b').style.opacity = cl((lt - 3.9) / .4);
+    $('s2cap').textContent = lt < 4.1 ? 'Oyundan gerçek görüntü: İstanbul' : 'Oyundan gerçek görüntü: Venedik';
+    pop($('b1'), t, 5.6); pop($('b2'), t, 7.0); pop($('b3'), t, 8.4); }
+  // S3
+  if (t > 12.5 && t < 22.5) { const lt = t - 13; setImg($('s3bg'), fr('howto', lt));
+    const st = lt < 2.3 ? 1 : lt < 5.7 ? 2 : 3; for (const i of [1, 2, 3]) { $('st' + i).classList.toggle('on', st === i); pop($('st' + i), t, 13.3 + (i - 1) * .25, 20, .5); }
+    pop($('s3panel'), t, 13.1, 20, .5); }
+  // S4
+  if (t > 21.5 && t < 32.5) { const lt = t - 22, cuts = [['bulut', 0, 'Bulut Adaları', 'Uçan keçiler yoldan değil, havadan gelir'], ['resif', 2.6, 'Mercan Resifi', 'Köpekbalıkları kıyıya saldırır'], ['final', 5.2, 'Final: Kral Boğa', 'Meteor, kükreme ve 13 dinozor']];
+    let k = 0; for (let i = 0; i < 3; i++) if (lt >= cuts[i][1]) k = i;
+    const [c, s0, n, sub] = cuts[k]; setImg($('s4a'), fr(c, lt - s0)); $('s4b').style.opacity = 0;
+    $('s4name').textContent = n; $('s4sub').textContent = sub; $('s4low').style.opacity = cl((lt - s0 - .2) / .3) * cl((7.4 - lt) / .4);
+    const d = cl((lt - 7.4) / .5); $('s4dark').style.opacity = d; $('s4count').style.opacity = d;
+    const q = eo((lt - 7.5) / 1.4); $('c1').textContent = Math.round(30 * q); $('c2').textContent = Math.round(3 * q); $('c3').textContent = Math.round(21 * q); $('c4').textContent = Math.round(28 * q); }
+  // S5
+  if (t > 31.5 && t < 41.5) { const lt = t - 32; setImg($('s5ph'), fr('dik', lt * .55));
+    pop($('core'), t, 32.4, 20); const pts = [[310, 410], [310, 550], [380, 690], [960, 410], [960, 550], [960, 690]]; let svg = '';
+    for (let i = 0; i < 6; i++) { const at = 33 + i * .28; pop($('p' + i), t, at, 16, .45); const k = eo((t - at) / .5), el = $('p' + i), x = i < 3 ? el.offsetLeft + el.offsetWidth + 8 : el.offsetLeft - 8, y = el.offsetTop + el.offsetHeight / 2, sx = i < 3 ? 462 : 838, sy = 545;
+      svg += `<line x1="${sx}" y1="${sy}" x2="${sx + (x - sx) * k}" y2="${sy + (y - sy) * k}" stroke="rgba(255,211,74,.7)" stroke-width="4" stroke-dasharray="10 8"/><circle cx="${sx + (x - sx) * k}" cy="${sy + (y - sy) * k}" r="${6 * k}" fill="#ffd34a"/>`; }
+    $('lines').innerHTML = svg; pop($('tools'), t, 35.6, 20, .6); pop($('phone'), t, 32.3, 60, .8); }
+  // S6
+  if (t > 40.5 && t < 49.5) { const lt = t - 41; setImg($('s6bg'), fr('resif', lt * .4)); for (let i = 0; i < 6; i++) pop($('t' + i), t, 41.4 + i * .3, 40, .55); }
+  // S7
+  if (t > 48.5 && t < 56.5) { const lt = t - 49; $('tl').style.width = (1440 * eo((lt - .3) / 2.2)) + 'px'; for (let i = 0; i < 5; i++) pop($('n' + i), t, 49.4 + i * .42, 24, .5); pop($('kpi'), t, 52.0, 30, .7); pop($('ai'), t, 53.0, 16, .6); }
+  // S8
+  if (t > 55.5) { pop($('logo2'), t, 56.0, 30, .9); $('black').style.opacity = cl((t - 59.3) / .7); }
+  await Promise.all(pending); await document.fonts.ready;
+}
+</script></body></html>

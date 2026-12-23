@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@page{size:A4;margin:0}
+:root{--bg:#13201a;--cream:#fbf5e6;--ink:#1f2a22;--org:#e9862c;--yel:#f2c230;--grn:#4f9a3a;--mut:#5f6b62;--line:#e3dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;font-family:Inter,sans-serif;color:var(--ink);font-size:7.85pt;line-height:1.34;background:#fff}
+.h{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.05}
+header{background:var(--bg);color:#fff6e0;padding:5.5mm 9mm 5mm;display:flex;align-items:center;gap:6mm;position:relative}
+header .logo{width:44mm;flex:none}
+header .logo svg{width:100%;height:auto}
+header .t h1{font-family:'Baloo 2';font-size:20pt;font-weight:800;line-height:1}
+header .t p{font-size:9pt;color:#c9d6c3;margin-top:1.4mm}
+header .t .tag{display:inline-block;margin-top:2.2mm;font-size:6.8pt;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--yel)}
+header .qr{margin-left:auto;text-align:center;font-size:6.6pt;color:#c9d6c3;flex:none}
+header .qr .box{background:#fff6e0;border-radius:2.5mm;padding:1.6mm;width:22mm;height:22mm;margin-bottom:1.2mm}
+header .qr img{width:100%;height:100%;display:block}
+.wrap{padding:4mm 9mm 0}
+.tldr{background:var(--cream);border-radius:3mm;padding:3.6mm 4.4mm;display:grid;grid-template-columns:1fr auto;gap:4mm;align-items:center;border-left:2.2mm solid var(--org)}
+.tldr p{font-size:8.9pt;line-height:1.42}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:2.2mm;margin-top:2.8mm}
+.kpi{border:0.35mm solid var(--line);border-radius:2.4mm;padding:2.2mm 2.6mm}
+.kpi b{font-family:'Baloo 2';font-size:15pt;font-weight:800;display:block;line-height:1;color:var(--bg)}
+.kpi span{font-size:6.9pt;color:var(--mut);line-height:1.25;display:block;margin-top:.8mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3.4mm}
+section{margin-bottom:2.8mm}
+h2{font-family:'Baloo 2';font-size:11.5pt;font-weight:800;display:flex;align-items:center;gap:2mm;margin-bottom:1.4mm;color:var(--bg)}
+h2 i{font-style:normal;font-family:Inter;font-size:6.6pt;font-weight:800;width:4.6mm;height:4.6mm;border-radius:50%;display:grid;place-items:center;background:var(--org);color:#fff}
+ul{list-style:none}
+li{position:relative;padding-left:3.4mm;margin-bottom:1mm}
+li:before{content:'';position:absolute;left:.4mm;top:1.55mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--grn)}
+strong{font-weight:700;color:#111}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm;margin-top:1.8mm}
+.shots img{width:100%;border-radius:1.6mm;display:block;border:0.3mm solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:7.4pt;margin-top:1.4mm}
+th,td{text-align:left;padding:1mm 1.4mm;border-bottom:0.3mm solid var(--line)}
+th{font-size:6.6pt;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.arch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6mm;margin-top:1.6mm;align-items:stretch}
+.ab{border-radius:2.2mm;padding:2mm 2.2mm;font-size:7pt;line-height:1.3}
+.ab b{display:block;font-family:'Baloo 2';font-size:9pt;line-height:1.05;margin-bottom:.8mm}
+.a1{background:#eef6e8;border:0.35mm solid #cfe5c2}.a2{background:#fff3e2;border:0.35mm solid #f3d6ad}.a3{background:#e9f2fb;border:0.35mm solid #c6dcf1}
+.archfoot{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:1.6mm}
+.pill{font-size:6.7pt;font-weight:700;padding:.7mm 2mm;border-radius:99px;background:var(--cream);border:0.3mm solid var(--line)}
+.tl{position:relative;margin-top:1.4mm;padding-left:5mm}
+.tl:before{content:'';position:absolute;left:1.6mm;top:1mm;bottom:1mm;width:.6mm;background:linear-gradient(var(--grn),var(--org));border-radius:1mm}
+.tl div{position:relative;margin-bottom:1.5mm}
+.tl div:before{content:'';position:absolute;left:-4.55mm;top:.9mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#fff;border:.6mm solid var(--grn)}
+.tl div.nx:before{border-color:var(--org)}
+.tl b{font-weight:800}.tl em{font-style:normal;color:var(--mut);font-size:6.8pt;font-weight:700;letter-spacing:.04em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm}
+.risk{font-size:7.2pt}
+.risk td:first-child{font-weight:700;width:37%}
+footer{margin:0 9mm;padding:3mm 4mm;background:var(--bg);color:#e8efe3;border-radius:3mm;display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:center}
+footer b.h{font-size:10.5pt;color:var(--yel)}
+footer p{font-size:7.4pt;line-height:1.4}
+.src{margin:1.6mm 9mm 0;font-size:5.9pt;color:#8a938c;line-height:1.3}
+</style></head><body>
+<header>
+  <div class="logo" id="logo"><img src="logo.png" style="width:100%;display:block"></div>
+  <div class="t">
+    <h1>Ürün özeti</h1>
+    <p>Mobil öncelikli, kısa oturumlu kule savunması · yeniden kullanılabilir oyun şablonu</p>
+    <span class="tag">v1.1 · Aralık 2026 · Google Play + web portalları</span>
+  </div>
+  <div class="qr"><div class="box"><img src="qr.svg"></div>Oyna: altuntasch.github.io/dino-defence</div>
+</header>
+
+<div class="wrap">
+  <div class="tldr">
+    <p><strong>Özet:</strong> Dinozorların yuvayı çiftlik hayvanlarına karşı koruduğu, bölüm başına ~2 dakikalık, aile dostu bir kule savunması.
+    Kanıtlanmış bir türü mizahi bir rol değişimi ve yerel haritalarla (İstanbul, Ankara) birleştiriyor. Tek kod tabanından altı platform paketi çıkıyor.
+    Hedef: önce gerçek oyuncu verisi (soft launch), sonra Google Play ve canlı operasyon.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b>7 gün</b><span>aktif geliştirme · 112 commit · yapay zekâ destekli</span></div>
+    <div class="kpi"><b>30 × 3</b><span>bölüm × mod (Hikâye, Kahramanlık, Sonsuz)</span></div>
+    <div class="kpi"><b>21 · 28</b><span>dinozor · hayvan türü, ayrıca 30 boss</span></div>
+    <div class="kpi"><b>2,8 MB</b><span>ilk yükleme (9,2 MB'tan), çevrimdışı oynanır</span></div>
+    <div class="kpi"><b>39</b><span>otomatik test + 30 bölümlük denge botu</span></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <section><h2><i>1</i>Fırsat ve konumlandırma</h2>
+        <ul>
+          <li><strong>Kanıtlanmış tür:</strong> kule savunması kolay öğrenilir, derin oynanır; kısa oturum mobil ve web portallarına birebir.</li>
+          <li><strong>Ayrışan tema:</strong> roller ters çevrildi: dinozorlar korur, çiftlik hayvanları yumurta çalar. Şiddetsiz mizah, geniş yaş aralığı.</li>
+          <li><strong>Yerel + global:</strong> İstanbul Boğazı, Anıtkabir/Atakule yanında Venedik, Mısır, Satürn: tanıdık ve paylaşılabilir anlar.</li>
+          <li><strong>Şablon değeri:</strong> yeni tema = yeni çizim + bölüm verisi; motor, araçlar ve testler aynen kullanılır.</li>
+        </ul>
+      </section>
+      <section><h2><i>2</i>Ürün</h2>
+        <ul>
+          <li><strong>Çekirdek döngü:</strong> boş yuvaya dokun → dinozor seç → dalgayı başlat → yumurtaları koru (5 dalga, ~2 dk).</li>
+          <li><strong>Derinlik:</strong> 3 seviye + 4. seviyede uzmanlık; her bölümde dokunma nesnesi ya da hava olayı; kara, su ve hava katmanı.</li>
+          <li><strong>Meta:</strong> yıldızla kalıcı güçlendirme (Dino Kampı), 29 başarım, kozmetik gardırop, kahraman birimi.</li>
+          <li><strong>İlk deneyim:</strong> 1. bölümde 2 dino, yeni mekanik ilk görüldüğünde tek seferlik vurgu, menüler ilerledikçe açılır.</li>
+        </ul>
+        <div class="shots"><img src="th_istanbul.jpg"><img src="th_venedik.jpg"><img src="th_final.jpg"></div>
+      </section>
+      <section><h2><i>3</i>Gelir modeli</h2>
+        <ul>
+          <li><strong>Geçiş reklamı</strong> yalnız bölüm arasında: 3. bölümden sonra, en fazla 2 bölüm / 3 dk'da bir; oyun sırasında asla.</li>
+          <li><strong>Ödüllü (isteğe bağlı):</strong> "kaybedince +5 yumurtayla devam", "dalga öncesi +100 kehribar".</li>
+          <li><strong>Platform başına:</strong> YouTube'un kendi reklamları, CrazyGames/Poki/GD SDK'ları, Play'de AdMob (çocuk ayarlarıyla); web sürümü reklamsız.</li>
+        </ul>
+        <table><tr><th>Senaryo (kaba)</th><th>Günlük oyuncu</th><th style="text-align:right">Aylık net*</th></tr>
+          <tr><td>Sessiz</td><td>200</td><td class="n">~10 $</td></tr>
+          <tr><td>Orta</td><td>2.000</td><td class="n">~215 $</td></tr>
+          <tr><td>Portal öne çıkarırsa</td><td>20.000</td><td class="n">~2.150 $</td></tr></table>
+      </section>
+    </div>
+    <div>
+      <section><h2><i>4</i>Teknik mimari</h2>
+        <div class="arch">
+          <div class="ab a1"><b>İçerik hattı</b>SVG çizim → WebP; iskelet animasyon dışa aktarımı; bölüm verisi (yol, yuva, dalga) kodda</div>
+          <div class="ab a2"><b>Oyun çalışma zamanı</b>Phaser 3 + kendi iskelet animasyon motoru; simülasyon, arayüz, kodla üretilen müzik</div>
+          <div class="ab a3"><b>Platform katmanı</b>Tek arayüz: kayıt, ses, duraklatma, reklam. Web/PWA, Android, Playables, CrazyGames, Poki, GD</div>
+        </div>
+        <div class="archfoot"><span class="pill">Tek dosya HTML + içerik özetli görseller</span><span class="pill">Servis çalışanı (çevrimdışı)</span><span class="pill">TR/EN</span><span class="pill">Dik + yatay</span><span class="pill">GitHub Actions → APK</span><span class="pill">Kişisel veri yok</span></div>
+      </section>
+      <section><h2><i>5</i>Aşamalar</h2>
+        <div class="tl">
+          <div><em>5 ARALIK</em> · <b>Prototip:</b> motor, iskelet animasyon, ilk 10 bölüm, PWA</div>
+          <div><em>6–8 ARALIK</em> · <b>Derinlik:</b> kahraman, müzik, TR/EN, Playables SDK, 2. perde (11–20), modlar</div>
+          <div><em>9–10 ARALIK</em> · <b>v1:</b> 3. perde (21–30), meta, otomatik testler, Android APK</div>
+          <div><em>11–18 ARALIK</em> · <b>v1.1:</b> denetim, sadeleştirme, paket 9,2→2,8 MB, platform katmanı + reklam yerleri</div>
+          <div class="nx"><em>SIRADAKİ</em> · <b>Soft launch</b> (CrazyGames, itch.io) → <b>YouTube Playables</b> → <b>Google Play</b> → <b>canlı operasyon</b> (günlük görev, etkinlik)</div>
+        </div>
+      </section>
+      <section><h2><i>6</i>Başarı ölçütleri ve karar noktası</h2>
+        <div class="two">
+          <ul><li>1. bölümü bitiren <strong>&gt; %70</strong></li><li>Ertesi gün dönen <strong>&gt; %25</strong></li><li>Ortalama oturum <strong>&gt; 10 dk</strong></li></ul>
+          <ul><li>Ödüllü reklam kullanan <strong>&gt; %30</strong></li><li>10. bölüme ulaşan <strong>&gt; %20</strong></li><li>Bölüm sonu anketi: "zor" <strong>&lt; %35</strong></li></ul>
+        </div>
+        <p style="margin-top:1mm;color:var(--mut)">4–6 hafta veri → iyi: reklam + günlük görev + 4. perde · zayıf: ilk 5 dakikayı iyileştir, yeniden dene.</p>
+      </section>
+      <section><h2><i>7</i>Riskler ve önlemler</h2>
+        <table class="risk">
+          <tr><td>Keşfedilme (pazar "hit" odaklı)</td><td>Çok portal + Playables; mağaza görselleri ve 1 dk video hazır</td></tr>
+          <tr><td>Çocuk kitlesi kuralları</td><td>Veri toplanmaz; çocuk dostu reklam ayarları; Play "Aileler" uyumu</td></tr>
+          <tr><td>Özel yayın anlaşması (Poki)</td><td>Karar soft launch verisinden sonra</td></tr>
+          <tr><td>Düşük seviye cihaz performansı</td><td>Hafif paket; gerçek cihaz testi listede</td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+<footer>
+  <b class="h">Öğrenimler</b>
+  <p>Yapay zekâ destekli geliştirmede hızı <strong style="color:#fff">otomatik testler</strong> ve <strong style="color:#fff">denge botu</strong> güvenli kıldı: her değişiklikte 30 bölüm yeniden oynandı.
+  En büyük kazanç içerikte değil, <strong style="color:#fff">ilk dakikaların sadeliğinde</strong> çıktı; kararlar ekran görüntüsü ve gerçek oynanışla verildi.</p>
+</footer>
+<div class="src">* Ödüllü reklam, dünya ortalaması ~3,6 $ eCPM, portal payı ~%50 varsayımıyla kaba tahmin; kesin değildir. Platform kuralları resmî belgelerden (YouTube Playables, CrazyGames) ve Poki'nin resmî SDK paketinden, Aralık 2026.</div>
+<script>window.__ready = true;</script>
+</body></html>
