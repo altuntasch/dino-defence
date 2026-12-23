@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:600 800;src:url(/home/user/dino-defence/vendor/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+:root{--bg:#13201a;--cream:#fff6e0;--ink:#2a1a12;--org:#f39a3d;--yel:#ffd34a;--grn:#7cd04a;--blue:#5fb8f0;--mut:#b9c7b3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--cream)}
+.sc{position:absolute;inset:0;opacity:0}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02}
+.kick{font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--yel);font-size:24px}
+/* oyun içi başlık gibi: krem dolgu, kalın koyu kontur */
+.cap{position:absolute;left:0;width:100%;text-align:center;font-family:'Baloo 2';font-weight:800;color:var(--cream);paint-order:stroke fill;-webkit-text-stroke:14px var(--ink);letter-spacing:.5px;line-height:1.02}
+.cap em{font-style:normal;color:var(--yel)}
+.tagp{position:absolute;left:50%;transform:translateX(-50%);padding:10px 26px;border-radius:999px;background:var(--org);color:#fff;font-weight:800;font-size:26px;letter-spacing:.16em;text-transform:uppercase;border:5px solid var(--ink);white-space:nowrap}
+.frame{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid rgba(255,246,224,.9)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.step{display:flex;align-items:center;gap:18px;padding:14px 28px 14px 14px;border-radius:999px;font-weight:800;font-size:29px;margin-bottom:14px;background:rgba(255,246,224,.08);color:var(--cream);border:3px solid transparent}
+.step i{font-style:normal;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,246,224,.15);font-family:'Baloo 2';font-size:30px}
+.step.on{background:var(--cream);color:var(--ink);border-color:var(--org)}
+.step.on i{background:var(--org);color:#fff}
+.dgrid{position:absolute;left:110px;right:110px;top:300px;display:grid;grid-template-columns:repeat(11,1fr);gap:18px 10px}
+.dg{text-align:center}
+.dg .im{height:118px;display:flex;align-items:flex-end;justify-content:center}
+.dg img{max-height:118px;max-width:150px}
+.dg span{display:block;font-size:17px;font-weight:700;color:#dfe8da;margin-top:6px;white-space:nowrap}
+.dg.hero span{color:var(--yel)}
+.arow{position:absolute;left:110px;right:110px;top:790px;display:flex;justify-content:space-between;align-items:flex-end}
+.arow img{height:66px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.mosaic{position:absolute;left:60px;right:60px;top:265px;display:grid;grid-template-columns:repeat(10,1fr);gap:12px 12px;transform-origin:50% 40%}
+.rowlbl{grid-column:1/-1;font-weight:800;font-size:26px;margin:14px 0 -2px;color:var(--yel)}
+.tile{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:3px solid rgba(255,246,224,.85);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile b{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 4px;font-size:13px;font-weight:800;background:linear-gradient(transparent,rgba(19,32,26,.92));color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .no{position:absolute;left:8px;top:6px;font-family:'Baloo 2';font-weight:800;font-size:20px;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px var(--ink)}
+.acts{position:absolute;left:0;width:100%;top:900px;display:flex;justify-content:center;gap:24px}
+.acts div{padding:12px 28px;border-radius:999px;font-weight:800;font-size:26px;background:rgba(255,246,224,.1);border:2px solid rgba(255,246,224,.4)}
+.mode{position:absolute;top:300px;width:520px;height:340px;padding:40px 40px;border-radius:30px;background:var(--cream);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.mode .ic{font-size:70px;line-height:1}
+.mode b{display:block;font-family:'Baloo 2';font-size:64px;line-height:1;margin:18px 0 12px}
+.mode span{font-size:28px;line-height:1.35;color:#5a4a3a}
+.meta{position:absolute;left:0;width:100%;top:730px;display:flex;justify-content:center;gap:26px}
+.meta div{padding:18px 30px;border-radius:20px;background:rgba(124,208,74,.16);border:3px solid rgba(124,208,74,.7);font-size:28px;font-weight:800}
+.meta div small{display:block;font-size:20px;font-weight:600;color:var(--mut);margin-top:2px}
+</style></head><body>
+
+<!-- A: başlık ekranı -->
+<div class="sc" id="sA"><img class="full" id="aImg">
+  <div class="tagp" id="aTag" style="top:auto;bottom:70px;left:auto;right:70px;transform:none;background:var(--grn)">Bir eğlence projesi</div></div>
+
+<!-- B: kanca -->
+<div class="sc" id="sB"><img class="full" id="bImg"><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(19,32,26,.15),rgba(19,32,26,.55))"></div>
+  <div class="cap" id="b1" style="top:330px;font-size:96px">Çiftlik hayvanları<br><em>yumurtalara</em> göz dikti!</div>
+  <div class="cap" id="b2" style="top:640px;font-size:76px">Dinozorlar yuvayı koruyor.</div></div>
+
+<!-- C: nasıl oynanır -->
+<div class="sc" id="sC" style="background:radial-gradient(1200px 800px at 70% 50%,#1f3324,#13201a)">
+  <div style="position:absolute;left:100px;top:170px;width:600px" id="cPanel">
+    <div class="kick">Oynanış</div>
+    <div class="h" style="font-size:72px;margin:12px 0 10px">Nasıl oynanır?</div><div style="font-size:28px;color:var(--mut);margin-bottom:44px">Tek parmakla, herkes için · bölüm başına ~2 dakika</div>
+    <div class="step" id="st1"><i>1</i>Boş yuvaya dokun</div>
+    <div class="step" id="st2"><i>2</i>Dinozoru seç ve yerleştir</div>
+    <div class="step" id="st3"><i>3</i>Dalgayı başlat, yumurtaları koru</div>
+  </div>
+  <div class="frame" style="left:740px;top:200px;width:1100px;height:619px"><img id="cImg"></div>
+</div>
+
+<!-- D: üç cephe + E: harita ve hava + G: boss (tam ekran oynanış + başlık) -->
+<div class="sc" id="sD"><img class="full" id="dImg"><div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(19,32,26,.62),transparent)"></div>
+  <div class="tagp" id="dTag" style="top:150px"></div>
+  <div class="cap" id="dCap" style="top:235px;font-size:84px"></div></div>
+
+<!-- F: dino ekibi -->
+<div class="sc" id="sF" style="background:radial-gradient(1400px 900px at 50% 40%,#22382a,#13201a)">
+  <div style="position:absolute;left:0;width:100%;top:90px;text-align:center">
+    <div class="kick">Dinozor ekibi</div>
+    <div class="h" style="font-size:74px;margin-top:10px">21 dinozor + <span style="color:var(--yel)">Yuva Bekçisi</span></div>
+    <div style="font-size:28px;color:var(--mut);margin-top:12px">Uzaktan, yakından, alan hasarı, suda ve havada · her biri 3 seviye ve 4. seviyede iki uzmanlık</div>
+  </div>
+  <div class="dgrid" id="dgrid"></div>
+  <div style="position:absolute;left:0;width:100%;top:720px;text-align:center;font-size:26px;font-weight:800;color:var(--org);letter-spacing:.14em" id="aLbl">KARŞILARINDA: 28 HAYVAN TÜRÜ VE 30 BOSS</div>
+  <div class="arow" id="arow"></div>
+</div>
+
+<!-- H: dünya turu -->
+<div class="sc" id="sH" style="background:radial-gradient(1400px 900px at 50% 40%,#22382a,#13201a)">
+  <div style="position:absolute;left:0;width:100%;top:70px;text-align:center">
+    <div class="kick">Dünya turu</div>
+    <div class="h" style="font-size:74px;margin-top:10px">30 bölüm, her biri <span style="color:var(--yel)">kendine has</span></div>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+  <div class="acts" id="acts" style="top:935px;font-size:26px;color:var(--mut)"><span style="font-size:28px;color:var(--mut)">Her bölümde kendine has bir dokunma nesnesi ya da hava olayı</span></div>
+</div>
+
+<!-- I: modlar -->
+<div class="sc" id="sI" style="background:radial-gradient(1400px 900px at 50% 40%,#22382a,#13201a)">
+  <div style="position:absolute;left:0;width:100%;top:90px;text-align:center">
+    <div class="kick">Tekrar tekrar oyna</div>
+    <div class="h" style="font-size:74px;margin-top:10px">Üç mod, kalıcı ilerleme</div>
+  </div>
+  <div class="mode" id="m0" style="left:110px"><div class="ic">⭐</div><b>Hikâye</b><span>30 bölüm, 3 yıldız topla, yeni dinozorları aç</span></div>
+  <div class="mode" id="m1" style="left:700px"><div class="ic">🛡️</div><b>Kahramanlık</b><span>Her bölümde özel bir kural: tek dino türü, az yumurta…</span></div>
+  <div class="mode" id="m2" style="left:1290px"><div class="ic">♾️</div><b>Sonsuz</b><span>Dalgalar bitmez; harita başına rekor tablosu</span></div>
+  <div class="meta" id="meta"><div>⭐ Dino Kampı<small>yıldızla kalıcı güçlendirme</small></div><div>👕 Gardırop<small>şapka, gözlük, renk</small></div><div>🏆 29 başarım<small>gizlileri de var</small></div></div>
+</div>
+
+<!-- J: zafer -->
+<div class="sc" id="sJ"><img class="full" id="jImg"></div>
+
+<!-- K: kapanış -->
+<div class="sc" id="sK" style="background:radial-gradient(1000px 700px at 50% 45%,#22382a,#13201a)">
+  <div style="position:absolute;left:560px;top:170px;width:800px" id="logo2"></div>
+  <div class="h" style="position:absolute;top:585px;width:100%;text-align:center;font-size:58px" id="k1">Yumurtaları sen koru!</div>
+  <div style="position:absolute;top:680px;width:100%;text-align:center;font-size:30px;color:var(--mut)" id="k2">Telefonda, tablette, bilgisayarda · Türkçe ve İngilizce · aile dostu</div>
+  <div style="position:absolute;top:750px;width:100%;text-align:center;font-size:32px;color:var(--mut)" id="k3">Hemen oyna: <b style="color:var(--yel)">altuntasch.github.io/dino-defence</b></div>
+  <div style="position:absolute;top:900px;width:100%;text-align:center;font-size:22px;color:#7f8f83" id="k4">Çizimler, animasyonlar ve müzik bu proje için üretildi</div>
+</div>
+<div id="black" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+
+<script>
+const CLIPS = { menu: 135, hook: 165, howto: 270, istanbul: 120, resif: 105, bulut: 105, props: 120, rain: 120, boss2: 150, win: 120 };
+const fr = (c, t) => `clips/${c}/${String(Math.max(0, Math.min(CLIPS[c] - 1, Math.floor(t * 30)))).padStart(5, '0')}.jpg`;
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = (x) => 1 - Math.pow(1 - cl(x), 3);
+const back = (x) => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl(Math.min((t - a) / f, (b - t) / f));
+const pop = (el, t, at, dy = 40, d = .6) => { const k = eo((t - at) / d); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+const zoomIn = (el, t, at, d = .45, base = '') => { const k = back((t - at) / d); el.style.opacity = cl((t - at) / (d * .5)); el.style.transform = `${base} scale(${.6 + .4 * k})`; };
+let pending = [];
+const setImg = (el, src) => { if (el.getAttribute('src') !== src) { el.setAttribute('src', src); pending.push(el.decode().catch(() => {})); } };
+const A = '/home/user/dino-defence/art/';
+const DINOS = { raptor: 'Velociraptor', trex: 'T-Rex', stego: 'Stegosaurus', trike: 'Triceratops', ptera: 'Pteranodon', mosa: 'Mosasaurus', compy: 'Kompsognatus', pachy: 'Pachy', brachio: 'Brachiosaurus', spino: 'Spinosaurus', dilo: 'Dilophosaurus',
+  para: 'Parasaurolophus', ankylo: 'Ankylosaurus', theri: 'Therizinosaurus', carno: 'Carnotaurus', quetz: 'Quetzalcoatlus', allo: 'Allosaurus', micro: 'Microraptor', bary: 'Baryonyx', troo: 'Troodon', giga: 'Giganotosaurus', maia: 'Yuva Bekçisi' };
+$('dgrid').innerHTML = Object.entries(DINOS).map(([k, n]) => `<div class="dg ${k === 'maia' ? 'hero' : ''}"><div class="im"><img src="${A}export/png/dino_${k}@2x.png"></div><span>${n}</span></div>`).join('');
+const AN = ['tavuk', 'horoz', 'hindi', 'koyun', 'kuzu', 'dana', 'antilop', 'bizon', 'ordek', 'kartal', 'deve', 'tilki', 'guvercin', 'kapibara', 'rengeyigi', 'domuz', 'yarasa', 'okuz', 'ucankeci', 'kaplumbaga', 'kurt', 'coban', 'timsah', 'kopekbaligi', 'ayi', 'boga'];
+$('arow').innerHTML = AN.map((k) => `<img src="${A}export/png/enemy_${k}@2x.png">`).join('');
+const LVN = ['Balta Girmemiş Orman', 'Londra', 'Volkan Adası', 'Ankara', 'İstanbul', 'Beylerbeyi Sarayı', 'Güneş Koyu', 'Karlı Zirve', 'Krallık Şatosu', 'Titan · Satürn', 'Piramitler', 'Venedik', 'Balon Vadisi', 'Fener Limanı', 'Yağmur Ormanı',
+  'Kuzey Buzulu', 'Mantar Ormanı', 'Yüzen Adalar', 'Kristal Mağaralar', 'Ateş Dağı', 'Kurt Ormanı', 'Çoban Yaylası', 'Kartal Kayalıkları', 'Timsah Bataklığı', 'Mercan Resifi', 'Ay Işığı Vadisi', 'Dev Kemikler Vadisi', 'Kayıp Vadi', 'Volkan Zirvesi', 'Büyük Final'];
+const ACTS = ['🏙️ 1. Perde · Şehirler ve doğa', '🌍 2. Perde · Dünya turu', '🌋 3. Perde · Vahşi doğa'];
+$('mosaic').innerHTML = LVN.map((n, i) => (i % 10 === 0 ? `<div class="rowlbl">${ACTS[i / 10]}</div>` : '') + `<div class="tile"><img src="${A}backgrounds/level${i + 1}_bg.webp"><span class="no">${i + 1}</span><b>${n}</b></div>`).join('');
+fetch('logo.svg').then((r) => r.text()).then((s) => { $('logo2').innerHTML = s; });
+
+const S = [['sA', 0, 4.7], ['sB', 4.3, 9.7], ['sC', 9.3, 17.7], ['sD', 17.3, 45.4], ['sF', 34.6, 40.9], ['sH', 44.8, 50.9], ['sI', 50.3, 54.9], ['sJ', 54.3, 57.4], ['sK', 56.9, 61]];
+// tam ekran oynanış kesitleri (sD): [başlangıç, bitiş, klip, klip içi başlangıç, etiket, başlık]
+const CUTS = [
+  [17.5, 21.0, 'istanbul', 0.2, 'Karadan', 'Sürüler, boğalar, <em>ayılar</em>'],
+  [21.0, 24.5, 'resif', 0, 'Denizden', 'Vapurlar, sallar, <em>köpekbalıkları</em>'],
+  [24.5, 28.0, 'bulut', 0, 'Havadan', 'Kartallar, yarasalar, <em>uçan keçiler</em>'],
+  [28.0, 31.8, 'props', 0.4, 'Haritayla oyna', 'Trafik ışığına, köprüye, <em>mancınığa</em> dokun'],
+  [31.8, 35.0, 'rain', 0, 'Hava olayları', 'Sağanak, sis, gelgit, <em>volkan</em>'],
+  [40.6, 45.4, 'boss2', 0, 'Her bölüm sonunda', 'Bir <em>boss</em>: meteor ve kükremeyle karşıla!'],
+];
+async function render(t) {
+  pending = [];
+  for (const [id, a, b] of S) { let v = win(t, a, b); if (id === 'sD' && t > 34.6 && t < 40.9) v = 0; if (id === 'sD' && t >= 34.2 && t <= 35) v = cl((35 - t) / .4); if (id === 'sD' && t >= 40.6 && t <= 41) v = cl((t - 40.6) / .4); $(id).style.opacity = v; $(id).style.display = v > 0 ? '' : 'none'; }
+  if (t < 5) { setImg($('aImg'), fr('menu', t)); pop($('aTag'), t, 1.2, 20, .5); }
+  if (t > 4.2 && t < 10) { const lt = t - 4.5; setImg($('bImg'), fr('hook', lt)); zoomIn($('b1'), t, 4.9); zoomIn($('b2'), t, 6.6); }
+  if (t > 9.2 && t < 18) { const lt = t - 9.5; setImg($('cImg'), fr('howto', lt * 1.08));
+    const st = lt * 1.08 < 2.3 ? 1 : lt * 1.08 < 5.7 ? 2 : 3; for (const i of [1, 2, 3]) $('st' + i).classList.toggle('on', st === i); pop($('cPanel'), t, 9.6, 20, .5); }
+  if (t > 17.2 && t < 45.5) { let c = CUTS[0]; for (const x of CUTS) if (t >= x[0] - .001) c = x;
+    const [a, b, clip, off, tag, cap] = c, lt = t - a; setImg($('dImg'), fr(clip, off + lt));
+    if ($('dTag').textContent !== tag) { $('dTag').textContent = tag; $('dCap').innerHTML = cap; }
+    const k = back((lt - .1) / .45); $('dTag').style.opacity = cl((lt - .05) / .2) * cl((b - t) / .25); $('dTag').style.transform = `translateX(-50%) scale(${.7 + .3 * k})`;
+    $('dCap').style.opacity = cl((lt - .2) / .25) * cl((b - t) / .25); $('dCap').style.transform = `scale(${.8 + .2 * back((lt - .2) / .45)})`; }
+  if (t > 34.5 && t < 41) { const items = [...document.querySelectorAll('#dgrid .dg')]; items.forEach((el, i) => zoomIn(el, t, 35.2 + i * .07, .4));
+    pop($('aLbl'), t, 37.0, 10, .4); [...document.querySelectorAll('#arow img')].forEach((el, i) => pop(el, t, 37.2 + i * .04, 30, .35)); }
+  if (t > 44.7 && t < 51) { [...document.querySelectorAll('#mosaic .tile')].forEach((el, i) => zoomIn(el, t, 45.2 + i * .045, .4)); [...document.querySelectorAll('#mosaic .rowlbl')].forEach((el, i) => pop(el, t, 45.1 + i * .45, 14, .4)); pop($('acts'), t, 47.2, 20, .5);
+    $('mosaic').style.transform = `scale(${1 + (t - 45) * .004})`; }
+  if (t > 50.2 && t < 55) { for (let i = 0; i < 3; i++) zoomIn($('m' + i), t, 50.7 + i * .25, .45); pop($('meta'), t, 52.0, 24, .5); }
+  if (t > 54.2 && t < 57.5) setImg($('jImg'), fr('win', 0.6 + (t - 54.5)));
+  if (t > 56.8) { pop($('logo2'), t, 57.1, 30, .7); pop($('k1'), t, 57.5, 20, .5); pop($('k2'), t, 57.8, 16, .5); pop($('k3'), t, 58.0, 16, .5); pop($('k4'), t, 58.2, 10, .5); $('black').style.opacity = cl((t - 59.4) / .6); }
+  await Promise.all(pending); await document.fonts.ready;
+}
+</script></body></html>
